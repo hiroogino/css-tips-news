@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "issue": 2,
+  "title": "CSS・HTML Tips まとめ",
+  "intro": "過去24時間のXの投稿（ホームタイムラインと、日本語・英語の公開検索）から10件選びました。昨日紹介したものは入れていません。",
+  "sections": [
+    {
+      "title": "レイアウト・単位",
+      "items": [
+        {
+          "number": 1,
+          "title": "スマホでの `vh` / `svh` / `lvh` / `dvh` の違い",
+          "summary": "`vh` は `lvh` と同じで、ツールバーが隠れたときの高さです。`svh` はツールバーが出ているときの高さ、`dvh` はツールバーの出入りに合わせて変わります。図付きで分かりやすいです。",
+          "links": [
+            { "label": "@sanyampunia の投稿", "url": "https://x.com/sanyampunia/status/2130240437713838242" }
+          ]
+        },
+        {
+          "number": 2,
+          "title": "ホバーで太字にしてもナビがずれないようにする",
+          "summary": "太字にしたときの幅を `::after` で先に確保しておくやり方です。",
+          "code": {
+            "lang": "css",
+            "content": ".nav a { display: inline-grid; text-align: center; }\n.nav a::after { content: attr(data-label); font-weight: 700; /* 続きは投稿の画像にあります */ }"
+          },
+          "links": [
+            { "label": "@sanyampunia の投稿", "url": "https://x.com/sanyampunia/status/2130316251025305747" }
+          ]
+        },
+        {
+          "number": 3,
+          "title": "アンカーポジショニングを使うライブラリ「Anchored Auto Layout」",
+          "summary": "JavaScriptなしで、要素に追従するレイアウトを作れます。プロダクトツアーのようなUIに向いています。data属性に書く方式で、`attr()` を使うため、投稿によると今のところChrome・Edgeだけで動きます。",
+          "links": [
+            { "label": "@clockmaker の投稿", "url": "https://x.com/clockmaker/status/2130276488717209838" },
+            { "label": "補足の投稿", "url": "https://x.com/clockmaker/status/2130282400676802761" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "色・見た目",
+      "items": [
+        {
+          "number": 4,
+          "title": "`contrast-color()` で、背景色に合わせて文字色を自動で切り替える",
+          "summary": "黒と白のうち読みやすい方をブラウザが選ぶので、ユーザーがタグに黄色を選んでも白い文字が見えなくなりません。",
+          "code": {
+            "lang": "css",
+            "content": "color: contrast-color(var(--tag-colour));"
+          },
+          "note": "投稿ではChrome・Firefox・Safariで使えるとされていますが、反応の少ない投稿なので、使う前にMDNなどで確かめるのがおすすめです。",
+          "links": [
+            { "label": "@sheyitofunmi の投稿", "url": "https://x.com/sheyitofunmi/status/2130280985279209750" }
+          ]
+        },
+        {
+          "number": 5,
+          "title": "`scroll-state()` で、貼り付いている間だけヘッダーに影を付ける",
+          "summary": "CSSだけで作れます。WordPressのブロックテーマ向けの投稿で、対応していないブラウザへの対策や、動きを減らす設定（reduced motion）への対応も書かれています。",
+          "links": [
+            { "label": "@vapvarun の投稿", "url": "https://x.com/vapvarun/status/2130189688510050754" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "インタラクション・アニメーション",
+      "items": [
+        {
+          "number": 6,
+          "title": "`<details name>` と `:has()` で作る、CSSだけのアコーディオン",
+          "summary": "同じ `name` を付けた `<details>` は、一度に1つしか開きません。開いている項目の前後を `:has()` で分け、`linear()` でばねのような動きを付け、`interpolate-size` で高さをアニメーションさせています。",
+          "links": [
+            { "label": "@elalemanyo の投稿", "url": "https://x.com/elalemanyo/status/2130309887276073084" }
+          ]
+        },
+        {
+          "number": 7,
+          "title": "ページ遷移で画像がつながって見える演出をCSSだけで作る",
+          "summary": "View Transitionsで要素を共有したり、フェード・スライド・ズームを付けたりできます。時間やイージングもCSSで調整できます。",
+          "links": [
+            { "label": "@hiro_ghap1 の投稿", "url": "https://x.com/hiro_ghap1/status/2130257330474213710" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "HTML・パフォーマンス",
+      "items": [
+        {
+          "number": 8,
+          "title": "カード全体をリンクにするときは、`<a>` を入れ子にしない",
+          "summary": "`<a>` の中に別の `<a>` は入れられません。リンク先が同じなら、中のリンクは `<span>` にします。",
+          "code": {
+            "lang": "html",
+            "content": "<a href=\"./news/\" class=\"card\">\n  <span>詳しく見る</span>\n</a>"
+          },
+          "links": [
+            { "label": "@h_engineer08 の投稿", "url": "https://x.com/h_engineer08/status/2130422176457146738" }
+          ]
+        },
+        {
+          "number": 9,
+          "title": "画像の多いページは `loading=\"lazy\"` と width・height を指定する",
+          "summary": "画面から遠い画像は後で読み込まれ、先に場所を確保するのでレイアウトがずれません。",
+          "code": {
+            "lang": "html",
+            "content": "<img src=\"poster.jpg\" alt=\"Movie title\" loading=\"lazy\" width=\"300\" height=\"450\">"
+          },
+          "links": [
+            { "label": "@gboga_josh の投稿", "url": "https://x.com/gboga_josh/status/2130233443078263171" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "読み物",
+      "items": [
+        {
+          "number": 10,
+          "title": "「AIで失敗しがちなHTMLコーディング」（ICS 池田泰延さん）",
+          "summary": "AIで作ったサイトにありがちな問題をまとめた記事です。紫のグラデーションや絵文字の使いすぎ、古いCSSの書き方、JSでわざわざ自作してしまう処理などを取り上げています。AIのコードを見直すときのチェックリストになります。",
+          "links": [
+            { "label": "@MacopeninSUTABA の投稿", "url": "https://x.com/MacopeninSUTABA/status/2130308105112302039" }
+          ]
+        }
+      ]
+    }
+  ]
+}

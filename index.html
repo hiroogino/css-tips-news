@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CSS・HTML Tips 日報</title>
+    <meta name="description" content="X（旧Twitter）から集めた CSS・HTML・フロントエンドUIの実用的なTipsを、毎日新聞の紙面風にまとめた日報です。" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <!-- 相対パスのみ使用：GitHub Pages のプロジェクトページ（/リポジトリ名/）でも壊れない -->
+    <!-- Web フォント：Noto Sans JP（本文・見出し・題字）と Noto Sans Mono（コード）。どちらも SIL Open Font License 1.1 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&amp;family=Noto+Sans+Mono:wght@400;500&amp;display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">本文へスキップ</a>
+
+    <div class="page">
+      <!-- 題字（マストヘッド） -->
+      <header class="masthead">
+        <div class="masthead__ears" aria-hidden="true">
+          <span class="masthead__ear label">CSS &amp; HTML Tips Daily</span>
+          <span class="masthead__ear masthead__ear--end label">X（旧Twitter）の投稿から毎日まとめる</span>
+        </div>
+        <h1 class="masthead__title">
+          <a href="./">CSS・HTML Tips 日報</a>
+        </h1>
+
+        <dl class="dateline">
+          <div class="dateline__cell">
+            <dt class="label">Date</dt>
+            <dd class="dateline__date" id="issue-date"></dd>
+          </div>
+          <div class="dateline__cell">
+            <dt class="label">Issue</dt>
+            <dd class="dateline__no" id="issue-no"></dd>
+          </div>
+          <div class="dateline__cell dateline__cell--end">
+            <dt class="label">Tips</dt>
+            <dd class="dateline__count" id="issue-count"></dd>
+          </div>
+        </dl>
+      </header>
+
+      <main id="main" tabindex="-1">
+        <div id="status" class="status" role="status" hidden></div>
+
+        <!-- 号の本文（JS が data/*.json から描画） -->
+        <div id="issue"></div>
+
+        <!-- アーカイブ一覧 -->
+        <section class="archive" id="archive" aria-labelledby="archive-title" hidden>
+          <p class="label section-label" aria-hidden="true">Archive</p>
+          <h2 class="archive__title" id="archive-title">バックナンバー</h2>
+          <ol class="archive__list" id="archive-list"></ol>
+        </section>
+      </main>
+    </div>
+
+    <footer class="colophon">
+      <div class="colophon__inner">
+        <p class="label colophon__label" aria-hidden="true">CSS &amp; HTML Tips Daily</p>
+        <div class="colophon__grid">
+          <p class="colophon__display" lang="en">Daily Tips<span class="accent-dot">.</span></p>
+          <p class="colophon__text">X（旧Twitter）の投稿から CSS・HTML・フロントエンドUIのTipsを毎日まとめています。内容は各元投稿をご確認ください。</p>
+        </div>
+      </div>
+    </footer>
+
+    <noscript>
+      <p class="status">この紙面の表示には JavaScript が必要です。JavaScript を無効にしている場合は <a href="posts/">posts フォルダの Markdown</a> をご覧ください。</p>
+    </noscript>
+  </body>
+</html>

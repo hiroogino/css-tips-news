@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-08",
+  "issue": 1,
+  "title": "CSS・HTML Tips まとめ",
+  "intro": "直近24〜48時間だと候補が少なかったので、12/1〜12/8の投稿から10件選びました。",
+  "sections": [
+    {
+      "title": "新機能・新しめのHTML/CSS",
+      "items": [
+        {
+          "number": 1,
+          "title": "`interestfor` 属性で、JSなしのホバーカード",
+          "summary": "`interestfor` にポップオーバーのidを書いておくと、ホバー・フォーカス・長押しでカードが開きます。",
+          "code": {
+            "lang": "html",
+            "content": "<a href=\"/u/marko\" interestfor=\"card\">@marko</a>\n<div id=\"card\" popover=\"hint\">…</div>"
+          },
+          "note": "投稿によると、Chrome・Edge・Androidで使えて、SafariとFirefoxはまだ未対応です。日本語ならアクセシビリティ Advent Calendar 8日目の記事もあります（[@newt239 の投稿](https://x.com/newt239/status/2130105082930778514)）。",
+          "links": [
+            { "label": "@denicmarko の投稿", "url": "https://x.com/denicmarko/status/2128479772544315797" }
+          ]
+        },
+        {
+          "number": 2,
+          "title": "`border-shape` でフキダシの形を調整",
+          "summary": "新しい `border-shape` プロパティで、フキダシのしっぽの位置を簡単に変えられます。詳しくは投稿内の動画で、ICS MEDIA の入門記事も出ています（[@webcreatorbox の投稿](https://x.com/webcreatorbox/status/2129720041176498589)）。",
+          "links": [
+            { "label": "@clockmaker の投稿", "url": "https://x.com/clockmaker/status/2128770021279289509" }
+          ]
+        },
+        {
+          "number": 3,
+          "title": "`scroll-target-group` と `:target-current` で、CSSだけの目次ハイライト",
+          "summary": "JSでスクロールを監視しなくても、目次の「今読んでいる場所」の表示が切り替わります。`:target` との違いを比べられるデモ付きです。",
+          "links": [
+            { "label": "@hiro_ghap1 の投稿", "url": "https://x.com/hiro_ghap1/status/2128013723810075080" }
+          ]
+        },
+        {
+          "number": 4,
+          "title": "`command=\"request-close\"` で、ダイアログを閉じる前に確認する",
+          "summary": "入力途中なら `cancel` イベントで閉じるのを止められます。",
+          "code": {
+            "lang": "html",
+            "content": "<button commandfor=\"edit\" command=\"request-close\">Close</button>\n<script>\n  edit.addEventListener(\"cancel\", (e) => {\n    if (draft.value) e.preventDefault();\n  });\n</script>"
+          },
+          "links": [
+            { "label": "@sanyampunia の投稿", "url": "https://x.com/sanyampunia/status/2129972343795785820" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "アニメーション",
+      "items": [
+        {
+          "number": 5,
+          "title": "`animation-timeline: view()` で、JSなしのスクロール連動アニメーション",
+          "summary": "要素が画面に入ってくるのに合わせて動かせます。",
+          "code": {
+            "lang": "css",
+            "content": ".card {\n  animation: reveal linear both;\n  animation-timeline: view();\n  animation-range: entry 0% entry 100%;\n}"
+          },
+          "links": [
+            { "label": "@aviralj02 の投稿", "url": "https://x.com/aviralj02/status/2129146259395281158" }
+          ]
+        },
+        {
+          "number": 6,
+          "title": "`animation-composition: add` で、同じプロパティのアニメーションを重ねる",
+          "summary": "`transform` に浮遊と回転の2つのアニメーションをかけると、普通は後のものしか効きません。`add` にすると両方が合わさるので、ラッパー要素を足さずに済みます。",
+          "links": [
+            { "label": "@aviralj02 の投稿", "url": "https://x.com/aviralj02/status/2129871034304045307" }
+          ]
+        },
+        {
+          "number": 7,
+          "title": "`@property` で、クリック位置から広がる円形リビール",
+          "summary": "半径をキーワードで指定するとアニメーションしないので、`--r` をパーセントとして登録してから動かしています。",
+          "code": {
+            "lang": "css",
+            "content": "@property --r { syntax: \"<percentage>\"; inherits: false; initial-value: 0%; }\n.reveal {\n  mask: radial-gradient(circle farthest-corner at var(--x) var(--y), #000 var(--r), #0000 0);\n  animation: reveal 700ms ease-out forwards;\n}\n@keyframes reveal { to { --r: 100%; } }"
+          },
+          "links": [
+            { "label": "@sanyampunia の投稿", "url": "https://x.com/sanyampunia/status/2129609036995899697" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "レイアウト・日本語組版",
+      "items": [
+        {
+          "number": 8,
+          "title": "`<wbr>` と `word-break: keep-all` で、日本語の変な改行を防ぐ",
+          "summary": "文節ごとに `<wbr>` を入れておき、次のCSSと組み合わせます。",
+          "code": {
+            "lang": "css",
+            "content": "word-break: keep-all;\noverflow-wrap: anywhere;"
+          },
+          "note": "投稿によると、`word-break: auto-phrase` で自動判定もできますが、SafariとFirefoxはまだ未対応です。",
+          "links": [
+            { "label": "@nokymn5570 の投稿", "url": "https://x.com/nokymn5570/status/2127905374833717465" }
+          ]
+        },
+        {
+          "number": 9,
+          "title": "`anchor-scope` で、カードごとに同じアンカー名を使い回す",
+          "summary": "カードごとにスコープを切ると、各バッジが自分のカード内のアバターに付きます。",
+          "code": {
+            "lang": "css",
+            "content": ".card { anchor-scope: --card; }\n.card .avatar { anchor-name: --card; }\n.card .badge { position: absolute; position-anchor: --card; position-area: top right; }"
+          },
+          "links": [
+            { "label": "@sanyampunia の投稿", "url": "https://x.com/sanyampunia/status/2128127710144974947" }
+          ]
+        },
+        {
+          "number": 10,
+          "title": "`:nth-child(… of …)` で、絞り込み後の行だけ縞模様にする",
+          "summary": "`:nth-child(even)` だと隠した行も数えてしまうので、表示されている行だけを数えます。",
+          "code": {
+            "lang": "css",
+            "content": "tr:nth-child(even of :not([hidden])) { background: var(--stripe); }"
+          },
+          "links": [
+            { "label": "@sanyampunia の投稿", "url": "https://x.com/sanyampunia/status/2129283968428396665" }
+          ]
+        }
+      ]
+    }
+  ]
+}
