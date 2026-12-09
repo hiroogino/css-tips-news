@@ -1,7 +1,19 @@
 {
   "site_name": "CSS・HTML Tips 日報",
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "issues": [
+    {
+      "date": "2026-12-10",
+      "issue": 3,
+      "file": "2026-12-10.json",
+      "item_count": 7,
+      "sections": [
+        "レイアウト",
+        "アクセシビリティ・ブラウザの設定",
+        "ツール",
+        "読み物：2026年のCSS振り返り"
+      ]
+    },
     {
       "date": "2026-12-09",
       "issue": 2,

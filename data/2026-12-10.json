@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-10",
+  "issue": 3,
+  "title": "CSS・HTML Tips まとめ",
+  "intro": "過去24時間のXの投稿（ホームタイムラインと、日本語・英語の公開検索）から7件選びました。実用的なTipsが少なめの日だったので、今年のCSSを振り返るまとめ記事も入れています。",
+  "sections": [
+    {
+      "title": "レイアウト",
+      "items": [
+        {
+          "number": 1,
+          "title": "グリッドの中で `position: sticky` が効かないときは `align-self: start`",
+          "summary": "グリッドの子要素は行の高さいっぱいに伸びるので、サイドバーが隣の記事と同じ高さになり、貼り付く余地がなくなってページと一緒に流れてしまいます。`align-self: start` で伸びるのを止めると貼り付きます。",
+          "code": {
+            "lang": "css",
+            "content": ".layout {\n  display: grid;\n  grid-template-columns: 240px 1fr;\n}\n\n.sidebar {\n  position: sticky;\n  top: 16px;\n  align-self: start;\n}"
+          },
+          "links": [
+            {
+              "label": "@sanyampunia の投稿",
+              "url": "https://x.com/sanyampunia/status/2130699867018449348"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "アクセシビリティ・ブラウザの設定",
+      "items": [
+        {
+          "number": 2,
+          "title": "Safariで動画が自動再生されない・アニメーションが動かないときは、端末の設定も疑う",
+          "summary": "低電力モードがオンだとSafariで動画が自動再生されず、「視差効果を減らす」がオンだとアニメーションが出ません。不具合報告を受けたら、まずこの2つを確かめると早いです。",
+          "note": "補足：「視差効果を減らす」は CSS の `prefers-reduced-motion: reduce` として伝わります。動きを止めたときにも内容が伝わるように作っておくと安心です。",
+          "links": [
+            {
+              "label": "@seisuke_web の投稿",
+              "url": "https://x.com/seisuke_web/status/2130636863774105841"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "title": "AIが画像を説明できても、代替テキストなどの基本対応は必要",
+          "summary": "生まれつき全盲でVoiceOverを使う方の投稿です。AIは数字の読み間違いや推測による説明をすることがあるので、画像の適切な代替テキスト、スクリーンリーダーで分かるボタンの名前と役割、申し込みや購入を最後まで操作できることが今も大切だと書かれています。",
+          "links": [
+            {
+              "label": "@oiken0802 の投稿",
+              "url": "https://x.com/oiken0802/status/2130648661776601140"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "title": "HTML-in-Canvasで作るアクセシブルなUI（Zenn記事）",
+          "summary": "Canvasで描くUIをアクセシブルにする方法を扱ったZennの記事の紹介です。",
+          "links": [
+            {
+              "label": "@dotHTML5 の投稿",
+              "url": "https://x.com/dotHTML5/status/2130592055868916075"
+            },
+            {
+              "label": "Zennの記事",
+              "url": "https://zenn.dev/gemcook/articles/css-accessibility-tips5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ツール",
+      "items": [
+        {
+          "number": 5,
+          "title": "`body` にクラスを1つ付けるだけで素のHTMLを整える「modest-ui」",
+          "summary": "ネイティブのHTML要素をまとめて装飾する小さなCSSライブラリです。初期は白黒で、テーマを変えやすくなっています。JavaScriptなしでプロトタイプや管理画面の見た目を手早く整えたいときに向いています。",
+          "links": [
+            {
+              "label": "@yug1224 の投稿",
+              "url": "https://x.com/yug1224/status/2130480299779731704"
+            },
+            {
+              "label": "GitHub: thisismodest/modest-ui",
+              "url": "https://github.com/thisismodest/modest-ui"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "読み物：2026年のCSS振り返り",
+      "items": [
+        {
+          "number": 6,
+          "title": "Chromeの「CSS Wrapped 2026」",
+          "summary": "Chrome DevRelが今年のCSS・UIの新機能33個をまとめています。focusgroup、スクロールで始まるアニメーション、要素単位のView Transitions、gap decorations、text-fit、`contrast-color()` などです。",
+          "note": "Chromeでの実装をまとめたものなので、ほかのブラウザで使えるかは個別に確かめてください。",
+          "links": [
+            {
+              "label": "@webstandardsdev の投稿",
+              "url": "https://x.com/webstandardsdev/status/2130618529133047934"
+            },
+            {
+              "label": "CSS Wrapped 2026",
+              "url": "https://chrome.dev/css-wrapped-2026/"
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "title": "2026年にBaselineになったCSS機能5つ",
+          "summary": "`@scope`、コンテナのスタイルクエリ、`sibling-*` 関数、`progress()`、スクロール駆動アニメーションの5つを振り返る記事です。主要ブラウザで使えるようになった機能なので、学び直しの優先度を決めるのに役立ちます。",
+          "links": [
+            {
+              "label": "@MasterDotDev の投稿",
+              "url": "https://x.com/MasterDotDev/status/2130756895203815568"
+            },
+            {
+              "label": "記事",
+              "url": "https://blog.master.dev/5-cool-css-features-that-turned-baseline-in-2026"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
