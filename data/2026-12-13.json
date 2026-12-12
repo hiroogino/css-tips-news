@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-13",
+  "issue": 6,
+  "title": "CSS・HTML Tips まとめ",
+  "intro": "過去24時間のXの投稿（ホームタイムラインと、日本語・英語の公開検索）から9件選びました。`text-box` で文字の上下の余白を削る方法、XのWeb版の公開CSSから読み解いた小技、Firefox 152 の通知アクションなどです。",
+  "sections": [
+    {
+      "title": "文字・レイアウト",
+      "items": [
+        {
+          "number": 1,
+          "title": "`text-box` で文字の上下の余白を削り、パディングを見た目どおりにする",
+          "summary": "通常の line-height では、フォントが文字の上下に見えない余白を足します。そのため 16px のパディングが実際は約23pxになり、フォントによっては文字が中央からずれます。`text-box: trim-both cap alphabetic` で、大文字の高さからベースラインまでに切り詰められます。",
+          "code": {
+            "lang": "css",
+            "content": ".btn {\n  text-box: trim-both cap alphabetic;\n}"
+          },
+          "note": "どのブラウザで使えるかは投稿に書かれていないので、MDN などで確認してください。",
+          "links": [
+            {
+              "label": "@aviralj02 の投稿",
+              "url": "https://x.com/aviralj02/status/2131682977512108449"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "title": "横スクロールの行は scroll snap でカードの位置に止める",
+          "summary": "ポスターが横に並ぶ行をスワイプしたとき、1回ごとにカードの位置でぴたっと止まるようになります。",
+          "code": {
+            "lang": "css",
+            "content": ".row {\n  display: flex;\n  overflow-x: auto;\n  scroll-snap-type: x mandatory;\n}"
+          },
+          "note": "補足：止まる位置は子要素の `scroll-snap-align`（例: `start`）で決めます。投稿のコードは途中で切れているので、続きは元投稿で確認してください。",
+          "links": [
+            {
+              "label": "@gboga_josh の投稿",
+              "url": "https://x.com/gboga_josh/status/2131758533897072977"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "XのWeb版の公開CSSから学ぶ",
+      "items": [
+        {
+          "number": 3,
+          "title": "XのWeb版の公開CSSから読み解いた12の小技",
+          "summary": "X が Tailwind v4 に移ったあとの公開CSSを読んだスレッドです。テキストエリアと同じグリッドセル（`grid-area: 1 / 1`）に「鏡」の div を重ねてメンションを色付けする、スケルトンの光を `position: fixed` でそろえて `clip-path: inset(0)` で切り抜く（`overflow: hidden` では fixed 要素は切り抜かれない）、サイドメニューを高さのコンテナクエリで48pxごとに1行ずつ隠す、などが動画付きで紹介されています。",
+          "note": "投稿者によると、ロゴ・モーダル・Teslaブラウザ用の規則はCSSを読んだだけで、動いているところは見ていないそうです。動画では名前や値を簡略化しています。",
+          "links": [
+            {
+              "label": "@leoeelias の投稿",
+              "url": "https://x.com/leoeelias/status/2131817905436119165"
+            },
+            {
+              "label": "2番目：テキストエリアに鏡の div を重ねる",
+              "url": "https://x.com/leoeelias/status/2131817907420103164"
+            },
+            {
+              "label": "4番目：スケルトンの光をそろえる",
+              "url": "https://x.com/leoeelias/status/2131817912637727216"
+            },
+            {
+              "label": "9番目：高さのコンテナクエリ",
+              "url": "https://x.com/leoeelias/status/2131817926806126781"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "title": "`@property` で登録した数値1つで、サイドバーの開閉をアニメーションさせる",
+          "summary": "`--open` を `<number>` として登録すると 1 から 0 へトランジションでき、幅やラベルの透明度をその値の `calc()` で決められます。登録しないと一気に切り替わります（同じスレッドの7番目）。",
+          "code": {
+            "lang": "css",
+            "content": "@property --open {\n  syntax: \"<number>\";\n  inherits: true;\n  initial-value: 1;\n}\n.sidebar {\n  width: calc(72px + 200px * var(--open));\n  transition: --open 0.3s;\n}\n.sidebar.is-collapsed { --open: 0; }\n.sidebar .label { opacity: var(--open); }"
+          },
+          "note": "補足：コード例はこちらで書いた例で、値は投稿のものではありません。6番目の投稿では、マスクの位置を `<length>` として登録したカスタムプロパティにして `scroll(self inline)` で動かしていて、`syntax: \"*\"` だと途中でぱっと切り替わるそうです。",
+          "links": [
+            {
+              "label": "@leoeelias の投稿",
+              "url": "https://x.com/leoeelias/status/2131817920552730651"
+            },
+            {
+              "label": "6番目：マスクの位置を scroll() で動かす",
+              "url": "https://x.com/leoeelias/status/2131817917859631241"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "title": "`corner-shape: squircle` は同じ半径だと角が小さく見える",
+          "summary": "X は `@supports` の中で半径を1.8倍にして、普通の24pxの角丸と見た目をそろえています（同じスレッドの8番目）。",
+          "code": {
+            "lang": "css",
+            "content": "@supports (corner-shape: squircle) {\n  .card {\n    corner-shape: squircle;\n    border-radius: calc(24px * 1.8);\n  }\n}"
+          },
+          "note": "補足：コード例はこちらで書いた例です。どのブラウザで使えるかは投稿に書かれていません。",
+          "links": [
+            {
+              "label": "@leoeelias の投稿",
+              "url": "https://x.com/leoeelias/status/2131817924684132509"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "パフォーマンス・ブラウザ対応・ツール",
+      "items": [
+        {
+          "number": 6,
+          "title": "本文中に散らばる `<style>` ブロックはキャッシュされない",
+          "summary": "ページビルダーや CSS-in-JS は、HTML の本文に `<style>` ブロックを散らばらせがちです。そのCSSは単独でキャッシュできず、毎回のページ読み込みでHTMLと一緒に届くので、重複したルールで50〜100KBもHTMLが膨らむことが多い、という指摘です。",
+          "note": "続きは投稿のリンク先にあります。",
+          "links": [
+            {
+              "label": "@techseovitals の投稿",
+              "url": "https://x.com/techseovitals/status/2131798993374154954"
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "title": "新しいCSSは「未対応でも困らないもの」から先に使う",
+          "summary": "`text-wrap: balance` や `field-sizing` のように未対応でも自然に劣化する機能はすぐ使い、アンカーポジショニングのようにレイアウトが変わる機能は、まず機能クエリ（`@supports`）としっかりしたフォールバックを用意する、という考え方です。",
+          "note": "@Una さんの投稿への返信です。",
+          "links": [
+            {
+              "label": "@DarshanD3v の投稿",
+              "url": "https://x.com/DarshanD3v/status/2131636607849726401"
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "title": "Firefox 152 で、Web通知に「返信」などのボタンを付けられる",
+          "summary": "Web通知に「返信」や「スヌーズ」などのボタンを付けられる通知アクションが、Firefox 152 で使えるようになりました（Firefox のアドベントカレンダー12日目）。",
+          "note": "補足：ボタンは Service Worker の `showNotification()` の `actions` で指定します。",
+          "links": [
+            {
+              "label": "@FirefoxWebDevs の投稿",
+              "url": "https://x.com/FirefoxWebDevs/status/2131782307560194082"
+            }
+          ]
+        },
+        {
+          "number": 9,
+          "title": "stylelint 18.0.0 と stylelint-config-standard 40.0.0 の組み合わせでエラーになる",
+          "summary": "stylelint 18.0.0 で rule が1つ削除されましたが、stylelint-config-standard 40.0.0 がその rule を使っているため、組み合わせると検証した CSS 3ファイルすべてで「Unknown rule」エラーになり、終了コード2で止まったという報告です。",
+          "note": "アップデートするときは、2つのパッケージのバージョンの組み合わせを確認してください。",
+          "links": [
+            {
+              "label": "@tane_log の投稿",
+              "url": "https://x.com/tane_log/status/2131571740337639801"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
