@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-15",
+  "issue": 8,
+  "title": "CSS・HTML Tips まとめ",
+  "intro": "過去24時間のXの投稿（ホームタイムラインと、日本語・英語の公開検索）から8件選びました。HTMLだけで仕込むフォームのハニーポット、画像の役割で分ける alt の書き方、Next.js の PPR と Strict CSP が両立しにくい理由などです。",
+  "sections": [
+    {
+      "title": "HTML・フォーム・アクセシビリティ",
+      "items": [
+        {
+          "number": 1,
+          "title": "フォームのスパム対策：人には見えない入力欄（ハニーポット）を1つ置く",
+          "summary": "人には見えない入力欄を1つ用意し、そこに値が入っていたら送信を弾くだけの手軽なスパム対策です。JavaScriptを使わずHTMLで仕込めます。",
+          "code": {
+            "lang": "html",
+            "content": "<div class=\"hp\" aria-hidden=\"true\">\n  <label>会社サイト <input type=\"text\" name=\"website\" tabindex=\"-1\" autocomplete=\"off\"></label>\n</div>\n\n<style>\n  .hp { position: absolute; left: -9999px; }\n</style>"
+          },
+          "note": "コード例はこちらで書いた例です。補足：「値が入っていたら弾く」判定はサーバー側（Next.js なら Server Action や Route Handler）で行います。`tabindex=\"-1\"` と `aria-hidden` を付けて、キーボードやスクリーンリーダーの利用者が誤って入力しないようにしてください。",
+          "links": [
+            {
+              "label": "@wokobo_net の投稿",
+              "url": "https://x.com/wokobo_net/status/2132354145638076743"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "title": "`alt` は画像の役割で書き分ける（内容を伝える写真／飾り／文字入り画像）",
+          "summary": "内容を伝える写真は「何を伝えたい写真か」を書き、飾りの画像は `alt=\"\"` にして読み上げを飛ばし、文字が入った画像はその文字をそのまま全部書きます。迷ったら、電話で人に説明するつもりで書くと長さが決まるそうです。",
+          "code": {
+            "lang": "html",
+            "content": "<img src=\"team.jpg\" alt=\"開発チーム5人がホワイトボードの前で打ち合わせをしている様子\">\n<img src=\"deco-line.svg\" alt=\"\">\n<img src=\"banner.png\" alt=\"年末セール 全品20%オフ 12月31日まで\">"
+          },
+          "note": "コード例はこちらで書いた例です。",
+          "links": [
+            {
+              "label": "@awcs_dai の投稿",
+              "url": "https://x.com/awcs_dai/status/2132445512808747232"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "title": "閉じるボタンを `div` / `span` で作らない",
+          "summary": "ネット広告の「×」ボタンは `div` や `span` で作った疑似ボタンが多く、キーボードやスクリーンリーダーでは閉じられないことがある、という指摘です。自分のUIでは閉じるボタンを `button` 要素で作り、何のボタンかを名前で伝えます。",
+          "code": {
+            "lang": "html",
+            "content": "<!-- 避けたい -->\n<span class=\"close\" onclick=\"closeAd()\">×</span>\n\n<!-- 推奨 -->\n<button type=\"button\" class=\"close\" aria-label=\"閉じる\">×</button>"
+          },
+          "note": "投稿は、広告の「×」が配信元によって意図的に分かりにくく、押しにくく作られている問題（悪質なUI）を取り上げたものです。コード例はこちらで書いた例です。",
+          "links": [
+            {
+              "label": "@clockmaker の投稿",
+              "url": "https://x.com/clockmaker/status/2132439306203693530"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CSSの基本テクニック",
+      "items": [
+        {
+          "number": 4,
+          "title": "背景だけ薄くしたいときは `opacity` ではなく背景色の透明度で",
+          "summary": "`opacity` は箱の中身ごと透明にするので、上に乗った文字まで薄くなります。背景だけを薄くしたいときは `background-color` 側で透明度を指定します。写真の上に文字を載せる帯でよく使う書き方です。",
+          "code": {
+            "lang": "css",
+            "content": "/* 文字まで薄くなる */\n.band { background: #000; opacity: 0.5; }\n\n/* 背景だけ薄くなる */\n.band { background-color: rgba(0, 0, 0, 0.5); }"
+          },
+          "note": "補足：今の書き方では `rgb(0 0 0 / 0.5)` とも書けます。",
+          "links": [
+            {
+              "label": "@awcs_dai の投稿",
+              "url": "https://x.com/awcs_dai/status/2132479473601675317"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "title": "`:has()` で中身に応じて親のスタイルを変える",
+          "summary": "`.card:has(img)` のように書くと、画像を含むカードだけ余白をなくす、といった指定ができます。子要素を判定するためだけのJavaScriptやクラスが要りません。",
+          "code": {
+            "lang": "css",
+            "content": ".card:has(img) {\n  padding: 0;\n}"
+          },
+          "note": "補足：`:has()` は主要ブラウザ（Chrome・Edge・Safari・Firefox）の現行版で使えます。",
+          "links": [
+            {
+              "label": "@GODCODEHQ の投稿",
+              "url": "https://x.com/GODCODEHQ/status/2132467901042999518"
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "title": "長いコード例は `pre { overflow-x: auto; }` で横スクロールに",
+          "summary": "長いコードが折り返されたり、はみ出してスマホのレイアウトを崩したりする代わりに、ブロックの中だけ横にスクロールするようになります。",
+          "code": {
+            "lang": "css",
+            "content": "pre {\n  overflow-x: auto;\n  padding: 1rem;\n  border-radius: .75rem;\n}"
+          },
+          "note": "補足：スクロールできる `pre` にはキーボードで届かないことがあるので、必要に応じて `tabindex=\"0\"` を付けてください。",
+          "links": [
+            {
+              "label": "@NanouuSymeon の投稿",
+              "url": "https://x.com/NanouuSymeon/status/2132445523781075089"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "JavaScript・Next.js",
+      "items": [
+        {
+          "number": 7,
+          "title": "テキストファイルを文字列のまま `import` できる（Firefox）",
+          "summary": "`with { type: \"text\" }` を付けて `import` すると、ファイルの中身を文字列として受け取れます。Firefox 147 で入った CSS モジュールの import に続き、テキストモジュールの import が Firefox 153 で使えるようになったという紹介です。",
+          "code": {
+            "lang": "js",
+            "content": "import text from \"./poem.txt\" with { type: \"text\" };"
+          },
+          "note": "投稿は Firefox の開発者向けアカウントのアドベントカレンダー（14日目）です。ほかのブラウザで使えるかは投稿に書かれていません。",
+          "links": [
+            {
+              "label": "@FirefoxWebDevs の投稿",
+              "url": "https://x.com/FirefoxWebDevs/status/2132507640563454200"
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "title": "Next.js：PPR（Partial Prerendering）と nonce を使った Strict CSP は、標準ではそのまま両立しない",
+          "summary": "PPR のシェルはビルド時に作られ、全員に同じものを配るため、リクエストごとに変える nonce を付けられません。公式の回避策は `connection()` などで動的レンダリングに戻すことですが、それでは PPR を諦めることになります。また `experimental.sri` で `integrity` が付くのは外部スクリプトだけで、RSC のインラインスクリプトは許可されない、と記事は指摘しています。",
+          "note": "記事は Arkor の開発者によるもので、後半は自社サービスでの解決方法の紹介です（宣伝の要素があります）。Cache Components が有効な App Router で CSP を入れるときの注意点として読むのがおすすめです。",
+          "links": [
+            {
+              "label": "@dotHTML5 の投稿",
+              "url": "https://x.com/dotHTML5/status/2132404023584080127"
+            },
+            {
+              "label": "解説記事（Zenn）",
+              "url": "https://t.co/xP4dpNjkLw"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
