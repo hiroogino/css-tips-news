@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-16",
+  "issue": 9,
+  "title": "CSS・HTML Tips まとめ",
+  "intro": "過去24時間のXの投稿（ホームタイムラインと、日本語・英語の公開検索）から7件選びました。今日はSafari 27.3のリリースで話題が持ちきりだったので、その中から実務で使えそうなCSSの if()・random-item()、HTMLの interactive-widget・closedby・popover=\"hint\"、アダプティブダークモードを中心にまとめています。",
+  "sections": [
+    {
+      "title": "Safari 27.3 の新しいCSS",
+      "items": [
+        {
+          "number": 1,
+          "title": "`if()` で条件ごとの値を宣言の中に書く",
+          "summary": "Safari 27.3 で CSS の `if()` 関数に対応しました。投稿では、スタイルクエリと組み合わせて、スライダーの値に応じて背景色を切り替えるデモが紹介されています。条件には `media()`、`supports()`、カスタムプロパティを調べる `style()` が使えます。",
+          "code": {
+            "lang": "css",
+            "content": ".card {\n  padding: if(media(width < 600px): 1rem; else: 2rem);\n}\n.button {\n  background: if(style(--variant: danger): crimson; else: royalblue);\n}"
+          },
+          "note": "コード例はWebKit公式ブログの例です。`--variant` のような変数を1つ決めると、それに合う値を `if()` で一括で選べるので、コンポーネントのバリエーション設計と相性が良さそうです。補足：まだ対応していないブラウザもあるため、`else` の値がそのまま通常の表示になるように組むと安全です。",
+          "links": [
+            {
+              "label": "@dannymoerkerke の投稿",
+              "url": "https://x.com/dannymoerkerke/status/2132880495771799758"
+            },
+            {
+              "label": "WebKit Features for Safari 27.3（WebKit公式ブログ）",
+              "url": "https://webkit.org/blog/18661/webkit-features-for-safari-27-3/"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "title": "`random-item()` で背景色と文字色をペアでランダムに選ぶ",
+          "summary": "タグの背景色をランダムにすると、文字色との組み合わせによっては読みにくくなります。`random-item()` は同じ名前を付けると2つのリストから同じ位置の値を選ぶので、背景色と文字色を最初からペアで指定できます。",
+          "code": {
+            "lang": "css",
+            "content": ".tag {\n  background: random-item(--pick element-scoped, lavender, honeydew, mistyrose);\n  color: random-item(--pick element-scoped, indigo, darkgreen, firebrick);\n}"
+          },
+          "note": "コード例はWebKit公式ブログの例です。`element-scoped` を付けると要素ごとに別のペアになり、付けないとページ内の全タグが同じペアになります。公式ブログによると、`random-item()` を最初に出したブラウザはSafari 27.3です。",
+          "links": [
+            {
+              "label": "@hiro_ghap1 の投稿",
+              "url": "https://x.com/hiro_ghap1/status/2132750752712187952"
+            },
+            {
+              "label": "WebKit Features for Safari 27.3（WebKit公式ブログ）",
+              "url": "https://webkit.org/blog/18661/webkit-features-for-safari-27-3/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Safari 27.3 の新しいHTML・UI",
+      "items": [
+        {
+          "number": 3,
+          "title": "`interactive-widget` で、キーボードが開いたときのレイアウトの動きを決める",
+          "summary": "viewport の meta タグの `interactive-widget` で、スマホの画面キーボードが開いたときにどこを縮めるかをWebアプリ側で指定できるようになりました。入力欄の下に固定したメッセージバーなどが隠れる問題の対策になります。",
+          "code": {
+            "lang": "html",
+            "content": "<meta name=\"viewport\"\n  content=\"width=device-width, initial-scale=1, interactive-widget=resizes-content\">"
+          },
+          "note": "公式ブログより：`resizes-content` はレイアウト全体をキーボードの上の領域に縮め、ビューポート単位も小さくなり、画面下に固定した要素も上に移動します。`resizes-visual`（既定）はレイアウトは変えずに見える範囲だけ縮め、`overlays-content` はキーボードが無いものとして扱います。",
+          "links": [
+            {
+              "label": "@dannymoerkerke の投稿",
+              "url": "https://x.com/dannymoerkerke/status/2132845220605624519"
+            },
+            {
+              "label": "WebKit Features for Safari 27.3（WebKit公式ブログ）",
+              "url": "https://webkit.org/blog/18661/webkit-features-for-safari-27-3/"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "title": "`<dialog closedby>` で、外側クリックやEscで閉じられるモーダルをHTMLだけで",
+          "summary": "`closedby=\"any\"` を付けると、ダイアログの外側をクリックしたときやEscキーで閉じられます。`closerequest` はEscなどの「閉じる操作」だけ、`none` は自前のUIでだけ閉じる指定です。",
+          "code": {
+            "lang": "html",
+            "content": "<dialog closedby=\"any\">…</dialog>"
+          },
+          "note": "コード例はWebKit公式ブログの例です。同じ仕組み（CloseWatcher API）もSafari 27.3で使えるようになり、サイドバーなど自作のUIもEscで閉じられるようにできる、と投稿スレッドで紹介されています。投稿によるとこの機能は主要ブラウザすべてで使えるようになりました。",
+          "links": [
+            {
+              "label": "@dannymoerkerke の投稿",
+              "url": "https://x.com/dannymoerkerke/status/2132845228692258878"
+            },
+            {
+              "label": "@webstandardsdev の投稿",
+              "url": "https://x.com/webstandardsdev/status/2132792824370184335"
+            },
+            {
+              "label": "WebKit Features for Safari 27.3（WebKit公式ブログ）",
+              "url": "https://webkit.org/blog/18661/webkit-features-for-safari-27-3/"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "title": "ツールチップには `popover=\"hint\"`：開いてもメニューを閉じない",
+          "summary": "`popover=\"auto\"` を開くと、ほかの `auto` のポップオーバーは閉じます。`hint` は `auto` には手を出さず、ほかの `hint` だけを閉じるので、メニューを説明するツールチップを出してもメニューが閉じません。",
+          "code": {
+            "lang": "html",
+            "content": "<button popovertarget=\"tip\">Drafts</button>\n<div id=\"tip\" popover=\"hint\">Drafts are kept for 30 days.</div>"
+          },
+          "note": "コード例はWebKit公式ブログの例です。公式ブログによると、`hint` はホバーやフォーカスの処理を自分で書いて表示する、ツールチップのような小さいポップオーバー向けです。",
+          "links": [
+            {
+              "label": "@dannymoerkerke の投稿",
+              "url": "https://x.com/dannymoerkerke/status/2132845232433795199"
+            },
+            {
+              "label": "WebKit Features for Safari 27.3（WebKit公式ブログ）",
+              "url": "https://webkit.org/blog/18661/webkit-features-for-safari-27-3/"
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "title": "Safari の「アダプティブダークモード」で、ライト専用サイトも暗く表示される",
+          "summary": "Safari 27.3 で、端末がダークモードのときにライトモードしかないサイトもSafariが暗く変換して表示する機能が入りました。ウェブ制作者は今から注意が必要だ、という指摘です。",
+          "note": "公式ブログより：この機能をオンにしているユーザーが対象で、すでにダークモードに対応しているサイトはそのまま表示されます。ロゴや図版など、色が変わって困る部分がないかを実機で確認しておくと安心です。サイト側でできる対策の詳細は、公式ブログの「Introducing Adaptive Dark Mode」で説明されています。",
+          "links": [
+            {
+              "label": "@clockmaker の投稿",
+              "url": "https://x.com/clockmaker/status/2132798354342228107"
+            },
+            {
+              "label": "WebKit Features for Safari 27.3（WebKit公式ブログ）",
+              "url": "https://webkit.org/blog/18661/webkit-features-for-safari-27-3/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "表現・パフォーマンス",
+      "items": [
+        {
+          "number": 7,
+          "title": "Three.js の3D演出を、ほぼCSSだけで再現したらコードが98%減った",
+          "summary": "Three.js で作った3Dのランディングページを、スクロール連動アニメーション・アンカーポジショニング・3D変形・重ねたグラデーションだけで再現した例です。アニメーション部分は gzip 後で 144.7KB から 2.4KB に減ったそうです。",
+          "note": "CSSアニメーションをJavaScriptで動かす処理は無しとのことです。ただし作者は、光や反射、奥行きの表現はThree.js版のほうが好みだと書いており、両方を同じスクロール位置で切り替えて比べられるページも用意されています。",
+          "links": [
+            {
+              "label": "@HO_BA の投稿",
+              "url": "https://x.com/HO_BA/status/2132841106693820509"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

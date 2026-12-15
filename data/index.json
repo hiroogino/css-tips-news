@@ -1,7 +1,18 @@
 {
   "site_name": "CSS・HTML Tips 日報",
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "issues": [
+    {
+      "date": "2026-12-16",
+      "issue": 9,
+      "file": "2026-12-16.json",
+      "item_count": 7,
+      "sections": [
+        "Safari 27.3 の新しいCSS",
+        "Safari 27.3 の新しいHTML・UI",
+        "表現・パフォーマンス"
+      ]
+    },
     {
       "date": "2026-12-15",
       "issue": 8,
