@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-17",
+  "issue": 10,
+  "title": "CSS・HTML Tips まとめ",
+  "intro": "過去24時間のXの投稿（ホームタイムラインと、日本語・英語の公開検索）から8件選びました。前号に続いてSafari 27.3の話題が多かったので、今日は「Chromeより先にSafariに入った機能」から、見出しレベル、改行、空白、カスタムプロパティまわりの新機能を取り上げます。あわせて、border-shape、box-decoration-break、フッターを下に固定する書き方など、すぐ使える小技もまとめました。",
+  "sections": [
+    {
+      "title": "Safari 27.3 で先に使える新機能",
+      "items": [
+        {
+          "number": 1,
+          "title": "`headingoffset` で、置く場所に合わせて見出しのレベルを下げる",
+          "summary": "同じコンポーネントでも、ページによって置かれる深さが違うと見出しのレベルが合わなくなります。`headingoffset` 属性を付けると、その中の見出しのレベルをまとめて下げられるので、1つのマークアップをどこにでも使えます。`headingreset` 属性もあわせて追加されました。",
+          "code": {
+            "lang": "html",
+            "content": "<main>\n  <h1>Recent posts</h1>            <!-- レベル1 -->\n  <article headingoffset=\"1\">\n    <h1>記事タイトル</h1>          <!-- レベル2として扱われる -->\n    <h2>小見出し</h2>              <!-- レベル3 -->\n  </article>\n</main>"
+          },
+          "note": "コード例はWebKit公式ブログの例を短くしたものです。公式ブログによると、見出しはレベル9まで作れます。Safari 27.0で入った `:heading` 疑似クラスを使うと、すべての見出しをまとめてスタイルでき、`:heading(6, 7)` のようにレベルを指定することもできます。投稿によると、Chromeより先にSafariに入った機能です。",
+          "links": [
+            {
+              "label": "@clockmaker の投稿",
+              "url": "https://x.com/clockmaker/status/2133223111290241255"
+            },
+            {
+              "label": "WebKit Features for Safari 27.3（WebKit公式ブログ）",
+              "url": "https://webkit.org/blog/18661/webkit-features-for-safari-27-3/"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "title": "`wrap-inside: avoid` で、人名や日付の途中で改行させない",
+          "summary": "人名や日付の途中で改行されると読みにくくなります。`wrap-inside: avoid` を付けると、そのまとまりをできるだけ1行に収めるようブラウザに頼めます。",
+          "code": {
+            "lang": "css",
+            "content": "/* <span class=\"avoid-wrapping\">Golden Gate Park</span> */\n.avoid-wrapping {\n  wrap-inside: avoid;\n}"
+          },
+          "note": "公式ブログによると、`white-space: nowrap` と違って「できれば守る」という指定なので、行内にほかに改行できる位置がなければまとまりの途中でも改行され、文字がはみ出しません。WebKitは、`wrap-inside` と次の `white-space-trim` を「初めて実装したブラウザ」としています。",
+          "links": [
+            {
+              "label": "@clockmaker の投稿",
+              "url": "https://x.com/clockmaker/status/2133223111290241255"
+            },
+            {
+              "label": "WebKit Features for Safari 27.3（WebKit公式ブログ）",
+              "url": "https://webkit.org/blog/18661/webkit-features-for-safari-27-3/"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "title": "`white-space-trim` で、HTMLの改行が作るすき間を消す",
+          "summary": "HTMLを読みやすくするために `<sup>` などを別の行に書くと、その改行が空白になり、脚注番号が単語から離れてしまいます。`white-space-trim: discard-before` を指定すると、要素の直前の空白を取り除けます。",
+          "code": {
+            "lang": "css",
+            "content": "/*\n<p>The tower opened in 1889.\n  <sup class=\"footnote\">1</sup>\n</p>\n*/\n.footnote {\n  white-space-trim: discard-before;\n}"
+          },
+          "note": "`white-space-collapse` と並ぶ、`white-space` の個別プロパティです。値には `discard-before`（開始タグの前の空白を消す）と `discard-after`（終了タグの後の空白を消す）があります。CSSのセレクタ部分は、公式ブログのHTML例と説明をもとにまとめたものです。",
+          "links": [
+            {
+              "label": "@clockmaker の投稿",
+              "url": "https://x.com/clockmaker/status/2133223111290241255"
+            },
+            {
+              "label": "WebKit Features for Safari 27.3（WebKit公式ブログ）",
+              "url": "https://webkit.org/blog/18661/webkit-features-for-safari-27-3/"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "title": "`inherit()`・`ident()`・`calc-mix()` で、カスタムプロパティをもっと便利に",
+          "summary": "`inherit()` は親要素のカスタムプロパティの値を読み、`ident()` は文字列と数値から名前を組み立てます。`calc-mix()` は `color-mix()` の数値版で、複数の値を割合で混ぜます。",
+          "code": {
+            "lang": "css",
+            "content": "/* 入れ子のたびに1段ずつインデント */\n.item {\n  --depth: calc(inherit(--depth, 0) + 1);\n  padding-inline-start: calc(var(--depth) * 1rem);\n}\n\n/* 各カードに card-1, card-2... と名前を付ける */\n.card {\n  view-transition-name: ident(\"card-\" sibling-index());\n}"
+          },
+          "note": "コード例はWebKit公式ブログの例です。`ident()` は `var(ident(--color- attr(data-status)))` のように、属性値から変数名を作ることもできます。`calc-mix(var(--a) 10%, var(--b) 40%, var(--c) 50%)` と書くと、3つの値を重み付けして平均します。投稿によると、どれもChromeより先にSafariに入った機能です。",
+          "links": [
+            {
+              "label": "@clockmaker の投稿",
+              "url": "https://x.com/clockmaker/status/2133223111290241255"
+            },
+            {
+              "label": "WebKit Features for Safari 27.3（WebKit公式ブログ）",
+              "url": "https://webkit.org/blog/18661/webkit-features-for-safari-27-3/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "形と装飾",
+      "items": [
+        {
+          "number": 5,
+          "title": "`border-shape` で、枠線と影を好きな形に沿わせる",
+          "summary": "`border-shape` は、要素の枠線を六角形やフキダシなど好きな形にするプロパティです。輪郭を変えると枠線・影・フォーカスリングもその形に沿うので、切り抜き・枠線・影を1つの要素にまとめられます。",
+          "code": {
+            "lang": "css",
+            "content": ".box {\n  width: 120px;\n  aspect-ratio: 1;\n  border: 5px solid #e879a0;\n  border-shape: polygon(\n    50% 0%, 100% 25%, 100% 75%,\n    50% 100%, 0% 75%, 0% 25%\n  );\n}"
+          },
+          "note": "ICS MEDIAの記事によると、対応はChrome・Edge 147以上です。2026年12月時点の制限として、`border-radius` や `corner-shape` の角の指定は反映されず、`dashed` や `dotted` を指定しても実線で描かれます。図形を2つ指定すると、外側と内側の輪郭の間を塗る「塗りつぶしモード」になります。",
+          "links": [
+            {
+              "label": "@dotHTML5 の投稿",
+              "url": "https://x.com/dotHTML5/status/2133136314996252705"
+            },
+            {
+              "label": "枠線の形を自在に変える! CSS border-shapeプロパティ入門（ICS MEDIA）",
+              "url": "https://ics.media/entry/261204/"
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "title": "`box-decoration-break: clone` で、折り返した行ごとに背景や角丸を付ける",
+          "summary": "インライン要素が改行で分かれると、初期値の `slice` では装飾が途中で切れます。`clone` を指定すると行ごとに背景・角丸・paddingなどが付くので、マーカーを引いたような見出しを作れます。",
+          "code": {
+            "lang": "css",
+            "content": "h1 {\n  display: inline;\n  border-radius: 8px;\n  background: linear-gradient(90deg, #243b53, #479bd5);\n  line-height: 1.8;\n  color: #fff;\n  -webkit-box-decoration-break: clone;\n  box-decoration-break: clone;\n}"
+          },
+          "note": "記事では、古いChromeやSafariのために `-webkit-` 付きも書いています。`display: inline` にすると上下の margin が効かなくなるので、上下の余白は親要素か、前後の要素の margin で付けます。上下に padding を付けると、前後の行と重なることがあります。",
+          "links": [
+            {
+              "label": "@webmanabucom の投稿",
+              "url": "https://x.com/webmanabucom/status/2133131915062567227"
+            },
+            {
+              "label": "行ごとの装飾のプロパティ（box-decoration-break）（WEB MANABU）",
+              "url": "https://web-manabu.com/html-css75/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "レイアウト・HTMLの小技",
+      "items": [
+        {
+          "number": 7,
+          "title": "フッターを画面の下に置く（position: fixed は使わない）",
+          "summary": "中身が短いページでもフッターを画面の下に置くには、body を縦向きのFlexboxにして、フッターに `margin-top: auto` を付けます。",
+          "code": {
+            "lang": "css",
+            "content": "body {\n  min-height: 100dvh;\n  display: flex;\n  flex-direction: column;\n}\nfooter {\n  margin-top: auto;\n}"
+          },
+          "note": "`position: fixed` と違って、中身が長いページではフッターがふつうに一番下に来ます。補足：`dvh` はスマホのアドレスバーが出たり隠れたりするのに合わせて変わる単位です。",
+          "links": [
+            {
+              "label": "@NanouuSymeon の投稿",
+              "url": "https://x.com/NanouuSymeon/status/2133140083465167251"
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "title": "`<video>` の `poster` 属性で、再生前のサムネイルを指定する",
+          "summary": "`<video>` の `poster` 属性で画像を指定すると、再生前に黒い画面が出るのを防げます。地味ですが、第一印象を左右します。",
+          "code": {
+            "lang": "html",
+            "content": "<video src=\"movie.mp4\" poster=\"thumbnail.jpg\" controls></video>"
+          },
+          "note": "投稿にコードはないので、コード例は `poster` 属性の基本的な書き方です（ファイル名は例です）。",
+          "links": [
+            {
+              "label": "@wokobo_net の投稿",
+              "url": "https://x.com/wokobo_net/status/2133117173405192331"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
