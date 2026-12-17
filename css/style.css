@@ -1,26 +1,22 @@
 /* ==========================================================================
    CSS・HTML Tips 日報 — スタイルシート
 
-   デザインの方向性（参考：荻野さんのポートフォリオ）
-   - 白背景に、黒に近い濃グレー（#111）の太く大きな見出し。本文はグレー。
-   - 区切りは細いグレーの水平罫線。
-   - 「01 / CONTENTS」のような小さな等幅・大文字ラベル（字間広め）＋大きな日本語見出し。
-   - 表のような行レイアウト（左に T/01・No.01 のような番号、細い罫線、控えめな情報）。
-   - 差し色は黄色（#f5b400）を小さく（題字下の短い線、ラベルの四角、フッターのピリオド）。
-   - フッターは濃いスレートブルー（#3b4a5c）に白文字、大きな英字。
-   - 余白を広く、装飾を少なく、フラットに（影・カードの囲みは使わない）。
+   1段の読み物。ページ幅は 840px 前後に抑え、余白と見出しの大きさで区切る。
+   - 白背景、見出しは #111、本文はグレー。
+   - 黄色（#f5b400）は「今いる場所」の印とボタンの地色だけ。文字色には使わない。
+   - コードは折り返さず、ブロックの中だけ横スクロールする。
+   - 影やカードの囲みは使わない。
 
    設計方針
    1. @layer でカスケードの優先順位を明示する（後のレイヤーほど強い）
         reset      : ブラウザ既定スタイルのならし
         tokens     : デザイントークン（色・書体・余白）をカスタムプロパティで定義
         base       : 要素そのものの基本スタイル（日本語組版を含む）
-        layout     : ページ全体の骨組み（.page, .columns など）
+        layout     : ページ全体の骨組み
         components : UI 部品（.masthead, .tip, .code, .pager, .archive, .colophon …）
-        utilities  : 汎用の小さなクラス（.label, .visually-hidden など）
+        utilities  : 汎用の小さなクラス（.visually-hidden など）
    2. 色・余白はすべて tokens 経由で使い、直接の値書きを避ける。
    3. コンポーネントは BEM 風の命名（block__element--modifier）。
-   4. 段組みは CSS Multi-column。記事（.tip）は途中で段をまたがない。
    ========================================================================== */
 
 @layer reset, tokens, base, layout, components, utilities;
@@ -57,42 +53,37 @@
 @layer tokens {
   :root {
     /* --- 色 ---------------------------------------------------------------
-       コントラスト比は、その色を文字に使う背景に対する値。
-       文字に使う色はすべて 4.5:1 以上（WCAG AA）。黄色は白地で 1.8:1 なので、
-       文字ではなく装飾（短い線・小さな四角・フッターのピリオド）にだけ使う。 */
+       文字に使う色はすべて 4.5:1 以上（WCAG AA）。
+       黄色は白地で 1.8:1 なので文字色にしない。今いる場所の印と、ボタンの地色だけ。 */
     --color-bg: #ffffff;            /* 背景：白 */
     --color-surface: #f5f6f7;       /* ごく薄いグレーの面（コードブロック） */
     --color-ink: #111111;           /* 見出し・題字（黒に近い濃グレー）  白地 18.9:1 */
     --color-text: #3f444b;          /* 本文（グレー）                    白地  9.8:1 */
-    --color-muted: #5f656d;         /* 補助テキスト・小さなラベル        白地  5.9:1 */
-    --color-rule: #dcdfe3;          /* 細い罫線・段の区切り（装飾線） */
-    --color-rule-strong: #111111;   /* 強調する罫線（セクションの始まり） */
-    --color-accent: #f5b400;        /* 差し色：黄色（装飾のみ） */
+    --color-muted: #5f656d;         /* 補助テキスト                      白地  5.9:1 */
+    --color-rule: #dcdfe3;          /* バックナンバー各行の区切り */
+    --color-accent: #f5b400;        /* 現在位置の印・ボタン地。文字色には使わない */
     --color-footer-bg: #3b4a5c;     /* フッター：濃いスレートブルー */
     --color-footer-text: #ffffff;   /* フッターの文字                    9.1:1 */
     --color-footer-muted: #c9d1da;  /* フッターの補助文字                5.9:1 */
-    --color-footer-rule: #5a6a7d;   /* フッター内の罫線 */
     --color-focus: #1f4e8c;         /* フォーカスリング（青）            白地 8.3:1 */
 
-    /* --- 書体（すべて Noto Sans JP。ラベル・コードは Noto Sans Mono） ---- */
+    /* --- 書体（本文は Noto Sans JP。番号・コードは Noto Sans Mono） ------ */
     --font-sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", YuGothic,
       "Noto Sans CJK JP", Meiryo, sans-serif;
     --font-mono: "Noto Sans Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas,
       "Noto Sans Mono CJK JP", monospace;
 
-    /* --- 文字サイズ（本文 16px 基準の流動的スケール） --------------------- */
-    --fs-label: 0.6875rem;
+    /* --- 文字サイズ（本文 16px 基準） ------------------------------------ */
     --fs-xs: 0.75rem;
     --fs-sm: 0.875rem;
     --fs-base: 1rem;
     --fs-md: 1.125rem;
-    --fs-lg: 1.375rem;
-    --fs-xl: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
-    --fs-masthead: clamp(2.5rem, 1.2rem + 5.5vw, 5.5rem);
-    --fs-display: clamp(3rem, 1.5rem + 7vw, 7.5rem);
+    --fs-lg: 1.25rem;
+    --fs-xl: clamp(1.5rem, 1.3rem + 0.6vw, 1.875rem);
+    --fs-masthead: clamp(2rem, 1.55rem + 1.6vw, 2.75rem);
 
     /* --- 行間 ----------------------------------------------------------- */
-    --lh-tight: 1.3;
+    --lh-tight: 1.35;
     --lh-body: 1.9;      /* 日本語本文は広めの行間が読みやすい */
 
     /* --- 余白 ----------------------------------------------------------- */
@@ -104,12 +95,10 @@
     --space-6: 2rem;
     --space-7: 3rem;
     --space-8: 4.5rem;
-    --space-9: 6rem;
 
-    /* --- レイアウト ----------------------------------------------------- */
-    --page-max: 80rem;
-    --page-pad: clamp(1.25rem, 0.5rem + 3vw, 4rem);
-    --column-gap: 3rem;
+    /* --- レイアウト（1段。中身の幅はおよそ 760〜800px） ------------------- */
+    --page-max: 52.5rem; /* 840px */
+    --page-pad: clamp(1.25rem, 0.6rem + 2vw, 2rem);
   }
 }
 
@@ -130,12 +119,15 @@
     line-height: var(--lh-body);
     /* 日本語組版 */
     line-break: strict;              /* 禁則処理を厳格に（句読点・閉じ括弧を行頭に置かない） */
-    word-break: normal;
+    word-break: auto-phrase;         /* 対応ブラウザでは文節で改行し、単語の途中で割らない */
     text-spacing-trim: trim-start;   /* 行頭の約物のアキを詰める（対応ブラウザのみ） */
   }
 
   h1, h2, h3 {
     color: var(--color-ink);
+    text-wrap: balance;
+    word-break: auto-phrase;         /* 対応ブラウザでは文節の位置で改行し、単語の途中で割らない */
+    line-break: strict;
   }
 
   a {
@@ -157,11 +149,11 @@
     font-family: var(--font-mono);
     font-size: 0.9em;
     word-break: keep-all;            /* 英単語・識別子の途中では折り返さない */
-    overflow-wrap: anywhere;         /* ただし段幅に収まらない長いコードだけは折り返す */
+    overflow-wrap: anywhere;         /* 行幅を超える長い識別子だけ折り返す */
   }
 
-  /* 本文中のインラインコード（見出し・要約・注意書き） */
-  :where(p, h2, h3, li) > code {
+  /* 本文中のインラインコード（見出し・要約・注記）。コードブロック内の code は含まない */
+  :where(.tip__title-text, .tip__summary, .tip__note, .contents__text, .lead) code {
     padding: 0.05em 0.3em;
     background: var(--color-surface);
     color: var(--color-ink);
@@ -183,25 +175,7 @@
     max-width: var(--page-max);
     margin: 0 auto;
     padding: var(--space-6) var(--page-pad) var(--space-8);
-  }
-
-  /* 記事本文の段組み：スマホ1段 → タブレット2段 → PC3段 */
-  .columns {
-    columns: 1;
-    column-gap: var(--column-gap);
-    column-rule: 1px solid var(--color-rule);
-  }
-
-  @media (min-width: 44rem) {
-    .columns {
-      columns: 2;
-    }
-  }
-
-  @media (min-width: 68rem) {
-    .columns {
-      columns: 3;
-    }
+    min-width: 0;
   }
 }
 
@@ -218,274 +192,185 @@
     padding: var(--space-2) var(--space-4);
     background: var(--color-ink);
     color: var(--color-bg);
+    text-decoration: none;
   }
 
   .skip-link:focus {
     top: var(--space-3);
   }
 
-  /* --- 題字（マストヘッド） ---------------------------------------------- */
-  .masthead {
-    padding-block-end: 0;
-  }
-
-  .masthead__ears {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--space-4);
-    padding-block-end: var(--space-5);
-    border-bottom: 1px solid var(--color-rule);
-  }
-
-  .masthead__ear--end {
-    text-align: end;
-  }
-
+  /* --- 題字 -------------------------------------------------------------- */
   .masthead__title {
     font-size: var(--fs-masthead);
     font-weight: 900;
-    line-height: 1.1;
-    letter-spacing: -0.01em;
-    margin-block: var(--space-7) var(--space-7);
-    text-wrap: balance;
+    line-height: 1.2;
+    letter-spacing: 0;
+    margin-block: 0 var(--space-3);
   }
 
   .masthead__title a {
     text-decoration: none;
   }
 
-  /* 題字の下の短い黄色の線（差し色はここだけ小さく） */
-  .masthead__title::after {
-    content: "";
-    display: block;
-    width: 3.5rem;
-    height: 4px;
-    margin-top: var(--space-5);
-    background: var(--color-accent);
+  .masthead__title a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
   }
 
-  /* 日付・号数の行：参考デザインの NAME / ROLE / NOW のような3列 */
+  .masthead__tagline {
+    margin-block: 0 var(--space-4);
+    color: var(--color-muted);
+    font-size: var(--fs-sm);
+    line-height: 1.7;
+  }
+
+  /* 日付・号数・件数。広い画面では1行、狭い画面ではかたまりの境界で折り返す */
   .dateline {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-4);
-    padding-block: var(--space-4) var(--space-5);
-    border-block: 1px solid var(--color-rule-strong);
-  }
-
-  .dateline__cell {
-    display: grid;
-    gap: var(--space-1);
-  }
-
-  .dateline__cell--end {
-    text-align: end;
-  }
-
-  .dateline dd {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 1.15rem;
+    row-gap: 0.15rem;
+    margin: 0;
     color: var(--color-ink);
     font-size: var(--fs-md);
     font-weight: 500;
-    line-height: 1.5;
+    line-height: 1.6;
   }
 
-  @media (max-width: 30rem) {
-    .masthead__ears {
-      flex-direction: column;
-      gap: var(--space-1);
-    }
-
-    .masthead__ear--end {
-      text-align: start;
-    }
-
-    .masthead__title {
-      margin-block: var(--space-6);
-    }
-
-    .dateline {
-      grid-template-columns: auto auto auto;
-      justify-content: space-between;
-      gap: var(--space-3);
-    }
-
-    .dateline__cell:last-child {
-      text-align: end;
-    }
-
-    .dateline dd {
-      font-size: var(--fs-sm);
-    }
+  .dateline > * {
+    white-space: nowrap;
   }
 
   /* --- ステータス表示 ---------------------------------------------------- */
   .status {
     margin-block: var(--space-5);
-    padding: var(--space-3) 0;
-    border-block: 1px solid var(--color-rule);
+    padding-block: var(--space-3);
   }
 
   .status--error {
-    border-inline-start: 3px solid var(--color-accent);
+    border-inline-start: 3px solid var(--color-ink);
     padding-inline-start: var(--space-4);
+    color: var(--color-ink);
   }
 
   /* --- リード文 ---------------------------------------------------------- */
   .lead {
-    margin-block: var(--space-7) var(--space-7);
-    max-width: 48rem;
+    margin-block: var(--space-6) 0;
     font-size: var(--fs-md);
     color: var(--color-text);
+    text-wrap: pretty;
   }
 
   /* --- 目次 -------------------------------------------------------------- */
   .contents {
-    margin-block-end: var(--space-8);
-    padding-block-start: var(--space-4);
-    border-top: 1px solid var(--color-rule);
+    margin-block: var(--space-7) var(--space-6);
   }
 
-  .contents__title {
+  .contents__title,
+  .archive__title,
+  .category__title {
     font-size: var(--fs-xl);
     font-weight: 900;
     line-height: var(--lh-tight);
-    margin-block: var(--space-2) var(--space-5);
+  }
+
+  .contents__title {
+    margin-block: 0 var(--space-4);
   }
 
   .contents__list {
-    columns: 1;
-    column-gap: var(--column-gap);
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
     line-height: 1.6;
-    border-top: 1px solid var(--color-rule);
-  }
-
-  @media (min-width: 44rem) {
-    .contents__list {
-      columns: 2;
-    }
-  }
-
-  @media (min-width: 68rem) {
-    .contents__list {
-      columns: 3;
-    }
-  }
-
-  /* 目次の各行＝表の1行（左に 01、細い罫線で区切る） */
-  .contents__list li {
-    break-inside: avoid;
-    border-bottom: 1px solid var(--color-rule);
   }
 
   .contents__list a {
     display: grid;
-    grid-template-columns: 2.25rem 1fr;
+    grid-template-columns: 2.5rem 1fr;
     gap: var(--space-2);
-    padding-block: 0.6rem;
+    align-items: baseline;
+    padding-block: 0.4rem;
     text-decoration: none;
     color: var(--color-ink);
   }
 
-  .contents__list a:hover {
+  .contents__list a:hover .contents__text {
     text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
   }
 
-  .contents__no {
+  .contents__no,
+  .tip__no {
     font-family: var(--font-mono);
-    font-size: var(--fs-label);
-    letter-spacing: 0.08em;
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
     color: var(--color-muted);
-    padding-top: 0.25em;
+  }
+
+  .contents__text {
+    min-width: 0;
+    text-wrap: balance;
+    word-break: auto-phrase;
+    line-break: strict;
   }
 
   /* --- カテゴリ見出し ---------------------------------------------------- */
+  .category {
+    margin-block-start: var(--space-8);
+  }
+
   .category__title {
-    display: grid;
-    gap: var(--space-2);
-    margin-block: var(--space-7) var(--space-5);
-    padding-block-start: var(--space-4);
-    border-top: 1px solid var(--color-rule-strong);
-    font-size: var(--fs-xl);
-    font-weight: 900;
-    line-height: var(--lh-tight);
-    break-after: avoid; /* 見出しだけが段の末尾に残らないように */
+    margin-block: 0 var(--space-5);
   }
 
-  .category__label::before {
-    content: "";
-    display: inline-block;
-    width: 0.5rem;
-    height: 0.5rem;
-    margin-inline-end: 0.6em;
-    background: var(--color-accent);
-    vertical-align: 0.05em;
-  }
-
-  /* カテゴリ名は「・」の位置（<wbr>）でだけ折り返し、カタカナ語の途中では割らない */
+  /* カテゴリ名は「・」の位置（<wbr>）でも折れ、対応ブラウザでは文節でも折れる */
   .category__name {
-    word-break: keep-all;
-    overflow-wrap: anywhere;       /* 収まらない場合の保険 */
-  }
-
-  .columns .category:first-child .category__title {
-    margin-block-start: 0;
+    word-break: auto-phrase;
+    line-break: strict;
   }
 
   /* --- 記事（Tips 1件） -------------------------------------------------- */
   .tip {
-    /*
-     * 記事は途中で段をまたがない（読みやすさ優先）。
-     * そのぶん段の高さがそろわず、短い段の下に余白が出ることがある。
-     */
-    break-inside: avoid;
-    padding-block: var(--space-4) var(--space-5);
-    border-top: 1px solid var(--color-rule);
-    scroll-margin-top: var(--space-4);
-  }
-
-  /* 目次から飛んだ記事の目印：左に黄色の短い縦線 */
-  .tip {
     position: relative;
+    padding-block: var(--space-4) var(--space-6);
+    scroll-margin-top: var(--space-5);
+    min-width: 0;
   }
 
+  /* 目次から飛んだ記事の目印。黄色の縦線は「今いる場所」だけで、文字はずらさない */
   .tip:target::before {
     content: "";
     position: absolute;
-    inset-block: var(--space-4) var(--space-5);
+    inset-block: var(--space-4) var(--space-6);
     inset-inline-start: calc(-1 * var(--space-3));
     width: 3px;
     background: var(--color-accent);
   }
 
-  /* 記事番号は見出しの上に「T/01」の小さな等幅ラベルとして置く */
   .tip__title {
     display: grid;
+    grid-template-columns: 2.5rem 1fr;
     gap: var(--space-2);
+    align-items: baseline;
     font-size: var(--fs-lg);
     font-weight: 700;
-    line-height: 1.5;
+    line-height: 1.55;
     margin-block-end: var(--space-3);
-    text-wrap: pretty;
   }
 
-  .tip__no {
-    font-family: var(--font-mono);
-    font-size: var(--fs-label);
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    color: var(--color-muted);
-    line-height: 1;
-  }
-
-  /* 各号のトップ記事（1番）は少し大きく */
-  .columns .category:first-child .tip:first-of-type .tip__title {
-    font-size: calc(var(--fs-lg) * 1.15);
+  .tip__title-text {
+    min-width: 0;
+    text-wrap: balance;
+    word-break: auto-phrase;
+    line-break: strict;
   }
 
   .tip__summary {
     font-size: var(--fs-base);
     color: var(--color-text);
+    text-wrap: pretty;
   }
 
   /* --- コードブロック ---------------------------------------------------- */
@@ -493,16 +378,18 @@
     position: relative;
     margin-block: var(--space-4);
     background: var(--color-surface);
+    min-width: 0;
+    max-width: 100%;
   }
 
   .code__lang {
     position: absolute;
-    top: 0.5rem;
+    top: 0.55rem;
     right: 0.75rem;
     font-family: var(--font-mono);
-    font-size: var(--fs-label);
+    font-size: 0.6875rem;
     line-height: 1.6;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-muted);
   }
@@ -510,29 +397,38 @@
   .code__pre {
     margin: 0;
     padding: var(--space-5) var(--space-4) var(--space-4);
-    overflow-x: auto;              /* 折り返しても収まらない場合の保険 */
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
     font-family: var(--font-mono);
     font-size: 0.8125rem;
     line-height: 1.7;
     tab-size: 2;
     color: var(--color-ink);
-    /* 段組みの中では横スクロールに気づきにくいので、コードは折り返して全部見せる */
-    white-space: pre-wrap;
-    word-break: normal;
-    overflow-wrap: break-word;     /* 収まらない長いトークンだけ折り返す（通常は空白や記号の位置） */
+    white-space: pre;              /* トークンの途中では折り返さない。はみ出しはブロック内で横スクロール */
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-muted) transparent;
+  }
+
+  .code__pre::-webkit-scrollbar {
+    height: 10px;
+  }
+
+  .code__pre::-webkit-scrollbar-thumb {
+    background: var(--color-muted);
+    border-radius: 999px;
   }
 
   .code__pre code {
     font-size: inherit;
+    white-space: pre;
     word-break: normal;
-    overflow-wrap: break-word;
+    overflow-wrap: normal;
   }
 
-  /* --- 注意書き ---------------------------------------------------------- */
+  /* --- 注記（補足 / 注意） ---------------------------------------------- */
   .tip__note {
-    margin-block: var(--space-4);
-    padding-block-start: var(--space-2);
-    border-top: 1px dashed var(--color-rule);
+    margin-block: var(--space-4) 0;
     font-size: var(--fs-sm);
     line-height: 1.8;
     color: var(--color-text);
@@ -540,20 +436,14 @@
 
   .tip__note-label {
     display: inline-block;
-    margin-inline-end: 0.6em;
-    font-family: var(--font-mono);
-    font-size: var(--fs-label);
-    letter-spacing: 0.1em;
+    margin-inline-end: 0.55em;
+    font-size: var(--fs-sm);
+    font-weight: 700;
     color: var(--color-muted);
   }
 
-  .tip__note-label::before {
-    content: "";
-    display: inline-block;
-    width: 0.45rem;
-    height: 0.45rem;
-    margin-inline-end: 0.5em;
-    background: var(--color-accent);
+  .tip__note--caution .tip__note-label {
+    color: var(--color-ink);
   }
 
   /* --- 元投稿リンク ------------------------------------------------------ */
@@ -561,7 +451,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-1) var(--space-4);
-    margin-block-start: var(--space-3);
+    margin-block-start: var(--space-4);
     font-size: var(--fs-sm);
   }
 
@@ -573,7 +463,7 @@
   }
 
   .tip__source:hover {
-    text-decoration-color: var(--color-accent);
+    text-decoration-color: var(--color-ink);
     text-decoration-thickness: 2px;
   }
 
@@ -582,16 +472,14 @@
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    gap: var(--space-3);
-    margin-block: var(--space-8) var(--space-9);
-    padding-block: var(--space-4);
-    border-block: 1px solid var(--color-rule-strong);
+    gap: var(--space-4);
+    margin-block: var(--space-7) var(--space-8);
     font-size: var(--fs-sm);
   }
 
   .pager__link {
     display: grid;
-    gap: 0.1rem;
+    gap: 0.15rem;
     text-decoration: none;
   }
 
@@ -622,53 +510,50 @@
     font-weight: 400;
   }
 
-  /* バックナンバーへのボタン：黄色地に黒文字（差し色をボタンに使う） */
+  /* ボタンの地色だけ黄色。文字は黒（白地の黄色はコントラスト不足） */
   .pager__archive {
-    padding: 0.6em 1.2em;
+    padding: 0.6em 1.1em;
     background: var(--color-accent);
     color: var(--color-ink);
     font-weight: 700;
     text-decoration: none;
+    line-height: 1.4;
   }
 
   .pager__archive:hover {
     text-decoration: underline;
+    text-decoration-color: var(--color-ink);
   }
 
-  @media (max-width: 30rem) {
+  @media (max-width: 36rem) {
     .pager {
-      font-size: var(--fs-xs);
+      grid-template-columns: 1fr 1fr;
+      justify-items: stretch;
     }
 
     .pager__archive {
-      padding: 0.5em 0.8em;
+      grid-column: 1 / -1;
+      justify-self: start;
     }
   }
 
   /* --- バックナンバー ---------------------------------------------------- */
   .archive {
-    scroll-margin-top: var(--space-4);
+    scroll-margin-top: var(--space-5);
   }
 
   .archive__title {
-    font-size: var(--fs-xl);
-    font-weight: 900;
-    line-height: var(--lh-tight);
-    margin-block: var(--space-2) var(--space-5);
+    margin-block: 0 var(--space-4);
   }
 
-  .archive__list {
-    border-top: 1px solid var(--color-rule-strong);
-  }
-
-  /* 1号＝表の1行：No.01 ／ 日付 ／ 件数、下にカテゴリ */
   .archive__item a {
     display: grid;
-    grid-template-columns: 6rem 1fr auto;
-    gap: 0 var(--space-4);
+    grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+    gap: 0.25rem var(--space-4);
     align-items: baseline;
-    padding-block: var(--space-5);
+    padding-block: var(--space-4);
     border-bottom: 1px solid var(--color-rule);
+    padding-inline-start: var(--space-3);
     text-decoration: none;
     line-height: 1.6;
   }
@@ -678,14 +563,8 @@
   }
 
   .archive__no {
-    font-family: var(--font-mono);
     font-size: var(--fs-sm);
-    letter-spacing: 0.08em;
     color: var(--color-muted);
-  }
-
-  .archive__no-prefix {
-    margin-inline-end: 0.2em;
   }
 
   .archive__date {
@@ -695,57 +574,55 @@
   }
 
   .archive__count {
-    font-family: var(--font-mono);
-    font-size: var(--fs-xs);
-    letter-spacing: 0.08em;
+    font-size: var(--fs-sm);
     color: var(--color-muted);
   }
 
   .archive__cats {
     grid-column: 2 / -1;
     display: flex;
-    flex-wrap: wrap;               /* カテゴリ名の途中ではなく「／」の位置で折り返す */
+    flex-wrap: wrap;
     gap: 0 0.4em;
     margin-top: var(--space-1);
     font-size: var(--fs-sm);
     color: var(--color-muted);
   }
 
-  .archive__item--current .archive__date::before {
-    content: "";
-    display: inline-block;
-    width: 0.55rem;
-    height: 0.55rem;
-    margin-inline-end: 0.6em;
-    background: var(--color-accent);
-    vertical-align: 0.1em;
+  /* 開いている号。黄色の縦線は「今いる場所」。文言でも伝える */
+  .archive__item--current a {
+    box-shadow: inset 3px 0 0 var(--color-accent);
   }
 
   .archive__item--current .archive__date::after {
     content: "（表示中）";
+    margin-inline-start: 0.45em;
     font-size: var(--fs-xs);
     font-weight: 400;
     color: var(--color-muted);
   }
 
   @media (max-width: 30rem) {
-    .archive__item--current .archive__date::after {
-      display: block;
-      margin-inline-start: 1.15em;   /* 黄色の四角のぶん字下げ */
-      white-space: nowrap;
+    .archive__item a {
+      grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+      gap: 0.25rem var(--space-3);
     }
 
-    .archive__item a {
-      grid-template-columns: 4.5rem 1fr auto;
-      gap: 0 var(--space-3);
+    .archive__date {
+      font-size: var(--fs-md);
+    }
+
+    .archive__item--current .archive__date::after {
+      display: block;
+      margin-inline-start: 0;
+      white-space: nowrap;
     }
   }
 
-  /* --- フッター（濃いスレートブルー、大きな英字） ------------------------- */
+  /* --- フッター ---------------------------------------------------------- */
   .colophon {
     background: var(--color-footer-bg);
     color: var(--color-footer-text);
-    padding: var(--space-8) 0 var(--space-6);
+    padding: var(--space-6) 0;
   }
 
   .colophon__inner {
@@ -754,46 +631,15 @@
     padding-inline: var(--page-pad);
   }
 
-  .colophon__label {
-    margin-block-end: var(--space-6);
-  }
-
-  .colophon__grid {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: var(--space-6);
-    align-items: end;
-    padding-block-end: var(--space-8);
-  }
-
-  .colophon__display {
-    font-size: var(--fs-display);
-    font-weight: 300;
-    line-height: 1;
-    letter-spacing: -0.02em;
-    color: var(--color-footer-text);
-  }
-
-  .accent-dot {
-    color: var(--color-accent);
-  }
-
   .colophon__text {
+    max-width: 38rem;
     font-size: var(--fs-sm);
     line-height: 1.9;
     color: var(--color-footer-muted);
   }
 
   .colophon :focus-visible {
-    outline-color: var(--color-accent);
-  }
-
-  @media (max-width: 44rem) {
-    .colophon__grid {
-      grid-template-columns: 1fr;
-      align-items: start;
-      padding-block-end: var(--space-6);
-    }
+    outline-color: var(--color-footer-text);
   }
 }
 
@@ -801,23 +647,6 @@
    utilities
    ========================================================================== */
 @layer utilities {
-  /* 小さな等幅・大文字ラベル（字間広め、グレー） */
-  .label {
-    font-family: var(--font-mono);
-    font-size: var(--fs-label);
-    font-weight: 400;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--color-muted);
-    line-height: 1.6;
-  }
-
-  /* フッター（濃いスレートブルー）の上のラベルは明るいグレーに。
-     .label と同じ utilities レイヤーに置き、後ろに書くことで上書きする */
-  .colophon .label {
-    color: var(--color-footer-muted);
-  }
-
   .visually-hidden {
     position: absolute;
     width: 1px;
@@ -838,6 +667,15 @@
   .colophon {
     background: #fff;
     color: #111;
+  }
+
+  .colophon__text {
+    color: #3f444b;
+  }
+
+  .code__pre {
+    overflow: visible;
+    white-space: pre-wrap;
   }
 
   .tip__source[href^="http"]::after {

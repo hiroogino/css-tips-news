@@ -55,6 +55,13 @@ function validate(issue, file) {
         if (it.code?.lang !== undefined && typeof it.code.lang !== "string") err(file, `${w}.code.lang は文字列にしてください`);
       }
       if (it?.note !== undefined && typeof it.note !== "string") err(file, `${w}.note は文字列にしてください`);
+      if (it?.note_type !== undefined) {
+        if (it.note_type !== "info" && it.note_type !== "caution") {
+          err(file, `${w}.note_type は "info" または "caution" にしてください`);
+        } else if (typeof it.note !== "string" || !it.note.trim()) {
+          err(file, `${w}.note_type を付けるときは note も書いてください`);
+        }
+      }
       if (it?.links !== undefined) {
         if (!Array.isArray(it.links)) err(file, `${w}.links は配列にしてください`);
         else
