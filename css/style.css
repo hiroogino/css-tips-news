@@ -117,16 +117,19 @@
     font-family: var(--font-sans);
     font-size: var(--fs-base);
     line-height: var(--lh-body);
-    /* 日本語組版 */
+    /* 日本語組版。本文は文節では折らず、通常の禁則と折り返しにする */
     line-break: strict;              /* 禁則処理を厳格に（句読点・閉じ括弧を行頭に置かない） */
-    word-break: auto-phrase;         /* 対応ブラウザでは文節で改行し、単語の途中で割らない */
+    word-break: normal;
+    overflow-wrap: anywhere;         /* 行幅を超える極端に長い語だけ、任意の位置で収める */
     text-spacing-trim: trim-start;   /* 行頭の約物のアキを詰める（対応ブラウザのみ） */
   }
 
+  /* 文節改行と行長のバランスは見出しだけ。本文へ継承させない */
   h1, h2, h3 {
     color: var(--color-ink);
     text-wrap: balance;
     word-break: auto-phrase;         /* 対応ブラウザでは文節の位置で改行し、単語の途中で割らない */
+    overflow-wrap: normal;
     line-break: strict;
   }
 
@@ -259,7 +262,6 @@
     margin-block: var(--space-6) 0;
     font-size: var(--fs-md);
     color: var(--color-text);
-    text-wrap: pretty;
   }
 
   /* --- 目次 -------------------------------------------------------------- */
@@ -313,6 +315,7 @@
     min-width: 0;
     text-wrap: balance;
     word-break: auto-phrase;
+    overflow-wrap: normal;
     line-break: strict;
   }
 
@@ -327,7 +330,9 @@
 
   /* カテゴリ名は「・」の位置（<wbr>）でも折れ、対応ブラウザでは文節でも折れる */
   .category__name {
+    text-wrap: balance;
     word-break: auto-phrase;
+    overflow-wrap: normal;
     line-break: strict;
   }
 
@@ -364,13 +369,13 @@
     min-width: 0;
     text-wrap: balance;
     word-break: auto-phrase;
+    overflow-wrap: normal;
     line-break: strict;
   }
 
   .tip__summary {
     font-size: var(--fs-base);
     color: var(--color-text);
-    text-wrap: pretty;
   }
 
   /* --- コードブロック ---------------------------------------------------- */
@@ -647,6 +652,20 @@
    utilities
    ========================================================================== */
 @layer utilities {
+  /*
+   * ハイフン付きの英数トークン（border-shape など）。
+   * インラインブロックにして、親の行ではハイフン位置で分割しない。
+   * 行幅を超えるときだけ max-width と overflow-wrap で中を折り返す。
+   * 中身は ASCII の "-" のままなので、コピーしてもハイフンは変わらない。
+   */
+  .token-nowrap {
+    display: inline-block;
+    max-width: 100%;
+    word-break: normal;
+    overflow-wrap: anywhere;
+    vertical-align: baseline;
+  }
+
   .visually-hidden {
     position: absolute;
     width: 1px;
