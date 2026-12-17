@@ -26,25 +26,40 @@ function esc(str) {
 }
 
 /**
+ * エスケープ済みテキスト中の、ハイフンを含む英数トークンを一塊にする。
+ * 対象は [A-Za-z0-9-] のみ（少なくとも1つの "-" と1つの英数字）。
+ * 実体参照やタグはマッチしない。コードブロックには使わない。
+ * 囲むだけで文字は変えないので、コピー時のハイフンは ASCII の "-" のまま。
+ */
+function protectHyphenTokens(escaped) {
+  return escaped.replace(
+    /(?<![A-Za-z0-9-])(?=[A-Za-z0-9-]*-)(?=[A-Za-z0-9-]*[A-Za-z0-9])[A-Za-z0-9-]+(?![A-Za-z0-9-])/g,
+    (token) => `<span class="token-nowrap">${token}</span>`
+  );
+}
+
+/**
  * インライン記法だけを HTML にする小さな変換。
  *   `code`            → <code>
  *   [label](https://) → <a>（外部リンク）
  * それ以外はすべてエスケープするので、JSON に HTML が混ざっても安全。
+ * 本文・見出し・リンク文字のハイフン付き英数は、エスケープのあとで一塊にする。
+ * href には適用しない。
  */
 function inline(text) {
   const re = /`([^`]+)`|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
   let out = "";
   let last = 0;
   for (const m of String(text).matchAll(re)) {
-    out += esc(text.slice(last, m.index));
+    out += protectHyphenTokens(esc(text.slice(last, m.index)));
     if (m[1] !== undefined) {
-      out += `<code>${esc(m[1])}</code>`;
+      out += `<code>${protectHyphenTokens(esc(m[1]))}</code>`;
     } else {
-      out += `<a href="${esc(m[3])}" rel="noopener noreferrer" target="_blank">${esc(m[2])}<span class="visually-hidden">（新しいタブで開く）</span></a>`;
+      out += `<a href="${esc(m[3])}" rel="noopener noreferrer" target="_blank">${protectHyphenTokens(esc(m[2]))}<span class="visually-hidden">（新しいタブで開く）</span></a>`;
     }
     last = m.index + m[0].length;
   }
-  out += esc(text.slice(last));
+  out += protectHyphenTokens(esc(text.slice(last)));
   return out;
 }
 
@@ -121,7 +136,7 @@ function renderSections(sections) {
   return sections
     .map(
       (sec, i) => `<section class="category" aria-labelledby="cat-${i}">
-        <h2 class="category__title" id="cat-${i}"><span class="category__name">${esc(sec.title).replaceAll("・", "・<wbr />")}</span></h2>
+        <h2 class="category__title" id="cat-${i}"><span class="category__name">${protectHyphenTokens(esc(sec.title)).replaceAll("・", "・<wbr />")}</span></h2>
         ${sec.items.map(renderItem).join("\n")}
       </section>`
     )
