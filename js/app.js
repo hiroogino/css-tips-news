@@ -84,6 +84,11 @@ function showStatus(message, isError = false) {
 
 /* ---------- 描画 ---------- */
 
+/** note_type が "caution" のときだけ「注意」。未指定と "info" は「補足」 */
+function noteLabel(item) {
+  return item.note_type === "caution" ? "注意" : "補足";
+}
+
 function renderItem(item) {
   const code = item.code
     ? `<figure class="code">
@@ -92,7 +97,7 @@ function renderItem(item) {
        </figure>`
     : "";
   const note = item.note
-    ? `<p class="tip__note"><span class="tip__note-label">注意</span>${inline(item.note)}</p>`
+    ? `<p class="tip__note${item.note_type === "caution" ? " tip__note--caution" : ""}"><span class="tip__note-label">${noteLabel(item)}</span>${inline(item.note)}</p>`
     : "";
   const links = item.links?.length
     ? `<p class="tip__links">${item.links
@@ -104,7 +109,7 @@ function renderItem(item) {
     : "";
 
   return `<article class="tip" id="tip-${item.number}" aria-labelledby="tip-${item.number}-title">
-      <h3 class="tip__title" id="tip-${item.number}-title"><span class="tip__no"><span class="tip__no-prefix" aria-hidden="true">T/</span>${esc(pad2(item.number))}</span><span class="tip__title-text">${inline(item.title)}</span></h3>
+      <h3 class="tip__title" id="tip-${item.number}-title"><span class="tip__no">${esc(pad2(item.number))}</span><span class="tip__title-text">${inline(item.title)}</span></h3>
       <p class="tip__summary">${inline(item.summary)}</p>
       ${code}
       ${note}
@@ -116,7 +121,7 @@ function renderSections(sections) {
   return sections
     .map(
       (sec, i) => `<section class="category" aria-labelledby="cat-${i}">
-        <h2 class="category__title" id="cat-${i}"><span class="label category__label" aria-hidden="true">${esc(pad2(i + 1))}</span><span class="category__name">${esc(sec.title).replaceAll("・", "・<wbr />")}</span></h2>
+        <h2 class="category__title" id="cat-${i}"><span class="category__name">${esc(sec.title).replaceAll("・", "・<wbr />")}</span></h2>
         ${sec.items.map(renderItem).join("\n")}
       </section>`
     )
@@ -127,7 +132,6 @@ function renderSections(sections) {
 function renderContents(sections) {
   const items = sections.flatMap((s) => s.items);
   return `<nav class="contents" aria-labelledby="contents-title">
-      <p class="label section-label" aria-hidden="true">Contents</p>
       <h2 class="contents__title" id="contents-title">本日の目次</h2>
       <ol class="contents__list">
         ${items.map((it) => `<li><a href="#tip-${it.number}"><span class="contents__no">${esc(pad2(it.number))}</span><span class="contents__text">${inline(it.title)}</span></a></li>`).join("")}
@@ -156,7 +160,7 @@ function renderArchive(issues, currentDate) {
       const current = iss.date === currentDate;
       return `<li class="archive__item${current ? " archive__item--current" : ""}">
           <a href="${issueHref(iss.date)}"${current ? ' aria-current="page"' : ""}>
-            <span class="archive__no"><span class="archive__no-prefix" aria-hidden="true">No.</span>${esc(pad2(iss.issue))}<span class="visually-hidden">（第${iss.issue}号）</span></span>
+            <span class="archive__no">第${esc(String(iss.issue))}号</span>
             <time class="archive__date" datetime="${esc(iss.date)}">${formatDateShort(iss.date)}</time>
             <span class="archive__count">${iss.item_count}件</span>
             <span class="archive__cats">${iss.sections.map((c) => `<span class="archive__cat">${esc(c)}</span>`).join('<span class="archive__sep" aria-hidden="true">／</span>')}</span>
@@ -173,17 +177,13 @@ function renderIssue(issue, meta, issues) {
   const prev = idx < issues.length - 1 ? issues[idx + 1] : null;
   const count = issue.sections.reduce((n, s) => n + s.items.length, 0);
 
-  $("issue-date").innerHTML = `<time datetime="${esc(issue.date)}">${formatDateJa(issue.date)}</time>`;
-  $("issue-no").textContent = `第${meta.issue}号`;
-  $("issue-count").textContent = `全${count}本`;
+  $("issue-meta").innerHTML = `<time datetime="${esc(issue.date)}">${formatDateJa(issue.date)}</time><span>第${meta.issue}号</span><span>全${count}本</span>`;
   document.title = `${SITE_NAME} ${formatDateShort(issue.date)} 第${meta.issue}号`;
 
   $("issue").innerHTML = `
     ${issue.intro ? `<p class="lead">${inline(issue.intro)}</p>` : ""}
     ${renderContents(issue.sections)}
-    <div class="columns">
-      ${renderSections(issue.sections)}
-    </div>
+    ${renderSections(issue.sections)}
     ${renderPager(prev, next)}
   `;
   renderArchive(issues, meta.date);

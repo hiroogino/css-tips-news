@@ -35,7 +35,12 @@
                     "content": { "type": "string", "description": "コード本文（改行は \\n）" }
                   }
                 },
-                "note": { "type": "string", "description": "対応ブラウザ・注意点" },
+                "note": { "type": "string", "description": "補足・出典メモ。読者に注意を促す内容のときだけ note_type を caution にする" },
+                "note_type": {
+                  "type": "string",
+                  "enum": ["info", "caution"],
+                  "description": "任意。caution のとき画面のラベルは「注意」。info または未指定は「補足」"
+                },
                 "links": {
                   "type": "array",
                   "items": {
