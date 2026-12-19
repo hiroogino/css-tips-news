@@ -1,8 +1,9 @@
-# CSS・HTML Tips 日報
+# CSS・HTML Tips
 
 X（旧Twitter）から毎日集めた「CSS・HTML Tips まとめ」を、日付ごとの JSON に保存し、
 1段組の静的サイトとして閲覧できるようにしたものです。
 ビルド不要の HTML / CSS / JS だけでできていて、GitHub Pages でそのまま配信できます。
+現在はベータ版です。
 
 ## フォルダ構成
 
@@ -19,10 +20,13 @@ css-tips-news/
 ├── posts/
 │   ├── 2026-12-08.md     JSON と同じ内容の Markdown（scripts/build.mjs が自動生成）
 │   └── 2026-12-09.md
+├── config/
+│   └── exclude.json      掲載しないアカウント・URL・ポストID
 ├── scripts/
 │   ├── build.mjs         JSON の検証 ＋ data/index.json と posts/*.md の生成
-│   └── cdp-shot.mjs      ローカル確認用：ヘッドレス Chrome でページ全体のスクリーンショット
-├── screenshots/          ローカル確認のスクリーンショット
+│   ├── check.mjs         公開前の機械チェック（形式・リンク・重複・除外リスト）
+│   ├── check-links.mjs   公開後のリンク切れ・削除疑いの洗い出し
+│   └── lib/              検証とリンク確認の共通処理
 ├── .nojekyll             GitHub Pages で Jekyll 処理をしないためのファイル
 └── README.md
 ```
@@ -54,9 +58,12 @@ css-tips-news/
           "number": 1,             // 必須。号内の通し番号（重複不可）
           "title": "スマホでの `vh` / `svh` / `lvh` / `dvh` の違い", // 必須
           "summary": "`vh` は `lvh` と同じで…",                     // 必須。要点
+          "hidden": false,         // 任意。true にすると画面・目次・件数・Markdown から外す
           "code": {                // 任意
             "lang": "css",
-            "content": ".nav a { … }\n.nav a::after { … }"
+            "content": ".nav a { … }\n.nav a::after { … }",
+            "kind": "example",     // 任意。"example"（省略時も同じ）は「例」、"quoted" は「引用」
+            "attribution": ""      // 任意。quoted のときの出典・ライセンス表記
           },
           "note": "投稿によると…",   // 任意。補足・出典メモ
           "note_type": "info",     // 任意。"info"（省略時も同じ）は「補足」、「caution」は「注意」
@@ -74,23 +81,80 @@ css-tips-news/
   それ以外の文字はすべてエスケープして表示されるので、`<wbr>` のような HTML をそのまま書いても安全です。
 - 正式なスキーマは `data/schema.json`（JSON Schema draft 2020-12）。
 - `note_type` は任意です。`"caution"` のときだけ画面上のラベルが「注意」になり、`"info"` または省略時は「補足」になります。`note` とセットで書いてください。
+- `code.kind` は任意です。省略時と `"example"` は、コードのそばに「例」と出します。ライセンスや利用許諾が確認できたコードを載せるときだけ `"quoted"` にし、`attribution` に出典（ライセンスを含む）を書いてください。
+- `hidden` は任意です。`true` の記事は、サイトの表示・目次・件数と `posts/*.md` から外れます。JSON 自体は残します。
+
+## 除外リスト（`config/exclude.json`）
+
+訂正・削除の申し出があった投稿や、再び載せないと決めた出典を書いておきます。`scripts/check.mjs` が公開前に照合します。初期値は空配列です。
+
+```json
+{
+  "accounts": ["example_account"],
+  "urls": ["https://x.com/example_account/status/123"],
+  "post_ids": ["123"]
+}
+```
+
+- `accounts`: X のアカウント名。`@` は付けても付けなくても同じです。
+- `urls`: 除外する URL。`x.com` と `twitter.com` の同じ投稿は同じものとして扱います。
+- `post_ids`: X のポスト ID（`status/` の後ろの数字）。
+
+該当するリンクが1件でもあると、機械チェックはエラーになります。
+
+## 公開前の機械チェック
+
+新しい号の JSON を保存したら、ビルドの前に次を実行します。
+
+```bash
+node scripts/check.mjs data/YYYY-MM-DD.json
+```
+
+確認すること:
+
+- JSON の構文とスキーマ（`build.mjs` と同じルール）
+- すべての `links[].url` が HTTP で開けるか。`t.co` の短縮 URL は展開先を確認する
+- 既存の他号と URL または X のポスト ID が重なっていないか（同じ日付のファイル自身は比較しない）
+- `config/exclude.json` に載っていないか
+- `intro` に「ホームタイムライン」が含まれていないか
+
+通信できない環境では `--offline` を付けると、リンクの HTTP 確認だけ省略します。エラーが1件でもあると終了コード 1 です。
+
+```bash
+node scripts/check.mjs data/YYYY-MM-DD.json --offline
+```
+
+## 公開後のリンクチェック
+
+公開済みの全号を巡回し、リンク切れと、削除または非公開になった疑いのある X 投稿を一覧にします。JSON や記事は書き換えません。
+
+```bash
+node scripts/check-links.mjs
+node scripts/check-links.mjs --json
+```
+
+標準出力は Markdown です。`--json` を付けると機械処理向けの JSON になります。要確認のリンクがあるときは終了コード 1 です。
 
 ## 毎朝の追記手順
 
 1. その日のまとめを `data/YYYY-MM-DD.json` として保存する（上のスキーマに従う。前日の JSON をコピーして書き換えると楽）。
-2. 次を実行する。
+2. 公開前の機械チェックを実行する。
+   ```bash
+   node scripts/check.mjs data/YYYY-MM-DD.json
+   ```
+3. 問題がなければ次を実行する。
    ```bash
    node scripts/build.mjs
    ```
    - JSON の形式（日付とファイル名の一致、必須項目、番号の重複、URL の形式など）を検証する。エラーがあれば内容を表示して止まる。
    - `data/index.json`（号一覧）を作り直す。
    - `posts/YYYY-MM-DD.md` を全号分作り直す。
-3. ローカルで確認する（任意）。
+4. ローカルで確認する（任意）。
    ```bash
    python3 -m http.server 8080
    # → http://127.0.0.1:8080/
    ```
-4. GitHub に接続した後は、変更したファイルを commit / push すると GitHub Pages に反映される。
+5. GitHub に接続した後は、変更したファイルを commit / push すると GitHub Pages に反映される。
 
 HTML を作り直す必要はありません。サイトは `data/index.json` を読んで最新号とバックナンバーを決めるので、JSON を1つ足して `build.mjs` を実行するだけで反映されます。
 
@@ -104,14 +168,6 @@ HTML を作り直す必要はありません。サイトは `data/index.json` �
 - 見出しは `text-wrap: balance` と `word-break: auto-phrase`（対応ブラウザ）で、単語の途中では折らない。
 - 日本語組版：`lang="ja"`、本文の行間 1.9、`line-break: strict`（禁則）、`text-spacing-trim: trim-start`。
 - アクセシビリティ：スキップリンク、`:focus-visible` のフォーカスリング、ランドマーク（header / main / nav / footer）、見出しの階層（h1 題字 → h2 カテゴリ → h3 記事）、本文コントラスト 15:1 前後。
-
-## ローカル確認用スクリーンショット
-
-```bash
-node scripts/cdp-shot.mjs http://127.0.0.1:8080/ 1440 screenshots/pc-1440-latest.png
-node scripts/cdp-shot.mjs http://127.0.0.1:8080/ 390 screenshots/mobile-390-latest.png mobile
-node scripts/cdp-shot.mjs "http://127.0.0.1:8080/?date=2026-12-08" 1440 screenshots/pc-1440-2026-12-08.png
-```
 
 ## デザイン（2026-12-09 見直し：白地＋寒色系 → 参考デザインのテイスト）
 
@@ -151,3 +207,5 @@ node scripts/cdp-shot.mjs "http://127.0.0.1:8080/?date=2026-12-08" 1440 screensh
 - 記事番号は目次と本文とも 2 桁（「01」）。JSON の `number` / `issue` はそのまま。
 - バックナンバーの号は「第10号」のように書く。
 - 注記ラベルは `note_type` で決まる（未指定は「補足」）。
+- コードのそばには、`kind` が `"quoted"` なら「引用」、それ以外は「例」と出す。引用で `attribution` があるときは、その文言も添える。
+- ヘッダー付近に「ベータ版」と、コード例についての但し書きを置く。
