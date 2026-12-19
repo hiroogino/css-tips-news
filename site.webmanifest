@@ -1,6 +1,6 @@
 {
-  "name": "CSS・HTML Tips 日報",
-  "short_name": "CSS Tips 日報",
+  "name": "CSS・HTML Tips",
+  "short_name": "CSS Tips",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

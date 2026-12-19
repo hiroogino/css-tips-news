@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "CSS・HTML Tips 日報：1号分のデータ",
+  "title": "CSS・HTML Tips：1号分のデータ",
   "type": "object",
   "required": ["date", "sections"],
   "properties": {
@@ -27,12 +27,25 @@
                 "number": { "type": "integer", "minimum": 1, "description": "号内で通し番号（重複不可）" },
                 "title": { "type": "string", "description": "見出し。`code` と [label](url) のインライン記法が使える" },
                 "summary": { "type": "string", "description": "要点（1〜2文）" },
+                "hidden": {
+                  "type": "boolean",
+                  "description": "任意。true のとき画面・目次・件数・Markdown から外す。省略時は false"
+                },
                 "code": {
                   "type": "object",
                   "required": ["content"],
                   "properties": {
                     "lang": { "type": "string", "description": "css / html / js など" },
-                    "content": { "type": "string", "description": "コード本文（改行は \\n）" }
+                    "content": { "type": "string", "description": "コード本文（改行は \\n）" },
+                    "kind": {
+                      "type": "string",
+                      "enum": ["example", "quoted"],
+                      "description": "任意。example または省略時はサイト側のサンプル（画面では「例」）。quoted は引用"
+                    },
+                    "attribution": {
+                      "type": "string",
+                      "description": "任意。kind が quoted のときの出典・ライセンス表記"
+                    }
                   }
                 },
                 "note": { "type": "string", "description": "補足・出典メモ。読者に注意を促す内容のときだけ note_type を caution にする" },

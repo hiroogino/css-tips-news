@@ -1,5 +1,5 @@
 /**
- * CSS・HTML Tips 日報：クライアント側レンダリング
+ * CSS・HTML Tips：クライアント側レンダリング
  *
  * - data/index.json（号一覧）を読み、URL の ?date=YYYY-MM-DD で指定された号を表示する。
  *   指定がなければ最新号。
@@ -10,7 +10,7 @@
  * （https://<user>.github.io/<repo>/）でも動く。
  */
 
-const SITE_NAME = "CSS・HTML Tips 日報";
+const SITE_NAME = "CSS・HTML Tips";
 const WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
 
 const $ = (id) => document.getElementById(id);
@@ -104,13 +104,43 @@ function noteLabel(item) {
   return item.note_type === "caution" ? "注意" : "補足";
 }
 
+function isHiddenItem(item) {
+  return item?.hidden === true;
+}
+
+function visibleItems(section) {
+  return (section.items ?? []).filter((item) => !isHiddenItem(item));
+}
+
+function visibleSections(sections) {
+  return (sections ?? [])
+    .map((section) => ({ ...section, items: visibleItems(section) }))
+    .filter((section) => section.items.length > 0);
+}
+
+function codeKindLabel(code) {
+  return code?.kind === "quoted" ? "引用" : "例";
+}
+
+function renderCode(code) {
+  const lang = code.lang ?? "code";
+  const kind = codeKindLabel(code);
+  const attribution =
+    code.kind === "quoted" && typeof code.attribution === "string" && code.attribution.trim()
+      ? `<p class="code__attribution">${esc(code.attribution.trim())}</p>`
+      : "";
+  return `<figure class="code">
+         <figcaption class="code__caption">
+           <span class="code__kind">${kind}</span>
+           <span class="code__lang">${esc(lang)}</span>
+         </figcaption>
+         ${attribution}
+         <pre class="code__pre" tabindex="0"><code>${esc(code.content.replace(/\n$/, ""))}</code></pre>
+       </figure>`;
+}
+
 function renderItem(item) {
-  const code = item.code
-    ? `<figure class="code">
-         <figcaption class="code__lang">${esc(item.code.lang ?? "code")}</figcaption>
-         <pre class="code__pre" tabindex="0"><code>${esc(item.code.content.replace(/\n$/, ""))}</code></pre>
-       </figure>`
-    : "";
+  const code = item.code ? renderCode(item.code) : "";
   const note = item.note
     ? `<p class="tip__note${item.note_type === "caution" ? " tip__note--caution" : ""}"><span class="tip__note-label">${noteLabel(item)}</span>${inline(item.note)}</p>`
     : "";
@@ -133,7 +163,7 @@ function renderItem(item) {
 }
 
 function renderSections(sections) {
-  return sections
+  return visibleSections(sections)
     .map(
       (sec, i) => `<section class="category" aria-labelledby="cat-${i}">
         <h2 class="category__title" id="cat-${i}"><span class="category__name">${protectHyphenTokens(esc(sec.title)).replaceAll("・", "・<wbr />")}</span></h2>
@@ -145,7 +175,7 @@ function renderSections(sections) {
 
 /** 号内の目次（記事一覧） */
 function renderContents(sections) {
-  const items = sections.flatMap((s) => s.items);
+  const items = visibleSections(sections).flatMap((s) => s.items);
   return `<nav class="contents" aria-labelledby="contents-title">
       <h2 class="contents__title" id="contents-title">本日の目次</h2>
       <ol class="contents__list">
@@ -190,7 +220,7 @@ function renderIssue(issue, meta, issues) {
   const idx = issues.findIndex((i) => i.date === meta.date);
   const next = idx > 0 ? issues[idx - 1] : null; // 一覧は新しい順
   const prev = idx < issues.length - 1 ? issues[idx + 1] : null;
-  const count = issue.sections.reduce((n, s) => n + s.items.length, 0);
+  const count = visibleSections(issue.sections).reduce((n, s) => n + s.items.length, 0);
 
   $("issue-meta").innerHTML = `<time datetime="${esc(issue.date)}">${formatDateJa(issue.date)}</time><span>第${meta.issue}号</span><span>全${count}本</span>`;
   document.title = `${SITE_NAME} ${formatDateShort(issue.date)} 第${meta.issue}号`;
