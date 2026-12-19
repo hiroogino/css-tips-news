@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-20",
+  "issue": 13,
+  "title": "CSS・HTML Tips まとめ",
+  "intro": "過去24時間の X の公開投稿（日本語・英語）と参照先の公開技術記事から、CSS・HTML・フロントエンド UI の実用的な Tips を9件まとめました。",
+  "sections": [
+    {
+      "title": "新しいCSS・ブラウザ機能",
+      "items": [
+        {
+          "number": 1,
+          "title": "CSS Typed OM が Baseline に到達（Firefox 161〜）：`getComputedStyle` の文字列パースから脱却",
+          "summary": "Firefox 161 の対応により CSS Typed Object Model が全主要ブラウザで使える Baseline Newly available になりました（Chrome 66〜、Safari 16.4〜）。`element.computedStyleMap().get()` で CSS の値を文字列ではなく `value` と `unit` を持つオブジェクトとして取得でき、`parseFloat()` と単位結合による文字列処理を避けられます。",
+          "code": {
+            "lang": "js",
+            "content": "const marginTop = el.computedStyleMap().get('margin-top');\n// 例: marginTop.value (16), marginTop.unit ('px')",
+            "kind": "example"
+          },
+          "note": "従来の `getComputedStyle()` の返り値を `parseFloat()` で処理する方法は、スタイル側が `2rem` や `calc()` に変わった際に破綻しやすい点が解説記事で指摘されています。",
+          "note_type": "info",
+          "links": [
+            {
+              "label": "@grimicorn の投稿",
+              "url": "https://x.com/grimicorn/status/2134337371969638624"
+            },
+            {
+              "label": "Dan Holloran の解説記事",
+              "url": "https://danholloran.me/posts/css-typed-om-is-baseline-stop-parsing-px-strings-out-of-getcomputedstyle"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "title": "`text-overflow: <string>` で1行省略の記号を任意の文字列にする（Chrome 157・Safari 27.3 Beta〜）",
+          "summary": "1行テキストのはみ出し省略を `…`（`ellipsis`）ではなく `\"—\"` など任意の文字列で表示できる `text-overflow: <string>` が、Firefox に続き Chrome 157 で実装され、Safari 27.3 Beta でも対応が進んでいます。ブロックコンテナに `white-space: nowrap` と `overflow-inline: hidden` を併せて指定します。",
+          "code": {
+            "lang": "css",
+            "content": ".truncate {\n  inline-size: 170px;\n  white-space: nowrap;\n  overflow-inline: hidden;\n  text-overflow: \"—\";\n}",
+            "kind": "example"
+          },
+          "note": "記事時点で Safari は 27.3 Beta 段階のため、本番サイトでは未対応環境でのフォールバックや対象ブラウザの対応状況を確認したうえで採用してください。",
+          "note_type": "caution",
+          "links": [
+            {
+              "label": "@laco2net の投稿",
+              "url": "https://x.com/laco2net/status/2134302863815844253"
+            },
+            {
+              "label": "CSS-Tricks の解説記事",
+              "url": "https://css-tricks.com/css-text-overflow-strings/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "レイアウト・色管理のCSS",
+      "items": [
+        {
+          "number": 3,
+          "title": "ツールチップ配置に論理プロパティ `inset-block-end` / `inset-inline-start` を使う",
+          "summary": "絶対配置でツールチップを要素の上に配置する際、`bottom` / `left` ではなく `inset-block-end: 100%` と `inset-inline-start: 50%` を使う書き方です。物理方向ではなく論理方向で指定することで、書字方向が変わっても配置を合わせやすくなります。",
+          "code": {
+            "lang": "css",
+            "content": ".tooltip {\n  position: absolute;\n  inset-block-end: 100%;\n  inset-inline-start: 50%;\n  transform: translateX(-50%);\n}",
+            "kind": "example"
+          },
+          "note": "元投稿では `position: absolute; inset-block-end: 100%; inset-inline-start: 50%;` の論理インセット指定が紹介されており、中央寄せの `transform` は例として補っています。",
+          "note_type": "info",
+          "links": [
+            {
+              "label": "@NanouuSymeon の投稿",
+              "url": "https://x.com/NanouuSymeon/status/2134226986302353765"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "title": "CSS 変数の色管理はスペース区切り＋`rgb(var(--color) / 0.8)` に統一する",
+          "summary": "色用の CSS カスタムプロパティを `--primary: 37 99 235;` のようにスペース区切りの数値で持ち、使う側で `rgb(var(--primary) / 0.1)` のように `/` で透明度を指定する手法です。透明度違いの変数を量産せずに済み、`oklch()` 等ほかの新しい色関数のスペース区切り記法とも揃えやすくなります。",
+          "code": {
+            "lang": "css",
+            "content": ":root {\n  --primary: 37 99 235;\n}\n\n.button:hover {\n  background-color: rgb(var(--primary) / 0.1);\n}",
+            "kind": "example"
+          },
+          "note": "変数の中身は色ではなく数値の並びのため `color: var(--primary)` のように単体では使えず、必ず `rgb()` で包みます。プロジェクト内でカンマ区切りとスペース区切りを混在させると無効値になる点にも注意してください。",
+          "note_type": "caution",
+          "links": [
+            {
+              "label": "@fuji96615568985 の投稿",
+              "url": "https://x.com/fuji96615568985/status/2134125551313195432"
+            },
+            {
+              "label": "nibbit の解説記事",
+              "url": "https://nibbit.fuuuji.com/posts/css-rgb-variable-alpha/"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "title": "Flex 内でテキストがはみ出すときは子要素に `min-width: 0` を指定する",
+          "summary": "Flexbox の横並びレイアウトでテキストが枠からはみ出したり `text-overflow: ellipsis` が効かないのは、Flex アイテムが既定で縮小しないためです。テキストを持つ子要素に `min-width: 0` と `overflow: hidden`・`text-overflow: ellipsis` を指定すると正しく収まります。",
+          "code": {
+            "lang": "css",
+            "content": ".flex-text {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}",
+            "kind": "example"
+          },
+          "links": [
+            {
+              "label": "@EcomDataoficial の投稿",
+              "url": "https://x.com/EcomDataoficial/status/2134259811264934009"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "HTML・マークアップ・アクセシビリティ",
+      "items": [
+        {
+          "number": 6,
+          "title": "ワンタイムコード入力欄は `autocomplete=\"one-time-code\"` で1タップ入力に対応させる",
+          "summary": "SMS 等の認証コード入力欄に `inputmode=\"numeric\"` を付けるだけでは数字キーボードが出るだけで手入力が必要ですが、`autocomplete=\"one-time-code\"` を加えると Safari 等でメッセージから届いたコードがキーボード上に提案され、1タップで入力できます。",
+          "code": {
+            "lang": "html",
+            "content": "<input\n  type=\"text\"\n  inputmode=\"numeric\"\n  autocomplete=\"one-time-code\"\n  pattern=\"[0-9]{6}\"\n  maxlength=\"6\"\n>",
+            "kind": "example"
+          },
+          "links": [
+            {
+              "label": "@sanyampunia の投稿",
+              "url": "https://x.com/sanyampunia/status/2134355239432310907"
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "title": "Markuplint v5.11.0 で策定中の実験的 HTML 要素・属性を大量追加、`no-experimental-features` で検知可能に",
+          "summary": "HTML リンターの Markuplint v5.11.0 で、策定中の提案に基づく実験的な要素 7 件・属性 36 件・グローバル属性 4 件・属性値 8 件が追加されました。提案どおりのマークアップを「未知」と誤検知せず、実験的機能を使いたくない場合は `no-experimental-features` ルール（既定プリセット外）で個別に警告できます。",
+          "note": "記事にまとめられている要素・属性はいずれも 2026-12-19 時点で策定中のため、今後名前や仕様が変更されたり取り下げられたりする可能性があります。",
+          "note_type": "caution",
+          "links": [
+            {
+              "label": "@cloud10designs の投稿",
+              "url": "https://x.com/cloud10designs/status/2134302002687676834"
+            },
+            {
+              "label": "ゆうてん氏の Zenn 記事",
+              "url": "https://zenn.dev/yusukehirao/articles/exprimental-html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "コラム：アクセシビリティと AI 時代の UI 設計",
+      "items": [
+        {
+          "number": 8,
+          "title": "アクセシビリティ・オーバーレイのサプライチェーン攻撃事例から考える「HTML 本体で直す」原則",
+          "summary": "Report URI が、UserWay のアクセシビリティウィジェット CDN が改ざんされカードスキマーが配信されていたサプライチェーン攻撃を報告しました。サードパーティのオーバーレイスクリプトは WCAG の課題を根本解決しないうえ全ページにセキュリティリスクを持ち込むため、外部スクリプトに頼らず HTML 本体を修正すべきだという指摘です。",
+          "note": "外部ウィジェットを `<script>` タグ1本で全ページに読み込む構成は、配信元が侵害された際に決済情報など顧客データ全体へ影響が及ぶリスクがあります。",
+          "note_type": "caution",
+          "links": [
+            {
+              "label": "@rajnunna_a11y の投稿",
+              "url": "https://x.com/rajnunna_a11y/status/2134278936175530017"
+            },
+            {
+              "label": "Report URI の調査記事",
+              "url": "https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/"
+            }
+          ]
+        },
+        {
+          "number": 9,
+          "title": "AI に画面を作らせるときの「デザインハーネス」の組み方 7 パターン",
+          "summary": "AI に UI を生成させるときにデザインを崩さないための 7 つの仕組み（DESIGN.md、既存画面参照、CSS 変数・`@theme`・Stylelint/ESLint/型チェック、Figma MCP、テンプレート枠、Playwright による VRT＋axe-core＋別 AI レビュー、SKILL.md 配布）を整理したまとめです。トークン・型・静的検査を土台に、薄い `DESIGN.md` と VRT・axe-core 検査を重ねる構成が推奨されています。",
+          "note": "色や余白の具体的な値は CSS 変数やコード側に置き、`DESIGN.md` には使い分けと禁止事項だけを書く運用が提案されています。",
+          "note_type": "info",
+          "links": [
+            {
+              "label": "@yomi_se_teiten の投稿",
+              "url": "https://x.com/yomi_se_teiten/status/2134108753540857956"
+            },
+            {
+              "label": "元記事（note）",
+              "url": "https://note.com/kgsi/n/n39ef074ef515"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

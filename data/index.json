@@ -1,7 +1,19 @@
 {
   "site_name": "CSS・HTML Tips",
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "issues": [
+    {
+      "date": "2026-12-20",
+      "issue": 13,
+      "file": "2026-12-20.json",
+      "item_count": 9,
+      "sections": [
+        "新しいCSS・ブラウザ機能",
+        "レイアウト・色管理のCSS",
+        "HTML・マークアップ・アクセシビリティ",
+        "コラム：アクセシビリティと AI 時代の UI 設計"
+      ]
+    },
     {
       "date": "2026-12-19",
       "issue": 12,
