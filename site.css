@@ -106,10 +106,52 @@ main {
   gap: var(--space-4);
 }
 
+/* ヒーロー2カラム：右の「コード例について」を 280〜320px 確保し、左の長い見出しに押し潰されないようにする。
+   960px 以下は2カラムだと窮屈なので縦積みにする（DS の 769px 切り替えより手前）。 */
 .ods-hero--has-note .ods-hero__note {
-  max-inline-size: 340px;
+  max-inline-size: 320px;
+}
 
-  @media (width <= 768px) {
+@media (width >= 961px) {
+  .ods-hero--has-note .ods-hero__inner {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-32);
+  }
+
+  .ods-hero--has-note .ods-hero__copy {
+    flex: 1 1 0%;
+    min-inline-size: 0;
+  }
+
+  .ods-hero--has-note .ods-hero__note {
+    flex: 0 0 300px;
+    inline-size: 300px;
+    min-inline-size: 280px;
+    max-inline-size: 320px;
+  }
+}
+
+@media (width <= 960px) {
+  .ods-hero--has-note .ods-hero__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+  }
+
+  .ods-hero--has-note .ods-hero__copy {
+    flex: none;
+    inline-size: 100%;
+    max-inline-size: 100%;
+  }
+
+  .ods-hero--has-note .ods-hero__note {
+    flex: none;
+    inline-size: 100%;
+    min-inline-size: 0;
     max-inline-size: 100%;
   }
 }
@@ -511,10 +553,10 @@ h1, h2, h3, h4, .ods-heading, .ods-card__title {
   line-break: strict;
 }
 
-/* トップページのヒーロー（SP：縦積みになる幅）。
-   DOM 順は PC と同じ（コピー → 但し書き）のまま、SP だけ但し書きをリード文とボタンの間に置く。
+/* トップページのヒーロー（縦積みになる幅）。
+   DOM 順は PC と同じ（コピー → 但し書き）のまま、縦積み時だけ但し書きをリード文とボタンの間に置く。
    但し書きは操作要素ではないため、フォーカス順は変わらない。 */
-@media (width <= 768px) {
+@media (width <= 960px) {
   .site-hero--top .ods-hero__inner {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
