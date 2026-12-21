@@ -1,64 +1,392 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>CSS・HTML Tips</title>
-    <meta name="description" content="X（旧Twitter）から集めた CSS・HTML・フロントエンドUIの実用的なTipsを、毎日まとめています。" />
-    <meta name="color-scheme" content="light" />
-    <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48" />
-    <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192" />
-    <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180" />
-    <link rel="manifest" href="site.webmanifest" />
-    <meta name="theme-color" content="#3b4a5c" />
-    <meta name="apple-mobile-web-app-title" content="CSS・HTML Tips" />
-    <!-- 相対パスのみ使用：GitHub Pages のプロジェクトページ（/リポジトリ名/）でも壊れない -->
-    <!-- Web フォント：Noto Sans JP（本文・見出し・題字）と Noto Sans Mono（コード）。どちらも SIL Open Font License 1.1 -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&amp;family=Noto+Sans+Mono:wght@400;500&amp;display=swap"
-    />
-    <link rel="stylesheet" href="css/style.css" />
-    <script type="module" src="js/app.js"></script>
-  </head>
-  <body>
-    <a class="skip-link" href="#main">本文へスキップ</a>
-
-    <div class="page">
-      <header class="masthead">
-        <h1 class="masthead__title">
-          <a href="./">CSS・HTML Tips</a>
-        </h1>
-        <p class="masthead__beta">ベータ版</p>
-        <p class="masthead__tagline">X（旧Twitter）の投稿から毎日まとめる</p>
-        <p class="dateline" id="issue-meta"></p>
-        <p class="code-note">掲載しているコードは、内容を分かりやすくするためにサイト側で用意した最小限のサンプル（例）です。正確な情報は、各記事の元の投稿・記事をご確認ください。</p>
-      </header>
-
-      <main id="main" tabindex="-1">
-        <div id="status" class="status" role="status" hidden></div>
-
-        <!-- 号の本文（JS が data/*.json から描画） -->
-        <div id="issue"></div>
-
-        <!-- アーカイブ一覧 -->
-        <section class="archive" id="archive" aria-labelledby="archive-title" hidden>
-          <h2 class="archive__title" id="archive-title">バックナンバー</h2>
-          <ol class="archive__list" id="archive-list"></ol>
-        </section>
-      </main>
-    </div>
-
-    <footer class="colophon">
-      <div class="colophon__inner">
-        <p class="colophon__text">CSS・HTML Tips は、X（旧Twitter）の投稿から CSS・HTML の実用的なTipsを毎日まとめています。内容は各元投稿をご確認ください。</p>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS・HTML Tips — 技術の発見を、毎日の学びに。</title>
+  <meta name="description" content="Xの公開投稿と公開技術記事から、CSS・HTMLの実用的なTipsを毎日まとめて元の投稿・記事へ案内するメディアです。">
+  <link rel="canonical" href="https://hiroogino.github.io/css-tips-news/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CSS・HTML Tips">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="CSS・HTML Tips — 技術の発見を、毎日の学びに。">
+  <meta property="og:description" content="Xの公開投稿と公開技術記事から、CSS・HTMLの実用的なTipsを毎日まとめて元の投稿・記事へ案内するメディアです。">
+  <meta property="og:url" content="https://hiroogino.github.io/css-tips-news/">
+  <meta property="og:image" content="https://hiroogino.github.io/css-tips-news/assets/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CSS・HTML Tips — 技術の発見を、毎日の学びに。">
+  <meta name="twitter:description" content="Xの公開投稿と公開技術記事から、CSS・HTMLの実用的なTipsを毎日まとめて元の投稿・記事へ案内するメディアです。">
+  <meta name="twitter:image" content="https://hiroogino.github.io/css-tips-news/assets/ogp.png">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#EDA318">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="./site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;400;500&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap">
+  <style>
+    @font-face {
+      font-family: "Noto Sans Mono CJK JP";
+      src: local("Noto Sans Mono CJK JP"),
+           url("https://cdn.jsdelivr.net/gh/notofonts/noto-cjk@Sans2.004/Sans/Mono/NotoSansMonoCJKjp-Regular.otf") format("opentype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Noto Sans Mono CJK JP";
+      src: local("Noto Sans Mono CJK JP Bold"),
+           local("Noto Sans Mono CJK JP"),
+           url("https://cdn.jsdelivr.net/gh/notofonts/noto-cjk@Sans2.004/Sans/Mono/NotoSansMonoCJKjp-Bold.otf") format("opentype");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+  </style>
+  <link rel="stylesheet" href="./ds/core.css">
+  <link rel="stylesheet" href="./ds/theme-portfolio.css">
+  <link rel="stylesheet" href="./ds/type-media.css">
+  <link rel="stylesheet" href="./ds/components.css">
+  <link rel="stylesheet" href="./site.css">
+  <script>
+    (function () {
+      var date = new URLSearchParams(location.search).get("date");
+      if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+      var known = ["2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20"];
+      if (known.indexOf(date) !== -1) location.replace("./" + date + "/");
+    })();
+  </script>
+</head>
+<body data-product-type="media">
+  <a class="site-skip-link" href="#main">本文へ移動</a>
+  <header class="ods-header">
+    <div class="ods-header__bar">
+      <a class="ods-header__brand" href="./index.html">
+        <svg class="ods-header__icon" width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true" focusable="false">
+  <rect x="0.75" y="0.75" width="28.5" height="28.5" rx="7.25" fill="var(--color-bg-icon)" stroke="var(--color-icon-brand)" stroke-width="1.5"></rect>
+  <rect x="8.75" y="7.75" width="12.5" height="14.5" rx="1.25" fill="var(--color-bg-default)" stroke="var(--color-icon-brand)" stroke-width="1.5"></rect>
+  <rect x="11" y="12" width="8" height="2" fill="var(--color-icon-brand)"></rect>
+  <rect x="11" y="16" width="6" height="2" fill="var(--color-icon-brand)"></rect>
+  <circle cx="21.5" cy="8.5" r="2.5" fill="var(--color-mark-dot)"></circle>
+</svg>
+        <span class="ods-header__brand-name">CSS・HTML Tips</span>
+      </a>
+      <div class="ods-header__panel" id="ods-header-menu-media">
+        <nav class="ods-header__nav" aria-label="主要ナビゲーション">
+          <ul class="ods-header__list">
+          <li class="ods-header__item">
+            <a class="ods-header__link ods-header__link--current" href="./index.html" aria-current="page">
+              <span class="ods-header__link-label">トップ</span>
+            </a>
+          </li>
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="./index.html#backnumber">
+              <span class="ods-header__link-label">バックナンバー</span>
+            </a>
+          </li>
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="./about.html">
+              <span class="ods-header__link-label">このサイトについて</span>
+            </a>
+          </li>
+          </ul>
+        </nav>
+        <a class="ods-button ods-button--primary ods-header__action" href="./2026-12-20/">最新号を読む</a>
       </div>
-    </footer>
+      <button
+        class="ods-header__menu-button"
+        type="button"
+        aria-expanded="false"
+        aria-controls="ods-header-menu-media"
+        aria-label="メニューを開く"
+      >
+        <span class="ods-header__bars" aria-hidden="true">
+          <span class="ods-header__bar-line"></span>
+          <span class="ods-header__bar-line"></span>
+          <span class="ods-header__bar-line"></span>
+        </span>
+      </button>
+    </div>
+    <div class="ods-header__backdrop"></div>
+  </header>
+  <main id="main">
+    <section class="ods-hero ods-hero--has-note site-hero--top">
+      <div class="ods-hero__inner">
+        <div class="ods-hero__copy">
+          <div class="site-hero-badges">
+            <span class="ods-badge ods-badge--entry">
+              <span class="ods-badge__dot" aria-hidden="true"></span>
+              毎日更新
+            </span>
+            <span class="ods-badge ods-badge--beta">ベータ版</span>
+          </div>
+          <h1 class="ods-hero__title">
+            <span class="ods-hero__brace" aria-hidden="true">{</span>CSS・<wbr>HTML <wbr>Tips<span class="ods-hero__brace" aria-hidden="true">}</span>
+          </h1>
+          <p class="ods-hero__lead">
+            技術の発見を、毎日の学びに。Xの公開投稿と公開技術記事から、CSS・HTMLの実用的なTipsを毎日まとめて元の投稿・記事へ案内します。
+          </p>
+          <div class="ods-hero__actions">
+            <a class="ods-button ods-button--primary" href="./2026-12-20/">第13号を読む</a>
+            <a class="ods-button ods-button--secondary" href="#backnumber">バックナンバーを見る</a>
+          </div>
+        </div>
+        <aside class="ods-hero__note" aria-label="コード例についての但し書き">
+          <p class="site-hero-note-title">コード例について</p>
+          <p class="site-hero-note-text">掲載しているコードは、内容を分かりやすくするためにサイト側で用意した最小限のサンプル（例）です。正確な情報は、各記事の元の投稿・記事をご確認ください。</p>
+        </aside>
+      </div>
+    </section>
 
-    <noscript>
-      <p class="status">このページの表示には JavaScript が必要です。JavaScript を無効にしている場合は <a href="posts/">posts フォルダの Markdown</a> をご覧ください。</p>
-    </noscript>
-  </body>
+    <section class="site-section" aria-labelledby="latest-heading">
+      <div class="site-container">
+        <div class="site-section__head">
+          <h2 class="ods-heading ods-heading--2" id="latest-heading">最新号：<wbr>第13号（<span class="site-keep">2026-12-20</span>）</h2>
+          <p class="site-section__lead">過去24時間の X の公開投稿（日本語・英語）と参照先の公開技術記事から、CSS・HTML・フロントエンド UI の実用的な Tips を9件まとめました。</p>
+        </div>
+        <ul class="ods-card-list" style="--ods-card-list-columns: 2">
+          <li>
+            <a class="ods-card ods-card--link" href="./2026-12-20/#tip-1">
+              <span class="ods-badge ods-badge--label">新しいCSS・ブラウザ機能</span>
+              <h3 class="ods-card__title">#1 CSS <wbr>Typed <wbr>OM <wbr>が <wbr>Baseline <wbr>に到達（Firefox <wbr>161〜）：<wbr><code class="site-inline-code">getComputedStyle</code> <wbr>の文字列<span class="site-keep">パース</span>から脱却</h3>
+              <p class="ods-card__body">Firefox 161 の対応により CSS Typed Object Model が全主要ブラウザで使える Baseline Newly available になりました（Chrome 66〜、Safari 16.4〜）。</p>
+              <p class="ods-card__meta">コード例（JS） ・ 出典 2件</p>
+            </a>
+          </li>
+          <li>
+            <a class="ods-card ods-card--link" href="./2026-12-20/#tip-2">
+              <span class="ods-badge ods-badge--label">新しいCSS・ブラウザ機能</span>
+              <h3 class="ods-card__title">#2 <code class="site-inline-code">text-overflow: &lt;string&gt;</code> <wbr>で1行省略の記号を任意の文字列にする（Chrome <wbr>157・<wbr>Safari <wbr>27.3 <wbr>Beta〜）</h3>
+              <p class="ods-card__body">1行テキストのはみ出し省略を <code class="site-inline-code">…</code>（<code class="site-inline-code">ellipsis</code>）ではなく <code class="site-inline-code">&quot;—&quot;</code> など任意の文字列で表示できる <code class="site-inline-code">text-overflow: &lt;string&gt;</code> が、Firefox に続き Chrome 157 で実装され、Safari 27.3 Beta でも対応が進んでいます。</p>
+              <p class="ods-card__meta">コード例（CSS） ・ 出典 2件</p>
+            </a>
+          </li>
+          <li>
+            <a class="ods-card ods-card--link" href="./2026-12-20/#tip-3">
+              <span class="ods-badge ods-badge--label">レイアウト・色管理のCSS</span>
+              <h3 class="ods-card__title">#3 <span class="site-keep">ツールチップ</span>配置に論理<span class="site-keep">プロパティ</span> <wbr><code class="site-inline-code">inset-block-end</code> <wbr>/ <wbr><code class="site-inline-code">inset-inline-start</code> <wbr>を使う</h3>
+              <p class="ods-card__body">絶対配置でツールチップを要素の上に配置する際、<code class="site-inline-code">bottom</code> / <code class="site-inline-code">left</code> ではなく <code class="site-inline-code">inset-block-end: 100%</code> と <code class="site-inline-code">inset-inline-start: 50%</code> を使う書き方です。</p>
+              <p class="ods-card__meta">コード例（CSS） ・ 出典 1件</p>
+            </a>
+          </li>
+          <li>
+            <a class="ods-card ods-card--link" href="./2026-12-20/#tip-4">
+              <span class="ods-badge ods-badge--label">レイアウト・色管理のCSS</span>
+              <h3 class="ods-card__title">#4 CSS <wbr>変数の色管理は<span class="site-keep">スペース</span>区切り＋<code class="site-inline-code">rgb(var(--color) / 0.8)</code> <wbr>に統一する</h3>
+              <p class="ods-card__body">色用の CSS カスタムプロパティを <code class="site-inline-code">--primary: 37 99 235;</code> のようにスペース区切りの数値で持ち、使う側で <code class="site-inline-code">rgb(var(--primary) / 0.1)</code> のように <code class="site-inline-code">/</code> で透明度を指定する手法です。</p>
+              <p class="ods-card__meta">コード例（CSS） ・ 出典 2件</p>
+            </a>
+          </li>
+          <li>
+            <a class="ods-card ods-card--link" href="./2026-12-20/#tip-5">
+              <span class="ods-badge ods-badge--label">レイアウト・色管理のCSS</span>
+              <h3 class="ods-card__title">#5 Flex <wbr>内で<span class="site-keep">テキスト</span>がはみ出すときは子要素に <wbr><code class="site-inline-code">min-width: 0</code> <wbr>を指定する</h3>
+              <p class="ods-card__body">Flexbox の横並びレイアウトでテキストが枠からはみ出したり <code class="site-inline-code">text-overflow: ellipsis</code> が効かないのは、Flex アイテムが既定で縮小しないためです。</p>
+              <p class="ods-card__meta">コード例（CSS） ・ 出典 1件</p>
+            </a>
+          </li>
+          <li>
+            <a class="ods-card ods-card--link" href="./2026-12-20/#tip-6">
+              <span class="ods-badge ods-badge--label">HTML・マークアップ・アクセシビリティ</span>
+              <h3 class="ods-card__title">#6 <span class="site-keep">ワンタイムコード</span>入力欄は <wbr><code class="site-inline-code">autocomplete=&quot;one-time-code&quot;</code> <wbr>で1<span class="site-keep">タップ</span>入力に対応させる</h3>
+              <p class="ods-card__body">SMS 等の認証コード入力欄に <code class="site-inline-code">inputmode=&quot;numeric&quot;</code> を付けるだけでは数字キーボードが出るだけで手入力が必要ですが、<code class="site-inline-code">autocomplete=&quot;one-time-code&quot;</code> を加えると Safari 等でメッセージから届いたコードがキーボード上に提案され、1タップで入力できます。</p>
+              <p class="ods-card__meta">コード例（HTML） ・ 出典 1件</p>
+            </a>
+          </li>
+          <li>
+            <a class="ods-card ods-card--link" href="./2026-12-20/#tip-7">
+              <span class="ods-badge ods-badge--label">HTML・マークアップ・アクセシビリティ</span>
+              <h3 class="ods-card__title">#7 Markuplint <wbr>v5.11.0 <wbr>で策定中の実験的 <wbr>HTML <wbr>要素・<wbr>属性を大量追加、<wbr><code class="site-inline-code">no-experimental-features</code> <wbr>で検知可能に</h3>
+              <p class="ods-card__body">HTML リンターの Markuplint v5.11.0 で、策定中の提案に基づく実験的な要素 7 件・属性 36 件・グローバル属性 4 件・属性値 8 件が追加されました。</p>
+              <p class="ods-card__meta">出典 2件</p>
+            </a>
+          </li>
+          <li>
+            <a class="ods-card ods-card--link" href="./2026-12-20/#tip-8">
+              <span class="ods-badge ods-badge--label">コラム：アクセシビリティと AI 時代の UI 設計</span>
+              <h3 class="ods-card__title">#8 <span class="site-keep">アクセシビリティ・オーバーレイ</span>の<span class="site-keep">サプライチェーン</span>攻撃事例から考える「HTML <wbr>本体で直す」原則</h3>
+              <p class="ods-card__body">Report URI が、UserWay のアクセシビリティウィジェット CDN が改ざんされカードスキマーが配信されていたサプライチェーン攻撃を報告しました。</p>
+              <p class="ods-card__meta">出典 2件</p>
+            </a>
+          </li>
+          <li>
+            <a class="ods-card ods-card--link" href="./2026-12-20/#tip-9">
+              <span class="ods-badge ods-badge--label">コラム：アクセシビリティと AI 時代の UI 設計</span>
+              <h3 class="ods-card__title">#9 AI <wbr>に画面を作らせるときの「<span class="site-keep">デザインハーネス</span>」の組み方 <wbr>7 <wbr><span class="site-keep">パターン</span></h3>
+              <p class="ods-card__body">AI に UI を生成させるときにデザインを崩さないための 7 つの仕組み（DESIGN.md、既存画面参照、CSS 変数・<code class="site-inline-code">@theme</code>・Stylelint/ESLint/型チェック、Figma MCP、テンプレート枠、Playwright による VRT＋axe-core＋別 AI レビュー、SKILL.md 配布）を整理したまとめです。</p>
+              <p class="ods-card__meta">出典 2件</p>
+            </a>
+          </li>
+        </ul>
+        <div class="site-section__actions">
+          <a class="ods-button ods-button--primary" href="./2026-12-20/">第13号をコード例・出典付きで読む</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="site-section site-section--subtle" id="backnumber" aria-labelledby="backnumber-heading">
+      <div class="site-container site-container--reading">
+        <div class="site-section__head">
+          <h2 class="ods-heading ods-heading--2" id="backnumber-heading">バックナンバー（全13号）</h2>
+          <p class="site-section__lead">日付ごとのアーカイブ一覧です。</p>
+        </div>
+        <ul class="ods-list ods-list--date">
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-20">2026-12-20</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="./2026-12-20/">第13号（最新号）</a>
+                <span class="archive-item__count">9件</span>
+              </div>
+              <p class="archive-item__sections">新しいCSS・ブラウザ機能 ／ レイアウト・色管理のCSS ／ HTML・マークアップ・アクセシビリティ ／ コラム：アクセシビリティと AI 時代の UI 設計</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-19">2026-12-19</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="./2026-12-19/">第12号</a>
+                <span class="archive-item__count">8件</span>
+              </div>
+              <p class="archive-item__sections">新しいCSS・ブラウザ機能 ／ タイポグラフィ・レイアウト・UIの小技 ／ HTML・アクセシビリティ ／ コラム：アクセシビリティ対応をクライアントに伝える視点</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-18">2026-12-18</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="./2026-12-18/">第11号</a>
+                <span class="archive-item__count">8件</span>
+              </div>
+              <p class="archive-item__sections">新しいCSS・ブラウザ機能 ／ レイアウト・表現・遷移のCSS ／ HTML・アクセシビリティ</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-17">2026-12-17</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="./2026-12-17/">第10号</a>
+                <span class="archive-item__count">8件</span>
+              </div>
+              <p class="archive-item__sections">Safari 27.3 で先に使える新機能 ／ 形と装飾 ／ レイアウト・HTMLの小技</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-16">2026-12-16</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="./2026-12-16/">第9号</a>
+                <span class="archive-item__count">7件</span>
+              </div>
+              <p class="archive-item__sections">Safari 27.3 の新しいCSS ／ Safari 27.3 の新しいHTML・UI ／ 表現・パフォーマンス</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-15">2026-12-15</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="./2026-12-15/">第8号</a>
+                <span class="archive-item__count">8件</span>
+              </div>
+              <p class="archive-item__sections">HTML・フォーム・アクセシビリティ ／ CSSの基本テクニック ／ JavaScript・Next.js</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-14">2026-12-14</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="./2026-12-14/">第7号</a>
+                <span class="archive-item__count">7件</span>
+              </div>
+              <p class="archive-item__sections">レイアウト・セレクター ／ SVG・これからのCSS ／ アクセシビリティ・UI・セキュリティ</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-13">2026-12-13</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="./2026-12-13/">第6号</a>
+                <span class="archive-item__count">9件</span>
+              </div>
+              <p class="archive-item__sections">文字・レイアウト ／ XのWeb版の公開CSSから学ぶ ／ パフォーマンス・ブラウザ対応・ツール</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-12">2026-12-12</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="./2026-12-12/">第5号</a>
+                <span class="archive-item__count">9件</span>
+              </div>
+              <p class="archive-item__sections">フォーム・レイアウト ／ アニメーション・メディア ／ アクセシビリティ・パフォーマンス</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-11">2026-12-11</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="./2026-12-11/">第4号</a>
+                <span class="archive-item__count">9件</span>
+              </div>
+              <p class="archive-item__sections">アニメーション・文字の見た目 ／ UIパーツ ／ 画像・印刷・HTML ／ ブラウザ・ツールの更新</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-10">2026-12-10</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="./2026-12-10/">第3号</a>
+                <span class="archive-item__count">7件</span>
+              </div>
+              <p class="archive-item__sections">レイアウト ／ アクセシビリティ・ブラウザの設定 ／ ツール ／ コラム：2026年のCSS振り返り</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-09">2026-12-09</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="./2026-12-09/">第2号</a>
+                <span class="archive-item__count">10件</span>
+              </div>
+              <p class="archive-item__sections">レイアウト・単位 ／ 色・見た目 ／ インタラクション・アニメーション ／ HTML・パフォーマンス ／ コラム</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-08">2026-12-08</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="./2026-12-08/">第1号</a>
+                <span class="archive-item__count">10件</span>
+              </div>
+              <p class="archive-item__sections">新機能・新しめのHTML/CSS ／ アニメーション ／ レイアウト・日本語組版</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="ods-footer">
+    <div class="ods-footer__inner">
+      <div class="ods-footer__brand">
+        <p class="ods-footer__name">CSS・HTML Tips</p>
+        <p class="site-footer-thanks">
+          すべての元投稿・発信者のみなさまに感謝します<span class="site-footer-sep" aria-hidden="true">｜</span><a class="ods-link" href="./about.html#contact">このサイトについて・訂正／削除窓口</a>
+        </p>
+      </div>
+      <nav class="ods-footer__nav" aria-label="フッターナビゲーション">
+        <ul class="ods-footer__list">
+          <li class="ods-footer__item"><a class="ods-footer__link" href="./index.html">トップ</a></li>
+          <li class="ods-footer__item"><a class="ods-footer__link" href="./2026-12-20/">最新号（第13号）</a></li>
+          <li class="ods-footer__item"><a class="ods-footer__link" href="./about.html">このサイトについて</a></li>
+        </ul>
+      </nav>
+      <p class="ods-footer__copyright">© 2026 【仮置き：運営者名／屋号（正式公開時に差し替え予定）】</p>
+    </div>
+  </footer>
+  <script src="./site.js" defer></script>
+</body>
 </html>

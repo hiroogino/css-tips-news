@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第4号（2026-12-11）｜CSS・HTML Tips</title>
+  <meta name="description" content="過去24時間のXの投稿（ホームタイムラインと、日本語・英語の公開検索）から9件選びました。`sibling-index()` でずらすアニメーション、ポップオーバーとアンカー配置で作るメニュー、Chrome 159 のCSSの新機能などです。">
+  <link rel="canonical" href="https://hiroogino.github.io/css-tips-news/2026-12-11/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CSS・HTML Tips">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="第4号（2026-12-11）｜CSS・HTML Tips">
+  <meta property="og:description" content="過去24時間のXの投稿（ホームタイムラインと、日本語・英語の公開検索）から9件選びました。`sibling-index()` でずらすアニメーション、ポップオーバーとアンカー配置で作るメニュー、Chrome 159 のCSSの新機能などです。">
+  <meta property="og:url" content="https://hiroogino.github.io/css-tips-news/2026-12-11/">
+  <meta property="og:image" content="https://hiroogino.github.io/css-tips-news/assets/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="第4号（2026-12-11）｜CSS・HTML Tips">
+  <meta name="twitter:description" content="過去24時間のXの投稿（ホームタイムラインと、日本語・英語の公開検索）から9件選びました。`sibling-index()` でずらすアニメーション、ポップオーバーとアンカー配置で作るメニュー、Chrome 159 のCSSの新機能などです。">
+  <meta name="twitter:image" content="https://hiroogino.github.io/css-tips-news/assets/ogp.png">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#EDA318">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;400;500&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap">
+  <style>
+    @font-face {
+      font-family: "Noto Sans Mono CJK JP";
+      src: local("Noto Sans Mono CJK JP"),
+           url("https://cdn.jsdelivr.net/gh/notofonts/noto-cjk@Sans2.004/Sans/Mono/NotoSansMonoCJKjp-Regular.otf") format("opentype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Noto Sans Mono CJK JP";
+      src: local("Noto Sans Mono CJK JP Bold"),
+           local("Noto Sans Mono CJK JP"),
+           url("https://cdn.jsdelivr.net/gh/notofonts/noto-cjk@Sans2.004/Sans/Mono/NotoSansMonoCJKjp-Bold.otf") format("opentype");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+  </style>
+  <link rel="stylesheet" href="../ds/core.css">
+  <link rel="stylesheet" href="../ds/theme-portfolio.css">
+  <link rel="stylesheet" href="../ds/type-media.css">
+  <link rel="stylesheet" href="../ds/components.css">
+  <link rel="stylesheet" href="../site.css">
+  
+</head>
+<body data-product-type="media">
+  <a class="site-skip-link" href="#main">本文へ移動</a>
+  <header class="ods-header">
+    <div class="ods-header__bar">
+      <a class="ods-header__brand" href="../index.html">
+        <svg class="ods-header__icon" width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true" focusable="false">
+  <rect x="0.75" y="0.75" width="28.5" height="28.5" rx="7.25" fill="var(--color-bg-icon)" stroke="var(--color-icon-brand)" stroke-width="1.5"></rect>
+  <rect x="8.75" y="7.75" width="12.5" height="14.5" rx="1.25" fill="var(--color-bg-default)" stroke="var(--color-icon-brand)" stroke-width="1.5"></rect>
+  <rect x="11" y="12" width="8" height="2" fill="var(--color-icon-brand)"></rect>
+  <rect x="11" y="16" width="6" height="2" fill="var(--color-icon-brand)"></rect>
+  <circle cx="21.5" cy="8.5" r="2.5" fill="var(--color-mark-dot)"></circle>
+</svg>
+        <span class="ods-header__brand-name">CSS・HTML Tips</span>
+      </a>
+      <div class="ods-header__panel" id="ods-header-menu-media">
+        <nav class="ods-header__nav" aria-label="主要ナビゲーション">
+          <ul class="ods-header__list">
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="../index.html">
+              <span class="ods-header__link-label">トップ</span>
+            </a>
+          </li>
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="../index.html#backnumber">
+              <span class="ods-header__link-label">バックナンバー</span>
+            </a>
+          </li>
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="../about.html">
+              <span class="ods-header__link-label">このサイトについて</span>
+            </a>
+          </li>
+          </ul>
+        </nav>
+        <a class="ods-button ods-button--primary ods-header__action" href="../2026-12-20/">最新号を読む</a>
+      </div>
+      <button
+        class="ods-header__menu-button"
+        type="button"
+        aria-expanded="false"
+        aria-controls="ods-header-menu-media"
+        aria-label="メニューを開く"
+      >
+        <span class="ods-header__bars" aria-hidden="true">
+          <span class="ods-header__bar-line"></span>
+          <span class="ods-header__bar-line"></span>
+          <span class="ods-header__bar-line"></span>
+        </span>
+      </button>
+    </div>
+    <div class="ods-header__backdrop"></div>
+  </header>
+  <main id="main">
+    <section class="ods-hero ods-hero--has-note">
+      <div class="ods-hero__inner">
+        <div class="ods-hero__copy">
+          <p class="site-hero-back">
+            <a class="ods-link" href="../index.html">← トップへ戻る</a>
+          </p>
+          <div class="site-hero-badges">
+            <span class="ods-badge ods-badge--entry">
+              <span class="ods-badge__dot" aria-hidden="true"></span>
+              毎日更新
+            </span>
+            <span class="ods-badge ods-badge--beta">ベータ版</span>
+            <span class="ods-badge ods-badge--label">第4号・2026-12-11</span>
+          </div>
+          <h1 class="ods-heading ods-heading--1">第4号（<span class="site-keep">2026-12-11</span>）CSS・<wbr>HTML <wbr>Tips <wbr>まとめ</h1>
+          <p class="ods-hero__lead">過去24時間のXの投稿（ホームタイムラインと、日本語・英語の公開検索）から9件選びました。<code class="site-inline-code">sibling-index()</code> でずらすアニメーション、ポップオーバーとアンカー配置で作るメニュー、Chrome 159 のCSSの新機能などです。</p>
+        </div>
+        <aside class="ods-hero__note" aria-label="コード例についての但し書き">
+          <p class="site-hero-note-title">コード例について</p>
+          <p class="site-hero-note-text">掲載しているコードは、内容を分かりやすくするためにサイト側で用意した最小限のサンプル（例）です。正確な情報は、各記事の元の投稿・記事をご確認ください。</p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="site-section">
+      <div class="site-container site-container--reading">
+        <nav class="site-toc" aria-label="この号の目次">
+          <p class="site-toc__title">この号のカテゴリ（全9件）</p>
+          <ul class="site-toc__list">
+            <li><a class="ods-link" href="#section-1">アニメーション・文字の見た目（3件）</a></li>
+            <li><a class="ods-link" href="#section-2">UIパーツ（1件）</a></li>
+            <li><a class="ods-link" href="#section-3">画像・印刷・HTML（3件）</a></li>
+            <li><a class="ods-link" href="#section-4">ブラウザ・ツールの更新（2件）</a></li>
+          </ul>
+        </nav>
+
+        <section class="tip-section" id="section-1" aria-labelledby="section-heading-1">
+          <h2 class="ods-heading ods-heading--2 tip-section__title" id="section-heading-1"><span class="site-keep">アニメーション・</span>文字の見た目</h2>
+          <div class="tip-stack">
+          <article class="ods-card tip-card" id="tip-1">
+            <div class="tip-card__head">
+              <span class="tip-card__number">#1</span>
+              <h3 class="ods-heading ods-heading--3"><code class="site-inline-code">sibling-index()</code> <wbr>で、<wbr>ずらして出す<span class="site-keep">アニメーション</span>を <wbr><code class="site-inline-code">--i</code> <wbr>なしで書く</h3>
+            </div>
+            <p class="tip-card__summary">これまでは <code class="site-inline-code">:nth-child()</code> を並べたり、JSで各要素に <code class="site-inline-code">--i</code> を設定したりしていましたが、<code class="site-inline-code">sibling-index()</code> で要素が自分の位置を知れるようになりました。要素を増やしたり減らしたりしても番号は自動で更新されます。</p>
+            <figure class="ods-snippet">
+              <figcaption class="ods-snippet__head">
+                <div class="site-snippet-meta">
+                  <p class="ods-snippet__title ods-snippet__title--lang">CSS</p>
+                  <span class="ods-badge ods-badge--example">例</span>
+                </div>
+                <span class="ods-snippet__actions">
+                  <span class="ods-snippet__status" role="status" aria-live="polite"></span>
+                  <button class="ods-button ods-button--secondary" type="button" data-copy-snippet aria-label="CSSのコード例をコピー">コピー</button>
+                </span>
+              </figcaption>
+              <pre class="ods-snippet__code" tabindex="0"><code><span class="ods-snippet__sel">.item</span> {
+  <span class="ods-snippet__prop">animation</span>: <span class="ods-snippet__val">rise .4s both;</span>
+  <span class="ods-snippet__prop">animation-delay</span>: <span class="ods-snippet__val">calc(sibling-index() * 60ms);</span>
+}</code></pre>
+            </figure>
+            <div class="tip-note">
+              <span class="tip-note__label">補足</span>
+              <p class="tip-note__text">投稿によると、主要ブラウザすべてで使えるようになりました（最後は Firefox 154）。</p>
+            </div>
+            <div class="tip-sources">
+              <p class="tip-sources__title">出典・元の投稿／記事</p>
+              <ul class="tip-sources__list">
+                <li><a class="ods-link site-external-link" href="https://x.com/aviralj02/status/2130958197758329237" target="_blank" rel="noopener noreferrer"><span>@aviralj02 の投稿</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+              </ul>
+            </div>
+          </article>
+          <article class="ods-card tip-card" id="tip-2">
+            <div class="tip-card__head">
+              <span class="tip-card__number">#2</span>
+              <h3 class="ods-heading ods-heading--3">太い縁取り文字は <wbr><code class="site-inline-code">paint-order: stroke fill</code> <wbr>で字の形を保つ</h3>
+            </div>
+            <p class="tip-card__summary"><code class="site-inline-code">-webkit-text-stroke</code> の線は文字の輪郭を中心に描かれるので、半分が塗りの上に重なります。太い縁取りだと字が細くなり、16pxではほぼ中抜きになります。<code class="site-inline-code">paint-order: stroke fill</code> で線を塗りの下に描くと字の形が残ります。</p>
+            <figure class="ods-snippet">
+              <figcaption class="ods-snippet__head">
+                <div class="site-snippet-meta">
+                  <p class="ods-snippet__title ods-snippet__title--lang">CSS</p>
+                  <span class="ods-badge ods-badge--example">例</span>
+                </div>
+                <span class="ods-snippet__actions">
+                  <span class="ods-snippet__status" role="status" aria-live="polite"></span>
+                  <button class="ods-button ods-button--secondary" type="button" data-copy-snippet aria-label="CSSのコード例をコピー">コピー</button>
+                </span>
+              </figcaption>
+              <pre class="ods-snippet__code" tabindex="0"><code><span class="ods-snippet__sel">.sticker</span> {
+  <span class="ods-snippet__prop">-webkit-text-stroke</span>: <span class="ods-snippet__val">8px var(--outline);</span>
+  <span class="ods-snippet__prop">paint-order</span>: <span class="ods-snippet__val">stroke fill;</span>
+}</code></pre>
+            </figure>
+            <div class="tip-sources">
+              <p class="tip-sources__title">出典・元の投稿／記事</p>
+              <ul class="tip-sources__list">
+                <li><a class="ods-link site-external-link" href="https://x.com/sanyampunia/status/2131057101346906294" target="_blank" rel="noopener noreferrer"><span>@sanyampunia の投稿</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+              </ul>
+            </div>
+          </article>
+          <article class="ods-card tip-card" id="tip-3">
+            <div class="tip-card__head">
+              <span class="tip-card__number">#3</span>
+              <h3 class="ods-heading ods-heading--3">見出しの最後の行に1語だけ残るなら <wbr><code class="site-inline-code">text-wrap: balance</code></h3>
+            </div>
+            <p class="tip-card__summary">最後の行に1語だけ残る見出しは未完成に見えます。<code class="site-inline-code">text-wrap: balance</code> で各行の長さがそろい、見出しがきれいに折り返されます。</p>
+            <figure class="ods-snippet">
+              <figcaption class="ods-snippet__head">
+                <div class="site-snippet-meta">
+                  <p class="ods-snippet__title ods-snippet__title--lang">CSS</p>
+                  <span class="ods-badge ods-badge--example">例</span>
+                </div>
+                <span class="ods-snippet__actions">
+                  <span class="ods-snippet__status" role="status" aria-live="polite"></span>
+                  <button class="ods-button ods-button--secondary" type="button" data-copy-snippet aria-label="CSSのコード例をコピー">コピー</button>
+                </span>
+              </figcaption>
+              <pre class="ods-snippet__code" tabindex="0"><code><span class="ods-snippet__sel">h1, h2</span> {
+  <span class="ods-snippet__prop">text-wrap</span>: <span class="ods-snippet__val">balance;</span>
+}</code></pre>
+            </figure>
+            <div class="tip-note">
+              <span class="tip-note__label">補足</span>
+              <p class="tip-note__text">補足：長い段落ではなく、見出しなどの短いテキスト向けです。</p>
+            </div>
+            <div class="tip-sources">
+              <p class="tip-sources__title">出典・元の投稿／記事</p>
+              <ul class="tip-sources__list">
+                <li><a class="ods-link site-external-link" href="https://x.com/JonasAtAlter/status/2130842665352827358" target="_blank" rel="noopener noreferrer"><span>@JonasAtAlter の投稿</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+              </ul>
+            </div>
+          </article>
+          </div>
+        </section>
+
+        <section class="tip-section" id="section-2" aria-labelledby="section-heading-2">
+          <h2 class="ods-heading ods-heading--2 tip-section__title" id="section-heading-2">UI<span class="site-keep">パーツ</span></h2>
+          <div class="tip-stack">
+          <article class="ods-card tip-card" id="tip-4">
+            <div class="tip-card__head">
+              <span class="tip-card__number">#4</span>
+              <h3 class="ods-heading ods-heading--3"><span class="site-keep">ポップオーバー</span>と<span class="site-keep">アンカー</span>配置で作る<span class="site-keep">コンテキストメニュー</span>（Master.dev <wbr>の記事）</h3>
+            </div>
+            <p class="tip-card__summary">ボタンに <code class="site-inline-code">command=&quot;toggle-popover&quot;</code> と <code class="site-inline-code">commandfor</code> を付けてJSなしで開閉し、<code class="site-inline-code">anchor-name</code> と <code class="site-inline-code">position-anchor</code>、<code class="site-inline-code">position-area</code> でボタンの横にメニューを配置する方法の解説です。<code class="site-inline-code">transition-behavior: allow-discrete</code> で <code class="site-inline-code">display: none</code> からの開閉もアニメーションさせています。</p>
+            <figure class="ods-snippet">
+              <figcaption class="ods-snippet__head">
+                <div class="site-snippet-meta">
+                  <p class="ods-snippet__title ods-snippet__title--lang">HTML</p>
+                  <span class="ods-badge ods-badge--example">例</span>
+                </div>
+                <span class="ods-snippet__actions">
+                  <span class="ods-snippet__status" role="status" aria-live="polite"></span>
+                  <button class="ods-button ods-button--secondary" type="button" data-copy-snippet aria-label="HTMLのコード例をコピー">コピー</button>
+                </span>
+              </figcaption>
+              <pre class="ods-snippet__code" tabindex="0"><code><span class="ods-snippet__sel">&lt;button</span> <span class="ods-snippet__prop">command</span>=<span class="ods-snippet__val">&quot;toggle-popover&quot;</span> <span class="ods-snippet__prop">commandfor</span>=<span class="ods-snippet__val">&quot;card-menu&quot;</span>
+        <span class="ods-snippet__prop">style</span>=<span class="ods-snippet__val">&quot;anchor-name: --card;&quot;</span><span class="ods-snippet__sel">&gt;</span>…<span class="ods-snippet__sel">&lt;/button</span><span class="ods-snippet__sel">&gt;</span>
+
+<span class="ods-snippet__sel">&lt;menu</span> <span class="ods-snippet__prop">popover</span>=<span class="ods-snippet__val">&quot;hint&quot;</span> <span class="ods-snippet__prop">id</span>=<span class="ods-snippet__val">&quot;card-menu&quot;</span>
+      <span class="ods-snippet__prop">style</span>=<span class="ods-snippet__val">&quot;position-anchor: --card;&quot;</span><span class="ods-snippet__sel">&gt;</span>…<span class="ods-snippet__sel">&lt;/menu</span><span class="ods-snippet__sel">&gt;</span></code></pre>
+            </figure>
+            <div class="tip-note">
+              <span class="tip-note__label">補足</span>
+              <p class="tip-note__text">記事では、ホバーやフォーカスで開く <code class="site-inline-code">interestfor</code> 属性は「とても新しい」とされています。使う前に対応ブラウザを確かめてください。</p>
+            </div>
+            <div class="tip-sources">
+              <p class="tip-sources__title">出典・元の投稿／記事</p>
+              <ul class="tip-sources__list">
+                <li><a class="ods-link site-external-link" href="https://x.com/pyxofy/status/2131019435947528248" target="_blank" rel="noopener noreferrer"><span>@pyxofy の投稿</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+                <li><a class="ods-link site-external-link" href="https://blog.master.dev/popover-context-menus-with-anchor-positioning/" target="_blank" rel="noopener noreferrer"><span>記事</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+              </ul>
+            </div>
+          </article>
+          </div>
+        </section>
+
+        <section class="tip-section" id="section-3" aria-labelledby="section-heading-3">
+          <h2 class="ods-heading ods-heading--2 tip-section__title" id="section-heading-3">画像・<wbr>印刷・<wbr>HTML</h2>
+          <div class="tip-stack">
+          <article class="ods-card tip-card" id="tip-5">
+            <div class="tip-card__head">
+              <span class="tip-card__number">#5</span>
+              <h3 class="ods-heading ods-heading--3"><code class="site-inline-code">object-fit</code> <wbr>は値の選び方で迷う：<wbr>全体を見せるか、<wbr>枠を埋めるか（CodeGrid）</h3>
+            </div>
+            <p class="tip-card__summary"><code class="site-inline-code">object-fit</code> はもうブラウザ対応を気にせず使えるので、迷うのは値の選び方です。画像の全体を見せたいのか枠を埋めたいのかから、<code class="site-inline-code">contain</code>・<code class="site-inline-code">scale-down</code>・<code class="site-inline-code">cover</code> と <code class="site-inline-code">object-position</code> の使い分けを整理した記事です。</p>
+            <div class="tip-note">
+              <span class="tip-note__label">補足</span>
+              <p class="tip-note__text">CodeGrid の記事で、投稿時点では翌朝まで無料公開とされていました。</p>
+            </div>
+            <div class="tip-sources">
+              <p class="tip-sources__title">出典・元の投稿／記事</p>
+              <ul class="tip-sources__list">
+                <li><a class="ods-link site-external-link" href="https://x.com/CodeGrid/status/2130958548607603152" target="_blank" rel="noopener noreferrer"><span>@CodeGrid の投稿</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+                <li><a class="ods-link site-external-link" href="https://www.codegrid.net/articles/2026-image-layout-1/" target="_blank" rel="noopener noreferrer"><span>記事</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+              </ul>
+            </div>
+          </article>
+          <article class="ods-card tip-card" id="tip-6">
+            <div class="tip-card__head">
+              <span class="tip-card__number">#6</span>
+              <h3 class="ods-heading ods-heading--3">請求書のPDFはJS<span class="site-keep">ライブラリ</span>ではなく <wbr><code class="site-inline-code">@media print</code> <wbr>で作る</h3>
+            </div>
+            <p class="tip-card__summary">ページを画像にしてぼやけさせる2MBのJS製PDFライブラリを使わず、請求書部分を <code class="site-inline-code">@media print</code> で切り出す方法です。くっきりしたベクターのPDFになり、色も正確で、追加の容量はかかりません。</p>
+            <figure class="ods-snippet">
+              <figcaption class="ods-snippet__head">
+                <div class="site-snippet-meta">
+                  <p class="ods-snippet__title ods-snippet__title--lang">CSS</p>
+                  <span class="ods-badge ods-badge--example">例</span>
+                </div>
+                <span class="ods-snippet__actions">
+                  <span class="ods-snippet__status" role="status" aria-live="polite"></span>
+                  <button class="ods-button ods-button--secondary" type="button" data-copy-snippet aria-label="CSSのコード例をコピー">コピー</button>
+                </span>
+              </figcaption>
+              <pre class="ods-snippet__code" tabindex="0"><code><span class="ods-snippet__sel">@media print</span> {
+  <span class="ods-snippet__sel">@page</span> { size: A4; margin: 0; }
+  <span class="ods-snippet__sel">.invoice</span> { print-color-adjust: exact; }
+}</code></pre>
+            </figure>
+            <div class="tip-note">
+              <span class="tip-note__label">補足</span>
+              <p class="tip-note__text">投稿にあるのは <code class="site-inline-code">@page</code> と <code class="site-inline-code">print-color-adjust</code> の2点で、<code class="site-inline-code">.invoice</code> などの書き方は例です。</p>
+            </div>
+            <div class="tip-sources">
+              <p class="tip-sources__title">出典・元の投稿／記事</p>
+              <ul class="tip-sources__list">
+                <li><a class="ods-link site-external-link" href="https://x.com/tmq26072002/status/2131017237867958492" target="_blank" rel="noopener noreferrer"><span>@tmq26072002 の投稿</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+              </ul>
+            </div>
+          </article>
+          <article class="ods-card tip-card" id="tip-7">
+            <div class="tip-card__head">
+              <span class="tip-card__number">#7</span>
+              <h3 class="ods-heading ods-heading--3"><code class="site-inline-code">&lt;meta name=&quot;theme-color&quot;&gt;</code> <wbr>で<span class="site-keep">スマホ</span>の<span class="site-keep">アドレスバー</span>を<span class="site-keep">ブランドカラー</span>に</h3>
+            </div>
+            <p class="tip-card__summary">スマホのブラウザのアドレスバーの色を、ブランドカラーに合わせられます。なくても困りませんが、細部までこだわった印象になります。</p>
+            <figure class="ods-snippet">
+              <figcaption class="ods-snippet__head">
+                <div class="site-snippet-meta">
+                  <p class="ods-snippet__title ods-snippet__title--lang">HTML</p>
+                  <span class="ods-badge ods-badge--example">例</span>
+                </div>
+                <span class="ods-snippet__actions">
+                  <span class="ods-snippet__status" role="status" aria-live="polite"></span>
+                  <button class="ods-button ods-button--secondary" type="button" data-copy-snippet aria-label="HTMLのコード例をコピー">コピー</button>
+                </span>
+              </figcaption>
+              <pre class="ods-snippet__code" tabindex="0"><code><span class="ods-snippet__sel">&lt;meta</span> <span class="ods-snippet__prop">name</span>=<span class="ods-snippet__val">&quot;theme-color&quot;</span> <span class="ods-snippet__prop">content</span>=<span class="ods-snippet__val">&quot;#0f172a&quot;</span><span class="ods-snippet__sel">&gt;</span></code></pre>
+            </figure>
+            <div class="tip-sources">
+              <p class="tip-sources__title">出典・元の投稿／記事</p>
+              <ul class="tip-sources__list">
+                <li><a class="ods-link site-external-link" href="https://x.com/wokobo_net/status/2130954674379579405" target="_blank" rel="noopener noreferrer"><span>@wokobo_net の投稿</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+              </ul>
+            </div>
+          </article>
+          </div>
+        </section>
+
+        <section class="tip-section" id="section-4" aria-labelledby="section-heading-4">
+          <h2 class="ods-heading ods-heading--2 tip-section__title" id="section-heading-4"><span class="site-keep">ブラウザ・ツール</span>の更新</h2>
+          <div class="tip-stack">
+          <article class="ods-card tip-card" id="tip-8">
+            <div class="tip-card__head">
+              <span class="tip-card__number">#8</span>
+              <h3 class="ods-heading ods-heading--3">Chrome <wbr>159 <wbr>で追加されたCSSの機能4つ（<span class="site-keep">コリス</span>）</h3>
+            </div>
+            <p class="tip-card__summary"><code class="site-inline-code">AccentColor</code> / <code class="site-inline-code">AccentColorText</code> が要素に指定した <code class="site-inline-code">accent-color</code> を反映するようになり、フォーム部品と独自UIの色をそろえやすくなりました。ほかに、<code class="site-inline-code">background-*</code> の算出値がレイヤー数に合わせて切り詰められなくなったこと、<code class="site-inline-code">CSSImportRule.styleSheet</code> が <code class="site-inline-code">null</code> を返せるようになったこと、<code class="site-inline-code">overflow: auto clip</code> のような単一軸のスクロールコンテナでのスクロールスナップの改善です。</p>
+            <div class="tip-note">
+              <span class="tip-note__label">補足</span>
+              <p class="tip-note__text">Chrome 159 の機能です。ほかのブラウザで使えるかは個別に確かめてください。</p>
+            </div>
+            <div class="tip-sources">
+              <p class="tip-sources__title">出典・元の投稿／記事</p>
+              <ul class="tip-sources__list">
+                <li><a class="ods-link site-external-link" href="https://x.com/colisscom/status/2130824097924108694" target="_blank" rel="noopener noreferrer"><span>@colisscom の投稿</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+                <li><a class="ods-link site-external-link" href="https://coliss.com/articles/build-websites/operation/work/chrome-159-adds-4-new-css-feature.html" target="_blank" rel="noopener noreferrer"><span>記事</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+              </ul>
+            </div>
+          </article>
+          <article class="ods-card tip-card" id="tip-9">
+            <div class="tip-card__head">
+              <span class="tip-card__number">#9</span>
+              <h3 class="ods-heading ods-heading--3">TypeScript <wbr>7.1 <wbr>RC：<wbr>CSSやJSONのimport <wbr>attributesを型で検査できる</h3>
+            </div>
+            <p class="tip-card__summary">アンビエントモジュール宣言にimport attributesを書けるようになり、JSONやCSSをインポートするときに属性の書き忘れがエラーになり、属性に合った型も付くようになります。</p>
+            <div class="tip-note">
+              <span class="tip-note__label">補足</span>
+              <p class="tip-note__text">RC（リリース候補）の段階です。</p>
+            </div>
+            <div class="tip-sources">
+              <p class="tip-sources__title">出典・元の投稿／記事</p>
+              <ul class="tip-sources__list">
+                <li><a class="ods-link site-external-link" href="https://x.com/techfeedapp/status/2131138834838561035" target="_blank" rel="noopener noreferrer"><span>@techfeedapp の投稿</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+              </ul>
+            </div>
+          </article>
+          </div>
+        </section>
+
+        <nav class="issue-footer-nav" aria-label="号の移動">
+          <a class="ods-button ods-button--secondary" href="../2026-12-10/">前の号：第3号（2026-12-10）</a>
+          <a class="ods-button ods-button--secondary" href="../2026-12-12/">次の号：第5号（2026-12-12）</a>
+        </nav>
+      </div>
+    </div>
+  </main>
+  <footer class="ods-footer">
+    <div class="ods-footer__inner">
+      <div class="ods-footer__brand">
+        <p class="ods-footer__name">CSS・HTML Tips</p>
+        <p class="site-footer-thanks">
+          すべての元投稿・発信者のみなさまに感謝します<span class="site-footer-sep" aria-hidden="true">｜</span><a class="ods-link" href="../about.html#contact">このサイトについて・訂正／削除窓口</a>
+        </p>
+      </div>
+      <nav class="ods-footer__nav" aria-label="フッターナビゲーション">
+        <ul class="ods-footer__list">
+          <li class="ods-footer__item"><a class="ods-footer__link" href="../index.html">トップ</a></li>
+          <li class="ods-footer__item"><a class="ods-footer__link" href="../2026-12-20/">最新号（第13号）</a></li>
+          <li class="ods-footer__item"><a class="ods-footer__link" href="../about.html">このサイトについて</a></li>
+        </ul>
+      </nav>
+      <p class="ods-footer__copyright">© 2026 【仮置き：運営者名／屋号（正式公開時に差し替え予定）】</p>
+    </div>
+  </footer>
+  <script src="../site.js" defer></script>
+</body>
+</html>

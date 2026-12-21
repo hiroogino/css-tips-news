@@ -1,0 +1,149 @@
+/**
+ * 静的 HTML 生成用のテキスト変換。
+ * JSON のインライン記法（`code` と [label](url)）だけを HTML にし、それ以外はエスケープする。
+ */
+
+export function esc(str) {
+  return String(str)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+const INLINE_RE = /`([^`]+)`|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
+
+/** 本文向け。インラインコードと Markdown リンクを変換する。 */
+export function inlineHtml(text, { codeClass = "site-inline-code" } = {}) {
+  const src = String(text ?? "");
+  let out = "";
+  let last = 0;
+  for (const m of src.matchAll(INLINE_RE)) {
+    out += esc(src.slice(last, m.index));
+    if (m[1] !== undefined) {
+      out += `<code class="${codeClass}">${esc(m[1])}</code>`;
+    } else {
+      out += `<a class="ods-link" href="${esc(m[3])}" rel="noopener noreferrer" target="_blank">${esc(m[2])}</a>`;
+    }
+    last = m.index + m[0].length;
+  }
+  out += esc(src.slice(last));
+  return out;
+}
+
+/** 見出し向け。リンク記法は文字だけ残し、コードはインラインコードにする。 */
+export function headingInline(text) {
+  const src = String(text ?? "");
+  let out = "";
+  let last = 0;
+  for (const m of src.matchAll(INLINE_RE)) {
+    out += formatHeadingText(src.slice(last, m.index));
+    if (m[1] !== undefined) {
+      out += `<code class="site-inline-code">${esc(m[1])}</code>`;
+    } else {
+      out += formatHeadingText(m[2]);
+    }
+    last = m.index + m[0].length;
+  }
+  out += formatHeadingText(src.slice(last));
+  return out;
+}
+
+/**
+ * 見出しのプレーンテキストに <wbr> と site-keep を入れる。
+ * 中黒・コロン・読点・空白の後ろで折れるようにし、日付とカタカナ語は一塊にする。
+ */
+export function formatHeadingText(text) {
+  const src = String(text ?? "");
+  if (!src) return "";
+  const re = /(\d{4}-\d{2}-\d{2})|([\u30A0-\u30FF]{2,})|([・：:、。])|(\s+)|([^・：:、。\s\u30A0-\u30FF]+)/g;
+  let out = "";
+  for (const m of src.matchAll(re)) {
+    if (m[1]) {
+      out += `<span class="site-keep">${esc(m[1])}</span>`;
+    } else if (m[2]) {
+      out += `<span class="site-keep">${esc(m[2])}</span>`;
+    } else if (m[3]) {
+      out += `${esc(m[3])}<wbr>`;
+    } else if (m[4]) {
+      out += `${esc(m[4])}<wbr>`;
+    } else {
+      out += esc(m[5]);
+    }
+  }
+  return out;
+}
+
+export function langLabel(lang) {
+  const raw = String(lang ?? "code").trim();
+  if (!raw) return "CODE";
+  if (/^(js|javascript)$/i.test(raw)) return "JS";
+  if (/^(ts|typescript)$/i.test(raw)) return "TS";
+  if (/^html?$/i.test(raw)) return "HTML";
+  if (/^css$/i.test(raw)) return "CSS";
+  return raw.toUpperCase();
+}
+
+export function firstSentence(text) {
+  const src = String(text ?? "").trim();
+  const m = src.match(/^[\s\S]*?[。．]/);
+  return (m ? m[0] : src).trim();
+}
+
+export function highlightCode(lang, content) {
+  const src = String(content ?? "").replace(/\n$/, "");
+  const kind = String(lang ?? "").toLowerCase();
+  if (kind === "css") return highlightCss(src);
+  if (kind === "html" || kind === "htm") return highlightHtml(src);
+  return esc(src);
+}
+
+function highlightCss(src) {
+  return src
+    .split("\n")
+    .map((line) => highlightCssLine(line))
+    .join("\n");
+}
+
+function highlightCssLine(line) {
+  if (/^\s*\/\*/.test(line) || /^\s*\*/.test(line)) return esc(line);
+  const brace = line.match(/^(\s*)(.*?)(\s*\{.*)$/);
+  if (brace && !/^\s*[\w-]+\s*:/.test(line)) {
+    return `${esc(brace[1])}<span class="ods-snippet__sel">${esc(brace[2])}</span>${esc(brace[3])}`;
+  }
+  const prop = line.match(/^(\s*)([-\w]+)(\s*:\s*)(.*)$/);
+  if (prop) {
+    return `${esc(prop[1])}<span class="ods-snippet__prop">${esc(prop[2])}</span>${esc(prop[3])}<span class="ods-snippet__val">${esc(prop[4])}</span>`;
+  }
+  if (/^\s*\}/.test(line) || /^\s*$/.test(line)) return esc(line);
+  if (line.trim()) return `<span class="ods-snippet__sel">${esc(line)}</span>`;
+  return esc(line);
+}
+
+function highlightHtml(src) {
+  return src.replace(/<!--[\s\S]*?-->|<\/?[^>]+>|[^<]+/g, (chunk) => {
+    if (chunk.startsWith("<!--")) return esc(chunk);
+    if (chunk.startsWith("<")) return highlightHtmlTag(chunk);
+    return esc(chunk);
+  });
+}
+
+function highlightHtmlTag(tag) {
+  const m = tag.match(/^(<\/?)([^\s/>]+)([\s\S]*?)(\/?)(>)$/);
+  if (!m) return esc(tag);
+  const [, open, name, rest, selfClose, close] = m;
+  let out = `<span class="ods-snippet__sel">${esc(open + name)}</span>`;
+  const attrRe = /([^\s=]+)(\s*=\s*)("[^"]*"|'[^']*'|[^\s>]+)?|(\s+)/g;
+  for (const a of rest.matchAll(attrRe)) {
+    if (a[4]) {
+      out += esc(a[4]);
+      continue;
+    }
+    out += `<span class="ods-snippet__prop">${esc(a[1])}</span>`;
+    if (a[2]) out += esc(a[2]);
+    if (a[3]) out += `<span class="ods-snippet__val">${esc(a[3])}</span>`;
+  }
+  out += `<span class="ods-snippet__sel">${esc(selfClose + close)}</span>`;
+  return out;
+}

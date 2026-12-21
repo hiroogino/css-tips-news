@@ -1,0 +1,544 @@
+/* CSS・HTML Tips H-9 確認案 v2 — ページ固有レイアウト（DS 部品の内部スタイルは上書きしない） */
+
+:root {
+  --site-max-width: 1120px;
+  --site-reading-width: 820px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg-default);
+  color: var(--color-text-primary);
+  font-family: var(--typography-body-default-font-family);
+  font-size: var(--typography-body-default-font-size);
+  font-weight: var(--typography-body-default-font-weight);
+  line-height: var(--typography-body-default-line-height);
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+/* スキップリンク */
+.site-skip-link {
+  position: absolute;
+  inset-block-start: -100%;
+  inset-inline-start: var(--space-16);
+  z-index: 100;
+  padding: var(--space-8) var(--space-16);
+  border: var(--border-width-bold) solid var(--color-border-frame);
+  border-radius: var(--radius-8);
+  background-color: var(--color-bg-default);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+
+  &:focus-visible {
+    inset-block-start: var(--space-12);
+    outline: var(--border-width-focus) solid var(--color-border-focus);
+    outline-offset: var(--border-offset-focus);
+  }
+}
+
+/* コンテナ */
+.site-container {
+  inline-size: 100%;
+  max-inline-size: var(--site-max-width);
+  margin-inline: auto;
+  padding-inline: var(--size-gutter-desktop);
+
+  @media (width <= 768px) {
+    padding-inline: var(--size-gutter-mobile);
+  }
+
+  @media (width <= 375px) {
+    padding-inline: var(--space-16);
+  }
+}
+
+.site-container--reading {
+  max-inline-size: var(--site-reading-width);
+}
+
+/* ヘッダー・ヒーロー・フッターの中央揃え */
+.ods-header__bar,
+.ods-hero__inner,
+.ods-footer__inner {
+  max-inline-size: var(--site-max-width);
+  margin-inline: auto;
+}
+
+/* ヘッダー左：ブランド＋ベータ版バッジ */
+.site-header-brand-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-inline-size: 0;
+  flex-shrink: 1;
+}
+
+/* ヒーロー内バッジ行・パンくず */
+.site-hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.site-hero-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.ods-hero--has-note .ods-hero__note {
+  max-inline-size: 340px;
+
+  @media (width <= 768px) {
+    max-inline-size: 100%;
+  }
+}
+
+.site-hero-note-title {
+  margin: 0 0 var(--space-6);
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.site-hero-note-text {
+  margin: 0;
+  font-size: var(--typography-body-small-font-size);
+  line-height: var(--typography-body-small-line-height);
+  color: var(--color-text-secondary);
+}
+
+/* セクション余白 */
+.site-section {
+  padding-block: var(--space-48);
+
+  @media (width <= 744px) {
+    padding-block: var(--space-32);
+  }
+}
+
+.site-section--subtle {
+  background-color: var(--color-bg-subtle);
+  border-top: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.site-section__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin-block-end: var(--space-24);
+
+  @media (width <= 744px) {
+    margin-block-end: var(--space-16);
+  }
+}
+
+.site-section__lead {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--typography-body-default-font-size);
+  line-height: var(--typography-body-default-line-height);
+}
+
+.site-section__actions {
+  margin-block-start: var(--space-24);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+}
+
+/* インラインコード（ハイフン付きCSSプロパティ等の途中切れ防止） */
+.site-inline-code {
+  display: inline;
+  padding: 0.1em 0.35em;
+  border-radius: var(--radius-6);
+  background-color: var(--color-bg-subtle);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-mono);
+  font-size: 0.9em;
+  white-space: nowrap;
+  overflow-wrap: break-word;
+}
+
+@media (width <= 480px) {
+  .site-inline-code {
+    white-space: normal;
+  }
+}
+
+/* 見出し内のコード（プロパティ名・属性値）は SP でも途中で折り返さない */
+:is(h1, h2, h3, h4) .site-inline-code {
+  white-space: nowrap;
+}
+
+/* カード内調整（DS .ods-card の外見は維持し、リンクカードが同じ高さになるようにする） */
+.ods-card-list > li {
+  display: flex;
+}
+
+.ods-card-list > li > .ods-card {
+  inline-size: 100%;
+  justify-content: flex-start;
+}
+
+.ods-card__meta {
+  margin-block-start: auto;
+}
+
+/* 目次ナビ（号別ページ） */
+.site-toc {
+  margin-block-end: var(--space-32);
+  padding: var(--space-20);
+  border: var(--border-width-default) solid var(--color-border-strong);
+  border-radius: var(--type-radius-card);
+  background-color: var(--color-bg-subtle);
+
+  @media (width <= 744px) {
+    padding: var(--space-16);
+    margin-block-end: var(--space-24);
+  }
+}
+
+.site-toc__title {
+  margin: 0 0 var(--space-12);
+  font-size: var(--font-size-15);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.site-toc__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-20);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 号別ページ：Tips セクション＆カード */
+.tip-section + .tip-section {
+  margin-block-start: var(--space-48);
+
+  @media (width <= 744px) {
+    margin-block-start: var(--space-32);
+  }
+}
+
+.tip-section__title {
+  margin-block-end: var(--space-20);
+
+  @media (width <= 744px) {
+    margin-block-end: var(--space-16);
+  }
+}
+
+.tip-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-16);
+
+  @media (width <= 744px) {
+    gap: var(--space-12);
+  }
+}
+
+.tip-card {
+  align-items: stretch;
+  min-inline-size: 0;
+  inline-size: 100%;
+  gap: var(--space-16);
+  scroll-margin-top: var(--space-24);
+
+  @media (width <= 744px) {
+    gap: var(--space-12);
+  }
+}
+
+.tip-card__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.tip-card__number {
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+}
+
+.tip-card__summary {
+  margin: 0;
+  color: var(--color-text-primary);
+}
+
+/* CodeSnippet 見出し左：言語名 + 「例」バッジ */
+.site-snippet-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-inline-size: 0;
+}
+
+/* 注意点・補足ボックス（1辺だけの太線は使わず、全周の細い線＋背景色で統一） */
+.tip-note {
+  padding: var(--space-14) var(--space-16);
+  border: var(--border-width-default) solid var(--color-border-strong);
+  border-radius: var(--radius-8);
+  background-color: var(--color-bg-subtle);
+  font-size: var(--typography-body-small-font-size);
+  line-height: var(--typography-body-small-line-height);
+  color: var(--color-text-primary);
+}
+
+.tip-note--caution {
+  background-color: var(--color-bg-label);
+  border-color: var(--color-border-frame);
+}
+
+.tip-note__label {
+  display: block;
+  margin-block-end: var(--space-4);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.tip-note__text {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+/* 出典リンク */
+.tip-sources {
+  padding-block-start: var(--space-12);
+  border-top: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.tip-sources__title {
+  margin: 0 0 var(--space-8);
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-secondary);
+}
+
+.tip-sources__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-20);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-external-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* バックナンバー一覧 */
+.archive-item__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-inline-size: 0;
+}
+
+.archive-item__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.archive-item__issue {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.archive-item__count {
+  font-size: var(--typography-body-small-font-size);
+  color: var(--color-text-secondary);
+}
+
+.archive-item__sections {
+  margin: 0;
+  font-size: var(--typography-body-small-font-size);
+  line-height: var(--typography-body-small-line-height);
+  color: var(--color-text-secondary);
+}
+
+/* このサイトについて（About） */
+.about-stack {
+  display: grid;
+  gap: var(--space-32);
+
+  @media (width <= 744px) {
+    gap: var(--space-24);
+  }
+}
+
+.about-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.about-block p {
+  margin: 0;
+  color: var(--color-text-primary);
+}
+
+.about-thanks-card {
+  gap: var(--space-12);
+  background-color: var(--color-bg-default);
+}
+
+.about-thanks-card p {
+  margin: 0;
+  color: var(--color-text-primary);
+}
+
+.about-provisional {
+  padding: var(--space-16);
+  border: var(--border-width-default) dashed var(--color-border-frame);
+  border-radius: var(--radius-8);
+  background-color: var(--color-bg-label);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.about-provisional__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.about-provisional__text {
+  margin: 0;
+  font-size: var(--typography-body-small-font-size);
+  line-height: var(--typography-body-small-line-height);
+  color: var(--color-text-primary);
+}
+
+/* フッター感謝行 */
+.site-footer-thanks {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--typography-body-small-font-size);
+  line-height: var(--typography-body-small-line-height);
+}
+
+.site-footer-sep {
+  margin-inline: var(--space-4);
+  color: var(--color-text-secondary);
+}
+
+/* 号別ページの前後ナビ */
+.issue-footer-nav {
+  margin-block-start: var(--space-40);
+  padding-block-start: var(--space-24);
+  border-top: var(--border-width-default) solid var(--color-border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+}
+
+.issue-footer-nav__note {
+  margin: 0;
+  font-size: var(--typography-body-small-font-size);
+  color: var(--color-text-secondary);
+}
+
+.tip-card > .ods-snippet {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.ods-snippet__code {
+  inline-size: 100%;
+  max-inline-size: 100%;
+}
+
+/* タブレット中間幅（769〜960px）でヘッダーが横はみ出ししないよう余白を詰める */
+@media (769px <= width <= 960px) {
+  .ods-header__bar {
+    gap: var(--space-16);
+    padding-inline: var(--space-20);
+  }
+
+  .ods-header__panel,
+  .ods-header__list {
+    gap: var(--space-12);
+  }
+}
+
+/* ブラウザ既定の figure 左右 margin (40px) を打ち消し、カード内に収める（DS側メモ対象） */
+figure.ods-snippet {
+  margin: 0;
+}
+
+/* 見出しの折り返し：語の途中で折れないようにし、<wbr>（中黒・コロン・読点・空白の後ろ）で折る。
+   本文段落には適用しない（本文は word-break: normal; overflow-wrap: anywhere; のまま） */
+h1, h2, h3, h4, .ods-heading, .ods-card__title {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+
+/* トップページのヒーロー（SP：縦積みになる幅）。
+   DOM 順は PC と同じ（コピー → 但し書き）のまま、SP だけ但し書きをリード文とボタンの間に置く。
+   但し書きは操作要素ではないため、フォーカス順は変わらない。 */
+@media (width <= 768px) {
+  .site-hero--top .ods-hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-20);
+  }
+
+  .site-hero--top .ods-hero__copy {
+    display: contents;
+  }
+
+  .site-hero--top .site-hero-badges { order: 1; }
+  .site-hero--top .ods-hero__title { order: 2; }
+  .site-hero--top .ods-hero__lead { order: 3; }
+  .site-hero--top .ods-hero__note { order: 4; }
+  .site-hero--top .ods-hero__actions { order: 5; }
+
+  /* コピー内の間隔（DS の gap 16px）を再現し、但し書きの前後は縦積み時の間隔 20px にする */
+  .site-hero--top .ods-hero__title,
+  .site-hero--top .ods-hero__lead {
+    margin-block-start: calc(var(--space-16) - var(--space-20));
+  }
+}
+
+/* 見出し内の語（カタカナ語・複合語・日付）を一塊にし、語の途中で折れないようにする */
+.site-keep {
+  white-space: nowrap;
+}
