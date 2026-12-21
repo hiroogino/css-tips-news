@@ -537,11 +537,12 @@ figure.ods-snippet {
   margin: 0;
 }
 
-/* 見出しの折り返し：語の途中で折れないようにし、<wbr>（中黒・コロン・読点・空白の後ろ）で折る。
+/* 見出しの折り返し：日本語の通常折り返しと禁則（行末の「、行頭の」・など）を効かせる。
+   keep-all は当てない。長い英数字だけ overflow-wrap で折る。
    本文段落には適用しない（本文は word-break: normal; overflow-wrap: anywhere; のまま） */
 h1, h2, h3, h4, .ods-heading, .ods-card__title {
-  word-break: keep-all;
-  overflow-wrap: anywhere;
+  word-break: normal;
+  overflow-wrap: break-word;
   line-break: strict;
 }
 
