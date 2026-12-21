@@ -52,12 +52,15 @@ export function headingInline(text) {
 
 /**
  * 見出しのプレーンテキストに <wbr> と site-keep を入れる。
- * 中黒・コロン・読点・空白の後ろで折れるようにし、日付とカタカナ語は一塊にする。
+ * 中黒「・」はカタカナ語に含めず、確認案どおり「語・」の直後で折れるようにする。
+ * 日付とカタカナ語は一塊にする。
  */
 export function formatHeadingText(text) {
   const src = String(text ?? "");
   if (!src) return "";
-  const re = /(\d{4}-\d{2}-\d{2})|([\u30A0-\u30FF]{2,})|([・：:、。])|(\s+)|([^・：:、。\s\u30A0-\u30FF]+)/g;
+  // U+30FB の「・」はカタカナブロックに含まれるが、行頭に落とさないよう区切りとして扱う
+  const re =
+    /(\d{4}-\d{2}-\d{2})|([\u30A1-\u30FA\u30FC-\u30FF]{2,})|([・：:、。])|(\s+)|([^・：:、。\s\u30A1-\u30FA\u30FC-\u30FF]+)|([\u30A1-\u30FA\u30FC-\u30FF])/g;
   let out = "";
   for (const m of src.matchAll(re)) {
     if (m[1]) {
@@ -68,8 +71,10 @@ export function formatHeadingText(text) {
       out += `${esc(m[3])}<wbr>`;
     } else if (m[4]) {
       out += `${esc(m[4])}<wbr>`;
-    } else {
+    } else if (m[5]) {
       out += esc(m[5]);
+    } else {
+      out += esc(m[6]);
     }
   }
   return out;
