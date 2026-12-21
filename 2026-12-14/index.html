@@ -147,7 +147,6 @@
           <div class="tip-stack">
           <article class="ods-card tip-card" id="tip-1">
             <div class="tip-card__head">
-              <span class="tip-card__number">#1</span>
               <h3 class="ods-heading ods-heading--3">scroll-snap：<wbr><code class="site-inline-code">scroll-padding-inline</code> <wbr>は線をずらすだけ。<wbr>両端の<span class="site-keep">カード</span>は <wbr><code class="site-inline-code">:first-child</code> <wbr>/ <wbr><code class="site-inline-code">:last-child</code> <wbr>で止める</h3>
             </div>
             <p class="tip-card__summary"><code class="site-inline-code">scroll-padding-inline</code> はそろえる基準の線を内側にずらすだけで、スクロールできる範囲は広がりません。そのため左端にそろえる設定だと、最後のほうのカードは線まで届きません。最初のカードを <code class="site-inline-code">start</code>、最後のカードを <code class="site-inline-code">end</code> にそろえ、枠に同じ値の padding を足すと両端もきれいに止まります。</p>
@@ -187,7 +186,6 @@
           </article>
           <article class="ods-card tip-card" id="tip-2">
             <div class="tip-card__head">
-              <span class="tip-card__number">#2</span>
               <h3 class="ods-heading ods-heading--3">CSSの3つの「balance」：<wbr><code class="site-inline-code">text-wrap: balance</code> <wbr>/ <wbr><code class="site-inline-code">pretty</code> <wbr>と <wbr><code class="site-inline-code">flex-wrap: balance</code></h3>
             </div>
             <p class="tip-card__summary"><code class="site-inline-code">text-wrap: balance</code> は見出しの各行の長さをそろえ、<code class="site-inline-code">text-wrap: pretty</code> は最終行に1語だけ残るのを防ぎます。<code class="site-inline-code">flex-wrap: balance</code> は、文字ではなくフレックスアイテムの各行の数をそろえるものとして紹介されています（動画付き）。</p>
@@ -219,7 +217,6 @@
           </article>
           <article class="ods-card tip-card" id="tip-3">
             <div class="tip-card__head">
-              <span class="tip-card__number">#3</span>
               <h3 class="ods-heading ods-heading--3"><code class="site-inline-code">:empty</code> <wbr>は空白や改行が1つでもあると当たらない</h3>
             </div>
             <p class="tip-card__summary">テンプレートで開始タグと終了タグを別の行に書くだけで <code class="site-inline-code">:empty</code> が外れるので、「中身がないときに余白ごと消す」用途でつまずきます。タグの間を詰めて出力するか、中身がないときは要素ごと出さないようにします。</p>
@@ -260,7 +257,6 @@
           <div class="tip-stack">
           <article class="ods-card tip-card" id="tip-4">
             <div class="tip-card__head">
-              <span class="tip-card__number">#4</span>
               <h3 class="ods-heading ods-heading--3"><code class="site-inline-code">link-parameters</code> <wbr>で、<wbr>同じ外部SVGを画像ごとに色分けする</h3>
             </div>
             <p class="tip-card__summary"><code class="site-inline-code">&lt;img&gt;</code> や <code class="site-inline-code">background-image</code> で読み込んだSVGにはページのCSSが届きませんが、<code class="site-inline-code">link-parameters</code> で読み込む側の要素ごとに値を渡せます。SVG側では <code class="site-inline-code">env(--名前, 既定値)</code> で受け取ります。</p>
@@ -306,7 +302,6 @@
           <div class="tip-stack">
           <article class="ods-card tip-card" id="tip-5">
             <div class="tip-card__head">
-              <span class="tip-card__number">#5</span>
               <h3 class="ods-heading ods-heading--3"><code class="site-inline-code">:focus-visible</code> <wbr>で、<wbr><span class="site-keep">キーボード</span>操作のときだけはっきりした<span class="site-keep">フォーカスリング</span>を出す</h3>
             </div>
             <p class="tip-card__summary"><code class="site-inline-code">:focus-visible</code> に太めの outline と <code class="site-inline-code">outline-offset</code> を指定すると、キーボードで移動したときにフォーカスの位置が分かりやすくなります。</p>
@@ -339,7 +334,6 @@
           </article>
           <article class="ods-card tip-card" id="tip-6">
             <div class="tip-card__head">
-              <span class="tip-card__number">#6</span>
               <h3 class="ods-heading ods-heading--3">送信<span class="site-keep">ボタン</span>に <wbr><code class="site-inline-code">cursor: pointer</code> <wbr>を指定して、<wbr>押せることを伝える</h3>
             </div>
             <p class="tip-card__summary"><code class="site-inline-code">input[type=&quot;submit&quot;]</code> は、カーソルを合わせても指の形にならないことがあります。<code class="site-inline-code">cursor: pointer</code> を指定すると、クリックできることが伝わりやすくなります。</p>
@@ -367,7 +361,6 @@
           </article>
           <article class="ods-card tip-card" id="tip-7">
             <div class="tip-card__head">
-              <span class="tip-card__number">#7</span>
               <h3 class="ods-heading ods-heading--3">60秒でできる<span class="site-keep">クリックジャッキング</span>対策の<span class="site-keep">チェック</span></h3>
             </div>
             <p class="tip-card__summary">公開中のアプリのURLを iframe で読み込むだけのローカルHTMLを作って開きます。中にアプリが表示されたら、どのサイトからでも埋め込めてしまう状態です。空の枠とコンソールのエラーが出れば正常です。</p>

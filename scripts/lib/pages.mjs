@@ -221,7 +221,7 @@ function renderLatestCards(latest) {
       cards.push(`          <li>
             <a class="ods-card ods-card--link" href="${issueHref(0, latest.json.date)}#tip-${item.number}">
               <span class="ods-badge ods-badge--label">${esc(sec.title)}</span>
-              <h3 class="ods-card__title">#${esc(String(item.number))} ${headingInline(item.title)}</h3>
+              <h3 class="ods-card__title">${headingInline(item.title)}</h3>
               <p class="ods-card__body">${inlineHtml(firstSentence(item.summary))}</p>
               <p class="ods-card__meta">${esc(cardMeta(item))}</p>
             </a>
@@ -388,7 +388,6 @@ ${links}
 function renderIssueItem(item) {
   return `          <article class="ods-card tip-card" id="tip-${item.number}">
             <div class="tip-card__head">
-              <span class="tip-card__number">#${esc(String(item.number))}</span>
               <h3 class="ods-heading ods-heading--3">${headingInline(item.title)}</h3>
             </div>
             <p class="tip-card__summary">${inlineHtml(item.summary)}</p>

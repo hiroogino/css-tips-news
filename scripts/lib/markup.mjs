@@ -53,7 +53,7 @@ export function headingInline(text) {
 /**
  * 見出しのプレーンテキストに <wbr> と site-keep を入れる。
  * 中黒「・」はカタカナ語に含めず、確認案どおり「語・」の直後で折れるようにする。
- * 日付とカタカナ語は一塊にする。
+ * 日付とカタカナ語は一塊にする。数字＋空白＋カタカナ語（例: 7 パターン）も一塊にする。
  */
 export function formatHeadingText(text) {
   const src = String(text ?? "");
@@ -61,20 +61,30 @@ export function formatHeadingText(text) {
   // U+30FB の「・」はカタカナブロックに含まれるが、行頭に落とさないよう区切りとして扱う
   const re =
     /(\d{4}-\d{2}-\d{2})|([\u30A1-\u30FA\u30FC-\u30FF]{2,})|([・：:、。])|(\s+)|([^・：:、。\s\u30A1-\u30FA\u30FC-\u30FF]+)|([\u30A1-\u30FA\u30FC-\u30FF])/g;
+  const tokens = [...src.matchAll(re)].map((m) => {
+    if (m[1]) return { type: "date", text: m[1] };
+    if (m[2]) return { type: "kata", text: m[2] };
+    if (m[3]) return { type: "punct", text: m[3] };
+    if (m[4]) return { type: "space", text: m[4] };
+    if (m[5]) return { type: "text", text: m[5] };
+    return { type: "kana", text: m[6] };
+  });
   let out = "";
-  for (const m of src.matchAll(re)) {
-    if (m[1]) {
-      out += `<span class="site-keep">${esc(m[1])}</span>`;
-    } else if (m[2]) {
-      out += `<span class="site-keep">${esc(m[2])}</span>`;
-    } else if (m[3]) {
-      out += `${esc(m[3])}<wbr>`;
-    } else if (m[4]) {
-      out += `${esc(m[4])}<wbr>`;
-    } else if (m[5]) {
-      out += esc(m[5]);
+  for (let i = 0; i < tokens.length; i++) {
+    const t = tokens[i];
+    const next = tokens[i + 1];
+    const after = tokens[i + 2];
+    if (t.type === "text" && /^\d+$/.test(t.text) && next?.type === "space" && after?.type === "kata") {
+      out += `<span class="site-keep">${esc(t.text + next.text + after.text)}</span>`;
+      i += 2;
+      continue;
+    }
+    if (t.type === "date" || t.type === "kata") {
+      out += `<span class="site-keep">${esc(t.text)}</span>`;
+    } else if (t.type === "punct" || t.type === "space") {
+      out += `${esc(t.text)}<wbr>`;
     } else {
-      out += esc(m[6]);
+      out += esc(t.text);
     }
   }
   return out;
