@@ -1,32 +1,42 @@
 # CSS・HTML Tips
 
-X（旧Twitter）から毎日集めた「CSS・HTML Tips まとめ」を、日付ごとの JSON に保存し、
-1段組の静的サイトとして閲覧できるようにしたものです。
-ビルド不要の HTML / CSS / JS だけでできていて、GitHub Pages でそのまま配信できます。
+Xの公開投稿と公開技術記事から毎日集めた「CSS・HTML Tips」を、日付ごとの JSON に保存し、
+H-9 デザインの静的サイトとして閲覧できるようにしたものです。
+`node scripts/build.mjs` でトップ・号別ページ・サイトマップを生成し、GitHub Pages で配信します。
 現在はベータ版です。
 
 ## フォルダ構成
 
 ```
 css-tips-news/
-├── index.html            ページの器（題字・日付欄・本文の差し込み先・バックナンバー）
-├── css/style.css         1段組のスタイル。@layer（reset / tokens / base / layout / components / utilities）で構成
-├── js/app.js             data/index.json と data/YYYY-MM-DD.json を読んでページを描画
+├── index.html            トップページ（scripts/build.mjs が自動生成）
+├── about.html            このサイトについて（scripts/build.mjs が自動生成）
+├── YYYY-MM-DD/index.html 号別ページ（scripts/build.mjs が自動生成）
+├── ds/                   Ogino Design System（H-9）の CSS
+├── site.css              ページ固有レイアウト
+├── site.js               メニュー開閉とコードコピー
+├── assets/               ファビコンと共通 OGP 画像
+├── sitemap.xml           サイトマップ（scripts/build.mjs が自動生成）
+├── robots.txt            クローラ向け（scripts/build.mjs が自動生成）
 ├── data/
 │   ├── index.json        号一覧（scripts/build.mjs が自動生成。手で編集しない）
 │   ├── schema.json       1号分データの JSON Schema
 │   ├── 2026-12-08.json   第1号
 │   └── 2026-12-09.json   第2号
 ├── posts/
+│   ├── index.html        Markdown 一覧（互換用）
 │   ├── 2026-12-08.md     JSON と同じ内容の Markdown（scripts/build.mjs が自動生成）
 │   └── 2026-12-09.md
+├── templates/
+│   └── about-main.html   「このサイトについて」本文
 ├── config/
 │   └── exclude.json      掲載しないアカウント・URL・ポストID
 ├── scripts/
-│   ├── build.mjs         JSON の検証 ＋ data/index.json と posts/*.md の生成
+│   ├── build.mjs         JSON の検証 ＋ 一覧・Markdown・静的HTML・sitemap/robots の生成
+│   ├── generate-ogp.mjs  共通 OGP 画像（1200x630）の書き出し
 │   ├── check.mjs         公開前の機械チェック（形式・リンク・重複・除外リスト）
 │   ├── check-links.mjs   公開後のリンク切れ・削除疑いの洗い出し
-│   └── lib/              検証とリンク確認の共通処理
+│   └── lib/              検証・HTML生成・リンク確認の共通処理
 ├── .nojekyll             GitHub Pages で Jekyll 処理をしないためのファイル
 └── README.md
 ```
@@ -35,11 +45,13 @@ css-tips-news/
 
 | URL | 表示 |
 | --- | --- |
-| `./` | 最新号 |
-| `./?date=2026-12-08` | 指定した日付の号 |
-| `./?date=存在しない日付` | 最新号 ＋ 「見つからなかった」旨のメッセージ |
+| `./` | トップ（最新号カード一覧＋バックナンバー） |
+| `./YYYY-MM-DD/` | 指定した日付の号 |
+| `./about.html` | このサイトについて |
+| `./?date=2026-12-08` | 互換のため `./2026-12-08/` へ移動 |
+| `./posts/` | 各号の Markdown 一覧（互換用） |
 
-すべて相対パスなので、`https://<user>.github.io/<repo>/` のようなサブパス配信でも動きます。
+すべて相対パスなので、`https://hiroogino.github.io/css-tips-news/` のようなサブパス配信でも動きます。
 
 ## JSON スキーマ（1号分 = `data/YYYY-MM-DD.json`）
 
@@ -149,6 +161,7 @@ node scripts/check-links.mjs --json
    - JSON の形式（日付とファイル名の一致、必須項目、番号の重複、URL の形式など）を検証する。エラーがあれば内容を表示して止まる。
    - `data/index.json`（号一覧）を作り直す。
    - `posts/YYYY-MM-DD.md` を全号分作り直す。
+   - `index.html`、`about.html`、各 `YYYY-MM-DD/index.html`、`sitemap.xml`、`robots.txt` を作り直す。
 4. ローカルで確認する（任意）。
    ```bash
    python3 -m http.server 8080
@@ -156,56 +169,14 @@ node scripts/check-links.mjs --json
    ```
 5. GitHub に接続した後は、変更したファイルを commit / push すると GitHub Pages に反映される。
 
-HTML を作り直す必要はありません。サイトは `data/index.json` を読んで最新号とバックナンバーを決めるので、JSON を1つ足して `build.mjs` を実行するだけで反映されます。
+JSON を1つ足して `build.mjs` を実行すると、新しい号の静的ページとトップ・サイトマップまで更新されます。
 
-## CSS の設計メモ
+## デザイン（H-9）
 
-- `@layer reset, tokens, base, layout, components, utilities;` で優先順位を固定。詳細度に頼らず、レイヤー順で上書き関係を決める。
-- 色・書体・余白は `tokens` レイヤーのカスタムプロパティ（`--color-bg`、`--color-ink`、`--color-accent`、`--font-sans`、`--space-*` など）に集約。
-- クラス名は BEM 風（`.tip__title`、`.pager__link--disabled`）。
-- 記事は1段の縦並び。ページの最大幅は `52.5rem`（840px）で、PC でも1カラムのまま読む。
-- コードブロック（`pre`）は `white-space: pre` と `overflow-x: auto`。途中で折り返さず、ブロックの中だけ横にスクロールする。
-- 見出しは `text-wrap: balance` と `word-break: auto-phrase`（対応ブラウザ）で、単語の途中では折らない。
-- 日本語組版：`lang="ja"`、本文の行間 1.9、`line-break: strict`（禁則）、`text-spacing-trim: trim-start`。
-- アクセシビリティ：スキップリンク、`:focus-visible` のフォーカスリング、ランドマーク（header / main / nav / footer）、見出しの階層（h1 題字 → h2 カテゴリ → h3 記事）、本文コントラスト 15:1 前後。
+見た目は Ogino Design System のメディアタイプ（H-9）に合わせています。トークンと部品は `ds/`、ページ固有の並びは `site.css` です。
 
-## デザイン（2026-12-09 見直し：白地＋寒色系 → 参考デザインのテイスト）
-
-テラコッタ・朱・ベージュ・クリーム色の紙っぽい配色と影をやめ、背景を白（#fff）にしました。
-そのうえで、荻野さんのポートフォリオのテイスト（ミニマルで編集的）に寄せています。
-
-- 白背景に、黒に近い濃グレー（#111）の題字・見出し。本文はグレー。区切りは余白と見出しの大きさで、罫線はバックナンバーの各行だけ。
-- 記事番号は目次と本文で同じ「01」。カテゴリ番号や「T/」「No.」は付けない。バックナンバーの号は「第10号」。
-- 日付・号数・件数は「2026年12月17日（木曜日）　第10号　全8本」のように1行（狭い画面ではかたまりの境界で折り返す）。
-- 黄色（#f5b400）は、開いている号と目次から飛んだ記事の「今いる場所」、そして「バックナンバー」ボタンの地色だけ。文字色には使わない。
-- 注記のラベルは、`note_type` が `"caution"` のとき「注意」、それ以外は「補足」。
-- フッターは濃いスレートブルー（#3b4a5c）の背景に、出典についての短い文だけ。
-- 影やカードの囲みは使わず、フラットに。余白は広めに。
-
-| 役割 | 色 | コントラスト |
-| --- | --- | --- |
-| 背景 | `#ffffff` | — |
-| 題字・見出し・強調（黒に近い濃グレー） | `#111111` | 白地 18.9:1 |
-| 本文（グレー） | `#3f444b` | 白地 9.8:1 |
-| 補助テキスト・小さなラベル（グレー） | `#5f656d` | 白地 5.9:1 |
-| 細い罫線・段の区切り（装飾線） | `#dcdfe3` | — |
-| コードブロックの面（ごく薄いグレー） | `#f5f6f7` | — |
-| 黄色（今いる場所の印・ボタン地のみ。ボタン文字は #111） | `#f5b400` | 白地 1.8:1（文字には使わない）／黒文字 10.3:1 |
-| フッター背景（濃いスレートブルー） | `#3b4a5c` | — |
-| フッターの大きな英字（白） | `#ffffff` | フッター地 9.1:1 |
-| フッターの補助文字・ラベル | `#c9d1da` | フッター地 5.9:1 |
-| フォーカスリング（青） | `#1f4e8c` | 白地 8.3:1 |
-
-### フォント
-
-- 本文・見出し・題字：すべて **Noto Sans JP**（Google Fonts から読み込み、ウェイト 400 / 500 / 700 / 900）。明朝は使っていません。
-- 小さなラベル・番号・コード：Noto Sans Mono（Google Fonts）。コード内の日本語コメントだけ、端末にある Noto Sans Mono CJK JP で表示されることがあります。
-- ライセンス：Noto Sans JP / Noto Sans Mono は SIL Open Font License 1.1。Google Fonts の CDN から読み込んでいるため、フォントファイルの同梱や表記は不要です。
-
-### 表示上のルール（データは変更なし）
-
-- 記事番号は目次と本文とも 2 桁（「01」）。JSON の `number` / `issue` はそのまま。
-- バックナンバーの号は「第10号」のように書く。
-- 注記ラベルは `note_type` で決まる（未指定は「補足」）。
-- コードのそばには、`kind` が `"quoted"` なら「引用」、それ以外は「例」と出す。引用で `attribution` があるときは、その文言も添える。
-- ヘッダー付近に「ベータ版」と、コード例についての但し書きを置く。
+- ヒーローのサービス名はアンバーの `{ CSS・HTML Tips }`。ヘッダーの小さな名前には `{ }` を付けません。
+- トップの SP ヒーローは、バッジ → タイトル → リード文 → コード例について → ボタンの順です。
+- 注記ラベルは、`note_type` が `"caution"` のとき「注意点」、それ以外は「補足」です。
+- コードのそばには、`kind` が `"quoted"` なら「引用」、それ以外（初期号で `kind` が無い場合も含む）は「例」と出します。
+- 「このサイトについて」の運営者表記と訂正／削除窓口、フッターのコピーライトは正式公開前の仮置きです。

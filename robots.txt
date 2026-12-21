@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hiroogino.github.io/css-tips-news/sitemap.xml

@@ -1,4 +1,4 @@
-# data/index.json と posts/*.md を push のたびに再生成する。
+# data/index.json、posts/*.md、静的 HTML、sitemap.xml、robots.txt を push のたびに再生成する。
 # GitHub Pages は「Deploy from a branch」（main /）のまま配信する。
 # このワークフローは Pages アーティファクトをアップロードせず、deploy-pages も呼ばない。
 # 生成物に差分があるときだけ GITHUB_TOKEN でコミットする。その push は
@@ -30,17 +30,19 @@ jobs:
         with:
           node-version: 22
 
-      - name: Rebuild index and posts
+      - name: Rebuild index, posts, and static pages
         run: node scripts/build.mjs
 
       - name: Commit generated files when they change
         run: |
-          git add -- data/index.json posts
+          git add -A -- data/index.json posts index.html about.html sitemap.xml robots.txt
+          git add -A -- $(find . -maxdepth 1 -type d -regex './[0-9]{4}-[0-9]{2}-[0-9]{2}' -print)
+          git add -u -- .
           if git diff --cached --quiet; then
-            echo "data/index.json と posts/*.md は最新です。コミットしません。"
+            echo "生成物は最新です。コミットしません。"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: rebuild data/index.json and posts"
+          git commit -m "chore: rebuild index, posts, and static pages"
           git push
