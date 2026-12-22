@@ -1,7 +1,19 @@
 {
   "site_name": "CSS・HTML Tips",
-  "updated": "2026-12-20",
+  "updated": "2026-12-22",
   "issues": [
+    {
+      "date": "2026-12-22",
+      "issue": 14,
+      "file": "2026-12-22.json",
+      "item_count": 9,
+      "sections": [
+        "新しいCSS・ブラウザ機能",
+        "タイポグラフィ・UI実装のCSS",
+        "HTML・アクセシビリティ",
+        "コラム：標準 HTML の落とし穴を見直す"
+      ]
+    },
     {
       "date": "2026-12-20",
       "issue": 13,
