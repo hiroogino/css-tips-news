@@ -15,6 +15,8 @@ export const SITE_NAME = "CSS・HTML Tips";
 export const SITE_ORIGIN = "https://hiroogino.github.io/css-tips-news";
 export const OPERATOR_NAME = "hiroZkZk";
 export const COPYRIGHT = `© 2026 ${OPERATOR_NAME}`;
+export const SHARE_ON_X_TEXT = SITE_NAME;
+export const SHARE_ON_X_VIA = "hiroHTMLCSSzkzk";
 export const SITE_TAGLINE = "技術の発見を、毎日の学びに。";
 export const DEFAULT_DESCRIPTION =
   "Xの公開投稿と公開技術記事から、CSS・HTMLの実用的なTipsを毎日まとめて元の投稿・記事へ案内するメディアです。";
@@ -55,6 +57,13 @@ function homeHref(depth) {
 
 function aboutHref(depth, hash = "") {
   return `${prefix(depth)}about.html${hash}`;
+}
+
+function shareOnXHref() {
+  const text = encodeURIComponent(SHARE_ON_X_TEXT);
+  const url = encodeURIComponent(`${SITE_ORIGIN}/`);
+  const via = encodeURIComponent(SHARE_ON_X_VIA);
+  return `https://x.com/intent/post?text=${text}&url=${url}&via=${via}`;
 }
 
 function renderHead({ title, description, canonical, depth, extraHead = "" }) {
@@ -183,6 +192,7 @@ function renderFooter({ depth, latest }) {
           <li class="ods-footer__item"><a class="ods-footer__link" href="${homeHref(depth)}">トップ</a></li>
           <li class="ods-footer__item"><a class="ods-footer__link" href="${issueHref(depth, latest.date)}">最新号（第${esc(String(latest.issueNo))}号）</a></li>
           <li class="ods-footer__item"><a class="ods-footer__link" href="${aboutHref(depth)}">このサイトについて</a></li>
+          <li class="ods-footer__item"><a class="ods-footer__link" href="${esc(shareOnXHref())}" target="_blank" rel="noopener noreferrer">Xでシェアする</a></li>
         </ul>
       </nav>
       <p class="ods-footer__copyright">${esc(COPYRIGHT)}</p>

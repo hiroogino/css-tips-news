@@ -462,6 +462,13 @@ main {
   line-height: var(--typography-body-small-line-height);
 }
 
+/* 4項目目を足しても、広い画面では感謝行が途中で折れないようにする */
+@media (width > 768px) {
+  .ods-footer__list {
+    column-gap: var(--space-12);
+  }
+}
+
 .site-footer-sep {
   margin-inline: var(--space-4);
   color: var(--color-text-secondary);
