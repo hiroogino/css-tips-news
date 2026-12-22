@@ -1,0 +1,31 @@
+# 公開済みリンクの確認専用。ファイル・JSON は変更・削除・コミットしない。
+name: Check published links
+
+on:
+  schedule:
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check published links
+        run: |
+          set +e
+          node scripts/check-links.mjs > report.md 2>&1
+          status=$?
+          cat report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
