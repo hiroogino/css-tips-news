@@ -15,6 +15,8 @@ export const SITE_NAME = "CSS・HTML Tips";
 export const SITE_ORIGIN = "https://hiroogino.github.io/css-tips-news";
 export const OPERATOR_NAME = "hiroZkZk";
 export const COPYRIGHT = `© 2026 ${OPERATOR_NAME}`;
+export const SHARE_ON_X_TEXT = SITE_NAME;
+export const SHARE_ON_X_VIA = "hiroHTMLCSSzkzk";
 export const SITE_TAGLINE = "技術の発見を、毎日の学びに。";
 export const DEFAULT_DESCRIPTION =
   "Xの公開投稿と公開技術記事から、CSS・HTMLの実用的なTipsを毎日まとめて元の投稿・記事へ案内するメディアです。";
@@ -30,6 +32,8 @@ const BRAND_ICON = `<svg class="ods-header__icon" width="30" height="30" viewBox
 </svg>`;
 
 const EXTERNAL_ICON = `<svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg>`;
+
+const X_SHARE_ICON = `<svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>`;
 
 export function absUrl(pathname) {
   const path = pathname.startsWith("/") ? pathname : `/${pathname}`;
@@ -55,6 +59,13 @@ function homeHref(depth) {
 
 function aboutHref(depth, hash = "") {
   return `${prefix(depth)}about.html${hash}`;
+}
+
+function shareOnXHref() {
+  const text = encodeURIComponent(SHARE_ON_X_TEXT);
+  const url = encodeURIComponent(`${SITE_ORIGIN}/`);
+  const via = encodeURIComponent(SHARE_ON_X_VIA);
+  return `https://x.com/intent/post?text=${text}&url=${url}&via=${via}`;
 }
 
 function renderHead({ title, description, canonical, depth, extraHead = "" }) {
@@ -184,6 +195,7 @@ function renderFooter({ depth, latest }) {
           <li class="ods-footer__item"><a class="ods-footer__link" href="${issueHref(depth, latest.date)}">最新号（第${esc(String(latest.issueNo))}号）</a></li>
           <li class="ods-footer__item"><a class="ods-footer__link" href="${aboutHref(depth)}">このサイトについて</a></li>
         </ul>
+        <a class="ods-button site-share-btn site-share-btn--ink" href="${esc(shareOnXHref())}" target="_blank" rel="noopener noreferrer">${X_SHARE_ICON}<span>Xでシェアする</span></a>
       </nav>
       <p class="ods-footer__copyright">${esc(COPYRIGHT)}</p>
     </div>
