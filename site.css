@@ -454,30 +454,6 @@ main {
   color: var(--color-text-primary);
 }
 
-.about-provisional {
-  padding: var(--space-16);
-  border: var(--border-width-default) dashed var(--color-border-frame);
-  border-radius: var(--radius-8);
-  background-color: var(--color-bg-label);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
-}
-
-.about-provisional__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-8);
-}
-
-.about-provisional__text {
-  margin: 0;
-  font-size: var(--typography-body-small-font-size);
-  line-height: var(--typography-body-small-line-height);
-  color: var(--color-text-primary);
-}
-
 /* フッター感謝行 */
 .site-footer-thanks {
   margin: 0;
