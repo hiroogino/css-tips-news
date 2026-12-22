@@ -15,9 +15,11 @@ export const SITE_NAME = "CSS・HTML Tips";
 export const SITE_ORIGIN = "https://hiroogino.github.io/css-tips-news";
 export const OPERATOR_NAME = "hiroZkZk";
 export const COPYRIGHT = `© 2026 ${OPERATOR_NAME}`;
-export const SHARE_ON_X_TEXT = SITE_NAME;
+export const SHARE_ON_X_TEXT =
+  "CSS・HTML Tips\nXの公開投稿と技術記事から、CSS・HTMLの実用的なTipsを毎日まとめて案内します。";
 export const SHARE_ON_X_VIA = "hiroHTMLCSSzkzk";
 export const SITE_TAGLINE = "技術の発見を、毎日の学びに。";
+export const OGP_IMAGE_ALT = "CSS・HTML Tips — 毎日更新。技術の発見を、毎日の学びに。";
 export const DEFAULT_DESCRIPTION =
   "Xの公開投稿と公開技術記事から、CSS・HTMLの実用的なTipsを毎日まとめて元の投稿・記事へ案内するメディアです。";
 export const CODE_NOTE =
@@ -62,10 +64,12 @@ function aboutHref(depth, hash = "") {
 }
 
 function shareOnXHref() {
-  const text = encodeURIComponent(SHARE_ON_X_TEXT);
-  const url = encodeURIComponent(`${SITE_ORIGIN}/`);
-  const via = encodeURIComponent(SHARE_ON_X_VIA);
-  return `https://x.com/intent/post?text=${text}&url=${url}&via=${via}`;
+  const params = new URLSearchParams({
+    text: SHARE_ON_X_TEXT,
+    url: `${SITE_ORIGIN}/`,
+    via: SHARE_ON_X_VIA,
+  });
+  return `https://x.com/intent/post?${params.toString()}`;
 }
 
 function renderHead({ title, description, canonical, depth, extraHead = "" }) {
@@ -88,10 +92,12 @@ function renderHead({ title, description, canonical, depth, extraHead = "" }) {
   <meta property="og:image" content="${esc(image)}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${esc(OGP_IMAGE_ALT)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${esc(image)}">
+  <meta name="twitter:image:alt" content="${esc(OGP_IMAGE_ALT)}">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#EDA318">
   <link rel="icon" type="image/svg+xml" href="${base}assets/favicon.svg">
