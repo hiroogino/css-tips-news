@@ -462,11 +462,55 @@ main {
   line-height: var(--typography-body-small-line-height);
 }
 
-/* 4項目目を足しても、広い画面では感謝行が途中で折れないようにする */
-@media (width > 768px) {
-  .ods-footer__list {
-    column-gap: var(--space-12);
+/* フッターナビ：既存リンクの下にシェアボタンを置き、広い画面では右揃えにする */
+.ods-footer__nav {
+  display: grid;
+  gap: var(--space-16);
+  justify-items: end;
+}
+
+@container ods-footer (inline-size < 40rem) {
+  .ods-footer__nav {
+    justify-items: start;
   }
+}
+
+/* 既存フッターが縦積みになる幅では、リンク列を左揃えに戻す */
+@media (width <= 768px) {
+  .ods-footer__nav {
+    justify-items: start;
+  }
+}
+
+@container ods-footer (width <= 768px) {
+  .ods-footer__nav {
+    justify-items: start;
+  }
+}
+
+.site-share-btn {
+  gap: var(--space-8);
+}
+
+.ods-button.site-share-btn--ink {
+  padding: var(--space-8) var(--space-16);
+  background-color: var(--color-text-primary);
+  border-color: var(--color-border-frame);
+  color: var(--color-text-inverse);
+  font-size: var(--font-size-14);
+  white-space: nowrap;
+}
+
+.ods-button.site-share-btn--ink:hover:not(:disabled, [aria-disabled="true"], :active),
+.ods-button.site-share-btn--ink:active:not(:disabled, [aria-disabled="true"]) {
+  background-color: var(--color-border-frame);
+  border-color: var(--color-border-frame);
+  color: var(--color-text-inverse);
+}
+
+.ods-button.site-share-btn--ink:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--border-offset-focus);
 }
 
 .site-footer-sep {
