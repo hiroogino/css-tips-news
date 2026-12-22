@@ -13,6 +13,8 @@ import {
 
 export const SITE_NAME = "CSS・HTML Tips";
 export const SITE_ORIGIN = "https://hiroogino.github.io/css-tips-news";
+export const OPERATOR_NAME = "hiroZkZk";
+export const COPYRIGHT = `© 2026 ${OPERATOR_NAME}`;
 export const SITE_TAGLINE = "技術の発見を、毎日の学びに。";
 export const DEFAULT_DESCRIPTION =
   "Xの公開投稿と公開技術記事から、CSS・HTMLの実用的なTipsを毎日まとめて元の投稿・記事へ案内するメディアです。";
@@ -183,7 +185,7 @@ function renderFooter({ depth, latest }) {
           <li class="ods-footer__item"><a class="ods-footer__link" href="${aboutHref(depth)}">このサイトについて</a></li>
         </ul>
       </nav>
-      <p class="ods-footer__copyright">© 2026 【仮置き：運営者名／屋号（正式公開時に差し替え予定）】</p>
+      <p class="ods-footer__copyright">${esc(COPYRIGHT)}</p>
     </div>
   </footer>
   <script src="${base}site.js" defer></script>
