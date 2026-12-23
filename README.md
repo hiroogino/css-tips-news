@@ -11,10 +11,11 @@ H-9 デザインの静的サイトとして閲覧できるようにしたもの�
 css-tips-news/
 ├── index.html            トップページ（scripts/build.mjs が自動生成）
 ├── about.html            このサイトについて（scripts/build.mjs が自動生成）
+├── bookmarks.html        お気に入り（scripts/build.mjs が自動生成）
 ├── YYYY-MM-DD/index.html 号別ページ（scripts/build.mjs が自動生成）
 ├── ds/                   Ogino Design System（H-9）の CSS
 ├── site.css              ページ固有レイアウト
-├── site.js               メニュー開閉とコードコピー
+├── site.js               メニュー開閉、コードコピー、お気に入り
 ├── assets/               ファビコンと共通 OGP 画像
 ├── sitemap.xml           サイトマップ（scripts/build.mjs が自動生成）
 ├── robots.txt            クローラ向け（scripts/build.mjs が自動生成）
@@ -49,6 +50,7 @@ css-tips-news/
 | `./` | トップ（最新号カード一覧＋バックナンバー） |
 | `./YYYY-MM-DD/` | 指定した日付の号 |
 | `./about.html` | このサイトについて |
+| `./bookmarks.html` | このブラウザのお気に入り |
 | `./?date=2026-12-08` | 互換のため `./2026-12-08/` へ移動 |
 | `./posts/` | 各号の Markdown 一覧（互換用） |
 
@@ -101,13 +103,17 @@ css-tips-news/
 
 ## 記事一覧（`data/articles.json`）
 
-`scripts/build.mjs` が、公開中で `hidden` ではない記事だけを集めて作ります。手では編集しません。並びは号の新しい順で、号の中の順番は JSON のままです。今後のブックマークや絞り込み向けに、次の項目を持ちます。
+`scripts/build.mjs` が、公開中で `hidden` ではない記事だけを集めて作ります。手では編集しません。並びは号の新しい順で、号の中の順番は JSON のままです。お気に入りの一覧や今後の絞り込み向けに、次の項目を持ちます。
 
 - `id` / `date` / `issue` / `number` / `section` / `title` / `summary`
 - `url` … 号別ページへの相対パス（例: `./2026-12-23/#tip-1`）
 - `hasCode` … コードがあるか
 - `codeLang` … コードがあるときだけ。`code.lang`
 - `links` … `{ "label", "url" }` の配列
+
+## お気に入り
+
+号別ページの各記事にあるハートのボタンでお気に入りに追加すると、記事ID（`YYYY-MM-DD-NN`）だけをブラウザの `localStorage`（キー `cssTipsBookmarksV1`）に残します。記事本文や閲覧履歴は保存しません。保存内容は外部サーバーへ送らず、ほかの端末やブラウザとは同期しません。`bookmarks.html` は `data/articles.json` と照合して一覧を出します。一覧に無いID（あとから非公開にした記事など）は表示しません。
 
 ## 除外リスト（`config/exclude.json`）
 
@@ -175,7 +181,7 @@ node scripts/check-links.mjs --json
    - JSON の形式（日付とファイル名の一致、必須項目、番号と記事 `id` の重複、URL の形式など）を検証する。エラーがあれば内容を表示して止まる。
    - `data/index.json`（号一覧）と `data/articles.json`（公開中の記事一覧）を作り直す。
    - `posts/YYYY-MM-DD.md` を全号分作り直す。
-   - `index.html`、`about.html`、各 `YYYY-MM-DD/index.html`、`sitemap.xml`、`robots.txt` を作り直す。
+   - `index.html`、`about.html`、`bookmarks.html`、各 `YYYY-MM-DD/index.html`、`sitemap.xml`、`robots.txt` を作り直す。
 4. ローカルで確認する（任意）。
    ```bash
    python3 -m http.server 8080

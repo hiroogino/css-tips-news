@@ -1,5 +1,5 @@
 /**
- * H-9 確認案のページ骨格と、トップ・号別・このサイトについて の HTML を組み立てる。
+ * H-9 確認案のページ骨格と、トップ・号別・お気に入り・このサイトについて の HTML を組み立てる。
  */
 import { codeKind, visibleSections } from "./validate-issue.mjs";
 import {
@@ -61,6 +61,10 @@ function homeHref(depth) {
 
 function aboutHref(depth, hash = "") {
   return `${prefix(depth)}about.html${hash}`;
+}
+
+function bookmarksHref(depth) {
+  return `${prefix(depth)}bookmarks.html`;
 }
 
 function shareOnXHref() {
@@ -138,6 +142,7 @@ function renderHead({ title, description, canonical, depth, extraHead = "" }) {
 function renderHeader({ depth, current, latest }) {
   const topCurrent = current === "top";
   const aboutCurrent = current === "about";
+  const bookmarksCurrent = current === "bookmarks";
   return `  <a class="site-skip-link" href="#main">本文へ移動</a>
   <header class="ods-header">
     <div class="ods-header__bar">
@@ -156,6 +161,14 @@ function renderHeader({ depth, current, latest }) {
           <li class="ods-header__item">
             <a class="ods-header__link" href="${homeHref(depth)}#backnumber">
               <span class="ods-header__link-label">バックナンバー</span>
+            </a>
+          </li>
+          <li class="ods-header__item">
+            <a class="ods-header__link${bookmarksCurrent ? " ods-header__link--current" : ""}" href="${bookmarksHref(depth)}"${bookmarksCurrent ? ' aria-current="page"' : ""}>
+              <span class="site-header-bookmarks-label">
+                <span class="ods-header__link-label">お気に入り</span>
+                <span class="site-bookmark-count" data-bookmark-count hidden></span>
+              </span>
             </a>
           </li>
           <li class="ods-header__item">
@@ -405,11 +418,20 @@ ${links}
             </div>`;
 }
 
+const BOOKMARK_HEART_ICON = `<svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>`;
+
+function renderBookmarkToggle(item) {
+  if (typeof item.id !== "string" || !item.id) return "";
+  return `              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="${esc(item.id)}" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加">${BOOKMARK_HEART_ICON}</button>`;
+}
+
 function renderIssueItem(item) {
   const articleId = typeof item.id === "string" && item.id ? ` data-article-id="${esc(item.id)}"` : "";
+  const bookmarkBtn = renderBookmarkToggle(item);
   return `          <article class="ods-card tip-card" id="tip-${item.number}"${articleId}>
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3">${headingInline(item.title)}</h3>
+${bookmarkBtn}
             </div>
             <p class="tip-card__summary">${inlineHtml(item.summary)}</p>
 ${[renderCode(item), renderNote(item), renderSources(item)].filter(Boolean).join("\n")}
@@ -508,6 +530,61 @@ ${body}
   });
 }
 
+export function renderBookmarksPage(latest) {
+  const latestHref = issueHref(0, latest.json.date);
+  const main = `    <section class="ods-hero site-hero--favorites">
+      <div class="ods-hero__inner">
+        <div class="ods-hero__copy">
+          <p class="site-hero-back">
+            <a class="ods-link" href="${homeHref(0)}">← トップへ戻る</a>
+          </p>
+          <h1 class="ods-heading ods-heading--1">お気に入り</h1>
+          <p class="ods-hero__lead">
+            号別ページでお気に入りに登録した記事を、あとから読み返せます。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="site-section">
+      <div class="site-container site-container--reading">
+        <p class="site-bookmarks-note">
+          お気に入りの記事IDは、このブラウザの中だけ（localStorage）に残ります。ほかの端末やブラウザとは同期されません。
+        </p>
+        <div
+          class="site-bookmarks"
+          data-bookmarks-root
+          data-articles-src="./data/articles.json"
+          data-latest-href="${esc(latestHref)}"
+        >
+          <p class="site-bookmarks-status" data-bookmarks-status hidden></p>
+          <noscript>
+            <p class="site-bookmarks-status">お気に入りの表示には JavaScript が必要です。</p>
+          </noscript>
+          <div class="site-bookmarks-empty" data-bookmarks-empty hidden>
+            <h2 class="ods-heading ods-heading--2">お気に入りはまだありません</h2>
+            <p>号別ページの各記事にあるハートのボタンから、あとで読み返したい記事をお気に入りに追加できます。</p>
+            <p>
+              <a class="ods-button ods-button--primary" href="${esc(latestHref)}">最新号を読む</a>
+            </p>
+          </div>
+          <ul class="site-bookmarks-list" data-bookmarks-list hidden></ul>
+        </div>
+      </div>
+    </div>`;
+
+  return wrapPage({
+    title: `お気に入り｜${SITE_NAME}`,
+    description:
+      "このブラウザでお気に入りに登録した CSS・HTML Tips の記事一覧です。登録内容は端末内だけに残り、ほかの端末とは同期されません。",
+    canonical: absUrl("/bookmarks.html"),
+    depth: 0,
+    current: "bookmarks",
+    latest: { date: latest.json.date, issueNo: latest.issueNo },
+    main,
+  });
+}
+
 export function renderAboutPage(latest, aboutMain) {
   return wrapPage({
     title: `このサイトについて｜${SITE_NAME}`,
@@ -525,6 +602,7 @@ export function renderSitemap(issuesOldestFirst, latestDate) {
   const urls = [
     { loc: absUrl("/"), lastmod: latestDate },
     { loc: absUrl("/about.html"), lastmod: latestDate },
+    { loc: absUrl("/bookmarks.html"), lastmod: latestDate },
     ...issuesOldestFirst.map((x) => ({ loc: absUrl(issuePath(x.json.date)), lastmod: x.json.date })),
   ];
   const body = urls
