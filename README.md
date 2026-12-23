@@ -33,6 +33,7 @@ css-tips-news/
 ├── templates/
 │   └── about-main.html   「このサイトについて」本文
 ├── config/
+│   ├── analytics.json    Cloudflare Web Analytics のトークン（空ならスニペットを出さない）
 │   ├── categories.json   横断カテゴリの定義（id と表示名。手で増減しない）
 │   └── exclude.json      掲載しないアカウント・URL・ポストID
 ├── scripts/
@@ -138,6 +139,10 @@ css-tips-news/
 ## お気に入り
 
 号別ページの各記事にあるハートのボタンでお気に入りに追加すると、記事ID（`YYYY-MM-DD-NN`）だけをブラウザの `localStorage`（キー `cssTipsBookmarksV1`）に残します。記事本文や閲覧履歴は保存しません。保存内容は外部サーバーへ送らず、ほかの端末やブラウザとは同期しません。`bookmarks.html` は `data/articles.json` と照合して一覧を出します。一覧に無いID（あとから非公開にした記事など）は表示しません。
+
+## アクセス解析（`config/analytics.json`）
+
+`cloudflareWebAnalytics.token` が空でない文字列のとき、`scripts/build.mjs` が生成するトップ・記事一覧・お気に入り・このサイトについて・各号ページの `</body>` 直前に Cloudflare Web Analytics のスニペットを1回だけ入れます。トークンが空、または項目が無いときはスニペットを出しません。
 
 ## 除外リスト（`config/exclude.json`）
 
