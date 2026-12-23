@@ -532,19 +532,12 @@ ${body}
 
 export function renderBookmarksPage(latest) {
   const latestHref = issueHref(0, latest.json.date);
-  const main = `    <section class="ods-hero">
+  const main = `    <section class="ods-hero site-hero--favorites">
       <div class="ods-hero__inner">
         <div class="ods-hero__copy">
           <p class="site-hero-back">
             <a class="ods-link" href="${homeHref(0)}">← トップへ戻る</a>
           </p>
-          <div class="site-hero-badges">
-            <span class="ods-badge ods-badge--entry">
-              <span class="ods-badge__dot" aria-hidden="true"></span>
-              毎日更新
-            </span>
-            <span class="ods-badge ods-badge--beta">ベータ版</span>
-          </div>
           <h1 class="ods-heading ods-heading--1">お気に入り</h1>
           <p class="ods-hero__lead">
             号別ページでお気に入りに登録した記事を、あとから読み返せます。
