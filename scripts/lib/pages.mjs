@@ -1,6 +1,9 @@
 /**
  * H-9 確認案のページ骨格と、トップ・号別・お気に入り・このサイトについて の HTML を組み立てる。
  */
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { CATEGORIES, articlesHref, categoryLabel } from "./categories.mjs";
 import { codeKind, visibleSections } from "./validate-issue.mjs";
 import {
@@ -11,6 +14,9 @@ import {
   inlineHtml,
   langLabel,
 } from "./markup.mjs";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const ANALYTICS_PATH = path.join(ROOT, "config", "analytics.json");
 
 export const SITE_NAME = "CSS・HTML Tips";
 export const SITE_ORIGIN = "https://hiroogino.github.io/css-tips-news";
@@ -50,6 +56,24 @@ export function issuePath(date) {
 
 function prefix(depth) {
   return depth === 0 ? "./" : "../".repeat(depth);
+}
+
+export function loadCloudflareWebAnalyticsToken() {
+  let raw;
+  try {
+    raw = JSON.parse(readFileSync(ANALYTICS_PATH, "utf8"));
+  } catch (e) {
+    if (e && e.code === "ENOENT") return "";
+    throw new Error(`config/analytics.json を読めません: ${e.message}`);
+  }
+  const token = raw?.cloudflareWebAnalytics?.token;
+  return typeof token === "string" ? token.trim() : "";
+}
+
+function renderCloudflareWebAnalytics() {
+  const token = loadCloudflareWebAnalyticsToken();
+  if (!token) return "";
+  return `<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "${token}"}'></script><!-- End Cloudflare Web Analytics -->`;
 }
 
 function issueHref(depth, date) {
@@ -223,6 +247,7 @@ function renderHeader({ depth, current, latest }) {
 
 function renderFooter({ depth, latest }) {
   const base = prefix(depth);
+  const analytics = renderCloudflareWebAnalytics();
   return `  <footer class="ods-footer">
     <div class="ods-footer__inner">
       <div class="ods-footer__brand">
@@ -244,7 +269,7 @@ function renderFooter({ depth, latest }) {
     </div>
   </footer>
   <script src="${base}site.js" defer></script>
-</body>
+${analytics ? `  ${analytics}\n` : ""}</body>
 </html>
 `;
 }
