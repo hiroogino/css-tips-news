@@ -283,15 +283,66 @@ main {
 }
 
 .site-latest-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
+  position: relative;
+  align-items: stretch;
+  justify-content: flex-start;
   min-inline-size: 0;
+  cursor: pointer;
+  transition-property: background-color, box-shadow, translate;
+  transition-duration: var(--motion-duration-hover);
+  transition-timing-function: var(--motion-easing-out);
 }
 
-.site-latest-card > .ods-card {
+.site-latest-card__main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: inherit;
   flex: 1 1 auto;
-  justify-content: flex-start;
+  inline-size: 100%;
+  min-inline-size: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-latest-card__main::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.site-latest-card > .site-category-tags {
+  position: relative;
+  z-index: 1;
+}
+
+.site-latest-card__main:focus-visible {
+  outline: none;
+}
+
+.site-latest-card:has(.site-latest-card__main:focus-visible) {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--border-offset-focus);
+}
+
+.site-latest-card:hover:not(:has(.site-category-tag:hover)):not(:active) {
+  background-color: var(--color-bg-card-hover);
+  background-image: none;
+  translate: 0 var(--motion-distance-hover);
+  box-shadow: var(--type-shadow-raised-hover);
+}
+
+.site-latest-card:active:not(:has(.site-category-tag:active)) {
+  background-color: var(--color-bg-card-hover);
+  background-image: none;
+  translate: 0 var(--motion-distance-hover-max);
+  box-shadow: var(--type-shadow-raised-active);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-latest-card {
+    transition: none;
+  }
 }
 
 .ods-card__meta {
@@ -612,6 +663,7 @@ main {
 .site-bookmark-card {
   align-items: stretch;
   gap: var(--space-12);
+  min-inline-size: 0;
 }
 
 .site-bookmark-card__meta {
@@ -976,6 +1028,15 @@ h1, h2, h3, h4, .ods-heading, .ods-card__title {
 .site-category-tag:focus-visible {
   outline: var(--border-width-focus) solid var(--color-border-focus);
   outline-offset: var(--border-offset-focus);
+}
+
+/* カード内フッター：カテゴリバッジをカード下部に収め、折り返してもはみ出さない */
+.ods-card > .site-category-tags {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  margin-block-start: auto;
+  padding-block-start: var(--space-4);
 }
 
 /* 記事一覧の絞り込み */
