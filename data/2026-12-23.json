@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-23",
+  "issue": 15,
+  "title": "CSS・HTML Tips まとめ",
+  "intro": "過去24時間の X の公開投稿（日本語・英語）と参照先の公開技術記事から、CSS Gap Decorations の実践、`scroll-state(scrolled)` によるヘッダー制御、`font-size-adjust`、SVG アニメーションの最適化、ダークモード設計と AI 時代のアクセシビリティまで実用的な Tips を8件まとめました。",
+  "sections": [
+    {
+      "title": "新しいCSS・ブラウザ機能",
+      "items": [
+        {
+          "number": 1,
+          "title": "`row-rule`・`rule-break`・`rule-inset` で Grid / Flex の gap に区切り線を描く",
+          "summary": "CSS Gap Decorations を使うと、Grid や Flex コンテナの `gap` 領域に `row-rule` / `column-rule` で区切り線を直接描画でき、画面幅に応じた列数や折り返しの変化にも自動で追従します。交点での分割方法を決める `rule-break` や線の端を短くする `rule-inset`、`repeat()` による太さ・色の繰り返し指定まで整理されています。",
+          "code": {
+            "lang": "css",
+            "content": ".card-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));\n  gap: 24px;\n  column-rule: 1px solid #d0d7de;\n  row-rule: 1px solid #d0d7de;\n  rule-break: intersection;\n  rule-inset: 6px;\n}",
+            "kind": "example"
+          },
+          "note": "Chrome 149・Edge 149 で対応済みですが、Firefox・Safari は未対応（Baseline: Limited availability）です。線がなくても成立する装飾として使うか、`@supports (row-rule: 1px solid #000)` で分岐すると安全です。",
+          "note_type": "caution",
+          "links": [
+            {
+              "label": "@hiro_ghap1 の投稿",
+              "url": "https://x.com/hiro_ghap1/status/2135291758493798703"
+            },
+            {
+              "label": "Zenn：CSSのrow-rule・column-ruleで、GridとFlexのgapに区切り線を描く",
+              "url": "https://zenn.dev/hiro_ghap1/articles/css-gap-decorations-guide"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "title": "`scroll-state(scrolled)` で下スクロール時だけ隠れるヘッダーを CSS だけで実装",
+          "summary": "Chrome チームの「CSS Wrapped 2026」実装解説から、下方向スクロール中だけ上部ナビゲーションを隠す UI を `@container scroll-state(scrolled: bottom)` で書く手法が紹介されています。`:not(:has(:focus-visible))` を組み合わせることで、キーボードフォーカスがヘッダー内にある間は隠れないよう配慮できます。",
+          "code": {
+            "lang": "css",
+            "content": "html {\n  container-type: scroll-state;\n}\n\n.site-header:not(:has(:focus-visible)) {\n  @container scroll-state(scrolled: bottom) {\n    translate: 0 -100%;\n  }\n}",
+            "kind": "example"
+          },
+          "note": "未対応ブラウザではヘッダーが上部に固定されたままになるため、段階的エンハンスメントとして導入しやすいパターンです。同記事では `:target-current` が支援技術に `aria-current` を自動付与しない点への JS 補完も解説されています。",
+          "note_type": "info",
+          "links": [
+            {
+              "label": "@webstandardsdev の投稿",
+              "url": "https://x.com/webstandardsdev/status/2135405365801967687"
+            },
+            {
+              "label": "Chrome for Developers：CSS Wrapped 2026: How we built it",
+              "url": "https://developer.chrome.com/blog/css-wrapped-2026-case-study"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "タイポグラフィ・アニメーションのCSS",
+      "items": [
+        {
+          "number": 3,
+          "title": "`font-size-adjust` で Web フォントとフォールバックの見た目のサイズ差を抑える",
+          "summary": "同じ `font-size` でも Web フォントと代替フォントでは小文字の高さ（x-height）が異なるため、読み込み完了時に文字の大きさや改行位置がガタつくことがあります。`font-size-adjust` に基準フォントの x-height 比率を指定しておくと、フォールバックフォントも同じ視覚サイズに自動スケーリングされます。",
+          "code": {
+            "lang": "css",
+            "content": "body {\n  font-family: \"Inter\", Arial, sans-serif;\n  font-size-adjust: 0.55;\n}",
+            "kind": "example"
+          },
+          "note": "指定する数値は基準にしたいフォントの x-height 比率に合わせます（例では Inter の目安として `0.55`）。",
+          "note_type": "info",
+          "links": [
+            {
+              "label": "@aviralj02 の投稿",
+              "url": "https://x.com/aviralj02/status/2135308110809935893"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "title": "JS 不要・CSS だけでコードを色分けする等幅カラーフォント「Geist Mono Highlight」",
+          "summary": "OpenType の文脈字形選択とカラーフォント機能を組み合わせ、`<textarea>` や `<pre>` に CSS でフォントを指定するだけでキーワードや文字列を色分けできる実験的フォント「Geist Mono Highlight」が公開されました。言語指定や単語ごとの HTML タグ分割が不要で、`font-variation-settings` の `THME` 軸（0〜6）で配色テーマを切り替えられます。",
+          "code": {
+            "lang": "css",
+            "content": "@font-face {\n  font-family: \"Geist Mono Highlight\";\n  src: url(\"./GeistMonoHighlight.woff2\") format(\"woff2\");\n}\n\npre, code, textarea {\n  font-family: \"Geist Mono Highlight\", monospace;\n  font-kerning: none;\n  font-variation-settings: \"THME\" 1;\n  font-palette: light;\n}",
+            "kind": "example"
+          },
+          "note": "言語ごとの文法辞書を使わない実験的フォントのため、一般文章の単語をキーワードと誤認したりコード中のキーワードを見落としたりすることがあります。また色分けは 1 行単位で行われます。",
+          "note_type": "caution",
+          "links": [
+            {
+              "label": "@gihyojp の投稿",
+              "url": "https://x.com/gihyojp/status/2135287711607009738"
+            },
+            {
+              "label": "gihyo.jp：JavaScript不要、CSSのみでコードを色分けする等幅フォント「Geist Mono Highlight」",
+              "url": "https://gihyo.jp/article/2026/12/geist-mono-highlight"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "title": "SVG 背景アニメーションは `transform` と `opacity` に絞り、`prefers-reduced-motion` で止める",
+          "summary": "JavaScript なしで SVG の背景アニメーションを作る際、`stroke-dashoffset` を変化させると毎フレームのパス再描画が発生して負荷が高くなります。グループごと `transform` や `opacity` で動かす構成にし、`prefers-reduced-motion: reduce` で停止させることで軽快さとアクセシビリティを両立できます。",
+          "code": {
+            "lang": "css",
+            "content": ".bg-svg-group {\n  transform-box: fill-box;\n  transform-origin: center;\n  animation: slow-spin 24s linear infinite;\n}\n\n@keyframes slow-spin {\n  from { transform: rotate(0deg); opacity: 0.7; }\n  to   { transform: rotate(360deg); opacity: 0.7; }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .bg-svg-group {\n    animation: none;\n  }\n}",
+            "kind": "example"
+          },
+          "note": "視覚効果を抑えたい OS 設定のユーザーに配慮しつつ、合成処理で動きやすいプロパティに絞る基本パターンです。",
+          "note_type": "info",
+          "links": [
+            {
+              "label": "@Lokendratwt の投稿",
+              "url": "https://x.com/Lokendratwt/status/2135238652330471901"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ダークモード設計・実装",
+      "items": [
+        {
+          "number": 6,
+          "title": "Figma の 2 層トークンを `light-dark()` でそのまま CSS 変数化するダークモード実装",
+          "summary": "Safari の Adaptive Dark Mode による意図しない自動変換を避けつつ、Figma で定義した「プリミティブ」と「役割」の 2 層カラーを CSS 変数と `light-dark()` に 1 対 1 で対応させる実践ガイドです。`:root` に `color-scheme: light dark` を宣言して色は `light-dark()` に集約し、影の強さなど色以外の調整だけ `prefers-color-scheme` を使う整理が明快です。",
+          "code": {
+            "lang": "css",
+            "content": ":root {\n  color-scheme: light dark;\n  --gray-0: #ffffff;\n  --gray-950: #15171b;\n  --color-bg-default: light-dark(var(--gray-0), var(--gray-950));\n}\n\nbody {\n  background-color: var(--color-bg-default);\n}",
+            "kind": "example"
+          },
+          "note": "`light-dark()` は色値専用のため、ドロップシャドウや画像の切り替えなど色以外の調整には `@media (prefers-color-scheme: dark)` を併用します。",
+          "note_type": "info",
+          "links": [
+            {
+              "label": "@nri_netcom_pr の投稿",
+              "url": "https://x.com/nri_netcom_pr/status/2135254002409353419"
+            },
+            {
+              "label": "NRIネットコムBlog：デザイナーのためのダークモード実装ガイド【Figma & CSS対応法】",
+              "url": "https://tech.nri-net.com/entry/designers_guide_to_implementing_dark_mode"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "コラム：AI 時代のアクセシビリティと 2026 年の動向",
+      "items": [
+        {
+          "number": 7,
+          "title": "AI コーディング（Vibe Coding）が生む「アクセシビリティ負債」を防ぐワークフロー",
+          "summary": "AI コーディングツールは学習データに含まれるアクセシブルでない実装パターンも高速に再現してしまい、自動チェッカーだけではその一部しか検出できません。生成前のプロンプトや指針で標準 HTML 要素やデザインシステム部品の利用を明記し、生成後のコードレビューと簡易な手動確認を定例化することが重要だと整理されています。",
+          "links": [
+            {
+              "label": "@robleto の投稿",
+              "url": "https://x.com/robleto/status/2135397464589185443"
+            },
+            {
+              "label": "Smashing Magazine：The Accessibility Debt Of Vibe Coding",
+              "url": "https://www.smashingmagazine.com/2026/12/accessibility-debt-vibe-coding/"
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "title": "2026年のウェブアクセシビリティ振り返り：欧州 EAA 発効から 1 年の動向",
+          "summary": "「アクセシビリティ Advent Calendar 2026」22日目の記事として、2025年6月の欧州アクセシビリティ法（EAA）発効から 1 年間の動きを含む 2026 年の国内外トピックが振り返られています。フランスでの大手小売 EC に対する改善命令や、オランダ規制当局が導入した 4 段階の深刻度評価と是正期限の枠組みなど、実務にも関わる制度面の動きを把握できます。",
+          "links": [
+            {
+              "label": "@motchie の投稿",
+              "url": "https://x.com/motchie/status/2135316064204689619"
+            },
+            {
+              "label": "Accessible & Usable：2026年のウェブアクセシビリティの振り返り",
+              "url": "https://accessible-usable.net/2026/12/entry_261222.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
