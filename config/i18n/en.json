@@ -151,6 +151,7 @@
     "metaSep": " · ",
     "untranslatedBadge": "Japanese",
     "untranslatedBanner": "Issue {date} is currently available in Japanese only.",
-    "untranslatedBannerLink": "Read Japanese edition"
+    "untranslatedBannerLink": "Read Japanese edition",
+    "backToTopAria": "Back to top"
   }
 }
