@@ -4,7 +4,7 @@
   "type": "object",
   "required": ["date", "sections"],
   "properties": {
-    "schema_version": { "type": "integer", "description": "スキーマのバージョン（現在 1）" },
+    "schema_version": { "type": "integer", "description": "スキーマのバージョン（現在 2）" },
     "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "号の日付。ファイル名 data/YYYY-MM-DD.json と一致させる" },
     "issue": { "type": "integer", "minimum": 1, "description": "号数。省略すると日付の古い順の連番になる" },
     "title": { "type": "string", "description": "号のタイトル（例: CSS・HTML Tips まとめ）" },
@@ -22,9 +22,14 @@
             "minItems": 1,
             "items": {
               "type": "object",
-              "required": ["number", "title", "summary"],
+              "required": ["number", "id", "title", "summary"],
               "properties": {
-                "number": { "type": "integer", "minimum": 1, "description": "号内で通し番号（重複不可）" },
+                "number": { "type": "integer", "minimum": 1, "maximum": 99, "description": "号内で通し番号（重複不可）" },
+                "id": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}-\\d{2}$",
+                  "description": "記事の安定ID。YYYY-MM-DD-NN（号の日付 + 号内番号の2桁ゼロ埋め）。全号で一意"
+                },
                 "title": { "type": "string", "description": "見出し。`code` と [label](url) のインライン記法が使える" },
                 "summary": { "type": "string", "description": "要点（1〜2文）" },
                 "hidden": {

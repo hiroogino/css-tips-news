@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "date": "2026-12-18",
   "issue": 11,
   "title": "CSS・HTML Tips まとめ",
@@ -10,6 +10,7 @@
       "items": [
         {
           "number": 1,
+          "id": "2026-12-18-01",
           "title": "Safariの適応型ダークモードによる自動変換は `color-scheme: light only` で防げる",
           "summary": "Safari 27.3の適応型ダークモードでは、ライト専用サイトの背景や文字色が自動変換され、写真上の文字・`mix-blend-mode`・画像内文字・ロゴの色が意図せず崩れることがあります。ライトモードのみ対応のサイトなら、`<meta name=\"color-scheme\" content=\"light only\">`（または `:root { color-scheme: light only; }`）を1行追加するだけで自動変換を防げます。",
           "code": {
@@ -31,6 +32,7 @@
         },
         {
           "number": 2,
+          "id": "2026-12-18-02",
           "title": "`attr()` が URL 以外のあらゆる CSS プロパティで使える（Firefox 155〜）",
           "summary": "これまで主に `content` プロパティでしか使えなかった CSS の `attr()` が、URL 以外のあらゆるプロパティ（幅や色など）で使えるようになりました。HTML 属性の値を型指定やフォールバック値付きでそのままスタイルに反映できます。",
           "note": "Firefox 155 で実装された機能として紹介されています（投稿より）。補足：Safari 27.3 でも対応が進んでいます。",
@@ -48,6 +50,7 @@
         },
         {
           "number": 3,
+          "id": "2026-12-18-03",
           "title": "Firefox Nightly 164 で「順不同ストリーミング HTML」に対応",
           "summary": "サーバーから HTML をストリーミングしつつ、後から届いた断片をページの任意の位置へ差し込める「out-of-order streaming HTML」に、Firefox Nightly 164 も対応したという報告です。",
           "note": "現時点では実験的機能であり、試すには Firefox Nightly の `about:config` で `dom.template-for.enabled` フラグを有効にする必要があります。",
@@ -70,6 +73,7 @@
       "items": [
         {
           "number": 4,
+          "id": "2026-12-18-04",
           "title": "JavaScript なしで、一覧サムネイルから詳細画像へ広がる View Transition",
           "summary": "一覧ページと詳細ページの両方で `@view-transition { navigation: auto; }` を読み込み、対応する画像同士に同じ `view-transition-name` を付けると、JSなしでサムネイルが大きく広がるページ遷移が作れます。`prefers-reduced-motion: reduce` で `navigation: none;` にしておくと、動きを減らすOS設定にも配慮できます。",
           "code": {
@@ -91,6 +95,7 @@
         },
         {
           "number": 5,
+          "id": "2026-12-18-05",
           "title": "`text-emphasis` で、各文字の上に記号（圏点・装飾）を付ける",
           "summary": "`text-emphasis` を使うと、要素内の1文字ずつに指定した記号と色を上へ配置できます。日本語や中国語の圏点（傍点）向けとして作られたプロパティですが、見出しにアクセントを付ける装飾にも活用できます。",
           "code": {
@@ -108,6 +113,7 @@
         },
         {
           "number": 6,
+          "id": "2026-12-18-06",
           "title": "画像を枠に合わせて歪ませない基本セット：`aspect-ratio` + `object-fit: cover`",
           "summary": "画像を枠のサイズに合わせると縦横に引き伸ばされてしまう問題は、`aspect-ratio` で比率を固定し `object-fit: cover` を組み合わせることで防げます。元の縦横比を保ったまま、枠からはみ出る部分だけをきれいに切り抜けます。",
           "code": {
@@ -128,6 +134,7 @@
       "items": [
         {
           "number": 7,
+          "id": "2026-12-18-07",
           "title": "現在ページのリンクは `.active` ではなく `aria-current=\"page\"` で示す",
           "summary": "マルチページサイトのナビゲーションで現在表示中のリンクに `aria-current=\"page\"` を付けておくと、ブラウザやスクリーンリーダーに現在地を伝えられます。CSS でも `a[aria-current=\"page\"]` で直接スタイルを当てられるため、装飾専用の `.active` クラスを減らせます。",
           "code": {
@@ -145,6 +152,7 @@
         },
         {
           "number": 8,
+          "id": "2026-12-18-08",
           "title": "AIが作ったWebサイトで人間がレビューすべきアクセシビリティ5項目",
           "summary": "AIが生成したWebサイトは見た目が整っていても、スクリーンリーダーで読むと意味が通らないケースが多いという指摘です。セマンティックなHTML（`div` 地獄の回避）、見出し階層の飛び（`h1`→`h3` など）、色のコントラスト比、キーボードナビゲーション、適切なARIA属性の5点は人間によるレビューと修正が欠かせません。",
           "note": "AIで実装スピードが上がった分、アクセシビリティ検証に時間を割くべきという観点からのまとめです。",

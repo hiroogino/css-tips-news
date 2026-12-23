@@ -20,6 +20,7 @@ css-tips-news/
 ├── robots.txt            クローラ向け（scripts/build.mjs が自動生成）
 ├── data/
 │   ├── index.json        号一覧（scripts/build.mjs が自動生成。手で編集しない）
+│   ├── articles.json     公開中の記事一覧（scripts/build.mjs が自動生成。手で編集しない）
 │   ├── schema.json       1号分データの JSON Schema
 │   ├── 2026-12-08.json   第1号
 │   └── 2026-12-09.json   第2号
@@ -57,7 +58,7 @@ css-tips-news/
 
 ```jsonc
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "date": "2026-12-09",            // 必須。ファイル名と一致させる
   "issue": 2,                      // 任意。号数。省略すると古い順の連番
   "title": "CSS・HTML Tips まとめ", // 任意
@@ -67,7 +68,8 @@ css-tips-news/
       "title": "レイアウト・単位",  // 必須。カテゴリ見出し
       "items": [                   // 必須。記事の配列
         {
-          "number": 1,             // 必須。号内の通し番号（重複不可）
+          "number": 1,             // 必須。号内の通し番号（重複不可。1〜99）
+          "id": "2026-12-09-01",   // 必須。YYYY-MM-DD-NN。号の日付と番号の2桁ゼロ埋めで、全号で一意
           "title": "スマホでの `vh` / `svh` / `lvh` / `dvh` の違い", // 必須
           "summary": "`vh` は `lvh` と同じで…",                     // 必須。要点
           "hidden": false,         // 任意。true にすると画面・目次・件数・Markdown から外す
@@ -95,6 +97,17 @@ css-tips-news/
 - `note_type` は任意です。`"caution"` のときだけ画面上のラベルが「注意」になり、`"info"` または省略時は「補足」になります。`note` とセットで書いてください。
 - `code.kind` は任意です。省略時と `"example"` は、コードのそばに「例」と出します。ライセンスや利用許諾が確認できたコードを載せるときだけ `"quoted"` にし、`attribution` に出典（ライセンスを含む）を書いてください。
 - `hidden` は任意です。`true` の記事は、サイトの表示・目次・件数と `posts/*.md` から外れます。JSON 自体は残します。
+- `id` は必須です。形式は `YYYY-MM-DD-NN`（例: `2026-12-23-01`）で、その号の `date` と `number` の2桁ゼロ埋めに一致させます。全号を通して重複できません。画面上の見出しや `#tip-N` のアンカーはそのまま使い、号別ページの各記事要素には `data-article-id` として同じ値を付けます。
+
+## 記事一覧（`data/articles.json`）
+
+`scripts/build.mjs` が、公開中で `hidden` ではない記事だけを集めて作ります。手では編集しません。並びは号の新しい順で、号の中の順番は JSON のままです。今後のブックマークや絞り込み向けに、次の項目を持ちます。
+
+- `id` / `date` / `issue` / `number` / `section` / `title` / `summary`
+- `url` … 号別ページへの相対パス（例: `./2026-12-23/#tip-1`）
+- `hasCode` … コードがあるか
+- `codeLang` … コードがあるときだけ。`code.lang`
+- `links` … `{ "label", "url" }` の配列
 
 ## 除外リスト（`config/exclude.json`）
 
@@ -124,9 +137,10 @@ node scripts/check.mjs data/YYYY-MM-DD.json
 
 確認すること:
 
-- JSON の構文とスキーマ（`build.mjs` と同じルール）
+- JSON の構文とスキーマ（`build.mjs` と同じルール。記事 `id` の形式と、日付・番号との一致を含む）
 - すべての `links[].url` が HTTP で開けるか。`t.co` の短縮 URL は展開先を確認する
 - 既存の他号と URL または X のポスト ID が重なっていないか（同じ日付のファイル自身は比較しない）
+- 記事 `id` が全号で重複していないか。`data/articles.json` があるときは、その中の `id` も一意で、`hidden` の記事が入っていないか
 - `config/exclude.json` に載っていないか
 - `intro` に「ホームタイムライン」が含まれていないか
 
@@ -158,8 +172,8 @@ node scripts/check-links.mjs --json
    ```bash
    node scripts/build.mjs
    ```
-   - JSON の形式（日付とファイル名の一致、必須項目、番号の重複、URL の形式など）を検証する。エラーがあれば内容を表示して止まる。
-   - `data/index.json`（号一覧）を作り直す。
+   - JSON の形式（日付とファイル名の一致、必須項目、番号と記事 `id` の重複、URL の形式など）を検証する。エラーがあれば内容を表示して止まる。
+   - `data/index.json`（号一覧）と `data/articles.json`（公開中の記事一覧）を作り直す。
    - `posts/YYYY-MM-DD.md` を全号分作り直す。
    - `index.html`、`about.html`、各 `YYYY-MM-DD/index.html`、`sitemap.xml`、`robots.txt` を作り直す。
 4. ローカルで確認する（任意）。

@@ -406,7 +406,8 @@ ${links}
 }
 
 function renderIssueItem(item) {
-  return `          <article class="ods-card tip-card" id="tip-${item.number}">
+  const articleId = typeof item.id === "string" && item.id ? ` data-article-id="${esc(item.id)}"` : "";
+  return `          <article class="ods-card tip-card" id="tip-${item.number}"${articleId}>
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3">${headingInline(item.title)}</h3>
             </div>
