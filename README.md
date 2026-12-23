@@ -113,7 +113,7 @@ css-tips-news/
 
 ## 保存した記事
 
-号別ページの各記事にある「保存」を押すと、記事ID（`YYYY-MM-DD-NN`）だけをブラウザの `localStorage`（キー `cssTipsBookmarksV1`）に残します。記事本文や閲覧履歴は保存しません。保存内容は外部サーバーへ送らず、ほかの端末やブラウザとは同期しません。`bookmarks.html` は `data/articles.json` と照合して一覧を出します。一覧に無いID（あとから非公開にした記事など）は表示しません。
+号別ページの各記事にあるハートのボタンでブックマークすると、記事ID（`YYYY-MM-DD-NN`）だけをブラウザの `localStorage`（キー `cssTipsBookmarksV1`）に残します。記事本文や閲覧履歴は保存しません。保存内容は外部サーバーへ送らず、ほかの端末やブラウザとは同期しません。`bookmarks.html` は `data/articles.json` と照合して一覧を出します。一覧に無いID（あとから非公開にした記事など）は表示しません。
 
 ## 除外リスト（`config/exclude.json`）
 

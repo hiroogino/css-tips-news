@@ -418,9 +418,11 @@ ${links}
             </div>`;
 }
 
+const BOOKMARK_HEART_ICON = `<svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>`;
+
 function renderBookmarkToggle(item) {
   if (typeof item.id !== "string" || !item.id) return "";
-  return `              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="${esc(item.id)}" aria-pressed="false" aria-label="この記事を保存">保存</button>`;
+  return `              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="${esc(item.id)}" aria-pressed="false" aria-label="ブックマークに追加" title="ブックマークに追加">${BOOKMARK_HEART_ICON}</button>`;
 }
 
 function renderIssueItem(item) {
@@ -545,7 +547,7 @@ export function renderBookmarksPage(latest) {
           </div>
           <h1 class="ods-heading ods-heading--1">保存した記事</h1>
           <p class="ods-hero__lead">
-            号別ページで「保存」した記事を、あとから読み返せます。
+            号別ページでブックマークした記事を、あとから読み返せます。
           </p>
         </div>
       </div>
@@ -568,7 +570,7 @@ export function renderBookmarksPage(latest) {
           </noscript>
           <div class="site-bookmarks-empty" data-bookmarks-empty hidden>
             <h2 class="ods-heading ods-heading--2">保存した記事はまだありません</h2>
-            <p>号別ページの各記事にある「保存」から、あとで読み返したい記事を残せます。</p>
+            <p>号別ページの各記事にあるハートのボタンから、あとで読み返したい記事をブックマークできます。</p>
             <p>
               <a class="ods-button ods-button--primary" href="${esc(latestHref)}">最新号を読む</a>
             </p>

@@ -176,13 +176,84 @@
     });
   };
 
+  const bookmarksPageHref = () => {
+    const headerLink = document.querySelector('.ods-header__link[href$="bookmarks.html"]');
+    const href = headerLink?.getAttribute("href");
+    return href || "./bookmarks.html";
+  };
+
+  let toastTimer = null;
+  let toastEl = null;
+
+  const ensureToast = () => {
+    if (toastEl instanceof HTMLElement) return toastEl;
+    toastEl = document.createElement("div");
+    toastEl.className = "site-bookmark-toast";
+    toastEl.hidden = true;
+    toastEl.setAttribute("role", "status");
+    toastEl.setAttribute("aria-live", "polite");
+    toastEl.setAttribute("data-bookmark-toast", "");
+    document.body.appendChild(toastEl);
+    toastEl.addEventListener("click", (event) => {
+      const target = event.target;
+      if (target instanceof Element && target.closest("[data-bookmark-toast-close]")) {
+        hideToast();
+      }
+    });
+    return toastEl;
+  };
+
+  const hideToast = () => {
+    if (toastTimer) {
+      clearTimeout(toastTimer);
+      toastTimer = null;
+    }
+    if (toastEl instanceof HTMLElement) {
+      toastEl.hidden = true;
+      toastEl.replaceChildren();
+    }
+  };
+
+  const showToast = ({ message, showListLink }) => {
+    const el = ensureToast();
+    el.replaceChildren();
+
+    const text = document.createElement("p");
+    text.className = "site-bookmark-toast__text";
+    text.textContent = message;
+    el.appendChild(text);
+
+    if (showListLink) {
+      const link = document.createElement("a");
+      link.className = "ods-link";
+      link.href = bookmarksPageHref();
+      link.textContent = "一覧を見る";
+      el.appendChild(link);
+    }
+
+    const closeBtn = document.createElement("button");
+    closeBtn.className = "site-bookmark-toast__close";
+    closeBtn.type = "button";
+    closeBtn.setAttribute("data-bookmark-toast-close", "");
+    closeBtn.setAttribute("aria-label", "通知を閉じる");
+    closeBtn.textContent = "閉じる";
+    el.appendChild(closeBtn);
+
+    el.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      hideToast();
+    }, 4000);
+  };
+
   const syncToggleButton = (btn) => {
     const id = btn.getAttribute("data-bookmark-toggle");
     if (!id) return;
     const saved = isSaved(id);
+    const label = saved ? "ブックマーク済み" : "ブックマークに追加";
     btn.setAttribute("aria-pressed", saved ? "true" : "false");
-    btn.textContent = saved ? "保存済み" : "保存";
-    btn.setAttribute("aria-label", saved ? "この記事の保存を解除" : "この記事を保存");
+    btn.setAttribute("aria-label", label);
+    btn.setAttribute("title", label);
   };
 
   const syncAllToggles = () => {
@@ -337,11 +408,11 @@
       const actions = document.createElement("div");
       actions.className = "site-bookmark-card__actions";
       const removeBtn = document.createElement("button");
-      removeBtn.className = "site-bookmark-toggle";
+      removeBtn.className = "site-bookmark-remove";
       removeBtn.type = "button";
       removeBtn.setAttribute("data-bookmark-remove", article.id);
-      removeBtn.setAttribute("aria-label", "この記事の保存を解除");
-      removeBtn.textContent = "保存解除";
+      removeBtn.setAttribute("aria-label", "ブックマークを解除");
+      removeBtn.textContent = "ブックマークを解除";
       actions.appendChild(removeBtn);
 
       card.append(meta, title, summary, actions);
@@ -358,9 +429,14 @@
     if (toggle instanceof HTMLButtonElement) {
       const id = toggle.getAttribute("data-bookmark-toggle");
       if (!id) return;
-      setSaved(id, !isSaved(id));
+      const nextSaved = !isSaved(id);
+      setSaved(id, nextSaved);
       syncToggleButton(toggle);
       updateCountIndicators();
+      showToast({
+        message: nextSaved ? "ブックマークに追加しました" : "ブックマークを解除しました",
+        showListLink: nextSaved,
+      });
       if (bookmarksRoot) renderBookmarksPage();
       return;
     }
@@ -371,6 +447,10 @@
       if (!id) return;
       setSaved(id, false);
       updateCountIndicators();
+      showToast({
+        message: "ブックマークを解除しました",
+        showListLink: false,
+      });
       renderBookmarksPage();
     }
   });
