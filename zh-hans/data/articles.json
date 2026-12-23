@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "lang": "zh-hans",
   "categories": [
     {
@@ -40,6 +40,249 @@
     }
   ],
   "articles": [
+    {
+      "id": "2026-12-24-01",
+      "date": "2026-12-24",
+      "issue": 16,
+      "number": 1,
+      "section": "新しいCSS・ブラウザ機能",
+      "title": "`calc()` の型付き演算で長さどうしを割り、色・角度・拡大率へ変換する",
+      "summary": "`calc()` の型付き演算（Typed Arithmetic）では、`100cqw / 480px` のように同じ型の値どうしを割って単位のない `<number>` を作れる。得られた数値を `clamp()` で 0〜1 に収めて角度や色相・拡大率へ掛ければ、コンテナ幅に連動する複数のスタイルを CSS だけでまとめて計算できる。",
+      "categories": [
+        "new-css",
+        "layout"
+      ],
+      "url": "../2026-12-24/#tip-1",
+      "hasCode": true,
+      "translated": false,
+      "sourceLang": "ja",
+      "codeLang": "css",
+      "links": [
+        {
+          "label": "@hiro_ghap1 の投稿",
+          "url": "https://x.com/hiro_ghap1/status/2135693148336861185"
+        },
+        {
+          "label": "calc()の型付き演算で、長さどうしを割った数値を色・傾き・大きさに使う（Zenn）",
+          "url": "https://zenn.dev/hiro_ghap1/articles/css-typed-arithmetic-guide"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-02",
+      "date": "2026-12-24",
+      "issue": 16,
+      "number": 2,
+      "section": "新しいCSS・ブラウザ機能",
+      "title": "`:playing` 擬似クラスで `<audio>`・`<video>` の再生中スタイルを CSS だけで切り替える",
+      "summary": "メディア要素が再生中の状態に一致する `:playing` 擬似クラスが主要ブラウザで広く利用可能（Baseline 2026 Newly available）になった。再生・一時停止に合わせて見た目を変えるだけなら、JS で再生イベントを監視してクラスを付け替える処理を減らせる。",
+      "categories": [
+        "new-css",
+        "html-forms"
+      ],
+      "url": "../2026-12-24/#tip-2",
+      "hasCode": true,
+      "translated": false,
+      "sourceLang": "ja",
+      "codeLang": "css",
+      "links": [
+        {
+          "label": "@stolinski の投稿",
+          "url": "https://x.com/stolinski/status/2135827785352667140"
+        },
+        {
+          "label": ":playing CSS pseudo-class（MDN）",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:playing"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-03",
+      "date": "2026-12-24",
+      "issue": 16,
+      "number": 3,
+      "section": "新しいCSS・ブラウザ機能",
+      "title": "`OpaqueRange` と CSS Custom Highlight API で `input`・`textarea` 内の文字列をハイライト",
+      "summary": "通常の `Range` では扱えない `<input>` や `<textarea>` 内のテキストも、`createValueRange()` で `OpaqueRange` を作り CSS Custom Highlight API の `Highlight` に渡せば、`::highlight()` 擬似要素で任意の範囲を装飾できる。入力欄の裏に複製要素を重ねる従来のハックなしで、検索語句や構文の強調が可能になる。",
+      "categories": [
+        "new-css",
+        "html-forms"
+      ],
+      "url": "../2026-12-24/#tip-3",
+      "hasCode": true,
+      "translated": false,
+      "sourceLang": "ja",
+      "codeLang": "js",
+      "links": [
+        {
+          "label": "@azu_re の投稿",
+          "url": "https://x.com/azu_re/status/2135546927479681535"
+        },
+        {
+          "label": "Highlighting a range of text inside an input or textarea（Ollie Williams）",
+          "url": "https://olliewilliams.xyz/blog/opaquerange/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-04",
+      "date": "2026-12-24",
+      "issue": 16,
+      "number": 4,
+      "section": "HTML・フォーム・アクセシビリティ",
+      "title": "`translate=\"no\"` でロゴやブランド名がブラウザの自動翻訳で崩れるのを防ぐ",
+      "summary": "ロゴやナビゲーション内の固有名詞は単独の単語として扱われ、Chrome などの自動翻訳で意図しない訳語に書き換わることがある。対象要素に `translate=\"no\"` を付けておくと、その要素と子要素・`title` などの属性が翻訳対象から除外される。",
+      "categories": [
+        "html-forms"
+      ],
+      "url": "../2026-12-24/#tip-4",
+      "hasCode": true,
+      "translated": false,
+      "sourceLang": "ja",
+      "codeLang": "html",
+      "links": [
+        {
+          "label": "@sanyampunia の投稿",
+          "url": "https://x.com/sanyampunia/status/2135826084851773742"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-05",
+      "date": "2026-12-24",
+      "issue": 16,
+      "number": 5,
+      "section": "HTML・フォーム・アクセシビリティ",
+      "title": "`fieldset:focus-within` で入力中のフォームグループ全体を強調表示する",
+      "summary": "関連する入力欄を `<fieldset>` でまとめておき、`fieldset:focus-within` にスタイルを当てると、Tab 移動などで内部のどの欄にフォーカスが移ってもグループ全体が視覚的に引き立つ。長いフォームで現在位置を把握しやすくする実用的なパターン。",
+      "categories": [
+        "html-forms",
+        "a11y"
+      ],
+      "url": "../2026-12-24/#tip-5",
+      "hasCode": true,
+      "translated": false,
+      "sourceLang": "ja",
+      "codeLang": "css",
+      "links": [
+        {
+          "label": "@oikantik_basu の投稿",
+          "url": "https://x.com/oikantik_basu/status/2135779980416074123"
+        },
+        {
+          "label": ":focus-within（MDN）",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-within"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-06",
+      "date": "2026-12-24",
+      "issue": 16,
+      "number": 6,
+      "section": "HTML・フォーム・アクセシビリティ",
+      "title": "HTML の入れ子構造がアクセシビリティに与える影響：見出し入りボタンやランドマークの落とし穴",
+      "summary": "`<button>` の中に `<h2>` を入れると ARIA 仕様の presentational children により子要素の見出しセマンティクスが失われるなど、HTML の入れ子構造は支援技術の読み上げを大きく左右する。インタラクティブ要素同士の入れ子や `<header>`・`<footer>` の配置によるロール変化を仕様と実機検証ベースで整理した記事。",
+      "categories": [
+        "a11y",
+        "html-forms"
+      ],
+      "url": "../2026-12-24/#tip-6",
+      "hasCode": true,
+      "translated": false,
+      "sourceLang": "ja",
+      "codeLang": "html",
+      "links": [
+        {
+          "label": "@kazuhito の投稿",
+          "url": "https://x.com/kazuhito/status/2135605189759390078"
+        },
+        {
+          "label": "Nesting in HTML and its impact on accessibility（HTMHell）",
+          "url": "https://www.htmhell.dev/adventcalendar/2026/22/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-07",
+      "date": "2026-12-24",
+      "issue": 16,
+      "number": 7,
+      "section": "表現・開発ツール",
+      "title": "SVG `<filter>` のパイプラインで画像素材なしに紙の質感・ノイズ背景を作る",
+      "summary": "`<defs>` 内の `<filter>` で `feTurbulence`（フラクタルノイズ生成）→ `feColorMatrix`（モノクロ化）→ `feComponentTransfer`（コントラスト調整）を `result` / `in` で繋ぐと、外部画像を使わずに紙のザラつきやレトロな質感を再現できる。",
+      "categories": [
+        "visual"
+      ],
+      "url": "../2026-12-24/#tip-7",
+      "hasCode": true,
+      "translated": false,
+      "sourceLang": "ja",
+      "codeLang": "html",
+      "links": [
+        {
+          "label": "@sorai_loop の投稿",
+          "url": "https://x.com/sorai_loop/status/2135735837568676025"
+        },
+        {
+          "label": "SVGのフィルターでwebサイトの質感を上げる方法（Qiita）",
+          "url": "https://qiita.com/sorai/items/4d9a68776cf72de2bb50"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-08",
+      "date": "2026-12-24",
+      "issue": 16,
+      "number": 8,
+      "section": "表現・開発ツール",
+      "title": "Chrome DevTools（Chrome 159+）の Agent context comments で要素に直接コメントして AI へ指示",
+      "summary": "Chrome 159 以降の DevTools では、Elements・Network・Performance パネル上の特定の要素やリクエストに直接コメントを付け、Styles パネルでのライブ編集とあわせてコーディングエージェントへ文脈ごと渡せるようになった。チャット上で「どのボタンか」を言葉で説明し直す手間と、不要な HTML 貼り付けを減らせる。",
+      "categories": [
+        "perf-tools"
+      ],
+      "url": "../2026-12-24/#tip-8",
+      "hasCode": false,
+      "translated": false,
+      "sourceLang": "ja",
+      "links": [
+        {
+          "label": "@ChromiumDev の投稿",
+          "url": "https://x.com/ChromiumDev/status/2135844236977447021"
+        },
+        {
+          "label": "Steer your coding agent from Chrome DevTools with agent context comments（Chrome for Developers）",
+          "url": "https://developer.chrome.com/blog/devtools-agents-context-comments"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-09",
+      "date": "2026-12-24",
+      "issue": 16,
+      "number": 9,
+      "section": "コラム：CSS設計の視点",
+      "title": "「CSS-in-JS をやめなくてもランタイムはやめられる」：ゼロランタイム CSS-in-JS の位置づけ",
+      "summary": "GitHub の CSS-in-JS 脱却記事をきっかけに、ユーティリティクラスの肥大化やランタイムコストに対する第3の選択肢として「ゼロランタイム CSS-in-JS」を整理した記事。オブジェクト記法でスタイルを書きつつ、ビルド時に静的クラスへ展開してランタイム負荷を抑える考え方（StyleX・Panda CSS・Kuma UI・Plumeria など）を紹介している。",
+      "categories": [
+        "column",
+        "perf-tools"
+      ],
+      "url": "../2026-12-24/#tip-9",
+      "hasCode": false,
+      "translated": false,
+      "sourceLang": "ja",
+      "links": [
+        {
+          "label": "@refirst11 の投稿",
+          "url": "https://x.com/refirst11/status/2135724523358134498"
+        },
+        {
+          "label": "CSS-in-JSをやめなくてもランタイムはやめられる（Zenn）",
+          "url": "https://zenn.dev/refirst11/articles/53b9c2f8043558"
+        }
+      ]
+    },
     {
       "id": "2026-12-23-01",
       "date": "2026-12-23",

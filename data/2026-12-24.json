@@ -1,0 +1,255 @@
+{
+  "schema_version": 2,
+  "date": "2026-12-24",
+  "issue": 16,
+  "title": "CSS・HTML Tips まとめ",
+  "intro": "過去24時間の X の公開投稿（日本語・英語）と、そこから参照された公開技術記事から選んだ CSS・HTML・フロントエンド UI の実用的な Tips です。",
+  "sections": [
+    {
+      "title": "新しいCSS・ブラウザ機能",
+      "items": [
+        {
+          "number": 1,
+          "id": "2026-12-24-01",
+          "title": "`calc()` の型付き演算で長さどうしを割り、色・角度・拡大率へ変換する",
+          "summary": "`calc()` の型付き演算（Typed Arithmetic）では、`100cqw / 480px` のように同じ型の値どうしを割って単位のない `<number>` を作れる。得られた数値を `clamp()` で 0〜1 に収めて角度や色相・拡大率へ掛ければ、コンテナ幅に連動する複数のスタイルを CSS だけでまとめて計算できる。",
+          "categories": [
+            "new-css",
+            "layout"
+          ],
+          "code": {
+            "lang": "css",
+            "kind": "example",
+            "content": "@supports (opacity: calc(1px / 1px)) {\n  .scene {\n    container-type: inline-size;\n    --progress: clamp(0, calc((100cqw - 320px) / (800px - 320px)), 1);\n  }\n  .card {\n    background-color: hsl(calc(160deg + var(--progress) * 120deg) 46% 86%);\n    rotate: calc(-12deg + var(--progress) * 24deg);\n  }\n}"
+          },
+          "note": "MDN 互換性データでは Chrome・Edge 140、Firefox 158、Safari 26 から対応（2026年12月時点）。未対応ブラウザ向けに `@supports (opacity: calc(1px / 1px))` でフォールバックを分けると安全。",
+          "note_type": "caution",
+          "links": [
+            {
+              "label": "@hiro_ghap1 の投稿",
+              "url": "https://x.com/hiro_ghap1/status/2135693148336861185"
+            },
+            {
+              "label": "calc()の型付き演算で、長さどうしを割った数値を色・傾き・大きさに使う（Zenn）",
+              "url": "https://zenn.dev/hiro_ghap1/articles/css-typed-arithmetic-guide"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "id": "2026-12-24-02",
+          "title": "`:playing` 擬似クラスで `<audio>`・`<video>` の再生中スタイルを CSS だけで切り替える",
+          "summary": "メディア要素が再生中の状態に一致する `:playing` 擬似クラスが主要ブラウザで広く利用可能（Baseline 2026 Newly available）になった。再生・一時停止に合わせて見た目を変えるだけなら、JS で再生イベントを監視してクラスを付け替える処理を減らせる。",
+          "categories": [
+            "new-css",
+            "html-forms"
+          ],
+          "code": {
+            "lang": "css",
+            "kind": "example",
+            "content": "video:playing {\n  outline: 3px solid #22c55e;\n  outline-offset: 2px;\n}"
+          },
+          "note": "2026年11月以降に主要ブラウザの最新版で揃った機能のため、古い端末・ブラウザを対象にする場合は対応状況を確認すること。バッファリング等で一時停止している間も `:playing` に一致する点に注意。",
+          "note_type": "caution",
+          "links": [
+            {
+              "label": "@stolinski の投稿",
+              "url": "https://x.com/stolinski/status/2135827785352667140"
+            },
+            {
+              "label": ":playing CSS pseudo-class（MDN）",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:playing"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "id": "2026-12-24-03",
+          "title": "`OpaqueRange` と CSS Custom Highlight API で `input`・`textarea` 内の文字列をハイライト",
+          "summary": "通常の `Range` では扱えない `<input>` や `<textarea>` 内のテキストも、`createValueRange()` で `OpaqueRange` を作り CSS Custom Highlight API の `Highlight` に渡せば、`::highlight()` 擬似要素で任意の範囲を装飾できる。入力欄の裏に複製要素を重ねる従来のハックなしで、検索語句や構文の強調が可能になる。",
+          "categories": [
+            "new-css",
+            "html-forms"
+          ],
+          "code": {
+            "lang": "js",
+            "kind": "example",
+            "content": "const input = document.querySelector('input[type=\"text\"]');\nif (input && \"createValueRange\" in input) {\n  const range = input.createValueRange(0, 4);\n  CSS.highlights.set(\"hit\", new Highlight(range));\n}\n/* CSS: ::highlight(hit) { background-color: #fef08a; } */"
+          },
+          "note": "CSS Custom Highlight API は主要ブラウザ対応済みだが、`OpaqueRange` API は現時点で Chrome・Edge など Chromium 系（152〜）のみの対応。対応外ブラウザ向けに `createValueRange` の有無で機能検出が必要。",
+          "note_type": "caution",
+          "links": [
+            {
+              "label": "@azu_re の投稿",
+              "url": "https://x.com/azu_re/status/2135546927479681535"
+            },
+            {
+              "label": "Highlighting a range of text inside an input or textarea（Ollie Williams）",
+              "url": "https://olliewilliams.xyz/blog/opaquerange/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "HTML・フォーム・アクセシビリティ",
+      "items": [
+        {
+          "number": 4,
+          "id": "2026-12-24-04",
+          "title": "`translate=\"no\"` でロゴやブランド名がブラウザの自動翻訳で崩れるのを防ぐ",
+          "summary": "ロゴやナビゲーション内の固有名詞は単独の単語として扱われ、Chrome などの自動翻訳で意図しない訳語に書き換わることがある。対象要素に `translate=\"no\"` を付けておくと、その要素と子要素・`title` などの属性が翻訳対象から除外される。",
+          "categories": [
+            "html-forms"
+          ],
+          "code": {
+            "lang": "html",
+            "kind": "example",
+            "content": "<h1 class=\"logo\" translate=\"no\">Lantern</h1>"
+          },
+          "note": "文章途中の `<span>` だけに付けると Google 翻訳で前後のスペースが落ちるケースがあるため、ロゴや見出しなど独立した要素単位で指定すると崩れにくい。",
+          "note_type": "caution",
+          "links": [
+            {
+              "label": "@sanyampunia の投稿",
+              "url": "https://x.com/sanyampunia/status/2135826084851773742"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "id": "2026-12-24-05",
+          "title": "`fieldset:focus-within` で入力中のフォームグループ全体を強調表示する",
+          "summary": "関連する入力欄を `<fieldset>` でまとめておき、`fieldset:focus-within` にスタイルを当てると、Tab 移動などで内部のどの欄にフォーカスが移ってもグループ全体が視覚的に引き立つ。長いフォームで現在位置を把握しやすくする実用的なパターン。",
+          "categories": [
+            "html-forms",
+            "a11y"
+          ],
+          "code": {
+            "lang": "css",
+            "kind": "example",
+            "content": "fieldset:focus-within {\n  border-color: #2563eb;\n  background-color: #eff6ff;\n}\nfieldset input:focus-visible {\n  outline: 2px solid #2563eb;\n  outline-offset: 2px;\n}"
+          },
+          "note": "グループ全体を強調しても、実際にフォーカスが当たっている入力欄自身のフォーカスインジケーター（`:focus-visible` など）は消さずに残すこと。",
+          "note_type": "caution",
+          "links": [
+            {
+              "label": "@oikantik_basu の投稿",
+              "url": "https://x.com/oikantik_basu/status/2135779980416074123"
+            },
+            {
+              "label": ":focus-within（MDN）",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-within"
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "id": "2026-12-24-06",
+          "title": "HTML の入れ子構造がアクセシビリティに与える影響：見出し入りボタンやランドマークの落とし穴",
+          "summary": "`<button>` の中に `<h2>` を入れると ARIA 仕様の presentational children により子要素の見出しセマンティクスが失われるなど、HTML の入れ子構造は支援技術の読み上げを大きく左右する。インタラクティブ要素同士の入れ子や `<header>`・`<footer>` の配置によるロール変化を仕様と実機検証ベースで整理した記事。",
+          "categories": [
+            "a11y",
+            "html-forms"
+          ],
+          "code": {
+            "lang": "html",
+            "kind": "example",
+            "content": "<!-- 見出しの中にボタンを置くと、見出しとボタンの両方の意味が保たれる -->\n<h2>\n  <button type=\"button\" aria-expanded=\"false\">詳細を開く</button>\n</h2>"
+          },
+          "note": "HTMHell Advent Calendar 2026 の22日目記事。NVDA・JAWS・TalkBack・VoiceOver（iOS）での挙動差も検証されている。",
+          "note_type": "info",
+          "links": [
+            {
+              "label": "@kazuhito の投稿",
+              "url": "https://x.com/kazuhito/status/2135605189759390078"
+            },
+            {
+              "label": "Nesting in HTML and its impact on accessibility（HTMHell）",
+              "url": "https://www.htmhell.dev/adventcalendar/2026/22/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "表現・開発ツール",
+      "items": [
+        {
+          "number": 7,
+          "id": "2026-12-24-07",
+          "title": "SVG `<filter>` のパイプラインで画像素材なしに紙の質感・ノイズ背景を作る",
+          "summary": "`<defs>` 内の `<filter>` で `feTurbulence`（フラクタルノイズ生成）→ `feColorMatrix`（モノクロ化）→ `feComponentTransfer`（コントラスト調整）を `result` / `in` で繋ぐと、外部画像を使わずに紙のザラつきやレトロな質感を再現できる。",
+          "categories": [
+            "visual"
+          ],
+          "code": {
+            "lang": "html",
+            "kind": "example",
+            "content": "<svg width=\"0\" height=\"0\" aria-hidden=\"true\">\n  <defs>\n    <filter id=\"paper-noise\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\">\n      <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.85\" numOctaves=\"4\" result=\"noise\" />\n      <feColorMatrix in=\"noise\" type=\"saturate\" values=\"0\" />\n    </filter>\n  </defs>\n</svg>"
+          },
+          "note": "歪みやぼかしで元の図形からはみ出す場合があるため、`<filter x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\">` のようにフィルター領域を広めに取らないと端が見切れる点に注意。",
+          "note_type": "caution",
+          "links": [
+            {
+              "label": "@sorai_loop の投稿",
+              "url": "https://x.com/sorai_loop/status/2135735837568676025"
+            },
+            {
+              "label": "SVGのフィルターでwebサイトの質感を上げる方法（Qiita）",
+              "url": "https://qiita.com/sorai/items/4d9a68776cf72de2bb50"
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "id": "2026-12-24-08",
+          "title": "Chrome DevTools（Chrome 159+）の Agent context comments で要素に直接コメントして AI へ指示",
+          "summary": "Chrome 159 以降の DevTools では、Elements・Network・Performance パネル上の特定の要素やリクエストに直接コメントを付け、Styles パネルでのライブ編集とあわせてコーディングエージェントへ文脈ごと渡せるようになった。チャット上で「どのボタンか」を言葉で説明し直す手間と、不要な HTML 貼り付けを減らせる。",
+          "categories": [
+            "perf-tools"
+          ],
+          "note": "利用には Chrome 159 以降と対応エージェント（Claude Code・Codex・Cursor など）の連携設定（`/inspect-in-devtools`）が必要。",
+          "note_type": "info",
+          "links": [
+            {
+              "label": "@ChromiumDev の投稿",
+              "url": "https://x.com/ChromiumDev/status/2135844236977447021"
+            },
+            {
+              "label": "Steer your coding agent from Chrome DevTools with agent context comments（Chrome for Developers）",
+              "url": "https://developer.chrome.com/blog/devtools-agents-context-comments"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "コラム：CSS設計の視点",
+      "items": [
+        {
+          "number": 9,
+          "id": "2026-12-24-09",
+          "title": "「CSS-in-JS をやめなくてもランタイムはやめられる」：ゼロランタイム CSS-in-JS の位置づけ",
+          "summary": "GitHub の CSS-in-JS 脱却記事をきっかけに、ユーティリティクラスの肥大化やランタイムコストに対する第3の選択肢として「ゼロランタイム CSS-in-JS」を整理した記事。オブジェクト記法でスタイルを書きつつ、ビルド時に静的クラスへ展開してランタイム負荷を抑える考え方（StyleX・Panda CSS・Kuma UI・Plumeria など）を紹介している。",
+          "categories": [
+            "column",
+            "perf-tools"
+          ],
+          "note": "著者はゼロランタイム CSS-in-JS ライブラリ「Plumeria」の開発者。",
+          "note_type": "info",
+          "links": [
+            {
+              "label": "@refirst11 の投稿",
+              "url": "https://x.com/refirst11/status/2135724523358134498"
+            },
+            {
+              "label": "CSS-in-JSをやめなくてもランタイムはやめられる（Zenn）",
+              "url": "https://zenn.dev/refirst11/articles/53b9c2f8043558"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

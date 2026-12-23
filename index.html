@@ -66,9 +66,9 @@
     (function () {
       var date = new URLSearchParams(location.search).get("date");
       if (!date || !/^d{4}-d{2}-d{2}$/.test(date)) return;
-      var translated = ["2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-22","2026-12-23"];
+      var translated = ["2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-22","2026-12-23","2026-12-24"];
       if (translated.indexOf(date) !== -1) { location.replace("./" + date + "/"); return; }
-      var all = ["2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-22","2026-12-23"];
+      var all = ["2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-22","2026-12-23","2026-12-24"];
       if (all.indexOf(date) !== -1) location.replace("./" + date + "/");
     })();
   </script>
@@ -120,7 +120,7 @@
           </li>
           </ul>
         </nav>
-        <a class="ods-button ods-button--primary ods-header__action" href="./2026-12-23/">最新号を読む</a>
+        <a class="ods-button ods-button--primary ods-header__action" href="./2026-12-24/">最新号を読む</a>
       </div>
       <details class="site-lang-switcher" data-lang-switcher>
         <summary class="site-lang-switcher__trigger" aria-label="言語を切り替え: 日本語">
@@ -168,7 +168,7 @@
             技術の発見を、毎日の学びに。Xの公開投稿と公開技術記事から、CSS・HTMLの実用的なTipsを毎日まとめて元の投稿・記事へ案内します。
           </p>
           <div class="ods-hero__actions">
-            <a class="ods-button ods-button--primary" href="./2026-12-23/">第15号を読む</a>
+            <a class="ods-button ods-button--primary" href="./2026-12-24/">第16号を読む</a>
             <a class="ods-button ods-button--secondary" href="#backnumber">バックナンバーを見る</a>
           </div>
         </div>
@@ -194,101 +194,112 @@
     <section class="site-section" aria-labelledby="latest-heading">
       <div class="site-container">
         <div class="site-section__head">
-          <h2 class="ods-heading ods-heading--2" id="latest-heading">最新号：<wbr>第15号（<span class="site-keep">2026-12-23</span>）</h2>
-          <p class="site-section__lead">過去24時間の X の公開投稿（日本語・英語）と参照先の公開技術記事から、CSS Gap Decorations の実践、<code class="site-inline-code">scroll-state(scrolled)</code> によるヘッダー制御、<code class="site-inline-code">font-size-adjust</code>、SVG アニメーションの最適化、ダークモード設計と AI 時代のアクセシビリティまで実用的な Tips を8件まとめました。</p>
+          <h2 class="ods-heading ods-heading--2" id="latest-heading">最新号：<wbr>第16号（<span class="site-keep">2026-12-24</span>）</h2>
+          <p class="site-section__lead">過去24時間の X の公開投稿（日本語・英語）と、そこから参照された公開技術記事から選んだ CSS・HTML・フロントエンド UI の実用的な Tips です。</p>
         </div>
         <ul class="ods-card-list" style="--ods-card-list-columns: 2">
           <li>
             <article class="ods-card site-latest-card">
-              <a class="site-latest-card__main" href="./2026-12-23/#tip-1">
+              <a class="site-latest-card__main" href="./2026-12-24/#tip-1">
                 <span class="ods-badge ods-badge--label">新しいCSS・ブラウザ機能</span>
-                <h3 class="ods-card__title"><code class="site-inline-code">row-rule</code>・<wbr><code class="site-inline-code">rule-break</code>・<wbr><code class="site-inline-code">rule-inset</code> <wbr>で <wbr>Grid <wbr>/ <wbr>Flex <wbr>の <wbr>gap <wbr>に区切り線を描く</h3>
-                <p class="ods-card__body">CSS Gap Decorations を使うと、Grid や Flex コンテナの <code class="site-inline-code">gap</code> 領域に <code class="site-inline-code">row-rule</code> / <code class="site-inline-code">column-rule</code> で区切り線を直接描画でき、画面幅に応じた列数や折り返しの変化にも自動で追従します。</p>
+                <h3 class="ods-card__title"><code class="site-inline-code">calc()</code> <wbr>の型付き演算で長さどうしを割り、<wbr>色・<wbr>角度・<wbr>拡大率へ変換する</h3>
+                <p class="ods-card__body"><code class="site-inline-code">calc()</code> の型付き演算（Typed Arithmetic）では、<code class="site-inline-code">100cqw / 480px</code> のように同じ型の値どうしを割って単位のない <code class="site-inline-code">&lt;number&gt;</code> を作れる。</p>
                 <p class="ods-card__meta">コード例（CSS） ・ 出典 2件</p>
               </a>
-              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=layout">レイアウト</a><a class="site-category-tag" href="./articles.html?category=visual">色・装飾・UI</a><a class="site-category-tag" href="./articles.html?category=new-css">新しいCSS・ブラウザ機能</a></p>
+              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=new-css">新しいCSS・ブラウザ機能</a><a class="site-category-tag" href="./articles.html?category=layout">レイアウト</a></p>
             </article>
           </li>
           <li>
             <article class="ods-card site-latest-card">
-              <a class="site-latest-card__main" href="./2026-12-23/#tip-2">
+              <a class="site-latest-card__main" href="./2026-12-24/#tip-2">
                 <span class="ods-badge ods-badge--label">新しいCSS・ブラウザ機能</span>
-                <h3 class="ods-card__title"><code class="site-inline-code">scroll-state(scrolled)</code> <wbr>で下<span class="site-keep">スクロール</span>時だけ隠れる<span class="site-keep">ヘッダー</span>を <wbr>CSS <wbr>だけで実装</h3>
-                <p class="ods-card__body">Chrome チームの「CSS Wrapped 2026」実装解説から、下方向スクロール中だけ上部ナビゲーションを隠す UI を <code class="site-inline-code">@container scroll-state(scrolled: bottom)</code> で書く手法が紹介されています。</p>
+                <h3 class="ods-card__title"><code class="site-inline-code">:playing</code> <wbr>擬似<span class="site-keep">クラス</span>で <wbr><code class="site-inline-code">&lt;audio&gt;</code>・<wbr><code class="site-inline-code">&lt;video&gt;</code> <wbr>の再生中<span class="site-keep">スタイル</span>を <wbr>CSS <wbr>だけで切り替える</h3>
+                <p class="ods-card__body">メディア要素が再生中の状態に一致する <code class="site-inline-code">:playing</code> 擬似クラスが主要ブラウザで広く利用可能（Baseline 2026 Newly available）になった。</p>
                 <p class="ods-card__meta">コード例（CSS） ・ 出典 2件</p>
               </a>
-              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=animation">アニメーション・遷移</a><a class="site-category-tag" href="./articles.html?category=new-css">新しいCSS・ブラウザ機能</a><a class="site-category-tag" href="./articles.html?category=a11y">アクセシビリティ</a></p>
+              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=new-css">新しいCSS・ブラウザ機能</a><a class="site-category-tag" href="./articles.html?category=html-forms">HTML・フォーム</a></p>
             </article>
           </li>
           <li>
             <article class="ods-card site-latest-card">
-              <a class="site-latest-card__main" href="./2026-12-23/#tip-3">
-                <span class="ods-badge ods-badge--label">タイポグラフィ・アニメーションのCSS</span>
-                <h3 class="ods-card__title"><code class="site-inline-code">font-size-adjust</code> <wbr>で <wbr>Web <wbr><span class="site-keep">フォント</span>と<span class="site-keep">フォールバック</span>の見た目の<span class="site-keep">サイズ</span>差を抑える</h3>
-                <p class="ods-card__body">同じ <code class="site-inline-code">font-size</code> でも Web フォントと代替フォントでは小文字の高さ（x-height）が異なるため、読み込み完了時に文字の大きさや改行位置がガタつくことがあります。</p>
-                <p class="ods-card__meta">コード例（CSS） ・ 出典 1件</p>
+              <a class="site-latest-card__main" href="./2026-12-24/#tip-3">
+                <span class="ods-badge ods-badge--label">新しいCSS・ブラウザ機能</span>
+                <h3 class="ods-card__title"><code class="site-inline-code">OpaqueRange</code> <wbr>と <wbr>CSS <wbr>Custom <wbr>Highlight <wbr>API <wbr>で <wbr><code class="site-inline-code">input</code>・<wbr><code class="site-inline-code">textarea</code> <wbr>内の文字列を<span class="site-keep">ハイライト</span></h3>
+                <p class="ods-card__body">通常の <code class="site-inline-code">Range</code> では扱えない <code class="site-inline-code">&lt;input&gt;</code> や <code class="site-inline-code">&lt;textarea&gt;</code> 内のテキストも、<code class="site-inline-code">createValueRange()</code> で <code class="site-inline-code">OpaqueRange</code> を作り CSS Custom Highlight API の <code class="site-inline-code">Highlight</code> に渡せば、<code class="site-inline-code">::highlight()</code> 擬似要素で任意の範囲を装飾できる。</p>
+                <p class="ods-card__meta">コード例（JS） ・ 出典 2件</p>
               </a>
-              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=typography">タイポグラフィ・組版</a></p>
+              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=new-css">新しいCSS・ブラウザ機能</a><a class="site-category-tag" href="./articles.html?category=html-forms">HTML・フォーム</a></p>
             </article>
           </li>
           <li>
             <article class="ods-card site-latest-card">
-              <a class="site-latest-card__main" href="./2026-12-23/#tip-4">
-                <span class="ods-badge ods-badge--label">タイポグラフィ・アニメーションのCSS</span>
-                <h3 class="ods-card__title">JS <wbr>不要・<wbr>CSS <wbr>だけで<span class="site-keep">コード</span>を色分けする等幅<span class="site-keep">カラーフォント</span>「Geist <wbr>Mono <wbr>Highlight」</h3>
-                <p class="ods-card__body">OpenType の文脈字形選択とカラーフォント機能を組み合わせ、<code class="site-inline-code">&lt;textarea&gt;</code> や <code class="site-inline-code">&lt;pre&gt;</code> に CSS でフォントを指定するだけでキーワードや文字列を色分けできる実験的フォント「Geist Mono Highlight」が公開されました。</p>
+              <a class="site-latest-card__main" href="./2026-12-24/#tip-4">
+                <span class="ods-badge ods-badge--label">HTML・フォーム・アクセシビリティ</span>
+                <h3 class="ods-card__title"><code class="site-inline-code">translate=&quot;no&quot;</code> <wbr>で<span class="site-keep">ロゴ</span>や<span class="site-keep">ブランド</span>名が<span class="site-keep">ブラウザ</span>の自動翻訳で崩れるのを防ぐ</h3>
+                <p class="ods-card__body">ロゴやナビゲーション内の固有名詞は単独の単語として扱われ、Chrome などの自動翻訳で意図しない訳語に書き換わることがある。</p>
+                <p class="ods-card__meta">コード例（HTML） ・ 出典 1件</p>
+              </a>
+              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=html-forms">HTML・フォーム</a></p>
+            </article>
+          </li>
+          <li>
+            <article class="ods-card site-latest-card">
+              <a class="site-latest-card__main" href="./2026-12-24/#tip-5">
+                <span class="ods-badge ods-badge--label">HTML・フォーム・アクセシビリティ</span>
+                <h3 class="ods-card__title"><code class="site-inline-code">fieldset:focus-within</code> <wbr>で入力中の<span class="site-keep">フォームグループ</span>全体を強調表示する</h3>
+                <p class="ods-card__body">関連する入力欄を <code class="site-inline-code">&lt;fieldset&gt;</code> でまとめておき、<code class="site-inline-code">fieldset:focus-within</code> にスタイルを当てると、Tab 移動などで内部のどの欄にフォーカスが移ってもグループ全体が視覚的に引き立つ。</p>
                 <p class="ods-card__meta">コード例（CSS） ・ 出典 2件</p>
               </a>
-              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=typography">タイポグラフィ・組版</a><a class="site-category-tag" href="./articles.html?category=visual">色・装飾・UI</a></p>
+              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=html-forms">HTML・フォーム</a><a class="site-category-tag" href="./articles.html?category=a11y">アクセシビリティ</a></p>
             </article>
           </li>
           <li>
             <article class="ods-card site-latest-card">
-              <a class="site-latest-card__main" href="./2026-12-23/#tip-5">
-                <span class="ods-badge ods-badge--label">タイポグラフィ・アニメーションのCSS</span>
-                <h3 class="ods-card__title">SVG <wbr>背景<span class="site-keep">アニメーション</span>は <wbr><code class="site-inline-code">transform</code> <wbr>と <wbr><code class="site-inline-code">opacity</code> <wbr>に絞り、<wbr><code class="site-inline-code">prefers-reduced-motion</code> <wbr>で止める</h3>
-                <p class="ods-card__body">JavaScript なしで SVG の背景アニメーションを作る際、<code class="site-inline-code">stroke-dashoffset</code> を変化させると毎フレームのパス再描画が発生して負荷が高くなります。</p>
-                <p class="ods-card__meta">コード例（CSS） ・ 出典 1件</p>
+              <a class="site-latest-card__main" href="./2026-12-24/#tip-6">
+                <span class="ods-badge ods-badge--label">HTML・フォーム・アクセシビリティ</span>
+                <h3 class="ods-card__title">HTML <wbr>の入れ子構造が<span class="site-keep">アクセシビリティ</span>に与える影響：<wbr>見出し入り<span class="site-keep">ボタン</span>や<span class="site-keep">ランドマーク</span>の落とし穴</h3>
+                <p class="ods-card__body"><code class="site-inline-code">&lt;button&gt;</code> の中に <code class="site-inline-code">&lt;h2&gt;</code> を入れると ARIA 仕様の presentational children により子要素の見出しセマンティクスが失われるなど、HTML の入れ子構造は支援技術の読み上げを大きく左右する。</p>
+                <p class="ods-card__meta">コード例（HTML） ・ 出典 2件</p>
               </a>
-              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=animation">アニメーション・遷移</a><a class="site-category-tag" href="./articles.html?category=a11y">アクセシビリティ</a><a class="site-category-tag" href="./articles.html?category=perf-tools">パフォーマンス・ツール</a></p>
+              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=a11y">アクセシビリティ</a><a class="site-category-tag" href="./articles.html?category=html-forms">HTML・フォーム</a></p>
             </article>
           </li>
           <li>
             <article class="ods-card site-latest-card">
-              <a class="site-latest-card__main" href="./2026-12-23/#tip-6">
-                <span class="ods-badge ods-badge--label">ダークモード設計・実装</span>
-                <h3 class="ods-card__title">Figma <wbr>の <wbr>2 <wbr>層<span class="site-keep">トークン</span>を <wbr><code class="site-inline-code">light-dark()</code> <wbr>でそのまま <wbr>CSS <wbr>変数化する<span class="site-keep">ダークモード</span>実装</h3>
-                <p class="ods-card__body">Safari の Adaptive Dark Mode による意図しない自動変換を避けつつ、Figma で定義した「プリミティブ」と「役割」の 2 層カラーを CSS 変数と <code class="site-inline-code">light-dark()</code> に 1 対 1 で対応させる実践ガイドです。</p>
-                <p class="ods-card__meta">コード例（CSS） ・ 出典 2件</p>
+              <a class="site-latest-card__main" href="./2026-12-24/#tip-7">
+                <span class="ods-badge ods-badge--label">表現・開発ツール</span>
+                <h3 class="ods-card__title">SVG <wbr><code class="site-inline-code">&lt;filter&gt;</code> <wbr>の<span class="site-keep">パイプライン</span>で画像素材なしに紙の質感・<wbr><span class="site-keep">ノイズ</span>背景を作る</h3>
+                <p class="ods-card__body"><code class="site-inline-code">&lt;defs&gt;</code> 内の <code class="site-inline-code">&lt;filter&gt;</code> で <code class="site-inline-code">feTurbulence</code>（フラクタルノイズ生成）→ <code class="site-inline-code">feColorMatrix</code>（モノクロ化）→ <code class="site-inline-code">feComponentTransfer</code>（コントラスト調整）を <code class="site-inline-code">result</code> / <code class="site-inline-code">in</code> で繋ぐと、外部画像を使わずに紙のザラつきやレトロな質感を再現できる。</p>
+                <p class="ods-card__meta">コード例（HTML） ・ 出典 2件</p>
               </a>
               <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=visual">色・装飾・UI</a></p>
             </article>
           </li>
           <li>
             <article class="ods-card site-latest-card">
-              <a class="site-latest-card__main" href="./2026-12-23/#tip-7">
-                <span class="ods-badge ods-badge--label">コラム：AI 時代のアクセシビリティと 2026 年の動向</span>
-                <h3 class="ods-card__title">AI <wbr><span class="site-keep">コーディング</span>（Vibe <wbr>Coding）が生む「<span class="site-keep">アクセシビリティ</span>負債」を防ぐ<span class="site-keep">ワークフロー</span></h3>
-                <p class="ods-card__body">AI コーディングツールは学習データに含まれるアクセシブルでない実装パターンも高速に再現してしまい、自動チェッカーだけではその一部しか検出できません。</p>
+              <a class="site-latest-card__main" href="./2026-12-24/#tip-8">
+                <span class="ods-badge ods-badge--label">表現・開発ツール</span>
+                <h3 class="ods-card__title">Chrome <wbr>DevTools（Chrome <wbr>159+）の <wbr>Agent <wbr>context <wbr>comments <wbr>で要素に直接<span class="site-keep">コメント</span>して <wbr>AI <wbr>へ指示</h3>
+                <p class="ods-card__body">Chrome 159 以降の DevTools では、Elements・Network・Performance パネル上の特定の要素やリクエストに直接コメントを付け、Styles パネルでのライブ編集とあわせてコーディングエージェントへ文脈ごと渡せるようになった。</p>
                 <p class="ods-card__meta">出典 2件</p>
               </a>
-              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=column">コラム</a><a class="site-category-tag" href="./articles.html?category=a11y">アクセシビリティ</a></p>
+              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=perf-tools">パフォーマンス・ツール</a></p>
             </article>
           </li>
           <li>
             <article class="ods-card site-latest-card">
-              <a class="site-latest-card__main" href="./2026-12-23/#tip-8">
-                <span class="ods-badge ods-badge--label">コラム：AI 時代のアクセシビリティと 2026 年の動向</span>
-                <h3 class="ods-card__title">2026年の<span class="site-keep">ウェブアクセシビリティ</span>振り返り：<wbr>欧州 <wbr>EAA <wbr>発効から <wbr>1 <wbr>年の動向</h3>
-                <p class="ods-card__body">「アクセシビリティ Advent Calendar 2026」22日目の記事として、2025年6月の欧州アクセシビリティ法（EAA）発効から 1 年間の動きを含む 2026 年の国内外トピックが振り返られています。</p>
+              <a class="site-latest-card__main" href="./2026-12-24/#tip-9">
+                <span class="ods-badge ods-badge--label">コラム：CSS設計の視点</span>
+                <h3 class="ods-card__title">「CSS-in-JS <wbr>をやめなくても<span class="site-keep">ランタイム</span>はやめられる」：<wbr><span class="site-keep">ゼロランタイム</span> <wbr>CSS-in-JS <wbr>の位置づけ</h3>
+                <p class="ods-card__body">GitHub の CSS-in-JS 脱却記事をきっかけに、ユーティリティクラスの肥大化やランタイムコストに対する第3の選択肢として「ゼロランタイム CSS-in-JS」を整理した記事。</p>
                 <p class="ods-card__meta">出典 2件</p>
               </a>
-              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=column">コラム</a><a class="site-category-tag" href="./articles.html?category=a11y">アクセシビリティ</a></p>
+              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=column">コラム</a><a class="site-category-tag" href="./articles.html?category=perf-tools">パフォーマンス・ツール</a></p>
             </article>
           </li>
         </ul>
         <div class="site-section__actions">
-          <a class="ods-button ods-button--primary" href="./2026-12-23/">第15号をコード例・出典付きで読む</a>
+          <a class="ods-button ods-button--primary" href="./2026-12-24/">第16号をコード例・出典付きで読む</a>
         </div>
       </div>
     </section>
@@ -296,15 +307,25 @@
     <section class="site-section site-section--subtle" id="backnumber" aria-labelledby="backnumber-heading">
       <div class="site-container site-container--reading">
         <div class="site-section__head">
-          <h2 class="ods-heading ods-heading--2" id="backnumber-heading">バックナンバー（全15号）</h2>
+          <h2 class="ods-heading ods-heading--2" id="backnumber-heading">バックナンバー（全16号）</h2>
           <p class="site-section__lead">日付ごとのアーカイブ一覧です。</p>
         </div>
         <ul class="ods-list ods-list--date">
           <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-24">2026-12-24</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="./2026-12-24/">第16号（最新号）</a>
+                <span class="archive-item__count">9件</span>
+              </div>
+              <p class="archive-item__sections">新しいCSS・ブラウザ機能 ／ HTML・フォーム・アクセシビリティ ／ 表現・開発ツール ／ コラム：CSS設計の視点</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
             <time class="ods-list__date" datetime="2026-12-23">2026-12-23</time>
             <div class="archive-item__main">
               <div class="archive-item__head">
-                <a class="ods-link archive-item__issue" href="./2026-12-23/">第15号（最新号）</a>
+                <a class="ods-link archive-item__issue" href="./2026-12-23/">第15号</a>
                 <span class="archive-item__count">8件</span>
               </div>
               <p class="archive-item__sections">新しいCSS・ブラウザ機能 ／ タイポグラフィ・アニメーションのCSS ／ ダークモード設計・実装 ／ コラム：AI 時代のアクセシビリティと 2026 年の動向</p>
@@ -466,7 +487,7 @@
         <ul class="ods-footer__list">
           <li class="ods-footer__item"><a class="ods-footer__link" href="./index.html">トップ</a></li>
           <li class="ods-footer__item"><a class="ods-footer__link" href="./articles.html">記事一覧</a></li>
-          <li class="ods-footer__item"><a class="ods-footer__link" href="./2026-12-23/">最新号（第15号）</a></li>
+          <li class="ods-footer__item"><a class="ods-footer__link" href="./2026-12-24/">最新号（第16号）</a></li>
           <li class="ods-footer__item"><a class="ods-footer__link" href="./about.html">このサイトについて</a></li>
         </ul>
         <a class="ods-button site-share-btn site-share-btn--ink" href="https://x.com/intent/post?text=CSS%E3%83%BBHTML+Tips%0AX%E3%81%AE%E5%85%AC%E9%96%8B%E6%8A%95%E7%A8%BF%E3%81%A8%E6%8A%80%E8%A1%93%E8%A8%98%E4%BA%8B%E3%81%8B%E3%82%89%E3%80%81CSS%E3%83%BBHTML%E3%81%AE%E5%AE%9F%E7%94%A8%E7%9A%84%E3%81%AATips%E3%82%92%E6%AF%8E%E6%97%A5%E3%81%BE%E3%81%A8%E3%82%81%E3%81%A6%E6%A1%88%E5%86%85%E3%81%97%E3%81%BE%E3%81%99%E3%80%82&amp;url=https%3A%2F%2Fhiroogino.github.io%2Fcss-tips-news%2F&amp;via=hiroHTMLCSSzkzk" target="_blank" rel="noopener noreferrer"><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg><span>Xでシェアする</span></a>
