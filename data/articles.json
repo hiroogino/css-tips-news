@@ -1,5 +1,43 @@
 {
   "updated": "2026-12-23",
+  "categories": [
+    {
+      "id": "new-css",
+      "label": "新しいCSS・ブラウザ機能"
+    },
+    {
+      "id": "layout",
+      "label": "レイアウト"
+    },
+    {
+      "id": "visual",
+      "label": "色・装飾・UI"
+    },
+    {
+      "id": "animation",
+      "label": "アニメーション・遷移"
+    },
+    {
+      "id": "typography",
+      "label": "タイポグラフィ・組版"
+    },
+    {
+      "id": "html-forms",
+      "label": "HTML・フォーム"
+    },
+    {
+      "id": "a11y",
+      "label": "アクセシビリティ"
+    },
+    {
+      "id": "perf-tools",
+      "label": "パフォーマンス・ツール"
+    },
+    {
+      "id": "column",
+      "label": "コラム"
+    }
+  ],
   "articles": [
     {
       "id": "2026-12-23-01",
@@ -9,6 +47,11 @@
       "section": "新しいCSS・ブラウザ機能",
       "title": "`row-rule`・`rule-break`・`rule-inset` で Grid / Flex の gap に区切り線を描く",
       "summary": "CSS Gap Decorations を使うと、Grid や Flex コンテナの `gap` 領域に `row-rule` / `column-rule` で区切り線を直接描画でき、画面幅に応じた列数や折り返しの変化にも自動で追従します。交点での分割方法を決める `rule-break` や線の端を短くする `rule-inset`、`repeat()` による太さ・色の繰り返し指定まで整理されています。",
+      "categories": [
+        "layout",
+        "visual",
+        "new-css"
+      ],
       "url": "./2026-12-23/#tip-1",
       "hasCode": true,
       "codeLang": "css",
@@ -31,6 +74,11 @@
       "section": "新しいCSS・ブラウザ機能",
       "title": "`scroll-state(scrolled)` で下スクロール時だけ隠れるヘッダーを CSS だけで実装",
       "summary": "Chrome チームの「CSS Wrapped 2026」実装解説から、下方向スクロール中だけ上部ナビゲーションを隠す UI を `@container scroll-state(scrolled: bottom)` で書く手法が紹介されています。`:not(:has(:focus-visible))` を組み合わせることで、キーボードフォーカスがヘッダー内にある間は隠れないよう配慮できます。",
+      "categories": [
+        "animation",
+        "new-css",
+        "a11y"
+      ],
       "url": "./2026-12-23/#tip-2",
       "hasCode": true,
       "codeLang": "css",
@@ -53,6 +101,9 @@
       "section": "タイポグラフィ・アニメーションのCSS",
       "title": "`font-size-adjust` で Web フォントとフォールバックの見た目のサイズ差を抑える",
       "summary": "同じ `font-size` でも Web フォントと代替フォントでは小文字の高さ（x-height）が異なるため、読み込み完了時に文字の大きさや改行位置がガタつくことがあります。`font-size-adjust` に基準フォントの x-height 比率を指定しておくと、フォールバックフォントも同じ視覚サイズに自動スケーリングされます。",
+      "categories": [
+        "typography"
+      ],
       "url": "./2026-12-23/#tip-3",
       "hasCode": true,
       "codeLang": "css",
@@ -71,6 +122,10 @@
       "section": "タイポグラフィ・アニメーションのCSS",
       "title": "JS 不要・CSS だけでコードを色分けする等幅カラーフォント「Geist Mono Highlight」",
       "summary": "OpenType の文脈字形選択とカラーフォント機能を組み合わせ、`<textarea>` や `<pre>` に CSS でフォントを指定するだけでキーワードや文字列を色分けできる実験的フォント「Geist Mono Highlight」が公開されました。言語指定や単語ごとの HTML タグ分割が不要で、`font-variation-settings` の `THME` 軸（0〜6）で配色テーマを切り替えられます。",
+      "categories": [
+        "typography",
+        "visual"
+      ],
       "url": "./2026-12-23/#tip-4",
       "hasCode": true,
       "codeLang": "css",
@@ -93,6 +148,11 @@
       "section": "タイポグラフィ・アニメーションのCSS",
       "title": "SVG 背景アニメーションは `transform` と `opacity` に絞り、`prefers-reduced-motion` で止める",
       "summary": "JavaScript なしで SVG の背景アニメーションを作る際、`stroke-dashoffset` を変化させると毎フレームのパス再描画が発生して負荷が高くなります。グループごと `transform` や `opacity` で動かす構成にし、`prefers-reduced-motion: reduce` で停止させることで軽快さとアクセシビリティを両立できます。",
+      "categories": [
+        "animation",
+        "a11y",
+        "perf-tools"
+      ],
       "url": "./2026-12-23/#tip-5",
       "hasCode": true,
       "codeLang": "css",
@@ -111,6 +171,9 @@
       "section": "ダークモード設計・実装",
       "title": "Figma の 2 層トークンを `light-dark()` でそのまま CSS 変数化するダークモード実装",
       "summary": "Safari の Adaptive Dark Mode による意図しない自動変換を避けつつ、Figma で定義した「プリミティブ」と「役割」の 2 層カラーを CSS 変数と `light-dark()` に 1 対 1 で対応させる実践ガイドです。`:root` に `color-scheme: light dark` を宣言して色は `light-dark()` に集約し、影の強さなど色以外の調整だけ `prefers-color-scheme` を使う整理が明快です。",
+      "categories": [
+        "visual"
+      ],
       "url": "./2026-12-23/#tip-6",
       "hasCode": true,
       "codeLang": "css",
@@ -133,6 +196,10 @@
       "section": "コラム：AI 時代のアクセシビリティと 2026 年の動向",
       "title": "AI コーディング（Vibe Coding）が生む「アクセシビリティ負債」を防ぐワークフロー",
       "summary": "AI コーディングツールは学習データに含まれるアクセシブルでない実装パターンも高速に再現してしまい、自動チェッカーだけではその一部しか検出できません。生成前のプロンプトや指針で標準 HTML 要素やデザインシステム部品の利用を明記し、生成後のコードレビューと簡易な手動確認を定例化することが重要だと整理されています。",
+      "categories": [
+        "column",
+        "a11y"
+      ],
       "url": "./2026-12-23/#tip-7",
       "hasCode": false,
       "links": [
@@ -154,6 +221,10 @@
       "section": "コラム：AI 時代のアクセシビリティと 2026 年の動向",
       "title": "2026年のウェブアクセシビリティ振り返り：欧州 EAA 発効から 1 年の動向",
       "summary": "「アクセシビリティ Advent Calendar 2026」22日目の記事として、2025年6月の欧州アクセシビリティ法（EAA）発効から 1 年間の動きを含む 2026 年の国内外トピックが振り返られています。フランスでの大手小売 EC に対する改善命令や、オランダ規制当局が導入した 4 段階の深刻度評価と是正期限の枠組みなど、実務にも関わる制度面の動きを把握できます。",
+      "categories": [
+        "column",
+        "a11y"
+      ],
       "url": "./2026-12-23/#tip-8",
       "hasCode": false,
       "links": [
@@ -175,6 +246,11 @@
       "section": "新しいCSS・ブラウザ機能",
       "title": "`frame-sizing: content-height` で `<iframe>` の高さを中身に自動追従（Chrome 154〜）",
       "summary": "`<iframe>` の高さを推測して固定したり JS で計測したりせず、CSS の `frame-sizing: content-height`（横幅は `content-width`、論理プロパティは `content-block-size` / `content-inline-size`）で埋め込みコンテンツに合わせられます。親と子双方のオプトイン方式で、埋め込み側の `<head>` に `<meta name=\"responsive-embedded-sizing\">` を記述してサイズ共有を許可します。",
+      "categories": [
+        "layout",
+        "new-css",
+        "html-forms"
+      ],
       "url": "./2026-12-22/#tip-1",
       "hasCode": true,
       "codeLang": "css",
@@ -193,6 +269,10 @@
       "section": "新しいCSS・ブラウザ機能",
       "title": "`background-clip: border-area` が主要ブラウザで広く利用可能に",
       "summary": "`background-clip: border-area` を使うと、要素の背景をボーダーの描画領域だけに切り抜けます。角丸のグラデーション枠線を擬似要素やラッパー、マスクなしで書けるため、既存のハック的な実装をシンプルに置き換えやすくなります。",
+      "categories": [
+        "visual",
+        "new-css"
+      ],
       "url": "./2026-12-22/#tip-2",
       "hasCode": true,
       "codeLang": "css",
@@ -215,6 +295,9 @@
       "section": "新しいCSS・ブラウザ機能",
       "title": "`@function` と `if()` で余白計算や状態別の配色を CSS だけで完結させる",
       "summary": "CSS カスタム関数 `@function` で余白の倍率計算や色の混合を1か所にまとめ、`if()` と `style()` クエリで状態に応じた色をプロパティ内で直接選べます。同じ計算や条件分岐を繰り返すコンポーネントの記述を簡潔に保てます。",
+      "categories": [
+        "new-css"
+      ],
       "url": "./2026-12-22/#tip-3",
       "hasCode": true,
       "codeLang": "css",
@@ -237,6 +320,10 @@
       "section": "新しいCSS・ブラウザ機能",
       "title": "Firefox 159 で Scroll-driven animations に対応：JS なしでスクロール連動演出",
       "summary": "Firefox 159 で CSS の Scroll-driven animations が実装され、時間ベースではなくスクロール位置に連動したプログレスバーやパララックス、表示時のリビール演出を JavaScript なしで書けるようになりました。SVG フィルターと組み合わせた表現も主要環境で試しやすくなっています。",
+      "categories": [
+        "animation",
+        "new-css"
+      ],
       "url": "./2026-12-22/#tip-4",
       "hasCode": true,
       "codeLang": "css",
@@ -263,6 +350,9 @@
       "section": "タイポグラフィ・UI実装のCSS",
       "title": "`text-autospace: normal` で和文と英数字の間に自動で 1/8 スペースを入れる",
       "summary": "`text-autospace: normal` を `body` などに指定すると、日本語（CJK）と英数字の間に約 1/8 幅の空きが自動で入ります。手動で半角スペースを入れなくても、日付やユーザー名を含む文章が読みやすく整います。",
+      "categories": [
+        "typography"
+      ],
       "url": "./2026-12-22/#tip-5",
       "hasCode": true,
       "codeLang": "css",
@@ -285,6 +375,11 @@
       "section": "タイポグラフィ・UI実装のCSS",
       "title": "`scroll-snap` ベースでスマホのボトムシートを作る `pure-web-bottom-sheet`",
       "summary": "画面下部からスライドするボトムシートを、JS アニメーションではなくブラウザ標準の `scroll-snap` とスクロール駆動アニメーション、さらに `<dialog>` や Popover API を組み合わせて実装した軽量 Web コンポーネントの解説です。依存ライブラリなしでタッチ・キーボード操作にも対応する設計が参考になります。",
+      "categories": [
+        "layout",
+        "visual",
+        "animation"
+      ],
       "url": "./2026-12-22/#tip-6",
       "hasCode": false,
       "links": [
@@ -306,6 +401,10 @@
       "section": "HTML・アクセシビリティ",
       "title": "`<img controls>` で空間写真やパノラマを JS なしで没入表示（visionOS 27）",
       "summary": "visionOS 27 の Safari では、`<img>` に `controls` 属性を付けるだけで、空間写真やパノラマ画像をフルスクリーンで立体・没入表示するための UI をブラウザが自動提供します。カスタムボタンや JS 制御を書く必要がなくなります。",
+      "categories": [
+        "html-forms",
+        "new-css"
+      ],
       "url": "./2026-12-22/#tip-7",
       "hasCode": true,
       "codeLang": "html",
@@ -328,6 +427,10 @@
       "section": "HTML・アクセシビリティ",
       "title": "お問い合わせフォームの離脱を減らすアクセシビリティ基本チェック 4 点",
       "summary": "入力欄にプレースホルダーだけでなく常時見える `<label>` を付ける、エラーを赤色だけで示さず具体的な文言で伝える、Tab キーで自然な順序に移動できるようにする、画像送信ボタンに代替テキスト（`aria-label` など）を付ける、の 4 点を押さえるだけで全ユーザーにとって使いやすいフォームになります。",
+      "categories": [
+        "a11y",
+        "html-forms"
+      ],
       "url": "./2026-12-22/#tip-8",
       "hasCode": true,
       "codeLang": "html",
@@ -346,6 +449,11 @@
       "section": "コラム：標準 HTML の落とし穴を見直す",
       "title": "「HTML だから標準でアクセシブル」とは限らない：使う前に立ち止まりたい 3 つの要素・属性",
       "summary": "HTMHell Advent Calendar 2026 の 20 日目の記事では、仕様のギャップや誤用の多さから安易に使わないほうがよい代表的な HTML として `disabled` 属性、`<select>` 要素、`<dialog>` 要素を取り上げています。標準要素であっても「そもそもその UI が本当に必要か」を批判的に見直す視点が実務に効きます。",
+      "categories": [
+        "column",
+        "a11y",
+        "html-forms"
+      ],
       "url": "./2026-12-22/#tip-9",
       "hasCode": false,
       "links": [
@@ -367,6 +475,10 @@
       "section": "新しいCSS・ブラウザ機能",
       "title": "CSS Typed OM が Baseline に到達（Firefox 161〜）：`getComputedStyle` の文字列パースから脱却",
       "summary": "Firefox 161 の対応により CSS Typed Object Model が全主要ブラウザで使える Baseline Newly available になりました（Chrome 66〜、Safari 16.4〜）。`element.computedStyleMap().get()` で CSS の値を文字列ではなく `value` と `unit` を持つオブジェクトとして取得でき、`parseFloat()` と単位結合による文字列処理を避けられます。",
+      "categories": [
+        "new-css",
+        "perf-tools"
+      ],
       "url": "./2026-12-20/#tip-1",
       "hasCode": true,
       "codeLang": "js",
@@ -389,6 +501,10 @@
       "section": "新しいCSS・ブラウザ機能",
       "title": "`text-overflow: <string>` で1行省略の記号を任意の文字列にする（Chrome 157・Safari 27.3 Beta〜）",
       "summary": "1行テキストのはみ出し省略を `…`（`ellipsis`）ではなく `\"—\"` など任意の文字列で表示できる `text-overflow: <string>` が、Firefox に続き Chrome 157 で実装され、Safari 27.3 Beta でも対応が進んでいます。ブロックコンテナに `white-space: nowrap` と `overflow-inline: hidden` を併せて指定します。",
+      "categories": [
+        "typography",
+        "new-css"
+      ],
       "url": "./2026-12-20/#tip-2",
       "hasCode": true,
       "codeLang": "css",
@@ -411,6 +527,9 @@
       "section": "レイアウト・色管理のCSS",
       "title": "ツールチップ配置に論理プロパティ `inset-block-end` / `inset-inline-start` を使う",
       "summary": "絶対配置でツールチップを要素の上に配置する際、`bottom` / `left` ではなく `inset-block-end: 100%` と `inset-inline-start: 50%` を使う書き方です。物理方向ではなく論理方向で指定することで、書字方向が変わっても配置を合わせやすくなります。",
+      "categories": [
+        "layout"
+      ],
       "url": "./2026-12-20/#tip-3",
       "hasCode": true,
       "codeLang": "css",
@@ -429,6 +548,9 @@
       "section": "レイアウト・色管理のCSS",
       "title": "CSS 変数の色管理はスペース区切り＋`rgb(var(--color) / 0.8)` に統一する",
       "summary": "色用の CSS カスタムプロパティを `--primary: 37 99 235;` のようにスペース区切りの数値で持ち、使う側で `rgb(var(--primary) / 0.1)` のように `/` で透明度を指定する手法です。透明度違いの変数を量産せずに済み、`oklch()` 等ほかの新しい色関数のスペース区切り記法とも揃えやすくなります。",
+      "categories": [
+        "visual"
+      ],
       "url": "./2026-12-20/#tip-4",
       "hasCode": true,
       "codeLang": "css",
@@ -451,6 +573,9 @@
       "section": "レイアウト・色管理のCSS",
       "title": "Flex 内でテキストがはみ出すときは子要素に `min-width: 0` を指定する",
       "summary": "Flexbox の横並びレイアウトでテキストが枠からはみ出したり `text-overflow: ellipsis` が効かないのは、Flex アイテムが既定で縮小しないためです。テキストを持つ子要素に `min-width: 0` と `overflow: hidden`・`text-overflow: ellipsis` を指定すると正しく収まります。",
+      "categories": [
+        "layout"
+      ],
       "url": "./2026-12-20/#tip-5",
       "hasCode": true,
       "codeLang": "css",
@@ -469,6 +594,10 @@
       "section": "HTML・マークアップ・アクセシビリティ",
       "title": "ワンタイムコード入力欄は `autocomplete=\"one-time-code\"` で1タップ入力に対応させる",
       "summary": "SMS 等の認証コード入力欄に `inputmode=\"numeric\"` を付けるだけでは数字キーボードが出るだけで手入力が必要ですが、`autocomplete=\"one-time-code\"` を加えると Safari 等でメッセージから届いたコードがキーボード上に提案され、1タップで入力できます。",
+      "categories": [
+        "html-forms",
+        "a11y"
+      ],
       "url": "./2026-12-20/#tip-6",
       "hasCode": true,
       "codeLang": "html",
@@ -487,6 +616,10 @@
       "section": "HTML・マークアップ・アクセシビリティ",
       "title": "Markuplint v5.11.0 で策定中の実験的 HTML 要素・属性を大量追加、`no-experimental-features` で検知可能に",
       "summary": "HTML リンターの Markuplint v5.11.0 で、策定中の提案に基づく実験的な要素 7 件・属性 36 件・グローバル属性 4 件・属性値 8 件が追加されました。提案どおりのマークアップを「未知」と誤検知せず、実験的機能を使いたくない場合は `no-experimental-features` ルール（既定プリセット外）で個別に警告できます。",
+      "categories": [
+        "perf-tools",
+        "html-forms"
+      ],
       "url": "./2026-12-20/#tip-7",
       "hasCode": false,
       "links": [
@@ -508,6 +641,10 @@
       "section": "コラム：アクセシビリティと AI 時代の UI 設計",
       "title": "アクセシビリティ・オーバーレイのサプライチェーン攻撃事例から考える「HTML 本体で直す」原則",
       "summary": "Report URI が、UserWay のアクセシビリティウィジェット CDN が改ざんされカードスキマーが配信されていたサプライチェーン攻撃を報告しました。サードパーティのオーバーレイスクリプトは WCAG の課題を根本解決しないうえ全ページにセキュリティリスクを持ち込むため、外部スクリプトに頼らず HTML 本体を修正すべきだという指摘です。",
+      "categories": [
+        "column",
+        "a11y"
+      ],
       "url": "./2026-12-20/#tip-8",
       "hasCode": false,
       "links": [
@@ -529,6 +666,10 @@
       "section": "コラム：アクセシビリティと AI 時代の UI 設計",
       "title": "AI に画面を作らせるときの「デザインハーネス」の組み方 7 パターン",
       "summary": "AI に UI を生成させるときにデザインを崩さないための 7 つの仕組み（DESIGN.md、既存画面参照、CSS 変数・`@theme`・Stylelint/ESLint/型チェック、Figma MCP、テンプレート枠、Playwright による VRT＋axe-core＋別 AI レビュー、SKILL.md 配布）を整理したまとめです。トークン・型・静的検査を土台に、薄い `DESIGN.md` と VRT・axe-core 検査を重ねる構成が推奨されています。",
+      "categories": [
+        "column",
+        "perf-tools"
+      ],
       "url": "./2026-12-20/#tip-9",
       "hasCode": false,
       "links": [
@@ -550,6 +691,10 @@
       "section": "新しいCSS・ブラウザ機能",
       "title": "`calc-mix()` と `progress()` で流体タイポグラフィを1行で書く（Safari 27.3）",
       "summary": "Safari 27.3 でサポートされた `calc-mix()` と `progress()` を組み合わせると、画面幅 `375px`〜`1280px` のあいだで文字サイズを `1.5rem` から `3rem` へ滑らかに変化させる流体タイポグラフィ（Fluid Typography）を複雑な計算式なしで書けます。",
+      "categories": [
+        "typography",
+        "new-css"
+      ],
       "url": "./2026-12-19/#tip-1",
       "hasCode": true,
       "codeLang": "css",
@@ -568,6 +713,11 @@
       "section": "新しいCSS・ブラウザ機能",
       "title": "アンカー配置の `position-try` で反転しても `transform-origin` は切り替わらない",
       "summary": "CSS Anchor Positioning で下の空きが足りずポップオーバーがアンカーの上側へ自動反転しても、`position-try` フォールバックが引き継ぐのは `inset`・`margin`・サイズのみで `transform-origin` は含まれません。指定した位置ではなく「実際に配置されたボックス」からアニメーションの起点を決める必要があります。",
+      "categories": [
+        "layout",
+        "animation",
+        "new-css"
+      ],
       "url": "./2026-12-19/#tip-2",
       "hasCode": false,
       "links": [
@@ -585,6 +735,10 @@
       "section": "新しいCSS・ブラウザ機能",
       "title": "Firefox 158 で JPEG XL が有効化：プログレッシブ描画と可逆再圧縮に対応",
       "summary": "Firefox のアドベントカレンダー18日目として、Firefox 158 で出荷された次世代画像形式 JPEG XL が紹介されています。読み込み中に段階的に鮮明になるプログレッシブ描画と、既存の JPEG 画像を画質劣化なしで再圧縮できる点が特長です。",
+      "categories": [
+        "perf-tools",
+        "new-css"
+      ],
       "url": "./2026-12-19/#tip-3",
       "hasCode": false,
       "links": [
@@ -606,6 +760,9 @@
       "section": "タイポグラフィ・レイアウト・UIの小技",
       "title": "Inter フォントの判別性を上げる OpenType 設定：`cv05` と `ss03`",
       "summary": "Inter フォントを使う際、`cv05` で小文字の `l` にカーブを付けて大文字の `I` や数字の `1` と区別しやすくし、`ss03` で引用符・アポストロフィ・カンマをカーブ形状に変える小技です。CSS の1行で指定できるほか、Figma の「Type settings → Details」からデザインシステムのテキストスタイルにも設定できます。",
+      "categories": [
+        "typography"
+      ],
       "url": "./2026-12-19/#tip-4",
       "hasCode": true,
       "codeLang": "css",
@@ -624,6 +781,10 @@
       "section": "タイポグラフィ・レイアウト・UIの小技",
       "title": "JS の高さ計測なしでアコーディオンを開閉：`grid-template-rows` を `0fr` → `1fr` に遷移",
       "summary": "Taiga UI のアコーディオン実装として紹介されている手法です。JavaScript で中身の要素高さを計測せず、純粋な CSS で `grid-template-rows` を `0fr` から `1fr` へトランジションさせるだけで滑らかな開閉アニメーションを実現できます。",
+      "categories": [
+        "animation",
+        "layout"
+      ],
       "url": "./2026-12-19/#tip-5",
       "hasCode": false,
       "links": [
@@ -645,6 +806,10 @@
       "section": "タイポグラフィ・レイアウト・UIの小技",
       "title": "`data-*` 属性と `attr()` だけで作る JS なしの簡易ツールチップ",
       "summary": "`data-tip` 属性に持たせたテキストを、`::after` 擬似要素の `content: attr(data-tip)` と `position: absolute` でホバー時に表示する最小構成のツールチップパターンです。",
+      "categories": [
+        "visual",
+        "html-forms"
+      ],
       "url": "./2026-12-19/#tip-6",
       "hasCode": true,
       "codeLang": "css",
@@ -663,6 +828,10 @@
       "section": "HTML・アクセシビリティ",
       "title": "WordPress ブロックテーマで本文グループを `<main>` にするとスキップリンクが機能する",
       "summary": "WordPress のブロックテーマでは、テンプレートで本文を囲むグループを選び「高度な設定」の「HTML 要素」を `<main>` に指定するだけで、ヘッダーを飛ばして本文へ移動できるスキップリンクが有効になります。公開ページで Tab キーを押して動作を確認できます。",
+      "categories": [
+        "a11y",
+        "html-forms"
+      ],
       "url": "./2026-12-19/#tip-7",
       "hasCode": false,
       "links": [
@@ -680,6 +849,10 @@
       "section": "コラム：アクセシビリティ対応をクライアントに伝える視点",
       "title": "クライアントに「アクセシビリティ対応は必要？」と聞かれたときの3つの理由",
       "summary": "アクセシビリティ対応の必要性を説明する軸として、(1) 改正障害者差別解消法による民間事業者への合理的配慮の義務化、(2) 見出し階層・`alt` 属性・セマンティックな HTML による SEO への好影響、(3) 読みやすさ・押しやすさ・情報整理による全ユーザーの UX 向上の3点を整理。「障害者向け」だけでなく「すべてのユーザーにとって使いやすいサイト作り」として伝える視点を紹介しています。",
+      "categories": [
+        "column",
+        "a11y"
+      ],
       "url": "./2026-12-19/#tip-8",
       "hasCode": false,
       "links": [
@@ -697,6 +870,9 @@
       "section": "新しいCSS・ブラウザ機能",
       "title": "Safariの適応型ダークモードによる自動変換は `color-scheme: light only` で防げる",
       "summary": "Safari 27.3の適応型ダークモードでは、ライト専用サイトの背景や文字色が自動変換され、写真上の文字・`mix-blend-mode`・画像内文字・ロゴの色が意図せず崩れることがあります。ライトモードのみ対応のサイトなら、`<meta name=\"color-scheme\" content=\"light only\">`（または `:root { color-scheme: light only; }`）を1行追加するだけで自動変換を防げます。",
+      "categories": [
+        "visual"
+      ],
       "url": "./2026-12-18/#tip-1",
       "hasCode": true,
       "codeLang": "html",
@@ -719,6 +895,9 @@
       "section": "新しいCSS・ブラウザ機能",
       "title": "`attr()` が URL 以外のあらゆる CSS プロパティで使える（Firefox 155〜）",
       "summary": "これまで主に `content` プロパティでしか使えなかった CSS の `attr()` が、URL 以外のあらゆるプロパティ（幅や色など）で使えるようになりました。HTML 属性の値を型指定やフォールバック値付きでそのままスタイルに反映できます。",
+      "categories": [
+        "new-css"
+      ],
       "url": "./2026-12-18/#tip-2",
       "hasCode": false,
       "links": [
@@ -740,6 +919,11 @@
       "section": "新しいCSS・ブラウザ機能",
       "title": "Firefox Nightly 164 で「順不同ストリーミング HTML」に対応",
       "summary": "サーバーから HTML をストリーミングしつつ、後から届いた断片をページの任意の位置へ差し込める「out-of-order streaming HTML」に、Firefox Nightly 164 も対応したという報告です。",
+      "categories": [
+        "html-forms",
+        "new-css",
+        "perf-tools"
+      ],
       "url": "./2026-12-18/#tip-3",
       "hasCode": false,
       "links": [
@@ -761,6 +945,9 @@
       "section": "レイアウト・表現・遷移のCSS",
       "title": "JavaScript なしで、一覧サムネイルから詳細画像へ広がる View Transition",
       "summary": "一覧ページと詳細ページの両方で `@view-transition { navigation: auto; }` を読み込み、対応する画像同士に同じ `view-transition-name` を付けると、JSなしでサムネイルが大きく広がるページ遷移が作れます。`prefers-reduced-motion: reduce` で `navigation: none;` にしておくと、動きを減らすOS設定にも配慮できます。",
+      "categories": [
+        "animation"
+      ],
       "url": "./2026-12-18/#tip-4",
       "hasCode": true,
       "codeLang": "css",
@@ -783,6 +970,10 @@
       "section": "レイアウト・表現・遷移のCSS",
       "title": "`text-emphasis` で、各文字の上に記号（圏点・装飾）を付ける",
       "summary": "`text-emphasis` を使うと、要素内の1文字ずつに指定した記号と色を上へ配置できます。日本語や中国語の圏点（傍点）向けとして作られたプロパティですが、見出しにアクセントを付ける装飾にも活用できます。",
+      "categories": [
+        "typography",
+        "visual"
+      ],
       "url": "./2026-12-18/#tip-5",
       "hasCode": true,
       "codeLang": "css",
@@ -801,6 +992,10 @@
       "section": "レイアウト・表現・遷移のCSS",
       "title": "画像を枠に合わせて歪ませない基本セット：`aspect-ratio` + `object-fit: cover`",
       "summary": "画像を枠のサイズに合わせると縦横に引き伸ばされてしまう問題は、`aspect-ratio` で比率を固定し `object-fit: cover` を組み合わせることで防げます。元の縦横比を保ったまま、枠からはみ出る部分だけをきれいに切り抜けます。",
+      "categories": [
+        "layout",
+        "visual"
+      ],
       "url": "./2026-12-18/#tip-6",
       "hasCode": true,
       "codeLang": "css",
@@ -819,6 +1014,10 @@
       "section": "HTML・アクセシビリティ",
       "title": "現在ページのリンクは `.active` ではなく `aria-current=\"page\"` で示す",
       "summary": "マルチページサイトのナビゲーションで現在表示中のリンクに `aria-current=\"page\"` を付けておくと、ブラウザやスクリーンリーダーに現在地を伝えられます。CSS でも `a[aria-current=\"page\"]` で直接スタイルを当てられるため、装飾専用の `.active` クラスを減らせます。",
+      "categories": [
+        "a11y",
+        "html-forms"
+      ],
       "url": "./2026-12-18/#tip-7",
       "hasCode": true,
       "codeLang": "html",
@@ -837,6 +1036,9 @@
       "section": "HTML・アクセシビリティ",
       "title": "AIが作ったWebサイトで人間がレビューすべきアクセシビリティ5項目",
       "summary": "AIが生成したWebサイトは見た目が整っていても、スクリーンリーダーで読むと意味が通らないケースが多いという指摘です。セマンティックなHTML（`div` 地獄の回避）、見出し階層の飛び（`h1`→`h3` など）、色のコントラスト比、キーボードナビゲーション、適切なARIA属性の5点は人間によるレビューと修正が欠かせません。",
+      "categories": [
+        "a11y"
+      ],
       "url": "./2026-12-18/#tip-8",
       "hasCode": false,
       "links": [
@@ -854,6 +1056,10 @@
       "section": "Safari 27.3 で先に使える新機能",
       "title": "`headingoffset` で、置く場所に合わせて見出しのレベルを下げる",
       "summary": "同じコンポーネントでも、ページによって置かれる深さが違うと見出しのレベルが合わなくなります。`headingoffset` 属性を付けると、その中の見出しのレベルをまとめて下げられるので、1つのマークアップをどこにでも使えます。`headingreset` 属性もあわせて追加されました。",
+      "categories": [
+        "html-forms",
+        "a11y"
+      ],
       "url": "./2026-12-17/#tip-1",
       "hasCode": true,
       "codeLang": "html",
@@ -876,6 +1082,10 @@
       "section": "Safari 27.3 で先に使える新機能",
       "title": "`wrap-inside: avoid` で、人名や日付の途中で改行させない",
       "summary": "人名や日付の途中で改行されると読みにくくなります。`wrap-inside: avoid` を付けると、そのまとまりをできるだけ1行に収めるようブラウザに頼めます。",
+      "categories": [
+        "typography",
+        "new-css"
+      ],
       "url": "./2026-12-17/#tip-2",
       "hasCode": true,
       "codeLang": "css",
@@ -898,6 +1108,10 @@
       "section": "Safari 27.3 で先に使える新機能",
       "title": "`white-space-trim` で、HTMLの改行が作るすき間を消す",
       "summary": "HTMLを読みやすくするために `<sup>` などを別の行に書くと、その改行が空白になり、脚注番号が単語から離れてしまいます。`white-space-trim: discard-before` を指定すると、要素の直前の空白を取り除けます。",
+      "categories": [
+        "typography",
+        "new-css"
+      ],
       "url": "./2026-12-17/#tip-3",
       "hasCode": true,
       "codeLang": "css",
@@ -920,6 +1134,9 @@
       "section": "Safari 27.3 で先に使える新機能",
       "title": "`inherit()`・`ident()`・`calc-mix()` で、カスタムプロパティをもっと便利に",
       "summary": "`inherit()` は親要素のカスタムプロパティの値を読み、`ident()` は文字列と数値から名前を組み立てます。`calc-mix()` は `color-mix()` の数値版で、複数の値を割合で混ぜます。",
+      "categories": [
+        "new-css"
+      ],
       "url": "./2026-12-17/#tip-4",
       "hasCode": true,
       "codeLang": "css",
@@ -942,6 +1159,10 @@
       "section": "形と装飾",
       "title": "`border-shape` で、枠線と影を好きな形に沿わせる",
       "summary": "`border-shape` は、要素の枠線を六角形やフキダシなど好きな形にするプロパティです。輪郭を変えると枠線・影・フォーカスリングもその形に沿うので、切り抜き・枠線・影を1つの要素にまとめられます。",
+      "categories": [
+        "visual",
+        "new-css"
+      ],
       "url": "./2026-12-17/#tip-5",
       "hasCode": true,
       "codeLang": "css",
@@ -964,6 +1185,10 @@
       "section": "形と装飾",
       "title": "`box-decoration-break: clone` で、折り返した行ごとに背景や角丸を付ける",
       "summary": "インライン要素が改行で分かれると、初期値の `slice` では装飾が途中で切れます。`clone` を指定すると行ごとに背景・角丸・paddingなどが付くので、マーカーを引いたような見出しを作れます。",
+      "categories": [
+        "visual",
+        "typography"
+      ],
       "url": "./2026-12-17/#tip-6",
       "hasCode": true,
       "codeLang": "css",
@@ -986,6 +1211,9 @@
       "section": "レイアウト・HTMLの小技",
       "title": "フッターを画面の下に置く（position: fixed は使わない）",
       "summary": "中身が短いページでもフッターを画面の下に置くには、body を縦向きのFlexboxにして、フッターに `margin-top: auto` を付けます。",
+      "categories": [
+        "layout"
+      ],
       "url": "./2026-12-17/#tip-7",
       "hasCode": true,
       "codeLang": "css",
@@ -1004,6 +1232,10 @@
       "section": "レイアウト・HTMLの小技",
       "title": "`<video>` の `poster` 属性で、再生前のサムネイルを指定する",
       "summary": "`<video>` の `poster` 属性で画像を指定すると、再生前に黒い画面が出るのを防げます。地味ですが、第一印象を左右します。",
+      "categories": [
+        "html-forms",
+        "visual"
+      ],
       "url": "./2026-12-17/#tip-8",
       "hasCode": true,
       "codeLang": "html",
@@ -1022,6 +1254,9 @@
       "section": "Safari 27.3 の新しいCSS",
       "title": "`if()` で条件ごとの値を宣言の中に書く",
       "summary": "Safari 27.3 で CSS の `if()` 関数に対応しました。投稿では、スタイルクエリと組み合わせて、スライダーの値に応じて背景色を切り替えるデモが紹介されています。条件には `media()`、`supports()`、カスタムプロパティを調べる `style()` が使えます。",
+      "categories": [
+        "new-css"
+      ],
       "url": "./2026-12-16/#tip-1",
       "hasCode": true,
       "codeLang": "css",
@@ -1044,6 +1279,10 @@
       "section": "Safari 27.3 の新しいCSS",
       "title": "`random-item()` で背景色と文字色をペアでランダムに選ぶ",
       "summary": "タグの背景色をランダムにすると、文字色との組み合わせによっては読みにくくなります。`random-item()` は同じ名前を付けると2つのリストから同じ位置の値を選ぶので、背景色と文字色を最初からペアで指定できます。",
+      "categories": [
+        "new-css",
+        "visual"
+      ],
       "url": "./2026-12-16/#tip-2",
       "hasCode": true,
       "codeLang": "css",
@@ -1066,6 +1305,10 @@
       "section": "Safari 27.3 の新しいHTML・UI",
       "title": "`interactive-widget` で、キーボードが開いたときのレイアウトの動きを決める",
       "summary": "viewport の meta タグの `interactive-widget` で、スマホの画面キーボードが開いたときにどこを縮めるかをWebアプリ側で指定できるようになりました。入力欄の下に固定したメッセージバーなどが隠れる問題の対策になります。",
+      "categories": [
+        "html-forms",
+        "layout"
+      ],
       "url": "./2026-12-16/#tip-3",
       "hasCode": true,
       "codeLang": "html",
@@ -1088,6 +1331,10 @@
       "section": "Safari 27.3 の新しいHTML・UI",
       "title": "`<dialog closedby>` で、外側クリックやEscで閉じられるモーダルをHTMLだけで",
       "summary": "`closedby=\"any\"` を付けると、ダイアログの外側をクリックしたときやEscキーで閉じられます。`closerequest` はEscなどの「閉じる操作」だけ、`none` は自前のUIでだけ閉じる指定です。",
+      "categories": [
+        "html-forms",
+        "new-css"
+      ],
       "url": "./2026-12-16/#tip-4",
       "hasCode": true,
       "codeLang": "html",
@@ -1114,6 +1361,10 @@
       "section": "Safari 27.3 の新しいHTML・UI",
       "title": "ツールチップには `popover=\"hint\"`：開いてもメニューを閉じない",
       "summary": "`popover=\"auto\"` を開くと、ほかの `auto` のポップオーバーは閉じます。`hint` は `auto` には手を出さず、ほかの `hint` だけを閉じるので、メニューを説明するツールチップを出してもメニューが閉じません。",
+      "categories": [
+        "html-forms",
+        "new-css"
+      ],
       "url": "./2026-12-16/#tip-5",
       "hasCode": true,
       "codeLang": "html",
@@ -1136,6 +1387,10 @@
       "section": "Safari 27.3 の新しいHTML・UI",
       "title": "Safari の「アダプティブダークモード」で、ライト専用サイトも暗く表示される",
       "summary": "Safari 27.3 で、端末がダークモードのときにライトモードしかないサイトもSafariが暗く変換して表示する機能が入りました。ウェブ制作者は今から注意が必要だ、という指摘です。",
+      "categories": [
+        "visual",
+        "new-css"
+      ],
       "url": "./2026-12-16/#tip-6",
       "hasCode": false,
       "links": [
@@ -1157,6 +1412,10 @@
       "section": "表現・パフォーマンス",
       "title": "Three.js の3D演出を、ほぼCSSだけで再現したらコードが98%減った",
       "summary": "Three.js で作った3Dのランディングページを、スクロール連動アニメーション・アンカーポジショニング・3D変形・重ねたグラデーションだけで再現した例です。アニメーション部分は gzip 後で 144.7KB から 2.4KB に減ったそうです。",
+      "categories": [
+        "animation",
+        "perf-tools"
+      ],
       "url": "./2026-12-16/#tip-7",
       "hasCode": false,
       "links": [
@@ -1174,6 +1433,9 @@
       "section": "HTML・フォーム・アクセシビリティ",
       "title": "フォームのスパム対策：人には見えない入力欄（ハニーポット）を1つ置く",
       "summary": "人には見えない入力欄を1つ用意し、そこに値が入っていたら送信を弾くだけの手軽なスパム対策です。JavaScriptを使わずHTMLで仕込めます。",
+      "categories": [
+        "html-forms"
+      ],
       "url": "./2026-12-15/#tip-1",
       "hasCode": true,
       "codeLang": "html",
@@ -1192,6 +1454,10 @@
       "section": "HTML・フォーム・アクセシビリティ",
       "title": "`alt` は画像の役割で書き分ける（内容を伝える写真／飾り／文字入り画像）",
       "summary": "内容を伝える写真は「何を伝えたい写真か」を書き、飾りの画像は `alt=\"\"` にして読み上げを飛ばし、文字が入った画像はその文字をそのまま全部書きます。迷ったら、電話で人に説明するつもりで書くと長さが決まるそうです。",
+      "categories": [
+        "a11y",
+        "html-forms"
+      ],
       "url": "./2026-12-15/#tip-2",
       "hasCode": true,
       "codeLang": "html",
@@ -1210,6 +1476,10 @@
       "section": "HTML・フォーム・アクセシビリティ",
       "title": "閉じるボタンを `div` / `span` で作らない",
       "summary": "ネット広告の「×」ボタンは `div` や `span` で作った疑似ボタンが多く、キーボードやスクリーンリーダーでは閉じられないことがある、という指摘です。自分のUIでは閉じるボタンを `button` 要素で作り、何のボタンかを名前で伝えます。",
+      "categories": [
+        "a11y",
+        "html-forms"
+      ],
       "url": "./2026-12-15/#tip-3",
       "hasCode": true,
       "codeLang": "html",
@@ -1228,6 +1498,9 @@
       "section": "CSSの基本テクニック",
       "title": "背景だけ薄くしたいときは `opacity` ではなく背景色の透明度で",
       "summary": "`opacity` は箱の中身ごと透明にするので、上に乗った文字まで薄くなります。背景だけを薄くしたいときは `background-color` 側で透明度を指定します。写真の上に文字を載せる帯でよく使う書き方です。",
+      "categories": [
+        "visual"
+      ],
       "url": "./2026-12-15/#tip-4",
       "hasCode": true,
       "codeLang": "css",
@@ -1246,6 +1519,9 @@
       "section": "CSSの基本テクニック",
       "title": "`:has()` で中身に応じて親のスタイルを変える",
       "summary": "`.card:has(img)` のように書くと、画像を含むカードだけ余白をなくす、といった指定ができます。子要素を判定するためだけのJavaScriptやクラスが要りません。",
+      "categories": [
+        "visual"
+      ],
       "url": "./2026-12-15/#tip-5",
       "hasCode": true,
       "codeLang": "css",
@@ -1264,6 +1540,9 @@
       "section": "CSSの基本テクニック",
       "title": "長いコード例は `pre { overflow-x: auto; }` で横スクロールに",
       "summary": "長いコードが折り返されたり、はみ出してスマホのレイアウトを崩したりする代わりに、ブロックの中だけ横にスクロールするようになります。",
+      "categories": [
+        "layout"
+      ],
       "url": "./2026-12-15/#tip-6",
       "hasCode": true,
       "codeLang": "css",
@@ -1282,6 +1561,10 @@
       "section": "JavaScript・Next.js",
       "title": "テキストファイルを文字列のまま `import` できる（Firefox）",
       "summary": "`with { type: \"text\" }` を付けて `import` すると、ファイルの中身を文字列として受け取れます。Firefox 147 で入った CSS モジュールの import に続き、テキストモジュールの import が Firefox 153 で使えるようになったという紹介です。",
+      "categories": [
+        "perf-tools",
+        "new-css"
+      ],
       "url": "./2026-12-15/#tip-7",
       "hasCode": true,
       "codeLang": "js",
@@ -1300,6 +1583,9 @@
       "section": "JavaScript・Next.js",
       "title": "Next.js：PPR（Partial Prerendering）と nonce を使った Strict CSP は、標準ではそのまま両立しない",
       "summary": "PPR のシェルはビルド時に作られ、全員に同じものを配るため、リクエストごとに変える nonce を付けられません。公式の回避策は `connection()` などで動的レンダリングに戻すことですが、それでは PPR を諦めることになります。また `experimental.sri` で `integrity` が付くのは外部スクリプトだけで、RSC のインラインスクリプトは許可されない、と記事は指摘しています。",
+      "categories": [
+        "perf-tools"
+      ],
       "url": "./2026-12-15/#tip-8",
       "hasCode": false,
       "links": [
@@ -1321,6 +1607,9 @@
       "section": "レイアウト・セレクター",
       "title": "scroll-snap：`scroll-padding-inline` は線をずらすだけ。両端のカードは `:first-child` / `:last-child` で止める",
       "summary": "`scroll-padding-inline` はそろえる基準の線を内側にずらすだけで、スクロールできる範囲は広がりません。そのため左端にそろえる設定だと、最後のほうのカードは線まで届きません。最初のカードを `start`、最後のカードを `end` にそろえ、枠に同じ値の padding を足すと両端もきれいに止まります。",
+      "categories": [
+        "layout"
+      ],
       "url": "./2026-12-14/#tip-1",
       "hasCode": true,
       "codeLang": "css",
@@ -1343,6 +1632,10 @@
       "section": "レイアウト・セレクター",
       "title": "CSSの3つの「balance」：`text-wrap: balance` / `pretty` と `flex-wrap: balance`",
       "summary": "`text-wrap: balance` は見出しの各行の長さをそろえ、`text-wrap: pretty` は最終行に1語だけ残るのを防ぎます。`flex-wrap: balance` は、文字ではなくフレックスアイテムの各行の数をそろえるものとして紹介されています（動画付き）。",
+      "categories": [
+        "typography",
+        "layout"
+      ],
       "url": "./2026-12-14/#tip-2",
       "hasCode": true,
       "codeLang": "css",
@@ -1361,6 +1654,9 @@
       "section": "レイアウト・セレクター",
       "title": "`:empty` は空白や改行が1つでもあると当たらない",
       "summary": "テンプレートで開始タグと終了タグを別の行に書くだけで `:empty` が外れるので、「中身がないときに余白ごと消す」用途でつまずきます。タグの間を詰めて出力するか、中身がないときは要素ごと出さないようにします。",
+      "categories": [
+        "visual"
+      ],
       "url": "./2026-12-14/#tip-3",
       "hasCode": true,
       "codeLang": "html",
@@ -1379,6 +1675,10 @@
       "section": "SVG・これからのCSS",
       "title": "`link-parameters` で、同じ外部SVGを画像ごとに色分けする",
       "summary": "`<img>` や `background-image` で読み込んだSVGにはページのCSSが届きませんが、`link-parameters` で読み込む側の要素ごとに値を渡せます。SVG側では `env(--名前, 既定値)` で受け取ります。",
+      "categories": [
+        "visual",
+        "new-css"
+      ],
       "url": "./2026-12-14/#tip-4",
       "hasCode": true,
       "codeLang": "css",
@@ -1401,6 +1701,10 @@
       "section": "アクセシビリティ・UI・セキュリティ",
       "title": "`:focus-visible` で、キーボード操作のときだけはっきりしたフォーカスリングを出す",
       "summary": "`:focus-visible` に太めの outline と `outline-offset` を指定すると、キーボードで移動したときにフォーカスの位置が分かりやすくなります。",
+      "categories": [
+        "a11y",
+        "visual"
+      ],
       "url": "./2026-12-14/#tip-5",
       "hasCode": true,
       "codeLang": "css",
@@ -1419,6 +1723,10 @@
       "section": "アクセシビリティ・UI・セキュリティ",
       "title": "送信ボタンに `cursor: pointer` を指定して、押せることを伝える",
       "summary": "`input[type=\"submit\"]` は、カーソルを合わせても指の形にならないことがあります。`cursor: pointer` を指定すると、クリックできることが伝わりやすくなります。",
+      "categories": [
+        "a11y",
+        "html-forms"
+      ],
       "url": "./2026-12-14/#tip-6",
       "hasCode": true,
       "codeLang": "css",
@@ -1437,6 +1745,9 @@
       "section": "アクセシビリティ・UI・セキュリティ",
       "title": "60秒でできるクリックジャッキング対策のチェック",
       "summary": "公開中のアプリのURLを iframe で読み込むだけのローカルHTMLを作って開きます。中にアプリが表示されたら、どのサイトからでも埋め込めてしまう状態です。空の枠とコンソールのエラーが出れば正常です。",
+      "categories": [
+        "perf-tools"
+      ],
       "url": "./2026-12-14/#tip-7",
       "hasCode": true,
       "codeLang": "html",
@@ -1455,6 +1766,10 @@
       "section": "文字・レイアウト",
       "title": "`text-box` で文字の上下の余白を削り、パディングを見た目どおりにする",
       "summary": "通常の line-height では、フォントが文字の上下に見えない余白を足します。そのため 16px のパディングが実際は約23pxになり、フォントによっては文字が中央からずれます。`text-box: trim-both cap alphabetic` で、大文字の高さからベースラインまでに切り詰められます。",
+      "categories": [
+        "typography",
+        "layout"
+      ],
       "url": "./2026-12-13/#tip-1",
       "hasCode": true,
       "codeLang": "css",
@@ -1473,6 +1788,9 @@
       "section": "文字・レイアウト",
       "title": "横スクロールの行は scroll snap でカードの位置に止める",
       "summary": "ポスターが横に並ぶ行をスワイプしたとき、1回ごとにカードの位置でぴたっと止まるようになります。",
+      "categories": [
+        "layout"
+      ],
       "url": "./2026-12-13/#tip-2",
       "hasCode": true,
       "codeLang": "css",
@@ -1491,6 +1809,10 @@
       "section": "XのWeb版の公開CSSから学ぶ",
       "title": "XのWeb版の公開CSSから読み解いた12の小技",
       "summary": "X が Tailwind v4 に移ったあとの公開CSSを読んだスレッドです。テキストエリアと同じグリッドセル（`grid-area: 1 / 1`）に「鏡」の div を重ねてメンションを色付けする、スケルトンの光を `position: fixed` でそろえて `clip-path: inset(0)` で切り抜く（`overflow: hidden` では fixed 要素は切り抜かれない）、サイドメニューを高さのコンテナクエリで48pxごとに1行ずつ隠す、などが動画付きで紹介されています。",
+      "categories": [
+        "visual",
+        "layout"
+      ],
       "url": "./2026-12-13/#tip-3",
       "hasCode": false,
       "links": [
@@ -1520,6 +1842,10 @@
       "section": "XのWeb版の公開CSSから学ぶ",
       "title": "`@property` で登録した数値1つで、サイドバーの開閉をアニメーションさせる",
       "summary": "`--open` を `<number>` として登録すると 1 から 0 へトランジションでき、幅やラベルの透明度をその値の `calc()` で決められます。登録しないと一気に切り替わります（同じスレッドの7番目）。",
+      "categories": [
+        "animation",
+        "layout"
+      ],
       "url": "./2026-12-13/#tip-4",
       "hasCode": true,
       "codeLang": "css",
@@ -1542,6 +1868,10 @@
       "section": "XのWeb版の公開CSSから学ぶ",
       "title": "`corner-shape: squircle` は同じ半径だと角が小さく見える",
       "summary": "X は `@supports` の中で半径を1.8倍にして、普通の24pxの角丸と見た目をそろえています（同じスレッドの8番目）。",
+      "categories": [
+        "visual",
+        "new-css"
+      ],
       "url": "./2026-12-13/#tip-5",
       "hasCode": true,
       "codeLang": "css",
@@ -1560,6 +1890,9 @@
       "section": "パフォーマンス・ブラウザ対応・ツール",
       "title": "本文中に散らばる `<style>` ブロックはキャッシュされない",
       "summary": "ページビルダーや CSS-in-JS は、HTML の本文に `<style>` ブロックを散らばらせがちです。そのCSSは単独でキャッシュできず、毎回のページ読み込みでHTMLと一緒に届くので、重複したルールで50〜100KBもHTMLが膨らむことが多い、という指摘です。",
+      "categories": [
+        "perf-tools"
+      ],
       "url": "./2026-12-13/#tip-6",
       "hasCode": false,
       "links": [
@@ -1577,6 +1910,10 @@
       "section": "パフォーマンス・ブラウザ対応・ツール",
       "title": "新しいCSSは「未対応でも困らないもの」から先に使う",
       "summary": "`text-wrap: balance` や `field-sizing` のように未対応でも自然に劣化する機能はすぐ使い、アンカーポジショニングのようにレイアウトが変わる機能は、まず機能クエリ（`@supports`）としっかりしたフォールバックを用意する、という考え方です。",
+      "categories": [
+        "new-css",
+        "perf-tools"
+      ],
       "url": "./2026-12-13/#tip-7",
       "hasCode": false,
       "links": [
@@ -1594,6 +1931,10 @@
       "section": "パフォーマンス・ブラウザ対応・ツール",
       "title": "Firefox 152 で、Web通知に「返信」などのボタンを付けられる",
       "summary": "Web通知に「返信」や「スヌーズ」などのボタンを付けられる通知アクションが、Firefox 152 で使えるようになりました（Firefox のアドベントカレンダー12日目）。",
+      "categories": [
+        "new-css",
+        "html-forms"
+      ],
       "url": "./2026-12-13/#tip-8",
       "hasCode": false,
       "links": [
@@ -1611,6 +1952,9 @@
       "section": "パフォーマンス・ブラウザ対応・ツール",
       "title": "stylelint 18.0.0 と stylelint-config-standard 40.0.0 の組み合わせでエラーになる",
       "summary": "stylelint 18.0.0 で rule が1つ削除されましたが、stylelint-config-standard 40.0.0 がその rule を使っているため、組み合わせると検証した CSS 3ファイルすべてで「Unknown rule」エラーになり、終了コード2で止まったという報告です。",
+      "categories": [
+        "perf-tools"
+      ],
       "url": "./2026-12-13/#tip-9",
       "hasCode": false,
       "links": [
@@ -1628,6 +1972,10 @@
       "section": "フォーム・レイアウト",
       "title": "`field-sizing: content` で、入力に合わせて広がるテキストエリア",
       "summary": "テキストエリアや入力欄が、入力された内容に合わせて大きくなります。JavaScriptは要りません。",
+      "categories": [
+        "html-forms",
+        "new-css"
+      ],
       "url": "./2026-12-12/#tip-1",
       "hasCode": true,
       "codeLang": "css",
@@ -1646,6 +1994,10 @@
       "section": "フォーム・レイアウト",
       "title": "`column-rule` の罫線がグリッドやフレックスでも使える",
       "summary": "段組み用だった `column-rule` で、グリッドやフレックスの隙間にも罫線を引けるようになっている、という投稿です（MDN の `column-rule` のページを引用）。",
+      "categories": [
+        "layout",
+        "new-css"
+      ],
       "url": "./2026-12-12/#tip-2",
       "hasCode": true,
       "codeLang": "css",
@@ -1664,6 +2016,9 @@
       "section": "フォーム・レイアウト",
       "title": "固定ヘッダーの下にアンカー先が隠れるなら `scroll-margin-top`",
       "summary": "`#services` などのリンクで飛んだとき、見出しが固定ナビの下に隠れてしまう問題は1行で直せます。値はナビの高さに合わせます。",
+      "categories": [
+        "layout"
+      ],
       "url": "./2026-12-12/#tip-3",
       "hasCode": true,
       "codeLang": "css",
@@ -1682,6 +2037,9 @@
       "section": "フォーム・レイアウト",
       "title": "`border-image` で画像を9分割して、角を崩さずに飾り枠を作る",
       "summary": "飾り枠の画像をそのまま伸ばすと角の飾りまで横に伸びます。`border-image` なら画像を9分割して、角はそのままで辺だけを伸ばせます。各プロパティの違いをデモ付きで note にまとめた記事です。",
+      "categories": [
+        "visual"
+      ],
       "url": "./2026-12-12/#tip-4",
       "hasCode": false,
       "links": [
@@ -1699,6 +2057,10 @@
       "section": "アニメーション・メディア",
       "title": "Firefox 162 でページ間の View Transitions が使える",
       "summary": "ページをまたぐ（クロスドキュメントの）View Transitions が Firefox 162 で使えるようになったという紹介です。同じページ内の View Transitions との違いや、デバッグのしかたも紹介されています。",
+      "categories": [
+        "animation",
+        "new-css"
+      ],
       "url": "./2026-12-12/#tip-5",
       "hasCode": false,
       "links": [
@@ -1716,6 +2078,10 @@
       "section": "アニメーション・メディア",
       "title": "`video` と `audio` をCSSでどこまでスタイリングできるか（Declan Chidlow の記事）",
       "summary": "動画や音声の要素をスタイリングしたいときに、何ができるのかをまとめた記事です。@css のアカウントが紹介しています。",
+      "categories": [
+        "visual",
+        "html-forms"
+      ],
       "url": "./2026-12-12/#tip-6",
       "hasCode": false,
       "links": [
@@ -1733,6 +2099,10 @@
       "section": "アニメーション・メディア",
       "title": "イージングの動きを見比べられるツール",
       "summary": "なんとなく `ease` で済ませがちなイージングを、種類ごとに並べて動きを見比べられるツールです。ボタンや画面遷移のアニメーションの動きを選ぶときに使えます。",
+      "categories": [
+        "animation",
+        "perf-tools"
+      ],
       "url": "./2026-12-12/#tip-7",
       "hasCode": false,
       "links": [
@@ -1750,6 +2120,10 @@
       "section": "アクセシビリティ・パフォーマンス",
       "title": "音だけに頼らないUI：字幕とWAI-ARIAで知らせる",
       "summary": "エラーや処理完了を音だけで知らせるアプリ、字幕のない動画、電話だけの問い合わせ窓口は、聞こえない人が使えません。HTMLで字幕を付ける方法や、WAI-ARIAを使った通知の工夫を紹介するアドベントカレンダーの記事です。",
+      "categories": [
+        "a11y",
+        "html-forms"
+      ],
       "url": "./2026-12-12/#tip-8",
       "hasCode": false,
       "links": [
@@ -1767,6 +2141,9 @@
       "section": "アクセシビリティ・パフォーマンス",
       "title": "AIが作るサイトは複雑なSPAばかりで、Core Web Vitals が悪くなる（@PerfNowConf での講演）",
       "summary": "AIが生成した10万以上のサイトを調べると、ほとんどは普通のHTMLで十分な内容なのに、複雑なSPAとして作られていました。そのずれが Core Web Vitals を悪くしている、という講演の動画が公開されました。",
+      "categories": [
+        "perf-tools"
+      ],
       "url": "./2026-12-12/#tip-9",
       "hasCode": false,
       "links": [
@@ -1784,6 +2161,10 @@
       "section": "アニメーション・文字の見た目",
       "title": "`sibling-index()` で、ずらして出すアニメーションを `--i` なしで書く",
       "summary": "これまでは `:nth-child()` を並べたり、JSで各要素に `--i` を設定したりしていましたが、`sibling-index()` で要素が自分の位置を知れるようになりました。要素を増やしたり減らしたりしても番号は自動で更新されます。",
+      "categories": [
+        "animation",
+        "new-css"
+      ],
       "url": "./2026-12-11/#tip-1",
       "hasCode": true,
       "codeLang": "css",
@@ -1802,6 +2183,10 @@
       "section": "アニメーション・文字の見た目",
       "title": "太い縁取り文字は `paint-order: stroke fill` で字の形を保つ",
       "summary": "`-webkit-text-stroke` の線は文字の輪郭を中心に描かれるので、半分が塗りの上に重なります。太い縁取りだと字が細くなり、16pxではほぼ中抜きになります。`paint-order: stroke fill` で線を塗りの下に描くと字の形が残ります。",
+      "categories": [
+        "typography",
+        "visual"
+      ],
       "url": "./2026-12-11/#tip-2",
       "hasCode": true,
       "codeLang": "css",
@@ -1820,6 +2205,9 @@
       "section": "アニメーション・文字の見た目",
       "title": "見出しの最後の行に1語だけ残るなら `text-wrap: balance`",
       "summary": "最後の行に1語だけ残る見出しは未完成に見えます。`text-wrap: balance` で各行の長さがそろい、見出しがきれいに折り返されます。",
+      "categories": [
+        "typography"
+      ],
       "url": "./2026-12-11/#tip-3",
       "hasCode": true,
       "codeLang": "css",
@@ -1838,6 +2226,11 @@
       "section": "UIパーツ",
       "title": "ポップオーバーとアンカー配置で作るコンテキストメニュー（Master.dev の記事）",
       "summary": "ボタンに `command=\"toggle-popover\"` と `commandfor` を付けてJSなしで開閉し、`anchor-name` と `position-anchor`、`position-area` でボタンの横にメニューを配置する方法の解説です。`transition-behavior: allow-discrete` で `display: none` からの開閉もアニメーションさせています。",
+      "categories": [
+        "html-forms",
+        "visual",
+        "layout"
+      ],
       "url": "./2026-12-11/#tip-4",
       "hasCode": true,
       "codeLang": "html",
@@ -1860,6 +2253,10 @@
       "section": "画像・印刷・HTML",
       "title": "`object-fit` は値の選び方で迷う：全体を見せるか、枠を埋めるか（CodeGrid）",
       "summary": "`object-fit` はもうブラウザ対応を気にせず使えるので、迷うのは値の選び方です。画像の全体を見せたいのか枠を埋めたいのかから、`contain`・`scale-down`・`cover` と `object-position` の使い分けを整理した記事です。",
+      "categories": [
+        "layout",
+        "visual"
+      ],
       "url": "./2026-12-11/#tip-5",
       "hasCode": false,
       "links": [
@@ -1881,6 +2278,10 @@
       "section": "画像・印刷・HTML",
       "title": "請求書のPDFはJSライブラリではなく `@media print` で作る",
       "summary": "ページを画像にしてぼやけさせる2MBのJS製PDFライブラリを使わず、請求書部分を `@media print` で切り出す方法です。くっきりしたベクターのPDFになり、色も正確で、追加の容量はかかりません。",
+      "categories": [
+        "visual",
+        "perf-tools"
+      ],
       "url": "./2026-12-11/#tip-6",
       "hasCode": true,
       "codeLang": "css",
@@ -1899,6 +2300,10 @@
       "section": "画像・印刷・HTML",
       "title": "`<meta name=\"theme-color\">` でスマホのアドレスバーをブランドカラーに",
       "summary": "スマホのブラウザのアドレスバーの色を、ブランドカラーに合わせられます。なくても困りませんが、細部までこだわった印象になります。",
+      "categories": [
+        "html-forms",
+        "visual"
+      ],
       "url": "./2026-12-11/#tip-7",
       "hasCode": true,
       "codeLang": "html",
@@ -1917,6 +2322,9 @@
       "section": "ブラウザ・ツールの更新",
       "title": "Chrome 159 で追加されたCSSの機能4つ（コリス）",
       "summary": "`AccentColor` / `AccentColorText` が要素に指定した `accent-color` を反映するようになり、フォーム部品と独自UIの色をそろえやすくなりました。ほかに、`background-*` の算出値がレイヤー数に合わせて切り詰められなくなったこと、`CSSImportRule.styleSheet` が `null` を返せるようになったこと、`overflow: auto clip` のような単一軸のスクロールコンテナでのスクロールスナップの改善です。",
+      "categories": [
+        "new-css"
+      ],
       "url": "./2026-12-11/#tip-8",
       "hasCode": false,
       "links": [
@@ -1938,6 +2346,9 @@
       "section": "ブラウザ・ツールの更新",
       "title": "TypeScript 7.1 RC：CSSやJSONのimport attributesを型で検査できる",
       "summary": "アンビエントモジュール宣言にimport attributesを書けるようになり、JSONやCSSをインポートするときに属性の書き忘れがエラーになり、属性に合った型も付くようになります。",
+      "categories": [
+        "perf-tools"
+      ],
       "url": "./2026-12-11/#tip-9",
       "hasCode": false,
       "links": [
@@ -1955,6 +2366,9 @@
       "section": "レイアウト",
       "title": "グリッドの中で `position: sticky` が効かないときは `align-self: start`",
       "summary": "グリッドの子要素は行の高さいっぱいに伸びるので、サイドバーが隣の記事と同じ高さになり、貼り付く余地がなくなってページと一緒に流れてしまいます。`align-self: start` で伸びるのを止めると貼り付きます。",
+      "categories": [
+        "layout"
+      ],
       "url": "./2026-12-10/#tip-1",
       "hasCode": true,
       "codeLang": "css",
@@ -1973,6 +2387,10 @@
       "section": "アクセシビリティ・ブラウザの設定",
       "title": "Safariで動画が自動再生されない・アニメーションが動かないときは、端末の設定も疑う",
       "summary": "低電力モードがオンだとSafariで動画が自動再生されず、「視差効果を減らす」がオンだとアニメーションが出ません。不具合報告を受けたら、まずこの2つを確かめると早いです。",
+      "categories": [
+        "a11y",
+        "animation"
+      ],
       "url": "./2026-12-10/#tip-2",
       "hasCode": false,
       "links": [
@@ -1990,6 +2408,9 @@
       "section": "アクセシビリティ・ブラウザの設定",
       "title": "AIが画像を説明できても、代替テキストなどの基本対応は必要",
       "summary": "生まれつき全盲でVoiceOverを使う方の投稿です。AIは数字の読み間違いや推測による説明をすることがあるので、画像の適切な代替テキスト、スクリーンリーダーで分かるボタンの名前と役割、申し込みや購入を最後まで操作できることが今も大切だと書かれています。",
+      "categories": [
+        "a11y"
+      ],
       "url": "./2026-12-10/#tip-3",
       "hasCode": false,
       "links": [
@@ -2007,6 +2428,10 @@
       "section": "アクセシビリティ・ブラウザの設定",
       "title": "HTML-in-Canvasで作るアクセシブルなUI（Zenn記事）",
       "summary": "Canvasで描くUIをアクセシブルにする方法を扱ったZennの記事の紹介です。",
+      "categories": [
+        "a11y",
+        "html-forms"
+      ],
       "url": "./2026-12-10/#tip-4",
       "hasCode": false,
       "links": [
@@ -2028,6 +2453,10 @@
       "section": "ツール",
       "title": "`body` にクラスを1つ付けるだけで素のHTMLを整える「modest-ui」",
       "summary": "ネイティブのHTML要素をまとめて装飾する小さなCSSライブラリです。初期は白黒で、テーマを変えやすくなっています。JavaScriptなしでプロトタイプや管理画面の見た目を手早く整えたいときに向いています。",
+      "categories": [
+        "perf-tools",
+        "visual"
+      ],
       "url": "./2026-12-10/#tip-5",
       "hasCode": false,
       "links": [
@@ -2049,6 +2478,10 @@
       "section": "コラム：2026年のCSS振り返り",
       "title": "Chromeの「CSS Wrapped 2026」",
       "summary": "Chrome DevRelが今年のCSS・UIの新機能33個をまとめています。focusgroup、スクロールで始まるアニメーション、要素単位のView Transitions、gap decorations、text-fit、`contrast-color()` などです。",
+      "categories": [
+        "column",
+        "new-css"
+      ],
       "url": "./2026-12-10/#tip-6",
       "hasCode": false,
       "links": [
@@ -2070,6 +2503,10 @@
       "section": "コラム：2026年のCSS振り返り",
       "title": "2026年にBaselineになったCSS機能5つ",
       "summary": "`@scope`、コンテナのスタイルクエリ、`sibling-*` 関数、`progress()`、スクロール駆動アニメーションの5つを振り返る記事です。主要ブラウザで使えるようになった機能なので、学び直しの優先度を決めるのに役立ちます。",
+      "categories": [
+        "column",
+        "new-css"
+      ],
       "url": "./2026-12-10/#tip-7",
       "hasCode": false,
       "links": [
@@ -2091,6 +2528,9 @@
       "section": "レイアウト・単位",
       "title": "スマホでの `vh` / `svh` / `lvh` / `dvh` の違い",
       "summary": "`vh` は `lvh` と同じで、ツールバーが隠れたときの高さです。`svh` はツールバーが出ているときの高さ、`dvh` はツールバーの出入りに合わせて変わります。図付きで分かりやすいです。",
+      "categories": [
+        "layout"
+      ],
       "url": "./2026-12-09/#tip-1",
       "hasCode": false,
       "links": [
@@ -2108,6 +2548,10 @@
       "section": "レイアウト・単位",
       "title": "ホバーで太字にしてもナビがずれないようにする",
       "summary": "太字にしたときの幅を `::after` で先に確保しておくやり方です。",
+      "categories": [
+        "layout",
+        "typography"
+      ],
       "url": "./2026-12-09/#tip-2",
       "hasCode": true,
       "codeLang": "css",
@@ -2126,6 +2570,10 @@
       "section": "レイアウト・単位",
       "title": "アンカーポジショニングを使うライブラリ「Anchored Auto Layout」",
       "summary": "JavaScriptなしで、要素に追従するレイアウトを作れます。プロダクトツアーのようなUIに向いています。data属性に書く方式で、`attr()` を使うため、投稿によると今のところChrome・Edgeだけで動きます。",
+      "categories": [
+        "layout",
+        "new-css"
+      ],
       "url": "./2026-12-09/#tip-3",
       "hasCode": false,
       "links": [
@@ -2147,6 +2595,11 @@
       "section": "色・見た目",
       "title": "`contrast-color()` で、背景色に合わせて文字色を自動で切り替える",
       "summary": "黒と白のうち読みやすい方をブラウザが選ぶので、ユーザーがタグに黄色を選んでも白い文字が見えなくなりません。",
+      "categories": [
+        "visual",
+        "new-css",
+        "a11y"
+      ],
       "url": "./2026-12-09/#tip-4",
       "hasCode": true,
       "codeLang": "css",
@@ -2165,6 +2618,10 @@
       "section": "色・見た目",
       "title": "`scroll-state()` で、貼り付いている間だけヘッダーに影を付ける",
       "summary": "CSSだけで作れます。WordPressのブロックテーマ向けの投稿で、対応していないブラウザへの対策や、動きを減らす設定（reduced motion）への対応も書かれています。",
+      "categories": [
+        "visual",
+        "new-css"
+      ],
       "url": "./2026-12-09/#tip-5",
       "hasCode": false,
       "links": [
@@ -2182,6 +2639,10 @@
       "section": "インタラクション・アニメーション",
       "title": "`<details name>` と `:has()` で作る、CSSだけのアコーディオン",
       "summary": "同じ `name` を付けた `<details>` は、一度に1つしか開きません。開いている項目の前後を `:has()` で分け、`linear()` でばねのような動きを付け、`interpolate-size` で高さをアニメーションさせています。",
+      "categories": [
+        "html-forms",
+        "animation"
+      ],
       "url": "./2026-12-09/#tip-6",
       "hasCode": false,
       "links": [
@@ -2199,6 +2660,9 @@
       "section": "インタラクション・アニメーション",
       "title": "ページ遷移で画像がつながって見える演出をCSSだけで作る",
       "summary": "View Transitionsで要素を共有したり、フェード・スライド・ズームを付けたりできます。時間やイージングもCSSで調整できます。",
+      "categories": [
+        "animation"
+      ],
       "url": "./2026-12-09/#tip-7",
       "hasCode": false,
       "links": [
@@ -2216,6 +2680,10 @@
       "section": "HTML・パフォーマンス",
       "title": "カード全体をリンクにするときは、`<a>` を入れ子にしない",
       "summary": "`<a>` の中に別の `<a>` は入れられません。リンク先が同じなら、中のリンクは `<span>` にします。",
+      "categories": [
+        "html-forms",
+        "a11y"
+      ],
       "url": "./2026-12-09/#tip-8",
       "hasCode": true,
       "codeLang": "html",
@@ -2234,6 +2702,10 @@
       "section": "HTML・パフォーマンス",
       "title": "画像の多いページは `loading=\"lazy\"` と width・height を指定する",
       "summary": "画面から遠い画像は後で読み込まれ、先に場所を確保するのでレイアウトがずれません。",
+      "categories": [
+        "perf-tools",
+        "html-forms"
+      ],
       "url": "./2026-12-09/#tip-9",
       "hasCode": true,
       "codeLang": "html",
@@ -2252,6 +2724,9 @@
       "section": "コラム",
       "title": "「AIで失敗しがちなHTMLコーディング」（ICS 池田泰延さん）",
       "summary": "AIで作ったサイトにありがちな問題をまとめた記事です。紫のグラデーションや絵文字の使いすぎ、古いCSSの書き方、JSでわざわざ自作してしまう処理などを取り上げています。AIのコードを見直すときのチェックリストになります。",
+      "categories": [
+        "column"
+      ],
       "url": "./2026-12-09/#tip-10",
       "hasCode": false,
       "links": [
@@ -2269,6 +2744,10 @@
       "section": "新機能・新しめのHTML/CSS",
       "title": "`interestfor` 属性で、JSなしのホバーカード",
       "summary": "`interestfor` にポップオーバーのidを書いておくと、ホバー・フォーカス・長押しでカードが開きます。",
+      "categories": [
+        "new-css",
+        "html-forms"
+      ],
       "url": "./2026-12-08/#tip-1",
       "hasCode": true,
       "codeLang": "html",
@@ -2287,6 +2766,10 @@
       "section": "新機能・新しめのHTML/CSS",
       "title": "`border-shape` でフキダシの形を調整",
       "summary": "新しい `border-shape` プロパティで、フキダシのしっぽの位置を簡単に変えられます。詳しくは投稿内の動画で、ICS MEDIA の入門記事も出ています（[@webcreatorbox の投稿](https://x.com/webcreatorbox/status/2129720041176498589)）。",
+      "categories": [
+        "new-css",
+        "visual"
+      ],
       "url": "./2026-12-08/#tip-2",
       "hasCode": false,
       "links": [
@@ -2304,6 +2787,10 @@
       "section": "新機能・新しめのHTML/CSS",
       "title": "`scroll-target-group` と `:target-current` で、CSSだけの目次ハイライト",
       "summary": "JSでスクロールを監視しなくても、目次の「今読んでいる場所」の表示が切り替わります。`:target` との違いを比べられるデモ付きです。",
+      "categories": [
+        "new-css",
+        "visual"
+      ],
       "url": "./2026-12-08/#tip-3",
       "hasCode": false,
       "links": [
@@ -2321,6 +2808,10 @@
       "section": "新機能・新しめのHTML/CSS",
       "title": "`command=\"request-close\"` で、ダイアログを閉じる前に確認する",
       "summary": "入力途中なら `cancel` イベントで閉じるのを止められます。",
+      "categories": [
+        "html-forms",
+        "new-css"
+      ],
       "url": "./2026-12-08/#tip-4",
       "hasCode": true,
       "codeLang": "html",
@@ -2339,6 +2830,10 @@
       "section": "アニメーション",
       "title": "`animation-timeline: view()` で、JSなしのスクロール連動アニメーション",
       "summary": "要素が画面に入ってくるのに合わせて動かせます。",
+      "categories": [
+        "animation",
+        "new-css"
+      ],
       "url": "./2026-12-08/#tip-5",
       "hasCode": true,
       "codeLang": "css",
@@ -2357,6 +2852,9 @@
       "section": "アニメーション",
       "title": "`animation-composition: add` で、同じプロパティのアニメーションを重ねる",
       "summary": "`transform` に浮遊と回転の2つのアニメーションをかけると、普通は後のものしか効きません。`add` にすると両方が合わさるので、ラッパー要素を足さずに済みます。",
+      "categories": [
+        "animation"
+      ],
       "url": "./2026-12-08/#tip-6",
       "hasCode": false,
       "links": [
@@ -2374,6 +2872,10 @@
       "section": "アニメーション",
       "title": "`@property` で、クリック位置から広がる円形リビール",
       "summary": "半径をキーワードで指定するとアニメーションしないので、`--r` をパーセントとして登録してから動かしています。",
+      "categories": [
+        "animation",
+        "new-css"
+      ],
       "url": "./2026-12-08/#tip-7",
       "hasCode": true,
       "codeLang": "css",
@@ -2392,6 +2894,10 @@
       "section": "レイアウト・日本語組版",
       "title": "`<wbr>` と `word-break: keep-all` で、日本語の変な改行を防ぐ",
       "summary": "文節ごとに `<wbr>` を入れておき、次のCSSと組み合わせます。",
+      "categories": [
+        "typography",
+        "html-forms"
+      ],
       "url": "./2026-12-08/#tip-8",
       "hasCode": true,
       "codeLang": "css",
@@ -2410,6 +2916,10 @@
       "section": "レイアウト・日本語組版",
       "title": "`anchor-scope` で、カードごとに同じアンカー名を使い回す",
       "summary": "カードごとにスコープを切ると、各バッジが自分のカード内のアバターに付きます。",
+      "categories": [
+        "layout",
+        "new-css"
+      ],
       "url": "./2026-12-08/#tip-9",
       "hasCode": true,
       "codeLang": "css",
@@ -2428,6 +2938,10 @@
       "section": "レイアウト・日本語組版",
       "title": "`:nth-child(… of …)` で、絞り込み後の行だけ縞模様にする",
       "summary": "`:nth-child(even)` だと隠した行も数えてしまうので、表示されている行だけを数えます。",
+      "categories": [
+        "layout",
+        "visual"
+      ],
       "url": "./2026-12-08/#tip-10",
       "hasCode": true,
       "codeLang": "css",

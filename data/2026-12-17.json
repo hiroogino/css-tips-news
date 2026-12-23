@@ -13,6 +13,10 @@
           "id": "2026-12-17-01",
           "title": "`headingoffset` で、置く場所に合わせて見出しのレベルを下げる",
           "summary": "同じコンポーネントでも、ページによって置かれる深さが違うと見出しのレベルが合わなくなります。`headingoffset` 属性を付けると、その中の見出しのレベルをまとめて下げられるので、1つのマークアップをどこにでも使えます。`headingreset` 属性もあわせて追加されました。",
+          "categories": [
+            "html-forms",
+            "a11y"
+          ],
           "code": {
             "lang": "html",
             "content": "<main>\n  <h1>Recent posts</h1>            <!-- レベル1 -->\n  <article headingoffset=\"1\">\n    <h1>記事タイトル</h1>          <!-- レベル2として扱われる -->\n    <h2>小見出し</h2>              <!-- レベル3 -->\n  </article>\n</main>"
@@ -34,6 +38,10 @@
           "id": "2026-12-17-02",
           "title": "`wrap-inside: avoid` で、人名や日付の途中で改行させない",
           "summary": "人名や日付の途中で改行されると読みにくくなります。`wrap-inside: avoid` を付けると、そのまとまりをできるだけ1行に収めるようブラウザに頼めます。",
+          "categories": [
+            "typography",
+            "new-css"
+          ],
           "code": {
             "lang": "css",
             "content": "/* <span class=\"avoid-wrapping\">Golden Gate Park</span> */\n.avoid-wrapping {\n  wrap-inside: avoid;\n}"
@@ -55,6 +63,10 @@
           "id": "2026-12-17-03",
           "title": "`white-space-trim` で、HTMLの改行が作るすき間を消す",
           "summary": "HTMLを読みやすくするために `<sup>` などを別の行に書くと、その改行が空白になり、脚注番号が単語から離れてしまいます。`white-space-trim: discard-before` を指定すると、要素の直前の空白を取り除けます。",
+          "categories": [
+            "typography",
+            "new-css"
+          ],
           "code": {
             "lang": "css",
             "content": "/*\n<p>The tower opened in 1889.\n  <sup class=\"footnote\">1</sup>\n</p>\n*/\n.footnote {\n  white-space-trim: discard-before;\n}"
@@ -76,6 +88,9 @@
           "id": "2026-12-17-04",
           "title": "`inherit()`・`ident()`・`calc-mix()` で、カスタムプロパティをもっと便利に",
           "summary": "`inherit()` は親要素のカスタムプロパティの値を読み、`ident()` は文字列と数値から名前を組み立てます。`calc-mix()` は `color-mix()` の数値版で、複数の値を割合で混ぜます。",
+          "categories": [
+            "new-css"
+          ],
           "code": {
             "lang": "css",
             "content": "/* 入れ子のたびに1段ずつインデント */\n.item {\n  --depth: calc(inherit(--depth, 0) + 1);\n  padding-inline-start: calc(var(--depth) * 1rem);\n}\n\n/* 各カードに card-1, card-2... と名前を付ける */\n.card {\n  view-transition-name: ident(\"card-\" sibling-index());\n}"
@@ -102,6 +117,10 @@
           "id": "2026-12-17-05",
           "title": "`border-shape` で、枠線と影を好きな形に沿わせる",
           "summary": "`border-shape` は、要素の枠線を六角形やフキダシなど好きな形にするプロパティです。輪郭を変えると枠線・影・フォーカスリングもその形に沿うので、切り抜き・枠線・影を1つの要素にまとめられます。",
+          "categories": [
+            "visual",
+            "new-css"
+          ],
           "code": {
             "lang": "css",
             "content": ".box {\n  width: 120px;\n  aspect-ratio: 1;\n  border: 5px solid #e879a0;\n  border-shape: polygon(\n    50% 0%, 100% 25%, 100% 75%,\n    50% 100%, 0% 75%, 0% 25%\n  );\n}"
@@ -123,6 +142,10 @@
           "id": "2026-12-17-06",
           "title": "`box-decoration-break: clone` で、折り返した行ごとに背景や角丸を付ける",
           "summary": "インライン要素が改行で分かれると、初期値の `slice` では装飾が途中で切れます。`clone` を指定すると行ごとに背景・角丸・paddingなどが付くので、マーカーを引いたような見出しを作れます。",
+          "categories": [
+            "visual",
+            "typography"
+          ],
           "code": {
             "lang": "css",
             "content": "h1 {\n  display: inline;\n  border-radius: 8px;\n  background: linear-gradient(90deg, #243b53, #479bd5);\n  line-height: 1.8;\n  color: #fff;\n  -webkit-box-decoration-break: clone;\n  box-decoration-break: clone;\n}"
@@ -149,6 +172,9 @@
           "id": "2026-12-17-07",
           "title": "フッターを画面の下に置く（position: fixed は使わない）",
           "summary": "中身が短いページでもフッターを画面の下に置くには、body を縦向きのFlexboxにして、フッターに `margin-top: auto` を付けます。",
+          "categories": [
+            "layout"
+          ],
           "code": {
             "lang": "css",
             "content": "body {\n  min-height: 100dvh;\n  display: flex;\n  flex-direction: column;\n}\nfooter {\n  margin-top: auto;\n}"
@@ -166,6 +192,10 @@
           "id": "2026-12-17-08",
           "title": "`<video>` の `poster` 属性で、再生前のサムネイルを指定する",
           "summary": "`<video>` の `poster` 属性で画像を指定すると、再生前に黒い画面が出るのを防げます。地味ですが、第一印象を左右します。",
+          "categories": [
+            "html-forms",
+            "visual"
+          ],
           "code": {
             "lang": "html",
             "content": "<video src=\"movie.mp4\" poster=\"thumbnail.jpg\" controls></video>"

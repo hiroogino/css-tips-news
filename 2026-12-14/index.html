@@ -79,6 +79,11 @@
             </a>
           </li>
           <li class="ods-header__item">
+            <a class="ods-header__link" href="../articles.html">
+              <span class="ods-header__link-label">記事一覧</span>
+            </a>
+          </li>
+          <li class="ods-header__item">
             <a class="ods-header__link" href="../index.html#backnumber">
               <span class="ods-header__link-label">バックナンバー</span>
             </a>
@@ -160,6 +165,7 @@
               <h3 class="ods-heading ods-heading--3">scroll-snap：<wbr><code class="site-inline-code">scroll-padding-inline</code> <wbr>は線をずらすだけ。<wbr>両端の<span class="site-keep">カード</span>は <wbr><code class="site-inline-code">:first-child</code> <wbr>/ <wbr><code class="site-inline-code">:last-child</code> <wbr>で止める</h3>
               <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-14-01" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
             </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=layout">レイアウト</a></p>
             <p class="tip-card__summary"><code class="site-inline-code">scroll-padding-inline</code> はそろえる基準の線を内側にずらすだけで、スクロールできる範囲は広がりません。そのため左端にそろえる設定だと、最後のほうのカードは線まで届きません。最初のカードを <code class="site-inline-code">start</code>、最後のカードを <code class="site-inline-code">end</code> にそろえ、枠に同じ値の padding を足すと両端もきれいに止まります。</p>
             <figure class="ods-snippet">
               <figcaption class="ods-snippet__head">
@@ -200,6 +206,7 @@
               <h3 class="ods-heading ods-heading--3">CSSの3つの「balance」：<wbr><code class="site-inline-code">text-wrap: balance</code> <wbr>/ <wbr><code class="site-inline-code">pretty</code> <wbr>と <wbr><code class="site-inline-code">flex-wrap: balance</code></h3>
               <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-14-02" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
             </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=typography">タイポグラフィ・組版</a><a class="site-category-tag" href="../articles.html?category=layout">レイアウト</a></p>
             <p class="tip-card__summary"><code class="site-inline-code">text-wrap: balance</code> は見出しの各行の長さをそろえ、<code class="site-inline-code">text-wrap: pretty</code> は最終行に1語だけ残るのを防ぎます。<code class="site-inline-code">flex-wrap: balance</code> は、文字ではなくフレックスアイテムの各行の数をそろえるものとして紹介されています（動画付き）。</p>
             <figure class="ods-snippet">
               <figcaption class="ods-snippet__head">
@@ -232,6 +239,7 @@
               <h3 class="ods-heading ods-heading--3"><code class="site-inline-code">:empty</code> <wbr>は空白や改行が1つでもあると当たらない</h3>
               <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-14-03" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
             </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=visual">色・装飾・UI</a></p>
             <p class="tip-card__summary">テンプレートで開始タグと終了タグを別の行に書くだけで <code class="site-inline-code">:empty</code> が外れるので、「中身がないときに余白ごと消す」用途でつまずきます。タグの間を詰めて出力するか、中身がないときは要素ごと出さないようにします。</p>
             <figure class="ods-snippet">
               <figcaption class="ods-snippet__head">
@@ -273,6 +281,7 @@
               <h3 class="ods-heading ods-heading--3"><code class="site-inline-code">link-parameters</code> <wbr>で、<wbr>同じ外部SVGを画像ごとに色分けする</h3>
               <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-14-04" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
             </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=visual">色・装飾・UI</a><a class="site-category-tag" href="../articles.html?category=new-css">新しいCSS・ブラウザ機能</a></p>
             <p class="tip-card__summary"><code class="site-inline-code">&lt;img&gt;</code> や <code class="site-inline-code">background-image</code> で読み込んだSVGにはページのCSSが届きませんが、<code class="site-inline-code">link-parameters</code> で読み込む側の要素ごとに値を渡せます。SVG側では <code class="site-inline-code">env(--名前, 既定値)</code> で受け取ります。</p>
             <figure class="ods-snippet">
               <figcaption class="ods-snippet__head">
@@ -319,6 +328,7 @@
               <h3 class="ods-heading ods-heading--3"><code class="site-inline-code">:focus-visible</code> <wbr>で、<wbr><span class="site-keep">キーボード</span>操作のときだけはっきりした<span class="site-keep">フォーカスリング</span>を出す</h3>
               <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-14-05" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
             </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=a11y">アクセシビリティ</a><a class="site-category-tag" href="../articles.html?category=visual">色・装飾・UI</a></p>
             <p class="tip-card__summary"><code class="site-inline-code">:focus-visible</code> に太めの outline と <code class="site-inline-code">outline-offset</code> を指定すると、キーボードで移動したときにフォーカスの位置が分かりやすくなります。</p>
             <figure class="ods-snippet">
               <figcaption class="ods-snippet__head">
@@ -352,6 +362,7 @@
               <h3 class="ods-heading ods-heading--3">送信<span class="site-keep">ボタン</span>に <wbr><code class="site-inline-code">cursor: pointer</code> <wbr>を指定して、<wbr>押せることを伝える</h3>
               <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-14-06" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
             </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=a11y">アクセシビリティ</a><a class="site-category-tag" href="../articles.html?category=html-forms">HTML・フォーム</a></p>
             <p class="tip-card__summary"><code class="site-inline-code">input[type=&quot;submit&quot;]</code> は、カーソルを合わせても指の形にならないことがあります。<code class="site-inline-code">cursor: pointer</code> を指定すると、クリックできることが伝わりやすくなります。</p>
             <figure class="ods-snippet">
               <figcaption class="ods-snippet__head">
@@ -380,6 +391,7 @@
               <h3 class="ods-heading ods-heading--3">60秒でできる<span class="site-keep">クリックジャッキング</span>対策の<span class="site-keep">チェック</span></h3>
               <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-14-07" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
             </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=perf-tools">パフォーマンス・ツール</a></p>
             <p class="tip-card__summary">公開中のアプリのURLを iframe で読み込むだけのローカルHTMLを作って開きます。中にアプリが表示されたら、どのサイトからでも埋め込めてしまう状態です。空の枠とコンソールのエラーが出れば正常です。</p>
             <figure class="ods-snippet">
               <figcaption class="ods-snippet__head">
@@ -426,6 +438,7 @@
       <nav class="ods-footer__nav" aria-label="フッターナビゲーション">
         <ul class="ods-footer__list">
           <li class="ods-footer__item"><a class="ods-footer__link" href="../index.html">トップ</a></li>
+          <li class="ods-footer__item"><a class="ods-footer__link" href="../articles.html">記事一覧</a></li>
           <li class="ods-footer__item"><a class="ods-footer__link" href="../2026-12-23/">最新号（第15号）</a></li>
           <li class="ods-footer__item"><a class="ods-footer__link" href="../about.html">このサイトについて</a></li>
         </ul>

@@ -13,6 +13,11 @@
           "id": "2026-12-23-01",
           "title": "`row-rule`・`rule-break`・`rule-inset` で Grid / Flex の gap に区切り線を描く",
           "summary": "CSS Gap Decorations を使うと、Grid や Flex コンテナの `gap` 領域に `row-rule` / `column-rule` で区切り線を直接描画でき、画面幅に応じた列数や折り返しの変化にも自動で追従します。交点での分割方法を決める `rule-break` や線の端を短くする `rule-inset`、`repeat()` による太さ・色の繰り返し指定まで整理されています。",
+          "categories": [
+            "layout",
+            "visual",
+            "new-css"
+          ],
           "code": {
             "lang": "css",
             "content": ".card-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));\n  gap: 24px;\n  column-rule: 1px solid #d0d7de;\n  row-rule: 1px solid #d0d7de;\n  rule-break: intersection;\n  rule-inset: 6px;\n}",
@@ -36,6 +41,11 @@
           "id": "2026-12-23-02",
           "title": "`scroll-state(scrolled)` で下スクロール時だけ隠れるヘッダーを CSS だけで実装",
           "summary": "Chrome チームの「CSS Wrapped 2026」実装解説から、下方向スクロール中だけ上部ナビゲーションを隠す UI を `@container scroll-state(scrolled: bottom)` で書く手法が紹介されています。`:not(:has(:focus-visible))` を組み合わせることで、キーボードフォーカスがヘッダー内にある間は隠れないよう配慮できます。",
+          "categories": [
+            "animation",
+            "new-css",
+            "a11y"
+          ],
           "code": {
             "lang": "css",
             "content": "html {\n  container-type: scroll-state;\n}\n\n.site-header:not(:has(:focus-visible)) {\n  @container scroll-state(scrolled: bottom) {\n    translate: 0 -100%;\n  }\n}",
@@ -64,6 +74,9 @@
           "id": "2026-12-23-03",
           "title": "`font-size-adjust` で Web フォントとフォールバックの見た目のサイズ差を抑える",
           "summary": "同じ `font-size` でも Web フォントと代替フォントでは小文字の高さ（x-height）が異なるため、読み込み完了時に文字の大きさや改行位置がガタつくことがあります。`font-size-adjust` に基準フォントの x-height 比率を指定しておくと、フォールバックフォントも同じ視覚サイズに自動スケーリングされます。",
+          "categories": [
+            "typography"
+          ],
           "code": {
             "lang": "css",
             "content": "body {\n  font-family: \"Inter\", Arial, sans-serif;\n  font-size-adjust: 0.55;\n}",
@@ -83,6 +96,10 @@
           "id": "2026-12-23-04",
           "title": "JS 不要・CSS だけでコードを色分けする等幅カラーフォント「Geist Mono Highlight」",
           "summary": "OpenType の文脈字形選択とカラーフォント機能を組み合わせ、`<textarea>` や `<pre>` に CSS でフォントを指定するだけでキーワードや文字列を色分けできる実験的フォント「Geist Mono Highlight」が公開されました。言語指定や単語ごとの HTML タグ分割が不要で、`font-variation-settings` の `THME` 軸（0〜6）で配色テーマを切り替えられます。",
+          "categories": [
+            "typography",
+            "visual"
+          ],
           "code": {
             "lang": "css",
             "content": "@font-face {\n  font-family: \"Geist Mono Highlight\";\n  src: url(\"./GeistMonoHighlight.woff2\") format(\"woff2\");\n}\n\npre, code, textarea {\n  font-family: \"Geist Mono Highlight\", monospace;\n  font-kerning: none;\n  font-variation-settings: \"THME\" 1;\n  font-palette: light;\n}",
@@ -106,6 +123,11 @@
           "id": "2026-12-23-05",
           "title": "SVG 背景アニメーションは `transform` と `opacity` に絞り、`prefers-reduced-motion` で止める",
           "summary": "JavaScript なしで SVG の背景アニメーションを作る際、`stroke-dashoffset` を変化させると毎フレームのパス再描画が発生して負荷が高くなります。グループごと `transform` や `opacity` で動かす構成にし、`prefers-reduced-motion: reduce` で停止させることで軽快さとアクセシビリティを両立できます。",
+          "categories": [
+            "animation",
+            "a11y",
+            "perf-tools"
+          ],
           "code": {
             "lang": "css",
             "content": ".bg-svg-group {\n  transform-box: fill-box;\n  transform-origin: center;\n  animation: slow-spin 24s linear infinite;\n}\n\n@keyframes slow-spin {\n  from { transform: rotate(0deg); opacity: 0.7; }\n  to   { transform: rotate(360deg); opacity: 0.7; }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .bg-svg-group {\n    animation: none;\n  }\n}",
@@ -130,6 +152,9 @@
           "id": "2026-12-23-06",
           "title": "Figma の 2 層トークンを `light-dark()` でそのまま CSS 変数化するダークモード実装",
           "summary": "Safari の Adaptive Dark Mode による意図しない自動変換を避けつつ、Figma で定義した「プリミティブ」と「役割」の 2 層カラーを CSS 変数と `light-dark()` に 1 対 1 で対応させる実践ガイドです。`:root` に `color-scheme: light dark` を宣言して色は `light-dark()` に集約し、影の強さなど色以外の調整だけ `prefers-color-scheme` を使う整理が明快です。",
+          "categories": [
+            "visual"
+          ],
           "code": {
             "lang": "css",
             "content": ":root {\n  color-scheme: light dark;\n  --gray-0: #ffffff;\n  --gray-950: #15171b;\n  --color-bg-default: light-dark(var(--gray-0), var(--gray-950));\n}\n\nbody {\n  background-color: var(--color-bg-default);\n}",
@@ -158,6 +183,10 @@
           "id": "2026-12-23-07",
           "title": "AI コーディング（Vibe Coding）が生む「アクセシビリティ負債」を防ぐワークフロー",
           "summary": "AI コーディングツールは学習データに含まれるアクセシブルでない実装パターンも高速に再現してしまい、自動チェッカーだけではその一部しか検出できません。生成前のプロンプトや指針で標準 HTML 要素やデザインシステム部品の利用を明記し、生成後のコードレビューと簡易な手動確認を定例化することが重要だと整理されています。",
+          "categories": [
+            "column",
+            "a11y"
+          ],
           "links": [
             {
               "label": "@robleto の投稿",
@@ -174,6 +203,10 @@
           "id": "2026-12-23-08",
           "title": "2026年のウェブアクセシビリティ振り返り：欧州 EAA 発効から 1 年の動向",
           "summary": "「アクセシビリティ Advent Calendar 2026」22日目の記事として、2025年6月の欧州アクセシビリティ法（EAA）発効から 1 年間の動きを含む 2026 年の国内外トピックが振り返られています。フランスでの大手小売 EC に対する改善命令や、オランダ規制当局が導入した 4 段階の深刻度評価と是正期限の枠組みなど、実務にも関わる制度面の動きを把握できます。",
+          "categories": [
+            "column",
+            "a11y"
+          ],
           "links": [
             {
               "label": "@motchie の投稿",

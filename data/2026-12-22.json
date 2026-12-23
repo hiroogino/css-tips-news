@@ -13,6 +13,11 @@
           "id": "2026-12-22-01",
           "title": "`frame-sizing: content-height` で `<iframe>` の高さを中身に自動追従（Chrome 154〜）",
           "summary": "`<iframe>` の高さを推測して固定したり JS で計測したりせず、CSS の `frame-sizing: content-height`（横幅は `content-width`、論理プロパティは `content-block-size` / `content-inline-size`）で埋め込みコンテンツに合わせられます。親と子双方のオプトイン方式で、埋め込み側の `<head>` に `<meta name=\"responsive-embedded-sizing\">` を記述してサイズ共有を許可します。",
+          "categories": [
+            "layout",
+            "new-css",
+            "html-forms"
+          ],
           "code": {
             "lang": "css",
             "content": "/* 親ページ側 */\niframe.embed {\n  width: 100%;\n  frame-sizing: content-height;\n}\n/* 埋め込み側の <head> に以下を記述\n<meta name=\"responsive-embedded-sizing\" content=\"allow-origins=https://publisher.example\">\n*/",
@@ -32,6 +37,10 @@
           "id": "2026-12-22-02",
           "title": "`background-clip: border-area` が主要ブラウザで広く利用可能に",
           "summary": "`background-clip: border-area` を使うと、要素の背景をボーダーの描画領域だけに切り抜けます。角丸のグラデーション枠線を擬似要素やラッパー、マスクなしで書けるため、既存のハック的な実装をシンプルに置き換えやすくなります。",
+          "categories": [
+            "visual",
+            "new-css"
+          ],
           "code": {
             "lang": "css",
             "content": ".gradient-border {\n  border: 4px solid transparent;\n  border-radius: 12px;\n  background-image: linear-gradient(90deg, #3b82f6, #ec4899);\n  background-origin: border-box;\n  background-clip: border-area;\n}",
@@ -55,6 +64,9 @@
           "id": "2026-12-22-03",
           "title": "`@function` と `if()` で余白計算や状態別の配色を CSS だけで完結させる",
           "summary": "CSS カスタム関数 `@function` で余白の倍率計算や色の混合を1か所にまとめ、`if()` と `style()` クエリで状態に応じた色をプロパティ内で直接選べます。同じ計算や条件分岐を繰り返すコンポーネントの記述を簡潔に保てます。",
+          "categories": [
+            "new-css"
+          ],
           "code": {
             "lang": "css",
             "content": "@function --space(--n <number>, --unit <length>: 8px) returns <length> {\n  result: calc(var(--n) * var(--unit));\n}\n.card {\n  padding: --space(var(--density, 3));\n  border-color: if(\n    style(--status: complete): #087c66;\n    style(--status: attention): #a14e12;\n    else: #5658bd\n  );\n}",
@@ -78,6 +90,10 @@
           "id": "2026-12-22-04",
           "title": "Firefox 159 で Scroll-driven animations に対応：JS なしでスクロール連動演出",
           "summary": "Firefox 159 で CSS の Scroll-driven animations が実装され、時間ベースではなくスクロール位置に連動したプログレスバーやパララックス、表示時のリビール演出を JavaScript なしで書けるようになりました。SVG フィルターと組み合わせた表現も主要環境で試しやすくなっています。",
+          "categories": [
+            "animation",
+            "new-css"
+          ],
           "code": {
             "lang": "css",
             "content": ".reading-progress {\n  transform-origin: left center;\n  animation: grow-bar linear both;\n  animation-timeline: scroll(root);\n}\n@keyframes grow-bar {\n  from { transform: scaleX(0); }\n  to { transform: scaleX(1); }\n}",
@@ -110,6 +126,9 @@
           "id": "2026-12-22-05",
           "title": "`text-autospace: normal` で和文と英数字の間に自動で 1/8 スペースを入れる",
           "summary": "`text-autospace: normal` を `body` などに指定すると、日本語（CJK）と英数字の間に約 1/8 幅の空きが自動で入ります。手動で半角スペースを入れなくても、日付やユーザー名を含む文章が読みやすく整います。",
+          "categories": [
+            "typography"
+          ],
           "code": {
             "lang": "css",
             "content": "body {\n  text-autospace: normal;\n}",
@@ -133,6 +152,11 @@
           "id": "2026-12-22-06",
           "title": "`scroll-snap` ベースでスマホのボトムシートを作る `pure-web-bottom-sheet`",
           "summary": "画面下部からスライドするボトムシートを、JS アニメーションではなくブラウザ標準の `scroll-snap` とスクロール駆動アニメーション、さらに `<dialog>` や Popover API を組み合わせて実装した軽量 Web コンポーネントの解説です。依存ライブラリなしでタッチ・キーボード操作にも対応する設計が参考になります。",
+          "categories": [
+            "layout",
+            "visual",
+            "animation"
+          ],
           "note": "MIT ライセンスで公開されており、スワイプで閉じるなどの補助機能のみ最小限の JS を使う構成です。",
           "note_type": "info",
           "links": [
@@ -156,6 +180,10 @@
           "id": "2026-12-22-07",
           "title": "`<img controls>` で空間写真やパノラマを JS なしで没入表示（visionOS 27）",
           "summary": "visionOS 27 の Safari では、`<img>` に `controls` 属性を付けるだけで、空間写真やパノラマ画像をフルスクリーンで立体・没入表示するための UI をブラウザが自動提供します。カスタムボタンや JS 制御を書く必要がなくなります。",
+          "categories": [
+            "html-forms",
+            "new-css"
+          ],
           "code": {
             "lang": "html",
             "content": "<img src=\"spatial-photo.heic\" alt=\"公園の風景\" controls>",
@@ -179,6 +207,10 @@
           "id": "2026-12-22-08",
           "title": "お問い合わせフォームの離脱を減らすアクセシビリティ基本チェック 4 点",
           "summary": "入力欄にプレースホルダーだけでなく常時見える `<label>` を付ける、エラーを赤色だけで示さず具体的な文言で伝える、Tab キーで自然な順序に移動できるようにする、画像送信ボタンに代替テキスト（`aria-label` など）を付ける、の 4 点を押さえるだけで全ユーザーにとって使いやすいフォームになります。",
+          "categories": [
+            "a11y",
+            "html-forms"
+          ],
           "code": {
             "lang": "html",
             "content": "<label for=\"email\">メールアドレス</label>\n<input id=\"email\" name=\"email\" type=\"email\" aria-describedby=\"email-err\" aria-invalid=\"true\">\n<p id=\"email-err\" role=\"alert\">メールアドレスの形式が正しくありません</p>",
@@ -201,6 +233,11 @@
           "id": "2026-12-22-09",
           "title": "「HTML だから標準でアクセシブル」とは限らない：使う前に立ち止まりたい 3 つの要素・属性",
           "summary": "HTMHell Advent Calendar 2026 の 20 日目の記事では、仕様のギャップや誤用の多さから安易に使わないほうがよい代表的な HTML として `disabled` 属性、`<select>` 要素、`<dialog>` 要素を取り上げています。標準要素であっても「そもそもその UI が本当に必要か」を批判的に見直す視点が実務に効きます。",
+          "categories": [
+            "column",
+            "a11y",
+            "html-forms"
+          ],
           "note": "記事では各要素について「避けるべき場面」と「使ってよい場面」が整理されています。",
           "note_type": "info",
           "links": [

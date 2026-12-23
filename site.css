@@ -106,8 +106,9 @@ main {
   gap: var(--space-4);
 }
 
-/* お気に入りページはバッジを置かないので、戻るリンクと見出しの間隔をコピー内の gap だけにする */
-.site-hero--favorites .site-hero-back {
+/* お気に入り・記事一覧ページはバッジを置かないので、戻るリンクと見出しの間隔をコピー内の gap だけにする */
+.site-hero--favorites .site-hero-back,
+.site-hero--articles .site-hero-back {
   margin: 0;
 }
 
@@ -213,6 +214,7 @@ main {
 .ods-card__body,
 .tip-card__summary,
 .site-bookmark-card__summary,
+.site-article-card__summary,
 .about-block p,
 .about-thanks-card p,
 .about-block .ods-list,
@@ -271,8 +273,24 @@ main {
   max-inline-size: 100%;
 }
 
-.ods-card-list > li > .ods-card {
+.ods-card-list > li > .ods-card,
+.ods-card-list > li > .site-latest-card {
   inline-size: 100%;
+}
+
+.ods-card-list > li > .ods-card {
+  justify-content: flex-start;
+}
+
+.site-latest-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-inline-size: 0;
+}
+
+.site-latest-card > .ods-card {
+  flex: 1 1 auto;
   justify-content: flex-start;
 }
 
@@ -923,4 +941,136 @@ h1, h2, h3, h4, .ods-heading, .ods-card__title {
 /* 見出し内の語（カタカナ語・複合語・日付）を一塊にし、語の途中で折れないようにする */
 .site-keep {
   white-space: nowrap;
+}
+
+/* カテゴリタグ（記事カードから記事一覧へ） */
+.site-category-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin: 0;
+  max-inline-size: 100%;
+}
+
+.site-category-tag {
+  display: inline-flex;
+  align-items: center;
+  max-inline-size: 100%;
+  padding: var(--space-4) var(--space-12);
+  border: var(--border-width-hairline) solid var(--color-border-frame);
+  border-radius: var(--type-radius-label);
+  background-color: var(--color-bg-label);
+  color: var(--color-text-primary);
+  font-family: var(--typography-body-small-font-family);
+  font-size: var(--typography-body-small-font-size);
+  font-weight: var(--typography-body-small-font-weight);
+  line-height: var(--typography-body-small-line-height);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.site-category-tag:hover {
+  background-color: var(--color-bg-surface);
+}
+
+.site-category-tag:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--border-offset-focus);
+}
+
+/* 記事一覧の絞り込み */
+.site-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin-block-end: var(--space-16);
+  max-inline-size: 100%;
+}
+
+.site-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-block-size: 2.5rem;
+  padding: var(--space-6) var(--space-12);
+  border: var(--border-width-default) solid var(--color-border-frame);
+  border-radius: var(--type-radius-control);
+  background-color: var(--color-bg-default);
+  box-shadow: var(--type-shadow-control);
+  color: var(--color-text-primary);
+  font-family: var(--typography-label-button-font-family);
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-line-height-base);
+  text-align: start;
+  white-space: normal;
+  cursor: pointer;
+}
+
+.site-filter-chip:hover {
+  background-color: var(--color-bg-surface);
+}
+
+.site-filter-chip[aria-pressed="true"] {
+  background-color: var(--color-bg-accent);
+  color: var(--color-text-on-accent);
+}
+
+.site-filter-chip:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--border-offset-focus);
+}
+
+.site-articles-count,
+.site-articles-status {
+  margin: 0 0 var(--space-16);
+  color: var(--color-text-secondary);
+  font-size: var(--typography-body-small-font-size);
+  line-height: var(--typography-body-small-line-height);
+}
+
+.site-articles-status[hidden],
+.site-articles-list[hidden] {
+  display: none;
+}
+
+.site-articles-list {
+  display: grid;
+  gap: var(--space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-article-card {
+  align-items: stretch;
+  gap: var(--space-12);
+  min-inline-size: 0;
+}
+
+.site-article-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-8) var(--space-12);
+}
+
+.site-article-card__meta {
+  margin: 0;
+  flex: 1 1 12rem;
+  min-inline-size: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--typography-body-small-font-size);
+  line-height: var(--typography-body-small-line-height);
+}
+
+.site-article-card__summary {
+  margin: 0;
+}
+
+.site-article-card .ods-heading {
+  min-inline-size: 0;
 }

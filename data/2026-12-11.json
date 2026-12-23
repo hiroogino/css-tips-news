@@ -13,6 +13,10 @@
           "id": "2026-12-11-01",
           "title": "`sibling-index()` で、ずらして出すアニメーションを `--i` なしで書く",
           "summary": "これまでは `:nth-child()` を並べたり、JSで各要素に `--i` を設定したりしていましたが、`sibling-index()` で要素が自分の位置を知れるようになりました。要素を増やしたり減らしたりしても番号は自動で更新されます。",
+          "categories": [
+            "animation",
+            "new-css"
+          ],
           "code": {
             "lang": "css",
             "content": ".item {\n  animation: rise .4s both;\n  animation-delay: calc(sibling-index() * 60ms);\n}"
@@ -30,6 +34,10 @@
           "id": "2026-12-11-02",
           "title": "太い縁取り文字は `paint-order: stroke fill` で字の形を保つ",
           "summary": "`-webkit-text-stroke` の線は文字の輪郭を中心に描かれるので、半分が塗りの上に重なります。太い縁取りだと字が細くなり、16pxではほぼ中抜きになります。`paint-order: stroke fill` で線を塗りの下に描くと字の形が残ります。",
+          "categories": [
+            "typography",
+            "visual"
+          ],
           "code": {
             "lang": "css",
             "content": ".sticker {\n  -webkit-text-stroke: 8px var(--outline);\n  paint-order: stroke fill;\n}"
@@ -46,6 +54,9 @@
           "id": "2026-12-11-03",
           "title": "見出しの最後の行に1語だけ残るなら `text-wrap: balance`",
           "summary": "最後の行に1語だけ残る見出しは未完成に見えます。`text-wrap: balance` で各行の長さがそろい、見出しがきれいに折り返されます。",
+          "categories": [
+            "typography"
+          ],
           "code": {
             "lang": "css",
             "content": "h1, h2 {\n  text-wrap: balance;\n}"
@@ -68,6 +79,11 @@
           "id": "2026-12-11-04",
           "title": "ポップオーバーとアンカー配置で作るコンテキストメニュー（Master.dev の記事）",
           "summary": "ボタンに `command=\"toggle-popover\"` と `commandfor` を付けてJSなしで開閉し、`anchor-name` と `position-anchor`、`position-area` でボタンの横にメニューを配置する方法の解説です。`transition-behavior: allow-discrete` で `display: none` からの開閉もアニメーションさせています。",
+          "categories": [
+            "html-forms",
+            "visual",
+            "layout"
+          ],
           "code": {
             "lang": "html",
             "content": "<button command=\"toggle-popover\" commandfor=\"card-menu\"\n        style=\"anchor-name: --card;\">…</button>\n\n<menu popover=\"hint\" id=\"card-menu\"\n      style=\"position-anchor: --card;\">…</menu>"
@@ -94,6 +110,10 @@
           "id": "2026-12-11-05",
           "title": "`object-fit` は値の選び方で迷う：全体を見せるか、枠を埋めるか（CodeGrid）",
           "summary": "`object-fit` はもうブラウザ対応を気にせず使えるので、迷うのは値の選び方です。画像の全体を見せたいのか枠を埋めたいのかから、`contain`・`scale-down`・`cover` と `object-position` の使い分けを整理した記事です。",
+          "categories": [
+            "layout",
+            "visual"
+          ],
           "note": "CodeGrid の記事で、投稿時点では翌朝まで無料公開とされていました。",
           "links": [
             {
@@ -111,6 +131,10 @@
           "id": "2026-12-11-06",
           "title": "請求書のPDFはJSライブラリではなく `@media print` で作る",
           "summary": "ページを画像にしてぼやけさせる2MBのJS製PDFライブラリを使わず、請求書部分を `@media print` で切り出す方法です。くっきりしたベクターのPDFになり、色も正確で、追加の容量はかかりません。",
+          "categories": [
+            "visual",
+            "perf-tools"
+          ],
           "code": {
             "lang": "css",
             "content": "@media print {\n  @page { size: A4; margin: 0; }\n  .invoice { print-color-adjust: exact; }\n}"
@@ -128,6 +152,10 @@
           "id": "2026-12-11-07",
           "title": "`<meta name=\"theme-color\">` でスマホのアドレスバーをブランドカラーに",
           "summary": "スマホのブラウザのアドレスバーの色を、ブランドカラーに合わせられます。なくても困りませんが、細部までこだわった印象になります。",
+          "categories": [
+            "html-forms",
+            "visual"
+          ],
           "code": {
             "lang": "html",
             "content": "<meta name=\"theme-color\" content=\"#0f172a\">"
@@ -149,6 +177,9 @@
           "id": "2026-12-11-08",
           "title": "Chrome 159 で追加されたCSSの機能4つ（コリス）",
           "summary": "`AccentColor` / `AccentColorText` が要素に指定した `accent-color` を反映するようになり、フォーム部品と独自UIの色をそろえやすくなりました。ほかに、`background-*` の算出値がレイヤー数に合わせて切り詰められなくなったこと、`CSSImportRule.styleSheet` が `null` を返せるようになったこと、`overflow: auto clip` のような単一軸のスクロールコンテナでのスクロールスナップの改善です。",
+          "categories": [
+            "new-css"
+          ],
           "note": "Chrome 159 の機能です。ほかのブラウザで使えるかは個別に確かめてください。",
           "links": [
             {
@@ -166,6 +197,9 @@
           "id": "2026-12-11-09",
           "title": "TypeScript 7.1 RC：CSSやJSONのimport attributesを型で検査できる",
           "summary": "アンビエントモジュール宣言にimport attributesを書けるようになり、JSONやCSSをインポートするときに属性の書き忘れがエラーになり、属性に合った型も付くようになります。",
+          "categories": [
+            "perf-tools"
+          ],
           "note": "RC（リリース候補）の段階です。",
           "links": [
             {

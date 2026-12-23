@@ -1,6 +1,7 @@
 /**
  * H-9 確認案のページ骨格と、トップ・号別・お気に入り・このサイトについて の HTML を組み立てる。
  */
+import { CATEGORIES, articlesHref, categoryLabel } from "./categories.mjs";
 import { codeKind, visibleSections } from "./validate-issue.mjs";
 import {
   esc,
@@ -65,6 +66,22 @@ function aboutHref(depth, hash = "") {
 
 function bookmarksHref(depth) {
   return `${prefix(depth)}bookmarks.html`;
+}
+
+function articlesPageHref(depth) {
+  return articlesHref(depth);
+}
+
+export function renderCategoryTags(categoryIds, depth) {
+  const ids = Array.isArray(categoryIds) ? categoryIds.filter((id) => typeof id === "string" && id) : [];
+  if (ids.length === 0) return "";
+  const tags = ids
+    .map((id) => {
+      const href = articlesHref(depth, id);
+      return `<a class="site-category-tag" href="${esc(href)}">${esc(categoryLabel(id))}</a>`;
+    })
+    .join("");
+  return `<p class="site-category-tags">${tags}</p>`;
 }
 
 function shareOnXHref() {
@@ -141,6 +158,7 @@ function renderHead({ title, description, canonical, depth, extraHead = "" }) {
 
 function renderHeader({ depth, current, latest }) {
   const topCurrent = current === "top";
+  const articlesCurrent = current === "articles";
   const aboutCurrent = current === "about";
   const bookmarksCurrent = current === "bookmarks";
   return `  <a class="site-skip-link" href="#main">本文へ移動</a>
@@ -156,6 +174,11 @@ function renderHeader({ depth, current, latest }) {
           <li class="ods-header__item">
             <a class="ods-header__link${topCurrent ? " ods-header__link--current" : ""}" href="${homeHref(depth)}"${topCurrent ? ' aria-current="page"' : ""}>
               <span class="ods-header__link-label">トップ</span>
+            </a>
+          </li>
+          <li class="ods-header__item">
+            <a class="ods-header__link${articlesCurrent ? " ods-header__link--current" : ""}" href="${articlesPageHref(depth)}"${articlesCurrent ? ' aria-current="page"' : ""}>
+              <span class="ods-header__link-label">記事一覧</span>
             </a>
           </li>
           <li class="ods-header__item">
@@ -211,6 +234,7 @@ function renderFooter({ depth, latest }) {
       <nav class="ods-footer__nav" aria-label="フッターナビゲーション">
         <ul class="ods-footer__list">
           <li class="ods-footer__item"><a class="ods-footer__link" href="${homeHref(depth)}">トップ</a></li>
+          <li class="ods-footer__item"><a class="ods-footer__link" href="${articlesPageHref(depth)}">記事一覧</a></li>
           <li class="ods-footer__item"><a class="ods-footer__link" href="${issueHref(depth, latest.date)}">最新号（第${esc(String(latest.issueNo))}号）</a></li>
           <li class="ods-footer__item"><a class="ods-footer__link" href="${aboutHref(depth)}">このサイトについて</a></li>
         </ul>
@@ -252,12 +276,15 @@ function renderLatestCards(latest) {
   for (const sec of sections) {
     for (const item of sec.items) {
       cards.push(`          <li>
-            <a class="ods-card ods-card--link" href="${issueHref(0, latest.json.date)}#tip-${item.number}">
-              <span class="ods-badge ods-badge--label">${esc(sec.title)}</span>
-              <h3 class="ods-card__title">${headingInline(item.title)}</h3>
-              <p class="ods-card__body">${inlineHtml(firstSentence(item.summary))}</p>
-              <p class="ods-card__meta">${esc(cardMeta(item))}</p>
-            </a>
+            <div class="site-latest-card">
+              <a class="ods-card ods-card--link" href="${issueHref(0, latest.json.date)}#tip-${item.number}">
+                <span class="ods-badge ods-badge--label">${esc(sec.title)}</span>
+                <h3 class="ods-card__title">${headingInline(item.title)}</h3>
+                <p class="ods-card__body">${inlineHtml(firstSentence(item.summary))}</p>
+                <p class="ods-card__meta">${esc(cardMeta(item))}</p>
+              </a>
+              ${renderCategoryTags(item.categories, 0)}
+            </div>
           </li>`);
     }
   }
@@ -428,12 +455,13 @@ function renderBookmarkToggle(item) {
 function renderIssueItem(item) {
   const articleId = typeof item.id === "string" && item.id ? ` data-article-id="${esc(item.id)}"` : "";
   const bookmarkBtn = renderBookmarkToggle(item);
+  const categoryTags = renderCategoryTags(item.categories, 1);
   return `          <article class="ods-card tip-card" id="tip-${item.number}"${articleId}>
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3">${headingInline(item.title)}</h3>
 ${bookmarkBtn}
             </div>
-            <p class="tip-card__summary">${inlineHtml(item.summary)}</p>
+${categoryTags ? `            ${categoryTags}\n` : ""}            <p class="tip-card__summary">${inlineHtml(item.summary)}</p>
 ${[renderCode(item), renderNote(item), renderSources(item)].filter(Boolean).join("\n")}
           </article>`;
 }
@@ -585,6 +613,99 @@ export function renderBookmarksPage(latest) {
   });
 }
 
+function countByCategory(articles) {
+  const counts = new Map(CATEGORIES.map((c) => [c.id, 0]));
+  for (const article of articles) {
+    for (const id of article.categories ?? []) {
+      if (counts.has(id)) counts.set(id, counts.get(id) + 1);
+    }
+  }
+  return counts;
+}
+
+function renderArticleFilterChips(articles) {
+  const counts = countByCategory(articles);
+  const chips = [
+    `            <button class="site-filter-chip" type="button" data-category-filter="" aria-pressed="true">すべて (${articles.length})</button>`,
+    ...CATEGORIES.map(
+      (c) =>
+        `            <button class="site-filter-chip" type="button" data-category-filter="${esc(c.id)}" aria-pressed="false">${esc(c.label)} (${counts.get(c.id) ?? 0})</button>`
+    ),
+  ];
+  return chips.join("\n");
+}
+
+function renderArticlesNoscriptList(articles) {
+  return articles
+    .map((article) => {
+      const href = typeof article.url === "string" ? article.url : `./${article.date}/#tip-${article.number}`;
+      const issue = article.issue != null ? `第${article.issue}号` : "";
+      const meta = [article.date, issue].filter(Boolean).join(" ・ ");
+      return `            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">${esc(meta)}</p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="${esc(href)}">${headingInline(article.title ?? "")}</a></h2>
+                <p class="site-article-card__summary">${inlineHtml(article.summary ?? "")}</p>
+                ${renderCategoryTags(article.categories, 0)}
+              </article>
+            </li>`;
+    })
+    .join("\n");
+}
+
+export function renderArticlesPage(latest, articlesIndex) {
+  const articles = Array.isArray(articlesIndex?.articles) ? articlesIndex.articles : [];
+  const latestHref = issueHref(0, latest.json.date);
+  const main = `    <section class="ods-hero site-hero--articles">
+      <div class="ods-hero__inner">
+        <div class="ods-hero__copy">
+          <p class="site-hero-back">
+            <a class="ods-link" href="${homeHref(0)}">← トップへ戻る</a>
+          </p>
+          <h1 class="ods-heading ods-heading--1">記事一覧</h1>
+          <p class="ods-hero__lead">
+            公開中の記事を、カテゴリで横断して探せます。号をまたいで同じテーマの Tips を読み返せます。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="site-section">
+      <div class="site-container">
+        <div
+          class="site-articles"
+          data-articles-root
+          data-articles-src="./data/articles.json"
+          data-latest-href="${esc(latestHref)}"
+        >
+          <div class="site-filter-bar" role="group" aria-label="カテゴリで絞り込む" data-articles-filters>
+${renderArticleFilterChips(articles)}
+          </div>
+          <p class="site-articles-count" data-articles-count>${articles.length}件の記事</p>
+          <p class="site-articles-status" data-articles-status hidden></p>
+          <noscript>
+            <p class="site-articles-status">カテゴリでの絞り込みには JavaScript が必要です。以下は公開中の記事一覧です。</p>
+            <ul class="site-articles-list">
+${renderArticlesNoscriptList(articles)}
+            </ul>
+          </noscript>
+          <ul class="site-articles-list" data-articles-list hidden></ul>
+        </div>
+      </div>
+    </div>`;
+
+  return wrapPage({
+    title: `記事一覧｜${SITE_NAME}`,
+    description:
+      "CSS・HTML Tips の公開中の記事を、カテゴリで横断して探せる一覧です。レイアウトやアクセシビリティなど、号をまたいで同じテーマの Tips を読み返せます。",
+    canonical: absUrl("/articles.html"),
+    depth: 0,
+    current: "articles",
+    latest: { date: latest.json.date, issueNo: latest.issueNo },
+    main,
+  });
+}
+
 export function renderAboutPage(latest, aboutMain) {
   return wrapPage({
     title: `このサイトについて｜${SITE_NAME}`,
@@ -601,6 +722,7 @@ export function renderAboutPage(latest, aboutMain) {
 export function renderSitemap(issuesOldestFirst, latestDate) {
   const urls = [
     { loc: absUrl("/"), lastmod: latestDate },
+    { loc: absUrl("/articles.html"), lastmod: latestDate },
     { loc: absUrl("/about.html"), lastmod: latestDate },
     { loc: absUrl("/bookmarks.html"), lastmod: latestDate },
     ...issuesOldestFirst.map((x) => ({ loc: absUrl(issuePath(x.json.date)), lastmod: x.json.date })),

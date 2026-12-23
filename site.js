@@ -310,6 +310,21 @@
     return out;
   };
 
+  const renderCategoryTagList = (categoryIds, labels, hrefPrefix) => {
+    const ids = Array.isArray(categoryIds) ? categoryIds.filter((id) => typeof id === "string" && id) : [];
+    if (ids.length === 0) return null;
+    const wrap = document.createElement("p");
+    wrap.className = "site-category-tags";
+    for (const id of ids) {
+      const link = document.createElement("a");
+      link.className = "site-category-tag";
+      link.href = `${hrefPrefix}articles.html?category=${encodeURIComponent(id)}`;
+      link.textContent = labels.get(id) || id;
+      wrap.appendChild(link);
+    }
+    return wrap;
+  };
+
   const bookmarksRoot = document.querySelector("[data-bookmarks-root]");
 
   const renderBookmarksPage = async () => {
@@ -335,14 +350,23 @@
     showStatus("お気に入りを読み込んでいます。");
 
     let articles = [];
+    let categoryRows = [];
     try {
       const res = await fetch(articlesSrc, { credentials: "same-origin" });
       if (!res.ok) throw new Error("bad status");
       const json = await res.json();
       articles = Array.isArray(json?.articles) ? json.articles : [];
+      categoryRows = Array.isArray(json?.categories) ? json.categories : [];
     } catch {
       showStatus("お気に入りの一覧を読み込めませんでした。時間をおいて再度お試しください。");
       return;
+    }
+
+    const categoryLabels = new Map();
+    for (const row of categoryRows) {
+      if (row && typeof row.id === "string" && typeof row.label === "string") {
+        categoryLabels.set(row.id, row.label);
+      }
     }
 
     const byId = new Map();
@@ -409,6 +433,8 @@
       summary.className = "site-bookmark-card__summary";
       summary.innerHTML = inlineHtml(article.summary ?? "");
 
+      const tags = renderCategoryTagList(article.categories, categoryLabels, "./");
+
       const actions = document.createElement("div");
       actions.className = "site-bookmark-card__actions";
       const removeBtn = document.createElement("button");
@@ -419,7 +445,9 @@
       removeBtn.textContent = "お気に入りから外す";
       actions.appendChild(removeBtn);
 
-      card.append(meta, title, summary, actions);
+      card.append(meta, title, summary);
+      if (tags) card.appendChild(tags);
+      card.appendChild(actions);
       li.appendChild(card);
       listEl.appendChild(li);
     }
@@ -466,7 +494,217 @@
     if (bookmarksRoot) renderBookmarksPage();
   });
 
+  const articlesRoot = document.querySelector("[data-articles-root]");
+
+  const articlesPageHref = (categoryId) => {
+    const path = "articles.html";
+    if (!categoryId) return path;
+    return `${path}?category=${encodeURIComponent(categoryId)}`;
+  };
+
+  const renderArticlesPage = async () => {
+    if (!(articlesRoot instanceof HTMLElement)) return;
+    const filtersEl = articlesRoot.querySelector("[data-articles-filters]");
+    const countEl = articlesRoot.querySelector("[data-articles-count]");
+    const statusEl = articlesRoot.querySelector("[data-articles-status]");
+    const listEl = articlesRoot.querySelector("[data-articles-list]");
+    const articlesSrc = articlesRoot.getAttribute("data-articles-src") || "./data/articles.json";
+
+    const showStatus = (message) => {
+      if (statusEl instanceof HTMLElement) {
+        statusEl.hidden = false;
+        statusEl.textContent = message;
+      }
+    };
+
+    showStatus("記事一覧を読み込んでいます。");
+
+    let articles = [];
+    let categoryRows = [];
+    try {
+      const res = await fetch(articlesSrc, { credentials: "same-origin" });
+      if (!res.ok) throw new Error("bad status");
+      const json = await res.json();
+      articles = Array.isArray(json?.articles) ? json.articles : [];
+      categoryRows = Array.isArray(json?.categories) ? json.categories : [];
+    } catch {
+      showStatus("記事一覧を読み込めませんでした。時間をおいて再度お試しください。");
+      return;
+    }
+
+    const categories = [];
+    const categoryLabels = new Map();
+    const validIds = new Set();
+    for (const row of categoryRows) {
+      if (!row || typeof row.id !== "string" || typeof row.label !== "string") continue;
+      categories.push({ id: row.id, label: row.label });
+      categoryLabels.set(row.id, row.label);
+      validIds.add(row.id);
+    }
+
+    const published = articles.filter(
+      (article) => article && typeof article.id === "string" && ARTICLE_ID_RE.test(article.id)
+    );
+
+    const counts = new Map(categories.map((c) => [c.id, 0]));
+    for (const article of published) {
+      for (const id of Array.isArray(article.categories) ? article.categories : []) {
+        if (counts.has(id)) counts.set(id, counts.get(id) + 1);
+      }
+    }
+
+    if (filtersEl instanceof HTMLElement) {
+      filtersEl.replaceChildren();
+      const makeChip = (id, label, count) => {
+        const btn = document.createElement("button");
+        btn.className = "site-filter-chip";
+        btn.type = "button";
+        btn.setAttribute("data-category-filter", id);
+        btn.setAttribute("aria-pressed", "false");
+        btn.textContent = `${label} (${count})`;
+        return btn;
+      };
+      filtersEl.appendChild(makeChip("", "すべて", published.length));
+      for (const cat of categories) {
+        filtersEl.appendChild(makeChip(cat.id, cat.label, counts.get(cat.id) ?? 0));
+      }
+    }
+
+    const readRequestedCategory = () => {
+      const raw = new URLSearchParams(location.search).get("category");
+      if (raw == null || raw === "") return { id: "", unknown: false };
+      if (validIds.has(raw)) return { id: raw, unknown: false };
+      return { id: "", unknown: true, raw };
+    };
+
+    const applyFilter = (categoryId, { unknown = false, unknownRaw = "" } = {}) => {
+      const selected = categoryId && validIds.has(categoryId) ? categoryId : "";
+      if (filtersEl instanceof HTMLElement) {
+        filtersEl.querySelectorAll("[data-category-filter]").forEach((btn) => {
+          if (!(btn instanceof HTMLButtonElement)) return;
+          const id = btn.getAttribute("data-category-filter") || "";
+          btn.setAttribute("aria-pressed", id === selected ? "true" : "false");
+        });
+      }
+
+      const visible = selected
+        ? published.filter((article) => Array.isArray(article.categories) && article.categories.includes(selected))
+        : published;
+
+      if (countEl instanceof HTMLElement) {
+        countEl.textContent = `${visible.length}件の記事`;
+      }
+
+      if (unknown) {
+        showStatus(`指定されたカテゴリ「${unknownRaw}」は見つからなかったため、すべての記事を表示しています。`);
+      } else if (visible.length === 0) {
+        showStatus(selected ? "このカテゴリの記事はまだありません。" : "公開中の記事はありません。");
+      } else if (statusEl instanceof HTMLElement) {
+        statusEl.hidden = true;
+        statusEl.textContent = "";
+      }
+
+      if (!(listEl instanceof HTMLElement)) return;
+      listEl.hidden = visible.length === 0;
+      listEl.replaceChildren();
+
+      for (const article of visible) {
+        const li = document.createElement("li");
+        const card = document.createElement("article");
+        card.className = "ods-card site-article-card";
+        card.setAttribute("data-article-id", article.id);
+        if (Array.isArray(article.categories)) {
+          card.setAttribute("data-categories", article.categories.join(" "));
+        }
+
+        const head = document.createElement("div");
+        head.className = "site-article-card__head";
+
+        const meta = document.createElement("p");
+        meta.className = "site-article-card__meta";
+        const date = typeof article.date === "string" ? article.date : "";
+        const issue = article.issue != null ? `第${article.issue}号` : "";
+        meta.textContent = [date, issue].filter(Boolean).join(" ・ ");
+
+        const bookmarkBtn = document.createElement("button");
+        bookmarkBtn.className = "site-bookmark-toggle";
+        bookmarkBtn.type = "button";
+        bookmarkBtn.setAttribute("data-bookmark-toggle", article.id);
+        bookmarkBtn.setAttribute("aria-pressed", "false");
+        bookmarkBtn.setAttribute("aria-label", "お気に入りに追加");
+        bookmarkBtn.setAttribute("title", "お気に入りに追加");
+        bookmarkBtn.innerHTML = `<svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>`;
+        syncToggleButton(bookmarkBtn);
+
+        head.append(meta, bookmarkBtn);
+
+        const title = document.createElement("h2");
+        title.className = "ods-heading ods-heading--3";
+        const link = document.createElement("a");
+        link.className = "ods-link";
+        const href =
+          typeof article.url === "string" && article.url
+            ? article.url
+            : `./${date}/#tip-${article.number ?? ""}`;
+        link.href = href;
+        link.innerHTML = headingHtml(article.title ?? "");
+        title.appendChild(link);
+
+        const summary = document.createElement("p");
+        summary.className = "site-article-card__summary";
+        summary.innerHTML = inlineHtml(article.summary ?? "");
+
+        card.append(head, title, summary);
+        const tags = renderCategoryTagList(article.categories, categoryLabels, "./");
+        if (tags) card.appendChild(tags);
+        li.appendChild(card);
+        listEl.appendChild(li);
+      }
+    };
+
+    const writeCategoryUrl = (categoryId, mode) => {
+      const next = articlesPageHref(categoryId);
+      const current = `${location.pathname.split("/").pop() || "articles.html"}${location.search}`;
+      if (current === next) return;
+      if (mode === "replace") history.replaceState({ category: categoryId || "" }, "", next);
+      else history.pushState({ category: categoryId || "" }, "", next);
+    };
+
+    const syncFromLocation = (mode = "none") => {
+      const requested = readRequestedCategory();
+      applyFilter(requested.id, { unknown: requested.unknown, unknownRaw: requested.raw || "" });
+      if (requested.unknown && mode !== "none") writeCategoryUrl("", "replace");
+      else if (!requested.unknown && requested.id === "" && location.search && mode !== "none") {
+        writeCategoryUrl("", "replace");
+      }
+    };
+
+    if (filtersEl instanceof HTMLElement) {
+      filtersEl.addEventListener("click", (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const btn = target.closest("[data-category-filter]");
+        if (!(btn instanceof HTMLButtonElement)) return;
+        const id = btn.getAttribute("data-category-filter") || "";
+        writeCategoryUrl(id, "push");
+        applyFilter(id);
+      });
+    }
+
+    window.addEventListener("popstate", () => {
+      if (!articlesRoot.isConnected) return;
+      syncFromLocation("none");
+    });
+
+    const initial = readRequestedCategory();
+    applyFilter(initial.id, { unknown: initial.unknown, unknownRaw: initial.raw || "" });
+    if (initial.unknown || ((new URLSearchParams(location.search).get("category") ?? "") === "" && location.search)) {
+      writeCategoryUrl("", "replace");
+    }
+  };
+
   syncAllToggles();
   updateCountIndicators();
   if (bookmarksRoot) renderBookmarksPage();
+  if (articlesRoot) renderArticlesPage();
 })();
