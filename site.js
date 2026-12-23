@@ -223,12 +223,15 @@
     text.textContent = message;
     el.appendChild(text);
 
+    const actions = document.createElement("div");
+    actions.className = "site-bookmark-toast__actions";
+
     if (showListLink) {
       const link = document.createElement("a");
       link.className = "ods-link";
       link.href = bookmarksPageHref();
       link.textContent = "一覧を見る";
-      el.appendChild(link);
+      actions.appendChild(link);
     }
 
     const closeBtn = document.createElement("button");
@@ -237,7 +240,8 @@
     closeBtn.setAttribute("data-bookmark-toast-close", "");
     closeBtn.setAttribute("aria-label", "通知を閉じる");
     closeBtn.textContent = "閉じる";
-    el.appendChild(closeBtn);
+    actions.appendChild(closeBtn);
+    el.appendChild(actions);
 
     el.hidden = false;
     if (toastTimer) clearTimeout(toastTimer);

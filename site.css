@@ -412,6 +412,7 @@ main {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-8) var(--space-12);
   max-inline-size: 28rem;
   margin-inline-start: auto;
@@ -429,9 +430,19 @@ main {
 
 .site-bookmark-toast__text {
   margin: 0;
-  flex: 1 1 10rem;
+  flex: 1 1 12rem;
+  min-inline-size: 0;
   font-size: var(--typography-body-small-font-size);
   line-height: var(--typography-body-small-line-height);
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.site-bookmark-toast__actions {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--space-12);
 }
 
 .site-bookmark-toast__close {
@@ -455,8 +466,25 @@ main {
   outline-offset: var(--border-offset-focus);
 }
 
+@media (width <= 768px) {
+  .site-bookmark-toast {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .site-bookmark-toast__text {
+    flex-basis: auto;
+  }
+
+  .site-bookmark-toast__actions {
+    justify-content: flex-end;
+  }
+}
+
 @media (width >= 769px) {
   .site-bookmark-toast {
+    flex-wrap: nowrap;
+    max-inline-size: 36rem;
     inset-inline: auto var(--space-24);
     inset-block-end: var(--space-24);
   }
