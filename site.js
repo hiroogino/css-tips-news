@@ -27,6 +27,7 @@
     untranslatedBadge: "日本語",
     untranslatedBanner: "{date} 号は現在日本語版のみ公開しています。",
     untranslatedBannerLink: "日本語版で読む",
+    backToTopAria: "ページ上部へ戻る",
   };
 
   let I18N = DEFAULT_I18N;
@@ -305,6 +306,8 @@
 
   let toastTimer = null;
   let toastEl = null;
+  let syncBackToTopToastOffset = () => {};
+  let refreshCardReveal = () => {};
 
   const ensureToast = () => {
     if (toastEl instanceof HTMLElement) return toastEl;
@@ -327,6 +330,7 @@
       toastEl.hidden = true;
       toastEl.replaceChildren();
     }
+    syncBackToTopToastOffset();
   };
 
   const showToast = ({ message, showLink = false }) => {
@@ -363,6 +367,7 @@
     inner.appendChild(actions);
     el.appendChild(inner);
     el.hidden = false;
+    syncBackToTopToastOffset();
 
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
@@ -613,7 +618,7 @@
         message: t("bookmarkRemoved"),
         showLink: false,
       });
-      renderBookmarksPage();
+      renderBookmarksPage().then(() => refreshCardReveal());
     }
   });
 
@@ -621,7 +626,7 @@
     if (event.key !== null && event.key !== BOOKMARKS_KEY) return;
     syncAllToggles();
     updateCountIndicators();
-    if (bookmarksRoot) renderBookmarksPage();
+    if (bookmarksRoot) renderBookmarksPage().then(() => refreshCardReveal());
   });
 
   const articlesRoot = document.querySelector("[data-articles-root]");
@@ -794,6 +799,7 @@
         li.appendChild(card);
         listEl.appendChild(li);
       }
+      refreshCardReveal();
     };
 
     const writeCategoryUrl = (categoryId, mode) => {
@@ -843,8 +849,166 @@
     }
   };
 
+  const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const backToTopBtn = document.querySelector("[data-back-to-top]");
+  const BACK_TO_TOP_THRESHOLD = 400;
+
+  const setBackToTopVisible = (visible) => {
+    if (!(backToTopBtn instanceof HTMLButtonElement)) return;
+    if (visible) {
+      backToTopBtn.hidden = false;
+      backToTopBtn.inert = false;
+    } else {
+      if (document.activeElement === backToTopBtn) {
+        const skip = document.querySelector(".site-skip-link");
+        if (skip instanceof HTMLElement) skip.focus();
+      }
+      backToTopBtn.hidden = true;
+      backToTopBtn.inert = true;
+    }
+  };
+
+  syncBackToTopToastOffset = () => {
+    if (!(backToTopBtn instanceof HTMLButtonElement)) return;
+    const toastVisible = toastEl instanceof HTMLElement && !toastEl.hidden;
+    backToTopBtn.classList.toggle("site-back-to-top--toast", toastVisible);
+    if (toastVisible) {
+      const height = Math.ceil(toastEl.getBoundingClientRect().height);
+      backToTopBtn.style.setProperty("--site-toast-offset", `${height}px`);
+    } else {
+      backToTopBtn.style.removeProperty("--site-toast-offset");
+    }
+  };
+
+  const updateBackToTop = () => {
+    setBackToTopVisible(window.scrollY >= BACK_TO_TOP_THRESHOLD);
+    syncBackToTopToastOffset();
+  };
+
+  if (backToTopBtn instanceof HTMLButtonElement) {
+    backToTopBtn.setAttribute("aria-label", t("backToTopAria"));
+    backToTopBtn.addEventListener("click", () => {
+      const reduce = prefersReducedMotion();
+      window.scrollTo({ top: 0, left: 0, behavior: reduce ? "auto" : "smooth" });
+      const main = document.getElementById("main");
+      if (main instanceof HTMLElement) {
+        if (!main.hasAttribute("tabindex")) main.setAttribute("tabindex", "-1");
+        main.focus({ preventScroll: true });
+      }
+    });
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    window.addEventListener("resize", syncBackToTopToastOffset);
+    updateBackToTop();
+  }
+
+  const CARD_SELECTOR =
+    ".site-latest-card, .site-article-card, .tip-card, .site-bookmark-card, .ods-list__date-item";
+  let cardRevealTriggers = [];
+  let cardRevealSafetyTimer = null;
+
+  const collectCards = () =>
+    [...document.querySelectorAll(CARD_SELECTOR)].filter((el) => el instanceof HTMLElement);
+
+  const showCardsImmediately = (cards) => {
+    for (const card of cards) {
+      card.style.opacity = "";
+      card.style.transform = "";
+      if (window.gsap) window.gsap.set(card, { clearProps: "opacity,transform,y" });
+    }
+  };
+
+  const killCardReveal = () => {
+    for (const trigger of cardRevealTriggers) trigger.kill();
+    cardRevealTriggers = [];
+    if (cardRevealSafetyTimer) {
+      clearTimeout(cardRevealSafetyTimer);
+      cardRevealSafetyTimer = null;
+    }
+  };
+
+  const revealStuckVisibleCards = () => {
+    const gsap = window.gsap;
+    for (const card of collectCards()) {
+      const rect = card.getBoundingClientRect();
+      const inView = rect.bottom > 0 && rect.top < window.innerHeight * 0.72;
+      if (!inView) continue;
+      if (Number.parseFloat(getComputedStyle(card).opacity) < 0.99) {
+        if (gsap) gsap.to(card, { opacity: 1, y: 0, duration: 0.2, overwrite: true, clearProps: "transform" });
+        else showCardsImmediately([card]);
+      }
+    }
+  };
+
+  refreshCardReveal = () => {
+    const cards = collectCards();
+    killCardReveal();
+
+    const gsap = window.gsap;
+    const ScrollTrigger = window.ScrollTrigger;
+    if (!gsap || !ScrollTrigger || prefersReducedMotion() || cards.length === 0) {
+      showCardsImmediately(cards);
+      return;
+    }
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const viewportH = window.innerHeight || 0;
+    const firstView = [];
+    const deferred = [];
+    for (const card of cards) {
+      const top = card.getBoundingClientRect().top;
+      if (top < viewportH * 1.08) firstView.push(card);
+      else deferred.push(card);
+    }
+
+    gsap.set(firstView, { opacity: 1, y: 0, clearProps: "transform" });
+    if (deferred.length > 0) {
+      gsap.set(deferred, { opacity: 0, y: 16 });
+      cardRevealTriggers = ScrollTrigger.batch(deferred, {
+        start: "top 95%",
+        once: true,
+        interval: 0.05,
+        fastScrollEnd: true,
+        onEnter: (batch) => {
+          gsap.to(batch, {
+            opacity: 1,
+            y: 0,
+            duration: 0.4,
+            ease: "power2.out",
+            stagger: 0.04,
+            overwrite: true,
+            onComplete: () => {
+              gsap.set(batch, { clearProps: "transform,opacity" });
+            },
+          });
+        },
+      });
+    }
+
+    ScrollTrigger.refresh();
+    cardRevealSafetyTimer = setTimeout(revealStuckVisibleCards, 900);
+  };
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      revealStuckVisibleCards();
+    },
+    { passive: true }
+  );
+
+  window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", () => {
+    refreshCardReveal();
+  });
+
   syncAllToggles();
   updateCountIndicators();
-  if (bookmarksRoot) renderBookmarksPage();
-  if (articlesRoot) renderArticlesPage();
+  if (bookmarksRoot) {
+    renderBookmarksPage().then(() => refreshCardReveal());
+  } else if (articlesRoot) {
+    renderArticlesPage().then(() => refreshCardReveal());
+  } else {
+    refreshCardReveal();
+  }
 })();

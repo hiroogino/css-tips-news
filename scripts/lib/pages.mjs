@@ -52,6 +52,10 @@ const CHEVRON_ICON = `<svg class="site-lang-switcher__chevron" width="14" height
 
 const BOOKMARK_HEART_ICON = `<svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>`;
 
+const BACK_TO_TOP_ICON = `<svg class="site-back-to-top__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg>`;
+
+const GSAP_VERSION = "3.15.1";
+
 export function absUrl(pathname) {
   const p = pathname.startsWith("/") ? pathname : `/${pathname}`;
   if (p === "/") return `${SITE_ORIGIN}/`;
@@ -181,7 +185,7 @@ function renderHead({ lang, dict, title, description, canonical, siteDepth, page
 <html lang="${esc(langDef.htmlLang)}">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${esc(canonical)}">
@@ -341,6 +345,13 @@ ${renderLanguageSwitcher({ lang, dict, siteDepth, pageType: current, date, avail
   </header>`;
 }
 
+function renderBackToTop(dict) {
+  const label = dict.js?.backToTopAria || "ページ上部へ戻る";
+  return `  <button class="site-back-to-top" type="button" hidden inert data-back-to-top aria-label="${esc(label)}">
+    ${BACK_TO_TOP_ICON}
+  </button>`;
+}
+
 function renderFooter({ lang, dict, siteDepth, langDepth, latest }) {
   const base = sitePrefix(siteDepth);
   const analytics = renderCloudflareWebAnalytics();
@@ -364,7 +375,10 @@ function renderFooter({ lang, dict, siteDepth, langDepth, latest }) {
       <p class="ods-footer__copyright">${esc(COPYRIGHT)}</p>
     </div>
   </footer>
+${renderBackToTop(dict)}
   <script type="application/json" id="site-i18n">${safeJsonForScript(dict.js)}</script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@${GSAP_VERSION}/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@${GSAP_VERSION}/dist/ScrollTrigger.min.js" defer></script>
   <script src="${base}site.js" defer></script>
 ${analytics ? `  ${analytics}\n` : ""}</body>
 </html>
