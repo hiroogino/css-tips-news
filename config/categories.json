@@ -1,0 +1,13 @@
+{
+  "categories": [
+    { "id": "new-css", "label": "新しいCSS・ブラウザ機能" },
+    { "id": "layout", "label": "レイアウト" },
+    { "id": "visual", "label": "色・装飾・UI" },
+    { "id": "animation", "label": "アニメーション・遷移" },
+    { "id": "typography", "label": "タイポグラフィ・組版" },
+    { "id": "html-forms", "label": "HTML・フォーム" },
+    { "id": "a11y", "label": "アクセシビリティ" },
+    { "id": "perf-tools", "label": "パフォーマンス・ツール" },
+    { "id": "column", "label": "コラム" }
+  ]
+}

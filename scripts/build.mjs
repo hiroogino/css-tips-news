@@ -4,7 +4,7 @@
  *   - data/index.json（号一覧：日付の新しい順）
  *   - data/articles.json（公開中の記事一覧：新しい号が先）
  *   - posts/YYYY-MM-DD.md（同じ内容の Markdown）
- *   - index.html / about.html / bookmarks.html / YYYY-MM-DD/index.html（H-9 の静的ページ）
+ *   - index.html / articles.html / about.html / bookmarks.html / YYYY-MM-DD/index.html（H-9 の静的ページ）
  *   - sitemap.xml / robots.txt
  * を生成する。毎朝 JSON を足した後にこれを実行する。
  *
@@ -25,6 +25,7 @@ import {
 import {
   SITE_NAME,
   renderAboutPage,
+  renderArticlesPage,
   renderBookmarksPage,
   renderIndexPage,
   renderIssuePage,
@@ -142,6 +143,7 @@ async function main() {
 
   const aboutMain = await readFile(ABOUT_TEMPLATE, "utf8");
   await writeFile(path.join(ROOT, "index.html"), renderIndexPage(withNo), "utf8");
+  await writeFile(path.join(ROOT, "articles.html"), renderArticlesPage(latest, articlesIndex), "utf8");
   await writeFile(path.join(ROOT, "about.html"), renderAboutPage(latest, aboutMain), "utf8");
   await writeFile(path.join(ROOT, "bookmarks.html"), renderBookmarksPage(latest), "utf8");
 
@@ -157,7 +159,7 @@ async function main() {
   await writeFile(path.join(ROOT, "robots.txt"), renderRobots(), "utf8");
 
   console.log(
-    `OK: ${withNo.length} 号 / data/index.json・data/articles.json・posts/*.md・静的HTML（bookmarks.html を含む）・sitemap.xml・robots.txt を更新しました（最新: ${index.updated}）`
+    `OK: ${withNo.length} 号 / data/index.json・data/articles.json・posts/*.md・静的HTML（articles.html・bookmarks.html を含む）・sitemap.xml・robots.txt を更新しました（最新: ${index.updated}）`
   );
 }
 

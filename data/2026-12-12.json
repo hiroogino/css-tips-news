@@ -13,6 +13,10 @@
           "id": "2026-12-12-01",
           "title": "`field-sizing: content` で、入力に合わせて広がるテキストエリア",
           "summary": "テキストエリアや入力欄が、入力された内容に合わせて大きくなります。JavaScriptは要りません。",
+          "categories": [
+            "html-forms",
+            "new-css"
+          ],
           "code": {
             "lang": "css",
             "content": "textarea {\n  field-sizing: content;\n}"
@@ -30,6 +34,10 @@
           "id": "2026-12-12-02",
           "title": "`column-rule` の罫線がグリッドやフレックスでも使える",
           "summary": "段組み用だった `column-rule` で、グリッドやフレックスの隙間にも罫線を引けるようになっている、という投稿です（MDN の `column-rule` のページを引用）。",
+          "categories": [
+            "layout",
+            "new-css"
+          ],
           "code": {
             "lang": "css",
             "content": ".grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 1rem;\n  column-rule: 1px solid #ccc;\n}"
@@ -47,6 +55,9 @@
           "id": "2026-12-12-03",
           "title": "固定ヘッダーの下にアンカー先が隠れるなら `scroll-margin-top`",
           "summary": "`#services` などのリンクで飛んだとき、見出しが固定ナビの下に隠れてしまう問題は1行で直せます。値はナビの高さに合わせます。",
+          "categories": [
+            "layout"
+          ],
           "code": {
             "lang": "css",
             "content": "section {\n  scroll-margin-top: 80px;\n}"
@@ -64,6 +75,9 @@
           "id": "2026-12-12-04",
           "title": "`border-image` で画像を9分割して、角を崩さずに飾り枠を作る",
           "summary": "飾り枠の画像をそのまま伸ばすと角の飾りまで横に伸びます。`border-image` なら画像を9分割して、角はそのままで辺だけを伸ばせます。各プロパティの違いをデモ付きで note にまとめた記事です。",
+          "categories": [
+            "visual"
+          ],
           "links": [
             {
               "label": "@hiro_ghap1 の投稿",
@@ -81,6 +95,10 @@
           "id": "2026-12-12-05",
           "title": "Firefox 162 でページ間の View Transitions が使える",
           "summary": "ページをまたぐ（クロスドキュメントの）View Transitions が Firefox 162 で使えるようになったという紹介です。同じページ内の View Transitions との違いや、デバッグのしかたも紹介されています。",
+          "categories": [
+            "animation",
+            "new-css"
+          ],
           "links": [
             {
               "label": "@osugi_tools の投稿",
@@ -93,6 +111,10 @@
           "id": "2026-12-12-06",
           "title": "`video` と `audio` をCSSでどこまでスタイリングできるか（Declan Chidlow の記事）",
           "summary": "動画や音声の要素をスタイリングしたいときに、何ができるのかをまとめた記事です。@css のアカウントが紹介しています。",
+          "categories": [
+            "visual",
+            "html-forms"
+          ],
           "links": [
             {
               "label": "@css の投稿",
@@ -105,6 +127,10 @@
           "id": "2026-12-12-07",
           "title": "イージングの動きを見比べられるツール",
           "summary": "なんとなく `ease` で済ませがちなイージングを、種類ごとに並べて動きを見比べられるツールです。ボタンや画面遷移のアニメーションの動きを選ぶときに使えます。",
+          "categories": [
+            "animation",
+            "perf-tools"
+          ],
           "links": [
             {
               "label": "@apurishimono の投稿",
@@ -122,6 +148,10 @@
           "id": "2026-12-12-08",
           "title": "音だけに頼らないUI：字幕とWAI-ARIAで知らせる",
           "summary": "エラーや処理完了を音だけで知らせるアプリ、字幕のない動画、電話だけの問い合わせ窓口は、聞こえない人が使えません。HTMLで字幕を付ける方法や、WAI-ARIAを使った通知の工夫を紹介するアドベントカレンダーの記事です。",
+          "categories": [
+            "a11y",
+            "html-forms"
+          ],
           "links": [
             {
               "label": "@DEAF_ENGINEERS の投稿",
@@ -134,6 +164,9 @@
           "id": "2026-12-12-09",
           "title": "AIが作るサイトは複雑なSPAばかりで、Core Web Vitals が悪くなる（@PerfNowConf での講演）",
           "summary": "AIが生成した10万以上のサイトを調べると、ほとんどは普通のHTMLで十分な内容なのに、複雑なSPAとして作られていました。そのずれが Core Web Vitals を悪くしている、という講演の動画が公開されました。",
+          "categories": [
+            "perf-tools"
+          ],
           "links": [
             {
               "label": "@anniesullie の投稿",

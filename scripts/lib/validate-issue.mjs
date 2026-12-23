@@ -2,9 +2,12 @@
  * 1号分 JSON の検証。scripts/build.mjs と scripts/check.mjs で共通利用する。
  */
 
+import { CATEGORIES, CATEGORY_ID_SET } from "./categories.mjs";
+
 export const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 export const ARTICLE_ID_RE = /^\d{4}-\d{2}-\d{2}-\d{2}$/;
 export const SCHEMA_VERSION = 2;
+export { CATEGORIES };
 
 export function isValidDate(s) {
   if (!DATE_RE.test(s)) return false;
@@ -78,6 +81,7 @@ export function buildArticlesIndex(issuesNewestFirst) {
           section: sec.title,
           title: item.title,
           summary: item.summary,
+          categories: Array.isArray(item.categories) ? [...item.categories] : [],
           url: articleUrl(issue.date, item.number),
           hasCode: Boolean(item.code),
         };
@@ -89,8 +93,33 @@ export function buildArticlesIndex(issuesNewestFirst) {
   }
   return {
     updated: issuesNewestFirst[0]?.json?.date ?? null,
+    categories: CATEGORIES.map((c) => ({ id: c.id, label: c.label })),
     articles,
   };
+}
+
+export function validateArticleCategories(categories, where) {
+  const errors = [];
+  if (!Array.isArray(categories)) {
+    errors.push(`${where}.categories は1〜3件の配列にしてください`);
+    return errors;
+  }
+  if (categories.length < 1 || categories.length > 3) {
+    errors.push(`${where}.categories は1〜3件にしてください`);
+  }
+  const seen = new Set();
+  categories.forEach((id, i) => {
+    if (typeof id !== "string" || !id.trim()) {
+      errors.push(`${where}.categories[${i}] はカテゴリIDの文字列にしてください`);
+      return;
+    }
+    if (!CATEGORY_ID_SET.has(id)) {
+      errors.push(`${where}.categories[${i}] は定義済みのカテゴリIDではありません: ${id}`);
+    }
+    if (seen.has(id)) errors.push(`${where}.categories に ${id} が重複しています`);
+    else seen.add(id);
+  });
+  return errors;
 }
 
 /**
@@ -136,6 +165,22 @@ export function validateArticlesIndex(index, issuesNewestFirst, options = {}) {
     err("articles は配列にしてください");
     return errors;
   }
+  if (!Array.isArray(index.categories)) {
+    err("categories は配列にしてください");
+  } else {
+    if (index.categories.length !== CATEGORIES.length) {
+      err(`categories の件数（${index.categories.length}）が定義（${CATEGORIES.length}）と一致しません`);
+    }
+    CATEGORIES.forEach((expected, i) => {
+      const row = index.categories[i];
+      if (typeof row !== "object" || row === null || Array.isArray(row)) {
+        err(`categories[${i}] はオブジェクトにしてください`);
+        return;
+      }
+      if (row.id !== expected.id) err(`categories[${i}].id は ${expected.id} にしてください`);
+      if (row.label !== expected.label) err(`categories[${i}].label は ${expected.label} にしてください`);
+    });
+  }
 
   const hiddenIds = new Set();
   const published = [];
@@ -178,6 +223,15 @@ export function validateArticlesIndex(index, issuesNewestFirst, options = {}) {
       if (article.section !== source.section) err(`${where}.section がカテゴリ見出しと一致しません`);
       if (article.title !== source.item.title) err(`${where}.title が記事タイトルと一致しません`);
       if (article.summary !== source.item.summary) err(`${where}.summary が記事の要点と一致しません`);
+      const expectedCategories = Array.isArray(source.item.categories) ? source.item.categories : [];
+      if (!Array.isArray(article.categories)) {
+        err(`${where}.categories は配列にしてください`);
+      } else if (
+        article.categories.length !== expectedCategories.length ||
+        article.categories.some((id, i) => id !== expectedCategories[i])
+      ) {
+        err(`${where}.categories が記事のカテゴリと一致しません`);
+      }
       const expectedUrl = articleUrl(source.date, source.number);
       if (article.url !== expectedUrl) err(`${where}.url は ${expectedUrl} にしてください`);
       const hasCode = Boolean(source.item.code);
@@ -265,6 +319,7 @@ export function validateIssue(issue, file, options = {}) {
 
       if (typeof it?.title !== "string" || !it.title.trim()) err(`${w}.title がありません`);
       if (typeof it?.summary !== "string" || !it.summary.trim()) err(`${w}.summary がありません`);
+      for (const msg of validateArticleCategories(it?.categories, w)) err(msg);
       if (it?.hidden !== undefined && typeof it.hidden !== "boolean") {
         err(`${w}.hidden は true または false にしてください`);
       }

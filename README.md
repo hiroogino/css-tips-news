@@ -10,6 +10,7 @@ H-9 デザインの静的サイトとして閲覧できるようにしたもの�
 ```
 css-tips-news/
 ├── index.html            トップページ（scripts/build.mjs が自動生成）
+├── articles.html         記事一覧・カテゴリ絞り込み（scripts/build.mjs が自動生成）
 ├── about.html            このサイトについて（scripts/build.mjs が自動生成）
 ├── bookmarks.html        お気に入り（scripts/build.mjs が自動生成）
 ├── YYYY-MM-DD/index.html 号別ページ（scripts/build.mjs が自動生成）
@@ -32,6 +33,7 @@ css-tips-news/
 ├── templates/
 │   └── about-main.html   「このサイトについて」本文
 ├── config/
+│   ├── categories.json   横断カテゴリの定義（id と表示名。手で増減しない）
 │   └── exclude.json      掲載しないアカウント・URL・ポストID
 ├── scripts/
 │   ├── build.mjs         JSON の検証 ＋ 一覧・Markdown・静的HTML・sitemap/robots の生成
@@ -48,6 +50,7 @@ css-tips-news/
 | URL | 表示 |
 | --- | --- |
 | `./` | トップ（最新号カード一覧＋バックナンバー） |
+| `./articles.html` | 公開中の記事一覧。`?category=layout` などでカテゴリ絞り込み |
 | `./YYYY-MM-DD/` | 指定した日付の号 |
 | `./about.html` | このサイトについて |
 | `./bookmarks.html` | このブラウザのお気に入り |
@@ -74,6 +77,7 @@ css-tips-news/
           "id": "2026-12-09-01",   // 必須。YYYY-MM-DD-NN。号の日付と番号の2桁ゼロ埋めで、全号で一意
           "title": "スマホでの `vh` / `svh` / `lvh` / `dvh` の違い", // 必須
           "summary": "`vh` は `lvh` と同じで…",                     // 必須。要点
+          "categories": ["layout"], // 必須。config/categories.json の id を1〜3件
           "hidden": false,         // 任意。true にすると画面・目次・件数・Markdown から外す
           "code": {                // 任意
             "lang": "css",
@@ -100,16 +104,36 @@ css-tips-news/
 - `code.kind` は任意です。省略時と `"example"` は、コードのそばに「例」と出します。ライセンスや利用許諾が確認できたコードを載せるときだけ `"quoted"` にし、`attribution` に出典（ライセンスを含む）を書いてください。
 - `hidden` は任意です。`true` の記事は、サイトの表示・目次・件数と `posts/*.md` から外れます。JSON 自体は残します。
 - `id` は必須です。形式は `YYYY-MM-DD-NN`（例: `2026-12-23-01`）で、その号の `date` と `number` の2桁ゼロ埋めに一致させます。全号を通して重複できません。画面上の見出しや `#tip-N` のアンカーはそのまま使い、号別ページの各記事要素には `data-article-id` として同じ値を付けます。
+- `categories` は必須です。`config/categories.json` にある id を1〜3件、重複なく指定します。号ごとの `sections[].title` は表示用の見出しとしてそのまま残し、横断の絞り込みにはこの `categories` を使います。
+
+## 横断カテゴリ（`config/categories.json`）
+
+記事一覧の絞り込みに使う固定の9カテゴリです。id と表示名の対応は次のとおりです。
+
+| id | 表示名 |
+| --- | --- |
+| `new-css` | 新しいCSS・ブラウザ機能 |
+| `layout` | レイアウト |
+| `visual` | 色・装飾・UI |
+| `animation` | アニメーション・遷移 |
+| `typography` | タイポグラフィ・組版 |
+| `html-forms` | HTML・フォーム |
+| `a11y` | アクセシビリティ |
+| `perf-tools` | パフォーマンス・ツール |
+| `column` | コラム |
 
 ## 記事一覧（`data/articles.json`）
 
 `scripts/build.mjs` が、公開中で `hidden` ではない記事だけを集めて作ります。手では編集しません。並びは号の新しい順で、号の中の順番は JSON のままです。お気に入りの一覧や今後の絞り込み向けに、次の項目を持ちます。
 
-- `id` / `date` / `issue` / `number` / `section` / `title` / `summary`
+- ルートの `categories` … `config/categories.json` と同じ `[{ "id", "label" }]` の配列
+- `id` / `date` / `issue` / `number` / `section` / `title` / `summary` / `categories`
 - `url` … 号別ページへの相対パス（例: `./2026-12-23/#tip-1`）
 - `hasCode` … コードがあるか
 - `codeLang` … コードがあるときだけ。`code.lang`
 - `links` … `{ "label", "url" }` の配列
+
+`articles.html` はこの JSON を読み、カテゴリボタンで一覧を絞り込みます。
 
 ## お気に入り
 
@@ -143,7 +167,7 @@ node scripts/check.mjs data/YYYY-MM-DD.json
 
 確認すること:
 
-- JSON の構文とスキーマ（`build.mjs` と同じルール。記事 `id` の形式と、日付・番号との一致を含む）
+- JSON の構文とスキーマ（`build.mjs` と同じルール。記事 `id` の形式と日付・番号との一致、`categories` が1〜3件の定義済みIDであること）
 - すべての `links[].url` が HTTP で開けるか。`t.co` の短縮 URL は展開先を確認する
 - 既存の他号と URL または X のポスト ID が重なっていないか（同じ日付のファイル自身は比較しない）
 - 記事 `id` が全号で重複していないか。`data/articles.json` があるときは、その中の `id` も一意で、`hidden` の記事が入っていないか
@@ -181,7 +205,7 @@ node scripts/check-links.mjs --json
    - JSON の形式（日付とファイル名の一致、必須項目、番号と記事 `id` の重複、URL の形式など）を検証する。エラーがあれば内容を表示して止まる。
    - `data/index.json`（号一覧）と `data/articles.json`（公開中の記事一覧）を作り直す。
    - `posts/YYYY-MM-DD.md` を全号分作り直す。
-   - `index.html`、`about.html`、`bookmarks.html`、各 `YYYY-MM-DD/index.html`、`sitemap.xml`、`robots.txt` を作り直す。
+   - `index.html`、`articles.html`、`about.html`、`bookmarks.html`、各 `YYYY-MM-DD/index.html`、`sitemap.xml`、`robots.txt` を作り直す。
 4. ローカルで確認する（任意）。
    ```bash
    python3 -m http.server 8080

@@ -7,7 +7,7 @@
  *   node scripts/check.mjs data/2026-12-20.json --offline
  *
  * 検証内容:
- *   - JSON 構文とスキーマ（build.mjs と共通）
+ *   - JSON 構文とスキーマ（build.mjs と共通。記事 categories は1〜3件の定義済みID）
  *   - 全 links[].url の HTTP 存在確認（--offline で省略）
  *   - 既存号との URL / X ポスト ID の重複
  *   - 記事 ID（YYYY-MM-DD-NN）の形式・日付番号との一致・全号での一意性

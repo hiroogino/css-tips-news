@@ -13,6 +13,9 @@
           "id": "2026-12-15-01",
           "title": "フォームのスパム対策：人には見えない入力欄（ハニーポット）を1つ置く",
           "summary": "人には見えない入力欄を1つ用意し、そこに値が入っていたら送信を弾くだけの手軽なスパム対策です。JavaScriptを使わずHTMLで仕込めます。",
+          "categories": [
+            "html-forms"
+          ],
           "code": {
             "lang": "html",
             "content": "<div class=\"hp\" aria-hidden=\"true\">\n  <label>会社サイト <input type=\"text\" name=\"website\" tabindex=\"-1\" autocomplete=\"off\"></label>\n</div>\n\n<style>\n  .hp { position: absolute; left: -9999px; }\n</style>"
@@ -30,6 +33,10 @@
           "id": "2026-12-15-02",
           "title": "`alt` は画像の役割で書き分ける（内容を伝える写真／飾り／文字入り画像）",
           "summary": "内容を伝える写真は「何を伝えたい写真か」を書き、飾りの画像は `alt=\"\"` にして読み上げを飛ばし、文字が入った画像はその文字をそのまま全部書きます。迷ったら、電話で人に説明するつもりで書くと長さが決まるそうです。",
+          "categories": [
+            "a11y",
+            "html-forms"
+          ],
           "code": {
             "lang": "html",
             "content": "<img src=\"team.jpg\" alt=\"開発チーム5人がホワイトボードの前で打ち合わせをしている様子\">\n<img src=\"deco-line.svg\" alt=\"\">\n<img src=\"banner.png\" alt=\"年末セール 全品20%オフ 12月31日まで\">"
@@ -47,6 +54,10 @@
           "id": "2026-12-15-03",
           "title": "閉じるボタンを `div` / `span` で作らない",
           "summary": "ネット広告の「×」ボタンは `div` や `span` で作った疑似ボタンが多く、キーボードやスクリーンリーダーでは閉じられないことがある、という指摘です。自分のUIでは閉じるボタンを `button` 要素で作り、何のボタンかを名前で伝えます。",
+          "categories": [
+            "a11y",
+            "html-forms"
+          ],
           "code": {
             "lang": "html",
             "content": "<!-- 避けたい -->\n<span class=\"close\" onclick=\"closeAd()\">×</span>\n\n<!-- 推奨 -->\n<button type=\"button\" class=\"close\" aria-label=\"閉じる\">×</button>"
@@ -69,6 +80,9 @@
           "id": "2026-12-15-04",
           "title": "背景だけ薄くしたいときは `opacity` ではなく背景色の透明度で",
           "summary": "`opacity` は箱の中身ごと透明にするので、上に乗った文字まで薄くなります。背景だけを薄くしたいときは `background-color` 側で透明度を指定します。写真の上に文字を載せる帯でよく使う書き方です。",
+          "categories": [
+            "visual"
+          ],
           "code": {
             "lang": "css",
             "content": "/* 文字まで薄くなる */\n.band { background: #000; opacity: 0.5; }\n\n/* 背景だけ薄くなる */\n.band { background-color: rgba(0, 0, 0, 0.5); }"
@@ -86,6 +100,9 @@
           "id": "2026-12-15-05",
           "title": "`:has()` で中身に応じて親のスタイルを変える",
           "summary": "`.card:has(img)` のように書くと、画像を含むカードだけ余白をなくす、といった指定ができます。子要素を判定するためだけのJavaScriptやクラスが要りません。",
+          "categories": [
+            "visual"
+          ],
           "code": {
             "lang": "css",
             "content": ".card:has(img) {\n  padding: 0;\n}"
@@ -103,6 +120,9 @@
           "id": "2026-12-15-06",
           "title": "長いコード例は `pre { overflow-x: auto; }` で横スクロールに",
           "summary": "長いコードが折り返されたり、はみ出してスマホのレイアウトを崩したりする代わりに、ブロックの中だけ横にスクロールするようになります。",
+          "categories": [
+            "layout"
+          ],
           "code": {
             "lang": "css",
             "content": "pre {\n  overflow-x: auto;\n  padding: 1rem;\n  border-radius: .75rem;\n}"
@@ -125,6 +145,10 @@
           "id": "2026-12-15-07",
           "title": "テキストファイルを文字列のまま `import` できる（Firefox）",
           "summary": "`with { type: \"text\" }` を付けて `import` すると、ファイルの中身を文字列として受け取れます。Firefox 147 で入った CSS モジュールの import に続き、テキストモジュールの import が Firefox 153 で使えるようになったという紹介です。",
+          "categories": [
+            "perf-tools",
+            "new-css"
+          ],
           "code": {
             "lang": "js",
             "content": "import text from \"./poem.txt\" with { type: \"text\" };"
@@ -142,6 +166,9 @@
           "id": "2026-12-15-08",
           "title": "Next.js：PPR（Partial Prerendering）と nonce を使った Strict CSP は、標準ではそのまま両立しない",
           "summary": "PPR のシェルはビルド時に作られ、全員に同じものを配るため、リクエストごとに変える nonce を付けられません。公式の回避策は `connection()` などで動的レンダリングに戻すことですが、それでは PPR を諦めることになります。また `experimental.sri` で `integrity` が付くのは外部スクリプトだけで、RSC のインラインスクリプトは許可されない、と記事は指摘しています。",
+          "categories": [
+            "perf-tools"
+          ],
           "note": "記事は Arkor の開発者によるもので、後半は自社サービスでの解決方法の紹介です（宣伝の要素があります）。Cache Components が有効な App Router で CSP を入れるときの注意点として読むのがおすすめです。",
           "links": [
             {

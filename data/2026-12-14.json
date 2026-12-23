@@ -13,6 +13,9 @@
           "id": "2026-12-14-01",
           "title": "scroll-snap：`scroll-padding-inline` は線をずらすだけ。両端のカードは `:first-child` / `:last-child` で止める",
           "summary": "`scroll-padding-inline` はそろえる基準の線を内側にずらすだけで、スクロールできる範囲は広がりません。そのため左端にそろえる設定だと、最後のほうのカードは線まで届きません。最初のカードを `start`、最後のカードを `end` にそろえ、枠に同じ値の padding を足すと両端もきれいに止まります。",
+          "categories": [
+            "layout"
+          ],
           "code": {
             "lang": "css",
             "content": ".snap-track {\n  display: flex;\n  overflow-x: auto;\n  scroll-snap-type: x mandatory;\n  scroll-padding-inline: 32px;\n  padding-inline: 32px;\n}\n.snap-card { scroll-snap-align: start; }\n.snap-card:first-child { scroll-snap-align: start; }\n.snap-card:last-child { scroll-snap-align: end; }"
@@ -34,6 +37,10 @@
           "id": "2026-12-14-02",
           "title": "CSSの3つの「balance」：`text-wrap: balance` / `pretty` と `flex-wrap: balance`",
           "summary": "`text-wrap: balance` は見出しの各行の長さをそろえ、`text-wrap: pretty` は最終行に1語だけ残るのを防ぎます。`flex-wrap: balance` は、文字ではなくフレックスアイテムの各行の数をそろえるものとして紹介されています（動画付き）。",
+          "categories": [
+            "typography",
+            "layout"
+          ],
           "code": {
             "lang": "css",
             "content": "h1 { text-wrap: balance; }\np { text-wrap: pretty; }\n.tags { display: flex; flex-wrap: balance; }"
@@ -51,6 +58,9 @@
           "id": "2026-12-14-03",
           "title": "`:empty` は空白や改行が1つでもあると当たらない",
           "summary": "テンプレートで開始タグと終了タグを別の行に書くだけで `:empty` が外れるので、「中身がないときに余白ごと消す」用途でつまずきます。タグの間を詰めて出力するか、中身がないときは要素ごと出さないようにします。",
+          "categories": [
+            "visual"
+          ],
           "code": {
             "lang": "html",
             "content": "<!-- 当たる -->\n<p class=\"msg\"></p>\n\n<!-- 当たらない（改行が入っている） -->\n<p class=\"msg\">\n</p>"
@@ -73,6 +83,10 @@
           "id": "2026-12-14-04",
           "title": "`link-parameters` で、同じ外部SVGを画像ごとに色分けする",
           "summary": "`<img>` や `background-image` で読み込んだSVGにはページのCSSが届きませんが、`link-parameters` で読み込む側の要素ごとに値を渡せます。SVG側では `env(--名前, 既定値)` で受け取ります。",
+          "categories": [
+            "visual",
+            "new-css"
+          ],
           "code": {
             "lang": "css",
             "content": "/* ページ側（img 要素自体に指定。継承しない） */\n.dusk {\n  link-parameters:\n    param(--sky: #eeb59a),\n    param(--sun: #ffd583);\n}\n\n/* landscape.svg の中 */\n.sky { fill: env(--sky, #dbe5d2); }\n.sun { fill: env(--sun, #e8a963); }"
@@ -99,6 +113,10 @@
           "id": "2026-12-14-05",
           "title": "`:focus-visible` で、キーボード操作のときだけはっきりしたフォーカスリングを出す",
           "summary": "`:focus-visible` に太めの outline と `outline-offset` を指定すると、キーボードで移動したときにフォーカスの位置が分かりやすくなります。",
+          "categories": [
+            "a11y",
+            "visual"
+          ],
           "code": {
             "lang": "css",
             "content": "button:focus-visible {\n  outline: 3px solid #8b5cf6;\n  outline-offset: 3px;\n}"
@@ -116,6 +134,10 @@
           "id": "2026-12-14-06",
           "title": "送信ボタンに `cursor: pointer` を指定して、押せることを伝える",
           "summary": "`input[type=\"submit\"]` は、カーソルを合わせても指の形にならないことがあります。`cursor: pointer` を指定すると、クリックできることが伝わりやすくなります。",
+          "categories": [
+            "a11y",
+            "html-forms"
+          ],
           "code": {
             "lang": "css",
             "content": "input[type=\"submit\"] {\n  cursor: pointer;\n}"
@@ -132,6 +154,9 @@
           "id": "2026-12-14-07",
           "title": "60秒でできるクリックジャッキング対策のチェック",
           "summary": "公開中のアプリのURLを iframe で読み込むだけのローカルHTMLを作って開きます。中にアプリが表示されたら、どのサイトからでも埋め込めてしまう状態です。空の枠とコンソールのエラーが出れば正常です。",
+          "categories": [
+            "perf-tools"
+          ],
           "code": {
             "lang": "html",
             "content": "<iframe src=\"https://your-app.example.com\" width=\"800\" height=\"600\"></iframe>"

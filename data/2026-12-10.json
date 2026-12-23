@@ -13,6 +13,9 @@
           "id": "2026-12-10-01",
           "title": "グリッドの中で `position: sticky` が効かないときは `align-self: start`",
           "summary": "グリッドの子要素は行の高さいっぱいに伸びるので、サイドバーが隣の記事と同じ高さになり、貼り付く余地がなくなってページと一緒に流れてしまいます。`align-self: start` で伸びるのを止めると貼り付きます。",
+          "categories": [
+            "layout"
+          ],
           "code": {
             "lang": "css",
             "content": ".layout {\n  display: grid;\n  grid-template-columns: 240px 1fr;\n}\n\n.sidebar {\n  position: sticky;\n  top: 16px;\n  align-self: start;\n}"
@@ -34,6 +37,10 @@
           "id": "2026-12-10-02",
           "title": "Safariで動画が自動再生されない・アニメーションが動かないときは、端末の設定も疑う",
           "summary": "低電力モードがオンだとSafariで動画が自動再生されず、「視差効果を減らす」がオンだとアニメーションが出ません。不具合報告を受けたら、まずこの2つを確かめると早いです。",
+          "categories": [
+            "a11y",
+            "animation"
+          ],
           "note": "補足：「視差効果を減らす」は CSS の `prefers-reduced-motion: reduce` として伝わります。動きを止めたときにも内容が伝わるように作っておくと安心です。",
           "links": [
             {
@@ -47,6 +54,9 @@
           "id": "2026-12-10-03",
           "title": "AIが画像を説明できても、代替テキストなどの基本対応は必要",
           "summary": "生まれつき全盲でVoiceOverを使う方の投稿です。AIは数字の読み間違いや推測による説明をすることがあるので、画像の適切な代替テキスト、スクリーンリーダーで分かるボタンの名前と役割、申し込みや購入を最後まで操作できることが今も大切だと書かれています。",
+          "categories": [
+            "a11y"
+          ],
           "links": [
             {
               "label": "@oiken0802 の投稿",
@@ -59,6 +69,10 @@
           "id": "2026-12-10-04",
           "title": "HTML-in-Canvasで作るアクセシブルなUI（Zenn記事）",
           "summary": "Canvasで描くUIをアクセシブルにする方法を扱ったZennの記事の紹介です。",
+          "categories": [
+            "a11y",
+            "html-forms"
+          ],
           "links": [
             {
               "label": "@dotHTML5 の投稿",
@@ -80,6 +94,10 @@
           "id": "2026-12-10-05",
           "title": "`body` にクラスを1つ付けるだけで素のHTMLを整える「modest-ui」",
           "summary": "ネイティブのHTML要素をまとめて装飾する小さなCSSライブラリです。初期は白黒で、テーマを変えやすくなっています。JavaScriptなしでプロトタイプや管理画面の見た目を手早く整えたいときに向いています。",
+          "categories": [
+            "perf-tools",
+            "visual"
+          ],
           "links": [
             {
               "label": "@yug1224 の投稿",
@@ -101,6 +119,10 @@
           "id": "2026-12-10-06",
           "title": "Chromeの「CSS Wrapped 2026」",
           "summary": "Chrome DevRelが今年のCSS・UIの新機能33個をまとめています。focusgroup、スクロールで始まるアニメーション、要素単位のView Transitions、gap decorations、text-fit、`contrast-color()` などです。",
+          "categories": [
+            "column",
+            "new-css"
+          ],
           "note": "Chromeでの実装をまとめたものなので、ほかのブラウザで使えるかは個別に確かめてください。",
           "links": [
             {
@@ -118,6 +140,10 @@
           "id": "2026-12-10-07",
           "title": "2026年にBaselineになったCSS機能5つ",
           "summary": "`@scope`、コンテナのスタイルクエリ、`sibling-*` 関数、`progress()`、スクロール駆動アニメーションの5つを振り返る記事です。主要ブラウザで使えるようになった機能なので、学び直しの優先度を決めるのに役立ちます。",
+          "categories": [
+            "column",
+            "new-css"
+          ],
           "links": [
             {
               "label": "@MasterDotDev の投稿",

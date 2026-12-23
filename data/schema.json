@@ -22,7 +22,7 @@
             "minItems": 1,
             "items": {
               "type": "object",
-              "required": ["number", "id", "title", "summary"],
+              "required": ["number", "id", "title", "summary", "categories"],
               "properties": {
                 "number": { "type": "integer", "minimum": 1, "maximum": 99, "description": "号内で通し番号（重複不可）" },
                 "id": {
@@ -32,6 +32,27 @@
                 },
                 "title": { "type": "string", "description": "見出し。`code` と [label](url) のインライン記法が使える" },
                 "summary": { "type": "string", "description": "要点（1〜2文）" },
+                "categories": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 3,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "new-css",
+                      "layout",
+                      "visual",
+                      "animation",
+                      "typography",
+                      "html-forms",
+                      "a11y",
+                      "perf-tools",
+                      "column"
+                    ]
+                  },
+                  "description": "横断カテゴリ。config/categories.json の id を1〜3件、重複なく指定する"
+                },
                 "hidden": {
                   "type": "boolean",
                   "description": "任意。true のとき画面・目次・件数・Markdown から外す。省略時は false"

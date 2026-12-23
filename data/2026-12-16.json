@@ -13,6 +13,9 @@
           "id": "2026-12-16-01",
           "title": "`if()` で条件ごとの値を宣言の中に書く",
           "summary": "Safari 27.3 で CSS の `if()` 関数に対応しました。投稿では、スタイルクエリと組み合わせて、スライダーの値に応じて背景色を切り替えるデモが紹介されています。条件には `media()`、`supports()`、カスタムプロパティを調べる `style()` が使えます。",
+          "categories": [
+            "new-css"
+          ],
           "code": {
             "lang": "css",
             "content": ".card {\n  padding: if(media(width < 600px): 1rem; else: 2rem);\n}\n.button {\n  background: if(style(--variant: danger): crimson; else: royalblue);\n}"
@@ -34,6 +37,10 @@
           "id": "2026-12-16-02",
           "title": "`random-item()` で背景色と文字色をペアでランダムに選ぶ",
           "summary": "タグの背景色をランダムにすると、文字色との組み合わせによっては読みにくくなります。`random-item()` は同じ名前を付けると2つのリストから同じ位置の値を選ぶので、背景色と文字色を最初からペアで指定できます。",
+          "categories": [
+            "new-css",
+            "visual"
+          ],
           "code": {
             "lang": "css",
             "content": ".tag {\n  background: random-item(--pick element-scoped, lavender, honeydew, mistyrose);\n  color: random-item(--pick element-scoped, indigo, darkgreen, firebrick);\n}"
@@ -60,6 +67,10 @@
           "id": "2026-12-16-03",
           "title": "`interactive-widget` で、キーボードが開いたときのレイアウトの動きを決める",
           "summary": "viewport の meta タグの `interactive-widget` で、スマホの画面キーボードが開いたときにどこを縮めるかをWebアプリ側で指定できるようになりました。入力欄の下に固定したメッセージバーなどが隠れる問題の対策になります。",
+          "categories": [
+            "html-forms",
+            "layout"
+          ],
           "code": {
             "lang": "html",
             "content": "<meta name=\"viewport\"\n  content=\"width=device-width, initial-scale=1, interactive-widget=resizes-content\">"
@@ -81,6 +92,10 @@
           "id": "2026-12-16-04",
           "title": "`<dialog closedby>` で、外側クリックやEscで閉じられるモーダルをHTMLだけで",
           "summary": "`closedby=\"any\"` を付けると、ダイアログの外側をクリックしたときやEscキーで閉じられます。`closerequest` はEscなどの「閉じる操作」だけ、`none` は自前のUIでだけ閉じる指定です。",
+          "categories": [
+            "html-forms",
+            "new-css"
+          ],
           "code": {
             "lang": "html",
             "content": "<dialog closedby=\"any\">…</dialog>"
@@ -106,6 +121,10 @@
           "id": "2026-12-16-05",
           "title": "ツールチップには `popover=\"hint\"`：開いてもメニューを閉じない",
           "summary": "`popover=\"auto\"` を開くと、ほかの `auto` のポップオーバーは閉じます。`hint` は `auto` には手を出さず、ほかの `hint` だけを閉じるので、メニューを説明するツールチップを出してもメニューが閉じません。",
+          "categories": [
+            "html-forms",
+            "new-css"
+          ],
           "code": {
             "lang": "html",
             "content": "<button popovertarget=\"tip\">Drafts</button>\n<div id=\"tip\" popover=\"hint\">Drafts are kept for 30 days.</div>"
@@ -127,6 +146,10 @@
           "id": "2026-12-16-06",
           "title": "Safari の「アダプティブダークモード」で、ライト専用サイトも暗く表示される",
           "summary": "Safari 27.3 で、端末がダークモードのときにライトモードしかないサイトもSafariが暗く変換して表示する機能が入りました。ウェブ制作者は今から注意が必要だ、という指摘です。",
+          "categories": [
+            "visual",
+            "new-css"
+          ],
           "note": "公式ブログより：この機能をオンにしているユーザーが対象で、すでにダークモードに対応しているサイトはそのまま表示されます。ロゴや図版など、色が変わって困る部分がないかを実機で確認しておくと安心です。サイト側でできる対策の詳細は、公式ブログの「Introducing Adaptive Dark Mode」で説明されています。",
           "links": [
             {
@@ -149,6 +172,10 @@
           "id": "2026-12-16-07",
           "title": "Three.js の3D演出を、ほぼCSSだけで再現したらコードが98%減った",
           "summary": "Three.js で作った3Dのランディングページを、スクロール連動アニメーション・アンカーポジショニング・3D変形・重ねたグラデーションだけで再現した例です。アニメーション部分は gzip 後で 144.7KB から 2.4KB に減ったそうです。",
+          "categories": [
+            "animation",
+            "perf-tools"
+          ],
           "note": "CSSアニメーションをJavaScriptで動かす処理は無しとのことです。ただし作者は、光や反射、奥行きの表現はThree.js版のほうが好みだと書いており、両方を同じスクロール位置で切り替えて比べられるページも用意されています。",
           "links": [
             {
