@@ -182,7 +182,6 @@
               <h3 class="ods-heading ods-heading--3">使用 <wbr><code class="site-inline-code">row-rule</code>、<wbr><code class="site-inline-code">rule-break</code>、<wbr><code class="site-inline-code">rule-inset</code> <wbr>在 <wbr>Grid <wbr>/ <wbr>Flex <wbr>的 <wbr>gap <wbr>中绘制分隔线</h3>
               <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-23-01" aria-pressed="false" aria-label="加入收藏" title="加入收藏"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
             </div>
-            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=layout">布局</a><a class="site-category-tag" href="../articles.html?category=visual">色彩・视觉・UI</a><a class="site-category-tag" href="../articles.html?category=new-css">CSS 新特性与浏览器功能</a></p>
             <p class="tip-card__summary">借助 CSS Gap Decorations，可直接通过 <code class="site-inline-code">row-rule</code> / <code class="site-inline-code">column-rule</code> 在 Grid 与 Flex 容器的 <code class="site-inline-code">gap</code> 区域绘制分隔线，并在视口宽度变化导致列数或换行改变时自动跟随。文章还系统介绍了控制交点断开的 <code class="site-inline-code">rule-break</code>、缩短线段的 <code class="site-inline-code">rule-inset</code> 以及 <code class="site-inline-code">repeat()</code> 重复样式写法。</p>
             <figure class="ods-snippet">
               <figcaption class="ods-snippet__head">
@@ -216,13 +215,13 @@
                 <li><a class="ods-link site-external-link" href="https://zenn.dev/hiro_ghap1/articles/css-gap-decorations-guide" target="_blank" rel="noopener noreferrer"><span>Zenn：用 CSS row-rule・column-rule 在 Grid 与 Flex 的 gap 中绘制分隔线</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
               </ul>
             </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=layout">布局</a><a class="site-category-tag" href="../articles.html?category=visual">色彩・视觉・UI</a><a class="site-category-tag" href="../articles.html?category=new-css">CSS 新特性与浏览器功能</a></p>
           </article>
           <article class="ods-card tip-card" id="tip-2" data-article-id="2026-12-23-02">
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3">用 <wbr><code class="site-inline-code">scroll-state(scrolled)</code> <wbr>纯 <wbr>CSS <wbr>实现向下滚动时自动隐藏页眉</h3>
               <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-23-02" aria-pressed="false" aria-label="加入收藏" title="加入收藏"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
             </div>
-            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=animation">动画与过渡</a><a class="site-category-tag" href="../articles.html?category=new-css">CSS 新特性与浏览器功能</a><a class="site-category-tag" href="../articles.html?category=a11y">无障碍访问</a></p>
             <p class="tip-card__summary">来自 Chrome 团队《CSS Wrapped 2026》实现解析：通过 <code class="site-inline-code">@container scroll-state(scrolled: bottom)</code> 即可在向下滚动时自动隐藏顶部导航栏。搭配 <code class="site-inline-code">:not(:has(:focus-visible))</code> 还能确保键盘焦点位于页眉内时不误隐藏。</p>
             <figure class="ods-snippet">
               <figcaption class="ods-snippet__head">
@@ -256,6 +255,7 @@
                 <li><a class="ods-link site-external-link" href="https://developer.chrome.com/blog/css-wrapped-2026-case-study" target="_blank" rel="noopener noreferrer"><span>Chrome for Developers：CSS Wrapped 2026: How we built it</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
               </ul>
             </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=animation">动画与过渡</a><a class="site-category-tag" href="../articles.html?category=new-css">CSS 新特性与浏览器功能</a><a class="site-category-tag" href="../articles.html?category=a11y">无障碍访问</a></p>
           </article>
           </div>
         </section>
@@ -268,7 +268,6 @@
               <h3 class="ods-heading ods-heading--3">用 <wbr><code class="site-inline-code">font-size-adjust</code> <wbr>减小 <wbr>Web <wbr>字体与回退字体的视觉字号差异</h3>
               <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-23-03" aria-pressed="false" aria-label="加入收藏" title="加入收藏"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
             </div>
-            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=typography">排版与字体</a></p>
             <p class="tip-card__summary">即使 <code class="site-inline-code">font-size</code> 相同，Web 字体与系统回退字体的小写字母高度（x-height）也常有差异，容易在字体加载完成时引起字号与换行抖动。通过 <code class="site-inline-code">font-size-adjust</code> 指定基准字体的 x-height 比例，即可让回退字体自动缩放到相近的视觉大小。</p>
             <figure class="ods-snippet">
               <figcaption class="ods-snippet__head">
@@ -296,13 +295,13 @@
                 <li><a class="ods-link site-external-link" href="https://x.com/aviralj02/status/2135308110809935893" target="_blank" rel="noopener noreferrer"><span>@aviralj02 的帖子</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
               </ul>
             </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=typography">排版与字体</a></p>
           </article>
           <article class="ods-card tip-card" id="tip-4" data-article-id="2026-12-23-04">
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3">无需 <wbr>JS、<wbr>纯 <wbr>CSS <wbr>实现代码高亮的等宽彩色字体“Geist <wbr>Mono <wbr>Highlight”</h3>
               <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-23-04" aria-pressed="false" aria-label="加入收藏" title="加入收藏"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
             </div>
-            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=typography">排版与字体</a><a class="site-category-tag" href="../articles.html?category=visual">色彩・视觉・UI</a></p>
             <p class="tip-card__summary">实验性字体 Geist Mono Highlight 结合 OpenType 上下文替换与彩色字体特性，只需在 <code class="site-inline-code">&lt;textarea&gt;</code> 或 <code class="site-inline-code">&lt;pre&gt;</code> 中通过 CSS 指定字体即可为关键字和字符串着色。无需标注语言或拆分 HTML 标签，还可通过 <code class="site-inline-code">font-variation-settings</code> 的 <code class="site-inline-code">THME</code> 轴（0–6）切换配色主题。</p>
             <figure class="ods-snippet">
               <figcaption class="ods-snippet__head">
@@ -338,13 +337,13 @@
                 <li><a class="ods-link site-external-link" href="https://gihyo.jp/article/2026/12/geist-mono-highlight" target="_blank" rel="noopener noreferrer"><span>gihyo.jp：无需 JavaScript、纯 CSS 高亮代码的等宽彩色字体 Geist Mono Highlight</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
               </ul>
             </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=typography">排版与字体</a><a class="site-category-tag" href="../articles.html?category=visual">色彩・视觉・UI</a></p>
           </article>
           <article class="ods-card tip-card" id="tip-5" data-article-id="2026-12-23-05">
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3">SVG <wbr>背景动画只动 <wbr><code class="site-inline-code">transform</code> <wbr>与 <wbr><code class="site-inline-code">opacity</code>，并配合 <wbr><code class="site-inline-code">prefers-reduced-motion</code> <wbr>停止</h3>
               <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-23-05" aria-pressed="false" aria-label="加入收藏" title="加入收藏"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
             </div>
-            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=animation">动画与过渡</a><a class="site-category-tag" href="../articles.html?category=a11y">无障碍访问</a><a class="site-category-tag" href="../articles.html?category=perf-tools">性能与工具</a></p>
             <p class="tip-card__summary">无 JS 制作 SVG 背景动画时，修改 <code class="site-inline-code">stroke-dashoffset</code> 会触发逐帧路径重绘导致性能开销偏高。改为对分组整体操作 <code class="site-inline-code">transform</code> 与 <code class="site-inline-code">opacity</code>，并在 <code class="site-inline-code">prefers-reduced-motion: reduce</code> 下停止动画，可兼顾流畅度与无障碍体验。</p>
             <figure class="ods-snippet">
               <figcaption class="ods-snippet__head">
@@ -384,6 +383,7 @@
                 <li><a class="ods-link site-external-link" href="https://x.com/Lokendratwt/status/2135238652330471901" target="_blank" rel="noopener noreferrer"><span>@Lokendratwt 的帖子</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
               </ul>
             </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=animation">动画与过渡</a><a class="site-category-tag" href="../articles.html?category=a11y">无障碍访问</a><a class="site-category-tag" href="../articles.html?category=perf-tools">性能与工具</a></p>
           </article>
           </div>
         </section>
@@ -396,7 +396,6 @@
               <h3 class="ods-heading ods-heading--3">用 <wbr><code class="site-inline-code">light-dark()</code> <wbr>将 <wbr>Figma <wbr>双层颜色令牌直接映射为 <wbr>CSS <wbr>变量的深色模式方案</h3>
               <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-23-06" aria-pressed="false" aria-label="加入收藏" title="加入收藏"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
             </div>
-            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=visual">色彩・视觉・UI</a></p>
             <p class="tip-card__summary">一份兼顾避开 Safari Adaptive Dark Mode 意外反色的实战指南：将 Figma 中“基础色（Primitive）”与“语义角色（Semantic）”双层颜色与 CSS 变量及 <code class="site-inline-code">light-dark()</code> 一一对应。在 <code class="site-inline-code">:root</code> 声明 <code class="site-inline-code">color-scheme: light dark</code> 后，颜色统一交由 <code class="site-inline-code">light-dark()</code> 管理，仅阴影强弱等非颜色调整留给 <code class="site-inline-code">prefers-color-scheme</code>。</p>
             <figure class="ods-snippet">
               <figcaption class="ods-snippet__head">
@@ -431,6 +430,7 @@
                 <li><a class="ods-link site-external-link" href="https://tech.nri-net.com/entry/designers_guide_to_implementing_dark_mode" target="_blank" rel="noopener noreferrer"><span>NRI Netcom Blog：面向设计师的深色模式实现指南（Figma &amp; CSS）</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
               </ul>
             </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=visual">色彩・视觉・UI</a></p>
           </article>
           </div>
         </section>
@@ -443,7 +443,6 @@
               <h3 class="ods-heading ods-heading--3">防范 <wbr>AI <wbr>编程（Vibe <wbr>Coding）产生“无障碍技术债”的工作流</h3>
               <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-23-07" aria-pressed="false" aria-label="加入收藏" title="加入收藏"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
             </div>
-            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=column">专栏</a><a class="site-category-tag" href="../articles.html?category=a11y">无障碍访问</a></p>
             <p class="tip-card__summary">AI 编程工具也会高速复现训练数据中的低无障碍写法，而自动化检测工具只能发现其中一部分问题。文章提出在生成前的提示词与规范中明确要求使用标准 HTML 元素与设计系统组件，并在生成后将代码评审与轻量人工检查常态化。</p>
             <div class="tip-sources">
               <p class="tip-sources__title">出处与原帖／原文</p>
@@ -452,13 +451,13 @@
                 <li><a class="ods-link site-external-link" href="https://www.smashingmagazine.com/2026/12/accessibility-debt-vibe-coding/" target="_blank" rel="noopener noreferrer"><span>Smashing Magazine：The Accessibility Debt Of Vibe Coding</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
               </ul>
             </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=column">专栏</a><a class="site-category-tag" href="../articles.html?category=a11y">无障碍访问</a></p>
           </article>
           <article class="ods-card tip-card" id="tip-8" data-article-id="2026-12-23-08">
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3">2026 <wbr>年 <wbr>Web <wbr>无障碍年度回顾：<wbr>欧盟 <wbr>EAA <wbr>生效一周年动向</h3>
               <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-23-08" aria-pressed="false" aria-label="加入收藏" title="加入收藏"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
             </div>
-            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=column">专栏</a><a class="site-category-tag" href="../articles.html?category=a11y">无障碍访问</a></p>
             <p class="tip-card__summary">作为《Accessibility Advent Calendar 2026》第 22 篇，文章回顾了 2025 年 6 月欧盟无障碍法案（EAA）生效满一年以来的日本及全球动态，包括法国对大型零售电商下达整改令、荷兰监管机构引入四级严重度与整改期限框架等与实务相关的制度进展。</p>
             <div class="tip-sources">
               <p class="tip-sources__title">出处与原帖／原文</p>
@@ -467,6 +466,7 @@
                 <li><a class="ods-link site-external-link" href="https://accessible-usable.net/2026/12/entry_261222.html" target="_blank" rel="noopener noreferrer"><span>Accessible &amp; Usable：2026 年 Web 无障碍年度回顾</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
               </ul>
             </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=column">专栏</a><a class="site-category-tag" href="../articles.html?category=a11y">无障碍访问</a></p>
           </article>
           </div>
         </section>

@@ -577,9 +577,8 @@
       removeBtn.textContent = t("bookmarkRemove");
       actions.appendChild(removeBtn);
 
-      card.append(meta, title, summary);
+      card.append(meta, title, summary, actions);
       if (tags) card.appendChild(tags);
-      card.appendChild(actions);
       li.appendChild(card);
       listEl.appendChild(li);
     }

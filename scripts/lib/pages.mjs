@@ -397,16 +397,16 @@ function renderLatestCards(latestIssue, lang, dict) {
   const cards = [];
   for (const sec of sections) {
     for (const item of sec.items) {
+      const categoryTags = renderCategoryTags(item.categories, 0, dict);
       cards.push(`          <li>
-            <div class="site-latest-card">
-              <a class="ods-card ods-card--link" href="${issueHref(0, latestIssue.json.date)}#tip-${item.number}">
+            <article class="ods-card site-latest-card">
+              <a class="site-latest-card__main" href="${issueHref(0, latestIssue.json.date)}#tip-${item.number}">
                 <span class="ods-badge ods-badge--label">${esc(sec.title)}</span>
                 <h3 class="ods-card__title">${headingInline(item.title)}</h3>
                 <p class="ods-card__body">${inlineHtml(firstSentence(item.summary, lang))}</p>
                 <p class="ods-card__meta">${esc(cardMeta(item, dict))}</p>
               </a>
-              ${renderCategoryTags(item.categories, 0, dict)}
-            </div>
+${categoryTags ? `              ${categoryTags}\n` : ""}            </article>
           </li>`);
     }
   }
@@ -626,9 +626,9 @@ function renderIssueItem(item, dict) {
               <h3 class="ods-heading ods-heading--3">${headingInline(item.title)}</h3>
 ${bookmarkBtn}
             </div>
-${categoryTags ? `            ${categoryTags}\n` : ""}            <p class="tip-card__summary">${inlineHtml(item.summary)}</p>
+            <p class="tip-card__summary">${inlineHtml(item.summary)}</p>
 ${[renderCode(item, dict), renderNote(item, dict), renderSources(item, dict)].filter(Boolean).join("\n")}
-          </article>`;
+${categoryTags ? `            ${categoryTags}\n` : ""}          </article>`;
 }
 
 export function renderIssuePage(

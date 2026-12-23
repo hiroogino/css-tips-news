@@ -173,7 +173,6 @@
               <h3 class="ods-heading ods-heading--3">CSS <wbr>Typed <wbr>OM <wbr>が <wbr>Baseline <wbr>に到達（Firefox <wbr>161〜）：<wbr><code class="site-inline-code">getComputedStyle</code> <wbr>の文字列<span class="site-keep">パース</span>から脱却</h3>
               <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-20-01" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
             </div>
-            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=new-css">新しいCSS・ブラウザ機能</a><a class="site-category-tag" href="../articles.html?category=perf-tools">パフォーマンス・ツール</a></p>
             <p class="tip-card__summary">Firefox 161 の対応により CSS Typed Object Model が全主要ブラウザで使える Baseline Newly available になりました（Chrome 66〜、Safari 16.4〜）。<code class="site-inline-code">element.computedStyleMap().get()</code> で CSS の値を文字列ではなく <code class="site-inline-code">value</code> と <code class="site-inline-code">unit</code> を持つオブジェクトとして取得でき、<code class="site-inline-code">parseFloat()</code> と単位結合による文字列処理を避けられます。</p>
             <figure class="ods-snippet">
               <figcaption class="ods-snippet__head">
@@ -200,13 +199,13 @@
                 <li><a class="ods-link site-external-link" href="https://danholloran.me/posts/css-typed-om-is-baseline-stop-parsing-px-strings-out-of-getcomputedstyle" target="_blank" rel="noopener noreferrer"><span>Dan Holloran の解説記事</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
               </ul>
             </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=new-css">新しいCSS・ブラウザ機能</a><a class="site-category-tag" href="../articles.html?category=perf-tools">パフォーマンス・ツール</a></p>
           </article>
           <article class="ods-card tip-card" id="tip-2" data-article-id="2026-12-20-02">
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3"><code class="site-inline-code">text-overflow: &lt;string&gt;</code> <wbr>で1行省略の記号を任意の文字列にする（Chrome <wbr>157・<wbr>Safari <wbr>27.3 <wbr>Beta〜）</h3>
               <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-20-02" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
             </div>
-            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=typography">タイポグラフィ・組版</a><a class="site-category-tag" href="../articles.html?category=new-css">新しいCSS・ブラウザ機能</a></p>
             <p class="tip-card__summary">1行テキストのはみ出し省略を <code class="site-inline-code">…</code>（<code class="site-inline-code">ellipsis</code>）ではなく <code class="site-inline-code">&quot;—&quot;</code> など任意の文字列で表示できる <code class="site-inline-code">text-overflow: &lt;string&gt;</code> が、Firefox に続き Chrome 157 で実装され、Safari 27.3 Beta でも対応が進んでいます。ブロックコンテナに <code class="site-inline-code">white-space: nowrap</code> と <code class="site-inline-code">overflow-inline: hidden</code> を併せて指定します。</p>
             <figure class="ods-snippet">
               <figcaption class="ods-snippet__head">
@@ -237,6 +236,7 @@
                 <li><a class="ods-link site-external-link" href="https://css-tricks.com/css-text-overflow-strings/" target="_blank" rel="noopener noreferrer"><span>CSS-Tricks の解説記事</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
               </ul>
             </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=typography">タイポグラフィ・組版</a><a class="site-category-tag" href="../articles.html?category=new-css">新しいCSS・ブラウザ機能</a></p>
           </article>
           </div>
         </section>
@@ -249,7 +249,6 @@
               <h3 class="ods-heading ods-heading--3"><span class="site-keep">ツールチップ</span>配置に論理<span class="site-keep">プロパティ</span> <wbr><code class="site-inline-code">inset-block-end</code> <wbr>/ <wbr><code class="site-inline-code">inset-inline-start</code> <wbr>を使う</h3>
               <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-20-03" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
             </div>
-            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=layout">レイアウト</a></p>
             <p class="tip-card__summary">絶対配置でツールチップを要素の上に配置する際、<code class="site-inline-code">bottom</code> / <code class="site-inline-code">left</code> ではなく <code class="site-inline-code">inset-block-end: 100%</code> と <code class="site-inline-code">inset-inline-start: 50%</code> を使う書き方です。物理方向ではなく論理方向で指定することで、書字方向が変わっても配置を合わせやすくなります。</p>
             <figure class="ods-snippet">
               <figcaption class="ods-snippet__head">
@@ -279,13 +278,13 @@
                 <li><a class="ods-link site-external-link" href="https://x.com/NanouuSymeon/status/2134226986302353765" target="_blank" rel="noopener noreferrer"><span>@NanouuSymeon の投稿</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
               </ul>
             </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=layout">レイアウト</a></p>
           </article>
           <article class="ods-card tip-card" id="tip-4" data-article-id="2026-12-20-04">
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3">CSS <wbr>変数の色管理は<span class="site-keep">スペース</span>区切り＋<code class="site-inline-code">rgb(var(--color) / 0.8)</code> <wbr>に統一する</h3>
               <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-20-04" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
             </div>
-            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=visual">色・装飾・UI</a></p>
             <p class="tip-card__summary">色用の CSS カスタムプロパティを <code class="site-inline-code">--primary: 37 99 235;</code> のようにスペース区切りの数値で持ち、使う側で <code class="site-inline-code">rgb(var(--primary) / 0.1)</code> のように <code class="site-inline-code">/</code> で透明度を指定する手法です。透明度違いの変数を量産せずに済み、<code class="site-inline-code">oklch()</code> 等ほかの新しい色関数のスペース区切り記法とも揃えやすくなります。</p>
             <figure class="ods-snippet">
               <figcaption class="ods-snippet__head">
@@ -317,13 +316,13 @@
                 <li><a class="ods-link site-external-link" href="https://nibbit.fuuuji.com/posts/css-rgb-variable-alpha/" target="_blank" rel="noopener noreferrer"><span>nibbit の解説記事</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
               </ul>
             </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=visual">色・装飾・UI</a></p>
           </article>
           <article class="ods-card tip-card" id="tip-5" data-article-id="2026-12-20-05">
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3">Flex <wbr>内で<span class="site-keep">テキスト</span>がはみ出すときは子要素に <wbr><code class="site-inline-code">min-width: 0</code> <wbr>を指定する</h3>
               <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-20-05" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
             </div>
-            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=layout">レイアウト</a></p>
             <p class="tip-card__summary">Flexbox の横並びレイアウトでテキストが枠からはみ出したり <code class="site-inline-code">text-overflow: ellipsis</code> が効かないのは、Flex アイテムが既定で縮小しないためです。テキストを持つ子要素に <code class="site-inline-code">min-width: 0</code> と <code class="site-inline-code">overflow: hidden</code>・<code class="site-inline-code">text-overflow: ellipsis</code> を指定すると正しく収まります。</p>
             <figure class="ods-snippet">
               <figcaption class="ods-snippet__head">
@@ -349,6 +348,7 @@
                 <li><a class="ods-link site-external-link" href="https://x.com/EcomDataoficial/status/2134259811264934009" target="_blank" rel="noopener noreferrer"><span>@EcomDataoficial の投稿</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
               </ul>
             </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=layout">レイアウト</a></p>
           </article>
           </div>
         </section>
@@ -361,7 +361,6 @@
               <h3 class="ods-heading ods-heading--3"><span class="site-keep">ワンタイムコード</span>入力欄は <wbr><code class="site-inline-code">autocomplete=&quot;one-time-code&quot;</code> <wbr>で1<span class="site-keep">タップ</span>入力に対応させる</h3>
               <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-20-06" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
             </div>
-            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=html-forms">HTML・フォーム</a><a class="site-category-tag" href="../articles.html?category=a11y">アクセシビリティ</a></p>
             <p class="tip-card__summary">SMS 等の認証コード入力欄に <code class="site-inline-code">inputmode=&quot;numeric&quot;</code> を付けるだけでは数字キーボードが出るだけで手入力が必要ですが、<code class="site-inline-code">autocomplete=&quot;one-time-code&quot;</code> を加えると Safari 等でメッセージから届いたコードがキーボード上に提案され、1タップで入力できます。</p>
             <figure class="ods-snippet">
               <figcaption class="ods-snippet__head">
@@ -388,13 +387,13 @@
                 <li><a class="ods-link site-external-link" href="https://x.com/sanyampunia/status/2134355239432310907" target="_blank" rel="noopener noreferrer"><span>@sanyampunia の投稿</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
               </ul>
             </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=html-forms">HTML・フォーム</a><a class="site-category-tag" href="../articles.html?category=a11y">アクセシビリティ</a></p>
           </article>
           <article class="ods-card tip-card" id="tip-7" data-article-id="2026-12-20-07">
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3">Markuplint <wbr>v5.11.0 <wbr>で策定中の実験的 <wbr>HTML <wbr>要素・<wbr>属性を大量追加、<wbr><code class="site-inline-code">no-experimental-features</code> <wbr>で検知可能に</h3>
               <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-20-07" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
             </div>
-            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=perf-tools">パフォーマンス・ツール</a><a class="site-category-tag" href="../articles.html?category=html-forms">HTML・フォーム</a></p>
             <p class="tip-card__summary">HTML リンターの Markuplint v5.11.0 で、策定中の提案に基づく実験的な要素 7 件・属性 36 件・グローバル属性 4 件・属性値 8 件が追加されました。提案どおりのマークアップを「未知」と誤検知せず、実験的機能を使いたくない場合は <code class="site-inline-code">no-experimental-features</code> ルール（既定プリセット外）で個別に警告できます。</p>
             <div class="tip-note tip-note--caution">
               <span class="tip-note__label">注意点</span>
@@ -407,6 +406,7 @@
                 <li><a class="ods-link site-external-link" href="https://zenn.dev/yusukehirao/articles/exprimental-html" target="_blank" rel="noopener noreferrer"><span>ゆうてん氏の Zenn 記事</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
               </ul>
             </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=perf-tools">パフォーマンス・ツール</a><a class="site-category-tag" href="../articles.html?category=html-forms">HTML・フォーム</a></p>
           </article>
           </div>
         </section>
@@ -419,7 +419,6 @@
               <h3 class="ods-heading ods-heading--3"><span class="site-keep">アクセシビリティ</span>・<wbr><span class="site-keep">オーバーレイ</span>の<span class="site-keep">サプライチェーン</span>攻撃事例から考える「HTML <wbr>本体で直す」原則</h3>
               <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-20-08" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
             </div>
-            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=column">コラム</a><a class="site-category-tag" href="../articles.html?category=a11y">アクセシビリティ</a></p>
             <p class="tip-card__summary">Report URI が、UserWay のアクセシビリティウィジェット CDN が改ざんされカードスキマーが配信されていたサプライチェーン攻撃を報告しました。サードパーティのオーバーレイスクリプトは WCAG の課題を根本解決しないうえ全ページにセキュリティリスクを持ち込むため、外部スクリプトに頼らず HTML 本体を修正すべきだという指摘です。</p>
             <div class="tip-note tip-note--caution">
               <span class="tip-note__label">注意点</span>
@@ -432,13 +431,13 @@
                 <li><a class="ods-link site-external-link" href="https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/" target="_blank" rel="noopener noreferrer"><span>Report URI の調査記事</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
               </ul>
             </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=column">コラム</a><a class="site-category-tag" href="../articles.html?category=a11y">アクセシビリティ</a></p>
           </article>
           <article class="ods-card tip-card" id="tip-9" data-article-id="2026-12-20-09">
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3">AI <wbr>に画面を作らせるときの「<span class="site-keep">デザインハーネス</span>」の組み方 <wbr><span class="site-keep">7 パターン</span></h3>
               <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-20-09" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
             </div>
-            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=column">コラム</a><a class="site-category-tag" href="../articles.html?category=perf-tools">パフォーマンス・ツール</a></p>
             <p class="tip-card__summary">AI に UI を生成させるときにデザインを崩さないための 7 つの仕組み（DESIGN.md、既存画面参照、CSS 変数・<code class="site-inline-code">@theme</code>・Stylelint/ESLint/型チェック、Figma MCP、テンプレート枠、Playwright による VRT＋axe-core＋別 AI レビュー、SKILL.md 配布）を整理したまとめです。トークン・型・静的検査を土台に、薄い <code class="site-inline-code">DESIGN.md</code> と VRT・axe-core 検査を重ねる構成が推奨されています。</p>
             <div class="tip-note">
               <span class="tip-note__label">補足</span>
@@ -451,6 +450,7 @@
                 <li><a class="ods-link site-external-link" href="https://note.com/kgsi/n/n39ef074ef515" target="_blank" rel="noopener noreferrer"><span>元記事（note）</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
               </ul>
             </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=column">コラム</a><a class="site-category-tag" href="../articles.html?category=perf-tools">パフォーマンス・ツール</a></p>
           </article>
           </div>
         </section>
