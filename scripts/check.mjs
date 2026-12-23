@@ -10,6 +10,8 @@
  *   - JSON 構文とスキーマ（build.mjs と共通）
  *   - 全 links[].url の HTTP 存在確認（--offline で省略）
  *   - 既存号との URL / X ポスト ID の重複
+ *   - 記事 ID（YYYY-MM-DD-NN）の形式・日付番号との一致・全号での一意性
+ *   - data/articles.json の記事 ID 一意性と hidden 記事が含まれていないこと
  *   - config/exclude.json との照合
  *   - intro に「ホームタイムライン」が含まれていないこと
  *
@@ -18,7 +20,13 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { DATE_RE, validateIssue } from "./lib/validate-issue.mjs";
+import {
+  DATE_RE,
+  collectIssueArticles,
+  validateArticleIdUniqueness,
+  validateArticlesIndex,
+  validateIssue,
+} from "./lib/validate-issue.mjs";
 import {
   DEFAULT_TIMEOUT_MS,
   checkHttp,
@@ -113,6 +121,25 @@ async function loadExistingIssues(targetPath, targetDate) {
   return issues;
 }
 
+async function loadAllIssueFiles() {
+  const files = (await readdir(DATA_DIR)).filter((f) => DATE_RE.test(f.replace(/\.json$/, "")) && f.endsWith(".json")).sort();
+  const issues = [];
+  for (const f of files) {
+    let json;
+    try {
+      json = JSON.parse(await readFile(path.join(DATA_DIR, f), "utf8"));
+    } catch {
+      continue;
+    }
+    issues.push({ file: f, json });
+  }
+  return issues;
+}
+
+function withIssueNumbers(issuesOldestFirst) {
+  return issuesOldestFirst.map((x, i) => ({ ...x, issueNo: x.json.issue ?? i + 1 }));
+}
+
 function indexExisting(issues) {
   const urls = new Map();
   const postIds = new Map();
@@ -177,9 +204,56 @@ async function main() {
   const schemaErrors = validateIssue(issue, path.basename(jsonPath), {
     matchFileName: DATE_RE.test(path.basename(jsonPath).replace(/\.json$/, "")),
   });
-  if (schemaErrors.length === 0) console.log(`[${mark(true)}] 必須項目・型・番号の重複はありません`);
+  if (schemaErrors.length === 0) console.log(`[${mark(true)}] 必須項目・型・番号と記事IDの重複はありません`);
   else {
     for (const msg of schemaErrors) {
+      console.log(`[${mark(false)}] ${msg}`);
+      errors.push(msg);
+    }
+  }
+
+  printSection("記事ID");
+  const allIssues = await loadAllIssueFiles();
+  const targetFile = path.basename(jsonPath);
+  const uniquenessIssues = allIssues.filter((x) => x.file !== targetFile && x.json.date !== issue.date);
+  uniquenessIssues.push({ file: targetFile, json: issue });
+  const idErrors = validateArticleIdUniqueness(uniquenessIssues);
+  const localIds = collectIssueArticles(issue);
+  if (idErrors.length === 0) {
+    console.log(`[${mark(true)}] 記事ID ${localIds.length}件は形式・日付番号と一致し、全号で重複していません`);
+  } else {
+    for (const msg of idErrors) {
+      console.log(`[${mark(false)}] ${msg}`);
+      errors.push(msg);
+    }
+  }
+
+  const articlesPath = path.join(DATA_DIR, "articles.json");
+  try {
+    const articlesIndex = JSON.parse(await readFile(articlesPath, "utf8"));
+    const numbered = withIssueNumbers(
+      uniquenessIssues
+        .filter((x) => typeof x.json?.date === "string")
+        .sort((a, b) => a.json.date.localeCompare(b.json.date))
+    );
+    const articlesErrors = validateArticlesIndex(articlesIndex, [...numbered].reverse(), { requireComplete: false });
+    if (articlesErrors.length === 0) {
+      const hiddenInIndex = (articlesIndex.articles ?? []).filter((a) => a?.hidden === true).length;
+      console.log(
+        `[${mark(true)}] data/articles.json の記事IDは一意で、hidden の記事は含まれていません（${articlesIndex.articles?.length ?? 0}件 / hidden ${hiddenInIndex}件）`
+      );
+    } else {
+      for (const msg of articlesErrors) {
+        console.log(`[${mark(false)}] ${msg}`);
+        errors.push(msg);
+      }
+    }
+  } catch (e) {
+    if (e && e.code === "ENOENT") {
+      console.log("[注意] data/articles.json がまだありません。node scripts/build.mjs で生成されます");
+      warnings.push("data/articles.json がまだありません");
+    } else {
+      const msg = `data/articles.json を読めません: ${e.message}`;
       console.log(`[${mark(false)}] ${msg}`);
       errors.push(msg);
     }

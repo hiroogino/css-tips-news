@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "date": "2026-12-08",
   "issue": 1,
   "title": "CSS・HTML Tips まとめ",
@@ -10,6 +10,7 @@
       "items": [
         {
           "number": 1,
+          "id": "2026-12-08-01",
           "title": "`interestfor` 属性で、JSなしのホバーカード",
           "summary": "`interestfor` にポップオーバーのidを書いておくと、ホバー・フォーカス・長押しでカードが開きます。",
           "code": {
@@ -23,6 +24,7 @@
         },
         {
           "number": 2,
+          "id": "2026-12-08-02",
           "title": "`border-shape` でフキダシの形を調整",
           "summary": "新しい `border-shape` プロパティで、フキダシのしっぽの位置を簡単に変えられます。詳しくは投稿内の動画で、ICS MEDIA の入門記事も出ています（[@webcreatorbox の投稿](https://x.com/webcreatorbox/status/2129720041176498589)）。",
           "links": [
@@ -31,6 +33,7 @@
         },
         {
           "number": 3,
+          "id": "2026-12-08-03",
           "title": "`scroll-target-group` と `:target-current` で、CSSだけの目次ハイライト",
           "summary": "JSでスクロールを監視しなくても、目次の「今読んでいる場所」の表示が切り替わります。`:target` との違いを比べられるデモ付きです。",
           "links": [
@@ -39,6 +42,7 @@
         },
         {
           "number": 4,
+          "id": "2026-12-08-04",
           "title": "`command=\"request-close\"` で、ダイアログを閉じる前に確認する",
           "summary": "入力途中なら `cancel` イベントで閉じるのを止められます。",
           "code": {
@@ -56,6 +60,7 @@
       "items": [
         {
           "number": 5,
+          "id": "2026-12-08-05",
           "title": "`animation-timeline: view()` で、JSなしのスクロール連動アニメーション",
           "summary": "要素が画面に入ってくるのに合わせて動かせます。",
           "code": {
@@ -68,6 +73,7 @@
         },
         {
           "number": 6,
+          "id": "2026-12-08-06",
           "title": "`animation-composition: add` で、同じプロパティのアニメーションを重ねる",
           "summary": "`transform` に浮遊と回転の2つのアニメーションをかけると、普通は後のものしか効きません。`add` にすると両方が合わさるので、ラッパー要素を足さずに済みます。",
           "links": [
@@ -76,6 +82,7 @@
         },
         {
           "number": 7,
+          "id": "2026-12-08-07",
           "title": "`@property` で、クリック位置から広がる円形リビール",
           "summary": "半径をキーワードで指定するとアニメーションしないので、`--r` をパーセントとして登録してから動かしています。",
           "code": {
@@ -93,6 +100,7 @@
       "items": [
         {
           "number": 8,
+          "id": "2026-12-08-08",
           "title": "`<wbr>` と `word-break: keep-all` で、日本語の変な改行を防ぐ",
           "summary": "文節ごとに `<wbr>` を入れておき、次のCSSと組み合わせます。",
           "code": {
@@ -106,6 +114,7 @@
         },
         {
           "number": 9,
+          "id": "2026-12-08-09",
           "title": "`anchor-scope` で、カードごとに同じアンカー名を使い回す",
           "summary": "カードごとにスコープを切ると、各バッジが自分のカード内のアバターに付きます。",
           "code": {
@@ -118,6 +127,7 @@
         },
         {
           "number": 10,
+          "id": "2026-12-08-10",
           "title": "`:nth-child(… of …)` で、絞り込み後の行だけ縞模様にする",
           "summary": "`:nth-child(even)` だと隠した行も数えてしまうので、表示されている行だけを数えます。",
           "code": {

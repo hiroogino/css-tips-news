@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "date": "2026-12-20",
   "issue": 13,
   "title": "CSS・HTML Tips まとめ",
@@ -10,6 +10,7 @@
       "items": [
         {
           "number": 1,
+          "id": "2026-12-20-01",
           "title": "CSS Typed OM が Baseline に到達（Firefox 161〜）：`getComputedStyle` の文字列パースから脱却",
           "summary": "Firefox 161 の対応により CSS Typed Object Model が全主要ブラウザで使える Baseline Newly available になりました（Chrome 66〜、Safari 16.4〜）。`element.computedStyleMap().get()` で CSS の値を文字列ではなく `value` と `unit` を持つオブジェクトとして取得でき、`parseFloat()` と単位結合による文字列処理を避けられます。",
           "code": {
@@ -32,6 +33,7 @@
         },
         {
           "number": 2,
+          "id": "2026-12-20-02",
           "title": "`text-overflow: <string>` で1行省略の記号を任意の文字列にする（Chrome 157・Safari 27.3 Beta〜）",
           "summary": "1行テキストのはみ出し省略を `…`（`ellipsis`）ではなく `\"—\"` など任意の文字列で表示できる `text-overflow: <string>` が、Firefox に続き Chrome 157 で実装され、Safari 27.3 Beta でも対応が進んでいます。ブロックコンテナに `white-space: nowrap` と `overflow-inline: hidden` を併せて指定します。",
           "code": {
@@ -59,6 +61,7 @@
       "items": [
         {
           "number": 3,
+          "id": "2026-12-20-03",
           "title": "ツールチップ配置に論理プロパティ `inset-block-end` / `inset-inline-start` を使う",
           "summary": "絶対配置でツールチップを要素の上に配置する際、`bottom` / `left` ではなく `inset-block-end: 100%` と `inset-inline-start: 50%` を使う書き方です。物理方向ではなく論理方向で指定することで、書字方向が変わっても配置を合わせやすくなります。",
           "code": {
@@ -77,6 +80,7 @@
         },
         {
           "number": 4,
+          "id": "2026-12-20-04",
           "title": "CSS 変数の色管理はスペース区切り＋`rgb(var(--color) / 0.8)` に統一する",
           "summary": "色用の CSS カスタムプロパティを `--primary: 37 99 235;` のようにスペース区切りの数値で持ち、使う側で `rgb(var(--primary) / 0.1)` のように `/` で透明度を指定する手法です。透明度違いの変数を量産せずに済み、`oklch()` 等ほかの新しい色関数のスペース区切り記法とも揃えやすくなります。",
           "code": {
@@ -99,6 +103,7 @@
         },
         {
           "number": 5,
+          "id": "2026-12-20-05",
           "title": "Flex 内でテキストがはみ出すときは子要素に `min-width: 0` を指定する",
           "summary": "Flexbox の横並びレイアウトでテキストが枠からはみ出したり `text-overflow: ellipsis` が効かないのは、Flex アイテムが既定で縮小しないためです。テキストを持つ子要素に `min-width: 0` と `overflow: hidden`・`text-overflow: ellipsis` を指定すると正しく収まります。",
           "code": {
@@ -120,6 +125,7 @@
       "items": [
         {
           "number": 6,
+          "id": "2026-12-20-06",
           "title": "ワンタイムコード入力欄は `autocomplete=\"one-time-code\"` で1タップ入力に対応させる",
           "summary": "SMS 等の認証コード入力欄に `inputmode=\"numeric\"` を付けるだけでは数字キーボードが出るだけで手入力が必要ですが、`autocomplete=\"one-time-code\"` を加えると Safari 等でメッセージから届いたコードがキーボード上に提案され、1タップで入力できます。",
           "code": {
@@ -136,6 +142,7 @@
         },
         {
           "number": 7,
+          "id": "2026-12-20-07",
           "title": "Markuplint v5.11.0 で策定中の実験的 HTML 要素・属性を大量追加、`no-experimental-features` で検知可能に",
           "summary": "HTML リンターの Markuplint v5.11.0 で、策定中の提案に基づく実験的な要素 7 件・属性 36 件・グローバル属性 4 件・属性値 8 件が追加されました。提案どおりのマークアップを「未知」と誤検知せず、実験的機能を使いたくない場合は `no-experimental-features` ルール（既定プリセット外）で個別に警告できます。",
           "note": "記事にまとめられている要素・属性はいずれも 2026-12-19 時点で策定中のため、今後名前や仕様が変更されたり取り下げられたりする可能性があります。",
@@ -158,6 +165,7 @@
       "items": [
         {
           "number": 8,
+          "id": "2026-12-20-08",
           "title": "アクセシビリティ・オーバーレイのサプライチェーン攻撃事例から考える「HTML 本体で直す」原則",
           "summary": "Report URI が、UserWay のアクセシビリティウィジェット CDN が改ざんされカードスキマーが配信されていたサプライチェーン攻撃を報告しました。サードパーティのオーバーレイスクリプトは WCAG の課題を根本解決しないうえ全ページにセキュリティリスクを持ち込むため、外部スクリプトに頼らず HTML 本体を修正すべきだという指摘です。",
           "note": "外部ウィジェットを `<script>` タグ1本で全ページに読み込む構成は、配信元が侵害された際に決済情報など顧客データ全体へ影響が及ぶリスクがあります。",
@@ -175,6 +183,7 @@
         },
         {
           "number": 9,
+          "id": "2026-12-20-09",
           "title": "AI に画面を作らせるときの「デザインハーネス」の組み方 7 パターン",
           "summary": "AI に UI を生成させるときにデザインを崩さないための 7 つの仕組み（DESIGN.md、既存画面参照、CSS 変数・`@theme`・Stylelint/ESLint/型チェック、Figma MCP、テンプレート枠、Playwright による VRT＋axe-core＋別 AI レビュー、SKILL.md 配布）を整理したまとめです。トークン・型・静的検査を土台に、薄い `DESIGN.md` と VRT・axe-core 検査を重ねる構成が推奨されています。",
           "note": "色や余白の具体的な値は CSS 変数やコード側に置き、`DESIGN.md` には使い分けと禁止事項だけを書く運用が提案されています。",

@@ -2,6 +2,7 @@
 /**
  * data/YYYY-MM-DD.json を検証し、
  *   - data/index.json（号一覧：日付の新しい順）
+ *   - data/articles.json（公開中の記事一覧：新しい号が先）
  *   - posts/YYYY-MM-DD.md（同じ内容の Markdown）
  *   - index.html / about.html / YYYY-MM-DD/index.html（H-9 の静的ページ）
  *   - sitemap.xml / robots.txt
@@ -12,7 +13,15 @@
 import { readdir, readFile, writeFile, mkdir, rm, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { DATE_RE, codeKind, validateIssue, visibleSections } from "./lib/validate-issue.mjs";
+import {
+  DATE_RE,
+  buildArticlesIndex,
+  codeKind,
+  validateArticleIdUniqueness,
+  validateArticlesIndex,
+  validateIssue,
+  visibleSections,
+} from "./lib/validate-issue.mjs";
 import {
   SITE_NAME,
   renderAboutPage,
@@ -89,6 +98,7 @@ async function main() {
     errors.push(...validateIssue(json, f, { matchFileName: true }));
     issues.push({ file: f, json });
   }
+  errors.push(...validateArticleIdUniqueness(issues));
   if (errors.length) {
     console.error("検証エラー:\n" + errors.map((e) => "  - " + e).join("\n"));
     process.exit(1);
@@ -121,6 +131,14 @@ async function main() {
   };
   await writeFile(path.join(DATA_DIR, "index.json"), JSON.stringify(index, null, 2) + "\n", "utf8");
 
+  const articlesIndex = buildArticlesIndex(newestFirst);
+  const articlesErrors = validateArticlesIndex(articlesIndex, newestFirst);
+  if (articlesErrors.length) {
+    console.error("検証エラー:\n" + articlesErrors.map((e) => "  - " + e).join("\n"));
+    process.exit(1);
+  }
+  await writeFile(path.join(DATA_DIR, "articles.json"), JSON.stringify(articlesIndex, null, 2) + "\n", "utf8");
+
   const aboutMain = await readFile(ABOUT_TEMPLATE, "utf8");
   await writeFile(path.join(ROOT, "index.html"), renderIndexPage(withNo), "utf8");
   await writeFile(path.join(ROOT, "about.html"), renderAboutPage(latest, aboutMain), "utf8");
@@ -137,7 +155,7 @@ async function main() {
   await writeFile(path.join(ROOT, "robots.txt"), renderRobots(), "utf8");
 
   console.log(
-    `OK: ${withNo.length} 号 / data/index.json・posts/*.md・静的HTML・sitemap.xml・robots.txt を更新しました（最新: ${index.updated}）`
+    `OK: ${withNo.length} 号 / data/index.json・data/articles.json・posts/*.md・静的HTML・sitemap.xml・robots.txt を更新しました（最新: ${index.updated}）`
   );
 }
 

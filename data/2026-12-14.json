@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "date": "2026-12-14",
   "issue": 7,
   "title": "CSS・HTML Tips まとめ",
@@ -10,6 +10,7 @@
       "items": [
         {
           "number": 1,
+          "id": "2026-12-14-01",
           "title": "scroll-snap：`scroll-padding-inline` は線をずらすだけ。両端のカードは `:first-child` / `:last-child` で止める",
           "summary": "`scroll-padding-inline` はそろえる基準の線を内側にずらすだけで、スクロールできる範囲は広がりません。そのため左端にそろえる設定だと、最後のほうのカードは線まで届きません。最初のカードを `start`、最後のカードを `end` にそろえ、枠に同じ値の padding を足すと両端もきれいに止まります。",
           "code": {
@@ -30,6 +31,7 @@
         },
         {
           "number": 2,
+          "id": "2026-12-14-02",
           "title": "CSSの3つの「balance」：`text-wrap: balance` / `pretty` と `flex-wrap: balance`",
           "summary": "`text-wrap: balance` は見出しの各行の長さをそろえ、`text-wrap: pretty` は最終行に1語だけ残るのを防ぎます。`flex-wrap: balance` は、文字ではなくフレックスアイテムの各行の数をそろえるものとして紹介されています（動画付き）。",
           "code": {
@@ -46,6 +48,7 @@
         },
         {
           "number": 3,
+          "id": "2026-12-14-03",
           "title": "`:empty` は空白や改行が1つでもあると当たらない",
           "summary": "テンプレートで開始タグと終了タグを別の行に書くだけで `:empty` が外れるので、「中身がないときに余白ごと消す」用途でつまずきます。タグの間を詰めて出力するか、中身がないときは要素ごと出さないようにします。",
           "code": {
@@ -67,6 +70,7 @@
       "items": [
         {
           "number": 4,
+          "id": "2026-12-14-04",
           "title": "`link-parameters` で、同じ外部SVGを画像ごとに色分けする",
           "summary": "`<img>` や `background-image` で読み込んだSVGにはページのCSSが届きませんが、`link-parameters` で読み込む側の要素ごとに値を渡せます。SVG側では `env(--名前, 既定値)` で受け取ります。",
           "code": {
@@ -92,6 +96,7 @@
       "items": [
         {
           "number": 5,
+          "id": "2026-12-14-05",
           "title": "`:focus-visible` で、キーボード操作のときだけはっきりしたフォーカスリングを出す",
           "summary": "`:focus-visible` に太めの outline と `outline-offset` を指定すると、キーボードで移動したときにフォーカスの位置が分かりやすくなります。",
           "code": {
@@ -108,6 +113,7 @@
         },
         {
           "number": 6,
+          "id": "2026-12-14-06",
           "title": "送信ボタンに `cursor: pointer` を指定して、押せることを伝える",
           "summary": "`input[type=\"submit\"]` は、カーソルを合わせても指の形にならないことがあります。`cursor: pointer` を指定すると、クリックできることが伝わりやすくなります。",
           "code": {
@@ -123,6 +129,7 @@
         },
         {
           "number": 7,
+          "id": "2026-12-14-07",
           "title": "60秒でできるクリックジャッキング対策のチェック",
           "summary": "公開中のアプリのURLを iframe で読み込むだけのローカルHTMLを作って開きます。中にアプリが表示されたら、どのサイトからでも埋め込めてしまう状態です。空の枠とコンソールのエラーが出れば正常です。",
           "code": {
