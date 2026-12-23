@@ -460,16 +460,13 @@ main {
   outline-offset: var(--border-offset-focus);
 }
 
+.site-toast,
 .site-bookmark-toast {
   position: fixed;
-  inset-inline: var(--space-16);
-  inset-block-end: var(--space-16);
-  z-index: 40;
+  inset-inline: max(var(--space-16), env(safe-area-inset-left, 0px)) max(var(--space-16), env(safe-area-inset-right, 0px));
+  inset-block-end: calc(var(--space-16) + env(safe-area-inset-bottom, 0px));
+  z-index: 50;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-8) var(--space-12);
   max-inline-size: 28rem;
   margin-inline-start: auto;
   padding: var(--space-12) var(--space-16);
@@ -480,10 +477,22 @@ main {
   color: var(--color-text-primary);
 }
 
+.site-toast[hidden],
 .site-bookmark-toast[hidden] {
   display: none;
 }
 
+.site-toast__inner,
+.site-bookmark-toast {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8) var(--space-12);
+  inline-size: 100%;
+}
+
+.site-toast__message,
 .site-bookmark-toast__text {
   margin: 0;
   flex: 1 1 12rem;
@@ -494,6 +503,7 @@ main {
   word-break: normal;
 }
 
+.site-toast__actions,
 .site-bookmark-toast__actions {
   display: inline-flex;
   flex: 0 0 auto;
@@ -501,6 +511,7 @@ main {
   gap: var(--space-12);
 }
 
+.site-toast__close,
 .site-bookmark-toast__close {
   display: inline-flex;
   align-items: center;
@@ -516,6 +527,8 @@ main {
   cursor: pointer;
 }
 
+.site-toast__close:focus-visible,
+.site-toast a:focus-visible,
 .site-bookmark-toast__close:focus-visible,
 .site-bookmark-toast a:focus-visible {
   outline: var(--border-width-focus) solid var(--color-border-focus);
@@ -523,26 +536,34 @@ main {
 }
 
 @media (width <= 768px) {
+  .site-toast__inner,
   .site-bookmark-toast {
     flex-direction: column;
     align-items: stretch;
   }
 
+  .site-toast__message,
   .site-bookmark-toast__text {
     flex-basis: auto;
   }
 
+  .site-toast__actions,
   .site-bookmark-toast__actions {
     justify-content: flex-end;
   }
 }
 
 @media (width >= 769px) {
+  .site-toast,
+  .site-bookmark-toast {
+    max-inline-size: 36rem;
+    inset-inline: auto max(var(--space-24), env(safe-area-inset-right, 0px));
+    inset-block-end: calc(var(--space-24) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .site-toast__inner,
   .site-bookmark-toast {
     flex-wrap: nowrap;
-    max-inline-size: 36rem;
-    inset-inline: auto var(--space-24);
-    inset-block-end: var(--space-24);
   }
 }
 
@@ -1038,16 +1059,23 @@ h1, h2, h3, h4, .ods-heading, .ods-card__title {
 
 .site-articles-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-16);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+.site-articles-list > li {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
 .site-article-card {
   align-items: stretch;
   gap: var(--space-12);
   min-inline-size: 0;
+  max-inline-size: 100%;
 }
 
 .site-article-card__head {
@@ -1071,8 +1099,10 @@ h1, h2, h3, h4, .ods-heading, .ods-card__title {
   margin: 0;
 }
 
-.site-article-card .ods-heading {
+.site-article-card .ods-heading,
+.site-article-card .ods-heading a {
   min-inline-size: 0;
+  max-inline-size: 100%;
 }
 
 /* ==========================================================================
@@ -1126,11 +1156,19 @@ h1, h2, h3, h4, .ods-heading, .ods-card__title {
 :lang(ko) .ods-hero__lead,
 :lang(ko) .tip-card__summary,
 :lang(ko) .site-bookmark-card__summary,
+:lang(ko) .site-article-card .ods-heading,
+:lang(ko) .site-article-card .ods-heading a,
 :lang(ko) .site-article-card__summary,
 :lang(ko) .about-block p,
 :lang(ko) .about-thanks-card p {
   word-break: keep-all;
   overflow-wrap: break-word;
+}
+
+/* 韓国語の記事一覧見出しは keep-all のままだと長い英数字がカード幅を押し広げる */
+:lang(ko) .site-article-card .ods-heading,
+:lang(ko) .site-article-card .ods-heading a {
+  overflow-wrap: anywhere;
 }
 
 .site-hero--about .site-hero-back {
