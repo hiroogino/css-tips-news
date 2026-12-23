@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-22",
+  "lang": "ko",
+  "status": "published",
+  "source_updated": "2026-12-22",
+  "title": "CSS・HTML Tips 모음",
+  "intro": "지난 24시간 동안의 X 공개 게시물(일본어・영어)과 참고 기술 아티클에서 `iframe` 자동 높이 조절, `background-clip: border-area`, CSS `@function`과 `if()`, `text-autospace`, 폼 접근성 체크 등 실용적인 팁 9건을 정리했습니다.",
+  "sections": [
+    {
+      "index": 1,
+      "title": "최신 CSS・브라우저 기능"
+    },
+    {
+      "index": 2,
+      "title": "타이포그래피・UI 구현 CSS"
+    },
+    {
+      "index": 3,
+      "title": "HTML・접근성"
+    },
+    {
+      "index": 4,
+      "title": "칼럼: 표준 HTML의 함정 다시 보기"
+    }
+  ],
+  "items": {
+    "2026-12-22-01": {
+      "title": "`frame-sizing: content-height`로 `<iframe>` 높이를 콘텐츠에 자동 맞춤 (Chrome 154+)",
+      "summary": "`<iframe>` 높이를 고정값으로 추측하거나 JS로 측정하지 않고, CSS `frame-sizing: content-height`(너비는 `content-width`, 논리 속성은 `content-block-size` / `content-inline-size`)만으로 임베드 콘텐츠에 맞출 수 있습니다. 부모와 자식 양쪽이 모두 옵트인하는 방식이며, 임베드 페이지의 `<head>`에 `<meta name=\"responsive-embedded-sizing\">`를 추가해 크기 공유를 허용합니다.",
+      "note": "Chrome 154부터 지원합니다. 무한 레이아웃 루프를 막기 위해 리사이즈는 초기 로드 시 1회만 실행되며, 높이가 동적으로 바뀔 때는 임베드 측에서 `window.requestResize()`를 호출해야 합니다.",
+      "code_replacements": {
+        "/* 親ページ側 */": "/* 부모 페이지 측 */",
+        "/* 埋め込み側の <head> に以下を記述": "/* 임베드 페이지의 <head>에 아래 태그 추가"
+      },
+      "link_labels": [
+        "@ChromiumDev 게시물 (CSS Wrapped 2026 소개)"
+      ]
+    },
+    "2026-12-22-02": {
+      "title": "`background-clip: border-area`, 주요 브라우저에서 폭넓게 지원",
+      "summary": "`background-clip: border-area`를 지정하면 요소의 배경을 테두리(border) 영역에만 잘라 그릴 수 있습니다. 둥근 모서리의 그라데이션 테두리를 가상 요소나 래퍼, 마스크 없이 작성할 수 있어 기존 우회 기법을 깔끔하게 대체할 수 있습니다.",
+      "note": "`border-width`와 `border-style`은 그대로 반영되며, `border-color`의 투명도는 배경 클립에 영향을 주지 않습니다.",
+      "link_labels": [
+        "@stolinski 게시물",
+        "background-clip (MDN)"
+      ]
+    },
+    "2026-12-22-03": {
+      "title": "`@function`과 `if()`로 여백 계산과 상태별 배색을 CSS만으로 해결",
+      "summary": "CSS 사용자 정의 함수 `@function`으로 여백 배율 계산이나 색상 혼합을 한곳에 모으고, `if()`와 `style()` 쿼리로 상태에 따른 색상을 속성 안에서 바로 선택할 수 있습니다. 반복되는 계산과 조건 분기가 많은 컴포넌트 스타일을 간결하게 유지할 수 있습니다.",
+      "note": "2026년 12월 기준 `if()`는 Chrome・Edge 137+ / Safari 27.3+, `@function`은 Chrome・Edge 139+ / Safari 27.3+에서 지원하며 Firefox는 미지원입니다. `@supports` 바깥에 기본 폴백 값을 함께 작성해 주세요.",
+      "link_labels": [
+        "@hiro_ghap1 게시물",
+        "Zenn 해설 글 (@function과 if())"
+      ]
+    },
+    "2026-12-22-04": {
+      "title": "Firefox 159에서 Scroll-driven animations 지원: JS 없는 스크롤 연동 연출",
+      "summary": "Firefox 159에 CSS Scroll-driven animations가 구현되어, 시간 기반이 아니라 스크롤 위치에 연동되는 진행률 바, 패럴랙스, 등장 애니메이션을 JS 없이 작성할 수 있게 되었습니다. SVG 필터와 조합한 표현도 주요 환경에서 시험하기 쉬워졌습니다.",
+      "note": "Firefox 공식 어드벤트 캘린더 19일 차에서도 소개되었습니다. 움직임을 줄이고 싶은 사용자를 위해 `prefers-reduced-motion` 대응과 함께 사용하는 것이 안전합니다.",
+      "link_labels": [
+        "@osugi_tools 게시물",
+        "@jh3yy 게시물",
+        "CSS scroll-driven animations (MDN)"
+      ]
+    },
+    "2026-12-22-05": {
+      "title": "`text-autospace: normal`로 CJK 문자와 영숫자 사이에 1/8 간격 자동 삽입",
+      "summary": "`body` 등에 `text-autospace: normal`을 지정하면 한중일(CJK) 문자와 영문・숫자 사이에 약 1/8 폭의 간격이 자동으로 들어갑니다. 수동으로 공백을 넣지 않아도 날짜나 아이디가 섞인 문장이 읽기 좋게 정돈됩니다.",
+      "note": "기존 수동 공백을 1/8 폭으로 맞춰 주는 `replace` 값은 2026년 12월 기준 주요 브라우저 미구현입니다. 또한 레이아웃 계산 비용이 소폭 늘어날 수 있는 점도 참고하세요.",
+      "link_labels": [
+        "@SuzuTomo2001 게시물",
+        "Zenn 해설 글 (text-autospace 가이드)"
+      ]
+    },
+    "2026-12-22-06": {
+      "title": "`scroll-snap` 기반으로 모바일 바텀 시트를 만드는 `pure-web-bottom-sheet`",
+      "summary": "화면 아래에서 올라오는 바텀 시트를 JS 애니메이션 대신 브라우저 표준 `scroll-snap`, 스크롤 구동 애니메이션, `<dialog>`, Popover API 조합으로 구현한 경량 웹 컴포넌트 해설입니다. 외부 의존성 없이 터치와 키보드 조작을 모두 지원하는 설계가 참고할 만합니다.",
+      "note": "MIT 라이선스로 공개되어 있으며, 스와이프로 닫기 같은 보조 기능에만 최소한의 JS를 사용합니다.",
+      "link_labels": [
+        "@c_aca_webdesign 게시물",
+        "Coliss 해설 글 (pure-web-bottom-sheet)"
+      ]
+    },
+    "2026-12-22-07": {
+      "title": "`<img controls>`로 공간 사진・파노라마를 JS 없이 몰입형 표시 (visionOS 27)",
+      "summary": "visionOS 27 Safari에서는 `<img>`에 `controls` 속성만 붙여도 공간 사진과 파노라마 이미지를 전체 화면 몰입형으로 볼 수 있는 UI를 브라우저가 자동 제공합니다. 커스텀 버튼이나 JS 제어 코드를 작성할 필요가 없습니다.",
+      "note": "visionOS 27용 기능으로, 인라인에서는 일반 2D 이미지로 보이고 전체 화면 전환 시 공간・파노라마 모드로 바뀝니다. 미지원 브라우저에서는 속성이 무시되어 안전하게 폴백합니다.",
+      "link_labels": [
+        "@daruyanagi 게시물",
+        "WebKit 블로그 (Introducing <img controls>)"
+      ]
+    },
+    "2026-12-22-08": {
+      "title": "문의 폼 이탈을 줄이는 접근성 기본 체크 4가지",
+      "summary": "입력란에 플레이스홀더만 두지 않고 항상 보이는 `<label>`을 붙이고, 오류는 빨간색만으로 표시하지 않고 구체적인 문구로 안내하며, Tab 키 이동 순서를 자연스럽게 유지하고, 이미지 전송 버튼에 대체 텍스트(`aria-label` 등)를 붙이는 4가지만 지켜도 모두가 쓰기 편한 폼이 됩니다.",
+      "link_labels": [
+        "@kazm_n18 게시물"
+      ]
+    },
+    "2026-12-22-09": {
+      "title": "표준 HTML이라고 무조건 접근성이 좋은 것은 아니다: 쓰기 전 멈춰 생각해 볼 요소・속성 3가지",
+      "summary": "HTMHell Advent Calendar 2026 20일 차 글에서는 명세의 한계나 잦은 오용 때문에 습관적으로 쓰지 말아야 할 대표 HTML로 `disabled` 속성, `<select>` 요소, `<dialog>` 요소를 꼽습니다. 표준 요소라도 그 UI가 정말 필요한지 비판적으로 돌아보는 시각이 실무에 도움이 됩니다.",
+      "note": "원문에서는 각 요소별로 피해야 할 상황과 사용해도 좋은 상황을 정리하고 있습니다.",
+      "link_labels": [
+        "@kazuhito 게시물",
+        "HTMHell 아티클 (HTML I refuse to use)"
+      ]
+    }
+  }
+}

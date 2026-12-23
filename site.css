@@ -1074,3 +1074,289 @@ h1, h2, h3, h4, .ods-heading, .ods-card__title {
 .site-article-card .ods-heading {
   min-inline-size: 0;
 }
+
+/* ==========================================================================
+   多言語対応（en / zh-Hans / ko）：書体・行間・折り返し、言語切替UI、未翻訳案内
+   ※ ds/ は自動生成ファイルのため触らず、site.css 側で上書きして検証する
+   ========================================================================== */
+
+[data-product-type="media"]:lang(en) {
+  --font-family-jp: var(--font-family-latin), "IBM Plex Sans JP", system-ui, sans-serif;
+  --typography-body-default-font-family: var(--font-family-latin), "IBM Plex Sans JP", system-ui, sans-serif;
+  --typography-body-small-font-family: var(--font-family-latin), "IBM Plex Sans JP", system-ui, sans-serif;
+  --typography-nav-link-font-family: var(--font-family-latin), "IBM Plex Sans JP", system-ui, sans-serif;
+  --typography-label-button-font-family: var(--font-family-latin), "IBM Plex Sans JP", system-ui, sans-serif;
+  --type-font-heading: var(--font-family-latin), "IBM Plex Sans JP", system-ui, sans-serif;
+  --type-font-hero: var(--font-family-latin), "IBM Plex Sans JP", system-ui, sans-serif;
+  --typography-body-default-line-height: 1.65;
+  --typography-body-small-line-height: 1.6;
+  --media-body-measure: 66ch;
+}
+
+[data-product-type="media"]:lang(zh-Hans) {
+  --font-family-jp: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "IBM Plex Sans JP", sans-serif;
+  --typography-body-default-font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "IBM Plex Sans JP", sans-serif;
+  --typography-body-small-font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "IBM Plex Sans JP", sans-serif;
+  --typography-nav-link-font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "IBM Plex Sans JP", sans-serif;
+  --typography-label-button-font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "IBM Plex Sans JP", sans-serif;
+  --type-font-heading: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "IBM Plex Sans JP", sans-serif;
+  --type-font-hero: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "IBM Plex Sans JP", sans-serif;
+  --typography-body-default-line-height: 1.8;
+}
+
+[data-product-type="media"]:lang(ko) {
+  --font-family-jp: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "IBM Plex Sans JP", sans-serif;
+  --typography-body-default-font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "IBM Plex Sans JP", sans-serif;
+  --typography-body-small-font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "IBM Plex Sans JP", sans-serif;
+  --typography-nav-link-font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "IBM Plex Sans JP", sans-serif;
+  --typography-label-button-font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "IBM Plex Sans JP", sans-serif;
+  --type-font-heading: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "IBM Plex Sans JP", sans-serif;
+  --type-font-hero: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "IBM Plex Sans JP", sans-serif;
+  --typography-body-default-line-height: 1.75;
+}
+
+:lang(ko) body,
+:lang(ko) h1,
+:lang(ko) h2,
+:lang(ko) h3,
+:lang(ko) h4,
+:lang(ko) .ods-heading,
+:lang(ko) .ods-card__title,
+:lang(ko) .ods-card__body,
+:lang(ko) .ods-hero__lead,
+:lang(ko) .tip-card__summary,
+:lang(ko) .site-bookmark-card__summary,
+:lang(ko) .site-article-card__summary,
+:lang(ko) .about-block p,
+:lang(ko) .about-thanks-card p {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.site-hero--about .site-hero-back {
+  margin: 0;
+}
+
+/* 言語切替UI（<details> + 言語リンク） */
+.site-lang-switcher {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.site-lang-switcher__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  box-sizing: border-box;
+  min-block-size: 36px;
+  padding: var(--space-6) var(--space-10);
+  border: var(--border-width-default) solid var(--color-border-frame);
+  border-radius: var(--type-radius-control);
+  background-color: var(--color-bg-default);
+  color: var(--color-text-primary);
+  font-family: var(--typography-nav-link-font-family);
+  font-size: var(--font-size-13);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-line-height-base);
+  white-space: nowrap;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.site-lang-switcher__trigger::-webkit-details-marker {
+  display: none;
+}
+
+.site-lang-switcher__trigger:hover {
+  background-color: var(--color-bg-surface);
+}
+
+.site-lang-switcher__trigger:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--border-offset-focus);
+}
+
+.site-lang-switcher__chevron {
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.site-lang-switcher[open] .site-lang-switcher__chevron {
+  transform: rotate(180deg);
+}
+
+.site-lang-switcher__menu {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + var(--space-6));
+  z-index: 30;
+  min-inline-size: 8.5rem;
+  margin: 0;
+  padding: var(--space-6);
+  list-style: none;
+  border: var(--type-border-control) solid var(--color-border-frame);
+  border-radius: var(--type-radius-control);
+  background-color: var(--color-bg-default);
+  box-shadow: var(--type-shadow-raised);
+}
+
+.site-lang-switcher__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-8) var(--space-10);
+  border-radius: var(--radius-6);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-14);
+  line-height: var(--font-line-height-base);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-lang-switcher__option:hover {
+  background-color: var(--color-bg-surface);
+}
+
+.site-lang-switcher__option:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--border-offset-focus);
+}
+
+.site-lang-switcher__option--current {
+  background-color: var(--color-bg-label);
+  font-weight: var(--font-weight-bold);
+}
+
+/* ヘッダー幅の調整：1025〜1160px は余白を詰め、769〜1024px は「最新号を読む」を外して横はみ出しゼロにする */
+@media (1025px <= width <= 1160px) {
+  .ods-header__bar {
+    gap: var(--space-14);
+    padding-inline: var(--space-20);
+  }
+
+  .ods-header__panel,
+  .ods-header__list {
+    gap: var(--space-12);
+  }
+
+  .ods-header__link {
+    padding-inline: var(--space-6);
+  }
+}
+
+@media (769px <= width <= 1024px) {
+  .ods-header__action {
+    display: none;
+  }
+
+  .ods-header__bar {
+    gap: var(--space-12);
+    padding-inline: var(--space-16);
+  }
+
+  .ods-header__panel,
+  .ods-header__list {
+    gap: var(--space-8);
+  }
+
+  .ods-header__link {
+    padding-inline: var(--space-6);
+  }
+}
+
+@media (769px <= width <= 880px) {
+  .ods-header__bar {
+    gap: var(--space-8);
+    padding-inline: var(--space-12);
+  }
+
+  .ods-header__list {
+    gap: var(--space-4);
+  }
+
+  .ods-header__link {
+    padding-inline: var(--space-4);
+    font-size: var(--font-size-13);
+  }
+
+  .site-lang-switcher__trigger {
+    padding: var(--space-6) var(--space-8);
+  }
+}
+
+@media (width <= 768px) {
+  .site-lang-switcher {
+    margin-inline-start: auto;
+  }
+}
+
+@media (width <= 375px) {
+  .site-lang-switcher__trigger {
+    padding: var(--space-4) var(--space-8);
+    font-size: var(--font-size-12);
+  }
+}
+
+/* 未翻訳記事の日本語版ラベル（バックナンバー・記事一覧・お気に入り） */
+.site-lang-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px var(--space-8);
+  border: var(--border-width-hairline) solid var(--color-border-frame);
+  border-radius: var(--type-radius-label);
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-12);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* 未翻訳号から言語切替で移動したときの案内バナー */
+.site-untranslated-banner-wrap[hidden] {
+  display: none;
+}
+
+.site-untranslated-banner-wrap {
+  padding-block-start: var(--space-20);
+}
+
+.site-untranslated-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  padding: var(--space-12) var(--space-16);
+  border: var(--border-width-default) solid var(--color-border-frame);
+  border-radius: var(--type-radius-control);
+  background-color: var(--color-bg-surface);
+}
+
+.site-untranslated-banner__text {
+  margin: 0;
+  font-size: var(--typography-body-small-font-size);
+  line-height: var(--typography-body-small-line-height);
+}
+
+.site-untranslated-banner__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.site-untranslated-banner__close {
+  padding: var(--space-4) var(--space-8);
+  border: var(--border-width-hairline) solid var(--color-border-frame);
+  border-radius: var(--radius-6);
+  background-color: var(--color-bg-default);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-12);
+  cursor: pointer;
+}
+
+.site-untranslated-banner__close:hover {
+  color: var(--color-text-primary);
+}

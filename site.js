@@ -1,4 +1,52 @@
 (() => {
+  // ページ埋め込みの多言語UI辞書（日本語デフォルトにフォールバック）
+  const DEFAULT_I18N = {
+    menuOpen: "メニューを開く",
+    menuClose: "メニューを閉じる",
+    copied: "コピーしました",
+    copyFailed: "コピーできませんでした",
+    bookmarksCountAria: "お気に入り {count}件",
+    viewList: "一覧を見る",
+    closeToastAria: "通知を閉じる",
+    close: "閉じる",
+    bookmarkAdd: "お気に入りに追加",
+    bookmarkRemove: "お気に入りから外す",
+    bookmarkAdded: "お気に入りに追加しました",
+    bookmarkRemoved: "お気に入りから外しました",
+    bookmarksLoading: "お気に入りを読み込んでいます。",
+    bookmarksError: "お気に入りの一覧を読み込めませんでした。時間をおいて再度お試しください。",
+    articlesLoading: "記事一覧を読み込んでいます。",
+    articlesError: "記事一覧を読み込めませんでした。時間をおいて再度お試しください。",
+    all: "すべて",
+    articlesCount: "{count}件の記事",
+    unknownCategory: "指定されたカテゴリ「{category}」は見つからなかったため、すべての記事を表示しています。",
+    emptyCategory: "このカテゴリの記事はまだありません。",
+    emptyArticles: "公開中の記事はありません。",
+    issueShort: "第{n}号",
+    metaSep: " ・ ",
+    untranslatedBadge: "日本語",
+    untranslatedBanner: "{date} 号は現在日本語版のみ公開しています。",
+    untranslatedBannerLink: "日本語版で読む",
+  };
+
+  let I18N = DEFAULT_I18N;
+  const i18nEl = document.getElementById("site-i18n");
+  if (i18nEl?.textContent) {
+    try {
+      const parsed = JSON.parse(i18nEl.textContent);
+      if (parsed && typeof parsed === "object") {
+        I18N = { ...DEFAULT_I18N, ...parsed };
+      }
+    } catch {
+      I18N = DEFAULT_I18N;
+    }
+  }
+
+  const t = (key, vars = {}) => {
+    const raw = typeof I18N[key] === "string" ? I18N[key] : DEFAULT_I18N[key] ?? key;
+    return raw.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? String(vars[k]) : `{${k}}`));
+  };
+
   // SP ヘッダーメニュー開閉（ODS Header.tsx の挙動に合わせる）
   const header = document.querySelector(".ods-header");
   const menuBtn = header?.querySelector(".ods-header__menu-button");
@@ -20,7 +68,7 @@
       isOpen = nextOpen;
       header.classList.toggle("ods-header--open", isOpen);
       menuBtn.setAttribute("aria-expanded", String(isOpen));
-      menuBtn.setAttribute("aria-label", isOpen ? "メニューを閉じる" : "メニューを開く");
+      menuBtn.setAttribute("aria-label", isOpen ? t("menuClose") : t("menuOpen"));
       menuBtn.innerHTML = isOpen ? closeIconMarkup : barsIconMarkup;
       document.body.style.overflow = isOpen ? "hidden" : "";
       if (isOpen) {
@@ -51,6 +99,75 @@
         placeBackdrop();
       }
     });
+  }
+
+  // 言語切替メニュー（JS不要で開閉・遷移できる <details> の補助）
+  const langSwitchers = document.querySelectorAll("[data-lang-switcher]");
+  const syncSwitcherQuery = () => {
+    const search = location.search || "";
+    document.querySelectorAll("[data-lang-switcher] a[data-preserve-query]").forEach((a) => {
+      if (!(a instanceof HTMLAnchorElement)) return;
+      const baseHref = a.getAttribute("data-base-href") || a.getAttribute("href") || "";
+      if (!a.getAttribute("data-base-href")) a.setAttribute("data-base-href", baseHref.split("?")[0]);
+      const cleanBase = a.getAttribute("data-base-href") || "";
+      a.setAttribute("href", search ? `${cleanBase}${search}` : cleanBase);
+    });
+  };
+  syncSwitcherQuery();
+
+  langSwitchers.forEach((details) => {
+    if (!(details instanceof HTMLDetailsElement)) return;
+    details.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const link = target.closest("a[data-preserve-hash]");
+      if (link instanceof HTMLAnchorElement && location.hash) {
+        const base = (link.getAttribute("href") || "").split("#")[0];
+        link.setAttribute("href", `${base}${location.hash}`);
+      }
+    });
+    document.addEventListener("click", (event) => {
+      if (!details.open) return;
+      const target = event.target;
+      if (target instanceof Node && !details.contains(target)) {
+        details.open = false;
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (details.open && event.key === "Escape") {
+        details.open = false;
+        const summary = details.querySelector("summary");
+        if (summary instanceof HTMLElement) summary.focus();
+      }
+    });
+  });
+
+  // 未翻訳号からの言語切替時にトップページで短い案内を表示
+  const untranslatedNotice = document.querySelector("[data-untranslated-notice]");
+  if (untranslatedNotice instanceof HTMLElement) {
+    const params = new URLSearchParams(location.search);
+    const date = params.get("untranslated");
+    if (date && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      const jaRoot = untranslatedNotice.getAttribute("data-ja-root") || "../";
+      const textEl = untranslatedNotice.querySelector("[data-untranslated-text]");
+      const linkEl = untranslatedNotice.querySelector("[data-untranslated-link]");
+      const closeBtn = untranslatedNotice.querySelector("[data-untranslated-close]");
+      if (textEl) textEl.textContent = t("untranslatedBanner", { date });
+      if (linkEl instanceof HTMLAnchorElement) {
+        linkEl.setAttribute("href", `${jaRoot}${date}/`);
+        linkEl.textContent = t("untranslatedBannerLink");
+      }
+      untranslatedNotice.hidden = false;
+      if (closeBtn instanceof HTMLButtonElement) {
+        closeBtn.addEventListener("click", () => {
+          untranslatedNotice.hidden = true;
+          params.delete("untranslated");
+          const nextSearch = params.toString();
+          const nextUrl = `${location.pathname}${nextSearch ? `?${nextSearch}` : ""}${location.hash}`;
+          history.replaceState(null, "", nextUrl);
+        });
+      }
+    }
   }
 
   // CodeSnippet コピーボタン
@@ -87,7 +204,7 @@
         ta.remove();
       }
       if (statusEl) {
-        statusEl.textContent = ok ? "コピーしました" : "コピーできませんでした";
+        statusEl.textContent = ok ? t("copied") : t("copyFailed");
         if (timer) clearTimeout(timer);
         timer = setTimeout(() => {
           statusEl.textContent = "";
@@ -96,7 +213,7 @@
     });
   });
 
-  // お気に入り（localStorage に記事IDだけを残す）
+  // お気に入り（localStorage に記事IDだけを残す。全言語で共通）
   const BOOKMARKS_KEY = "cssTipsBookmarksV1";
   const ARTICLE_ID_RE = /^\d{4}-\d{2}-\d{2}-\d{2}$/;
   const memoryIds = [];
@@ -116,16 +233,17 @@
     return storageAvailable;
   };
 
-  const normalizeIds = (value) => {
-    if (!Array.isArray(value)) return [];
+  const normalizeIds = (rawList) => {
+    if (!Array.isArray(rawList)) return [];
     const seen = new Set();
-    const ids = [];
-    for (const item of value) {
-      if (typeof item !== "string" || !ARTICLE_ID_RE.test(item) || seen.has(item)) continue;
-      seen.add(item);
-      ids.push(item);
+    const out = [];
+    for (const item of rawList) {
+      if (typeof item === "string" && ARTICLE_ID_RE.test(item) && !seen.has(item)) {
+        seen.add(item);
+        out.push(item);
+      }
     }
-    return ids;
+    return out;
   };
 
   const readBookmarkIds = () => {
@@ -141,24 +259,27 @@
 
   const writeBookmarkIds = (ids) => {
     const next = normalizeIds(ids);
-    memoryIds.splice(0, memoryIds.length, ...next);
-    if (!canUseLocalStorage()) return false;
+    if (!canUseLocalStorage()) {
+      memoryIds.splice(0, memoryIds.length, ...next);
+      return next;
+    }
     try {
       window.localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(next));
-      return true;
     } catch {
-      return false;
+      memoryIds.splice(0, memoryIds.length, ...next);
     }
+    return next;
   };
 
   const isSaved = (id) => readBookmarkIds().includes(id);
 
-  const setSaved = (id, saved) => {
-    if (!ARTICLE_ID_RE.test(id)) return readBookmarkIds();
-    const current = readBookmarkIds().filter((item) => item !== id);
-    if (saved) current.push(id);
-    writeBookmarkIds(current);
-    return current;
+  const toggleBookmarkId = (id) => {
+    if (!ARTICLE_ID_RE.test(id)) return false;
+    const current = readBookmarkIds();
+    const exists = current.includes(id);
+    const next = exists ? current.filter((x) => x !== id) : [...current, id];
+    writeBookmarkIds(next);
+    return !exists;
   };
 
   const updateCountIndicators = () => {
@@ -167,7 +288,7 @@
       if (count > 0) {
         el.hidden = false;
         el.textContent = String(count);
-        el.setAttribute("aria-label", `お気に入り ${count}件`);
+        el.setAttribute("aria-label", t("bookmarksCountAria", { count }));
       } else {
         el.hidden = true;
         el.textContent = "";
@@ -188,18 +309,12 @@
   const ensureToast = () => {
     if (toastEl instanceof HTMLElement) return toastEl;
     toastEl = document.createElement("div");
-    toastEl.className = "site-bookmark-toast";
-    toastEl.hidden = true;
+    toastEl.className = "site-toast";
     toastEl.setAttribute("role", "status");
     toastEl.setAttribute("aria-live", "polite");
-    toastEl.setAttribute("data-bookmark-toast", "");
+    toastEl.setAttribute("aria-atomic", "true");
+    toastEl.hidden = true;
     document.body.appendChild(toastEl);
-    toastEl.addEventListener("click", (event) => {
-      const target = event.target;
-      if (target instanceof Element && target.closest("[data-bookmark-toast-close]")) {
-        hideToast();
-      }
-    });
     return toastEl;
   };
 
@@ -214,36 +329,41 @@
     }
   };
 
-  const showToast = ({ message, showListLink }) => {
+  const showToast = ({ message, showLink = false }) => {
     const el = ensureToast();
     el.replaceChildren();
 
+    const inner = document.createElement("div");
+    inner.className = "site-toast__inner";
+
     const text = document.createElement("p");
-    text.className = "site-bookmark-toast__text";
+    text.className = "site-toast__message";
     text.textContent = message;
-    el.appendChild(text);
+    inner.appendChild(text);
 
     const actions = document.createElement("div");
-    actions.className = "site-bookmark-toast__actions";
+    actions.className = "site-toast__actions";
 
-    if (showListLink) {
+    if (showLink) {
       const link = document.createElement("a");
-      link.className = "ods-link";
+      link.className = "ods-link site-toast__link";
       link.href = bookmarksPageHref();
-      link.textContent = "一覧を見る";
+      link.textContent = t("viewList");
       actions.appendChild(link);
     }
 
     const closeBtn = document.createElement("button");
-    closeBtn.className = "site-bookmark-toast__close";
+    closeBtn.className = "site-toast__close";
     closeBtn.type = "button";
-    closeBtn.setAttribute("data-bookmark-toast-close", "");
-    closeBtn.setAttribute("aria-label", "通知を閉じる");
-    closeBtn.textContent = "閉じる";
+    closeBtn.setAttribute("aria-label", t("closeToastAria"));
+    closeBtn.textContent = t("close");
+    closeBtn.addEventListener("click", hideToast);
     actions.appendChild(closeBtn);
-    el.appendChild(actions);
 
+    inner.appendChild(actions);
+    el.appendChild(inner);
     el.hidden = false;
+
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
       hideToast();
@@ -254,16 +374,14 @@
     const id = btn.getAttribute("data-bookmark-toggle");
     if (!id) return;
     const saved = isSaved(id);
-    const label = saved ? "お気に入りから外す" : "お気に入りに追加";
+    const label = saved ? t("bookmarkRemove") : t("bookmarkAdd");
     btn.setAttribute("aria-pressed", saved ? "true" : "false");
     btn.setAttribute("aria-label", label);
     btn.setAttribute("title", label);
   };
 
   const syncAllToggles = () => {
-    document.querySelectorAll("[data-bookmark-toggle]").forEach((btn) => {
-      if (btn instanceof HTMLButtonElement) syncToggleButton(btn);
-    });
+    document.querySelectorAll("[data-bookmark-toggle]").forEach(syncToggleButton);
   };
 
   const esc = (str) =>
@@ -274,12 +392,13 @@
       .replaceAll('"', "&quot;")
       .replaceAll("'", "&#39;");
 
+  const INLINE_RE = /`([^`]+)`|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
+
   const inlineHtml = (text) => {
     const src = String(text ?? "");
-    const re = /`([^`]+)`|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
     let out = "";
     let last = 0;
-    for (const m of src.matchAll(re)) {
+    for (const m of src.matchAll(INLINE_RE)) {
       out += esc(src.slice(last, m.index));
       if (m[1] !== undefined) {
         out += `<code class="site-inline-code">${esc(m[1])}</code>`;
@@ -294,10 +413,9 @@
 
   const headingHtml = (text) => {
     const src = String(text ?? "");
-    const re = /`([^`]+)`|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
     let out = "";
     let last = 0;
-    for (const m of src.matchAll(re)) {
+    for (const m of src.matchAll(INLINE_RE)) {
       out += esc(src.slice(last, m.index));
       if (m[1] !== undefined) {
         out += `<code class="site-inline-code">${esc(m[1])}</code>`;
@@ -325,6 +443,14 @@
     return wrap;
   };
 
+  const appendUntranslatedBadge = (container, article) => {
+    if (article?.translated !== false) return;
+    const badge = document.createElement("span");
+    badge.className = "site-lang-badge";
+    badge.textContent = t("untranslatedBadge");
+    container.append(" ", badge);
+  };
+
   const bookmarksRoot = document.querySelector("[data-bookmarks-root]");
 
   const renderBookmarksPage = async () => {
@@ -347,18 +473,18 @@
       }
     };
 
-    showStatus("お気に入りを読み込んでいます。");
+    showStatus(t("bookmarksLoading"));
 
     let articles = [];
     let categoryRows = [];
     try {
       const res = await fetch(articlesSrc, { credentials: "same-origin" });
-      if (!res.ok) throw new Error("bad status");
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const json = await res.json();
       articles = Array.isArray(json?.articles) ? json.articles : [];
       categoryRows = Array.isArray(json?.categories) ? json.categories : [];
     } catch {
-      showStatus("お気に入りの一覧を読み込めませんでした。時間をおいて再度お試しください。");
+      showStatus(t("bookmarksError"));
       return;
     }
 
@@ -413,9 +539,10 @@
       const meta = document.createElement("p");
       meta.className = "site-bookmark-card__meta";
       const date = typeof article.date === "string" ? article.date : "";
-      const issue = article.issue != null ? `第${article.issue}号` : "";
+      const issue = article.issue != null ? t("issueShort", { n: article.issue }) : "";
       const section = typeof article.section === "string" ? article.section : "";
-      meta.textContent = [date, issue, section].filter(Boolean).join(" ・ ");
+      meta.textContent = [date, issue, section].filter(Boolean).join(t("metaSep"));
+      appendUntranslatedBadge(meta, article);
 
       const title = document.createElement("h2");
       title.className = "ods-heading ods-heading--3";
@@ -426,11 +553,16 @@
           ? article.url
           : `./${date}/#tip-${article.number ?? ""}`;
       link.href = href;
+      if (article.translated === false) {
+        link.setAttribute("lang", "ja");
+        link.setAttribute("hreflang", "ja");
+      }
       link.innerHTML = headingHtml(article.title ?? "");
       title.appendChild(link);
 
       const summary = document.createElement("p");
       summary.className = "site-bookmark-card__summary";
+      if (article.translated === false) summary.setAttribute("lang", "ja");
       summary.innerHTML = inlineHtml(article.summary ?? "");
 
       const tags = renderCategoryTagList(article.categories, categoryLabels, "./");
@@ -438,11 +570,11 @@
       const actions = document.createElement("div");
       actions.className = "site-bookmark-card__actions";
       const removeBtn = document.createElement("button");
-      removeBtn.className = "site-bookmark-remove";
+      removeBtn.className = "ods-button ods-button--secondary";
       removeBtn.type = "button";
       removeBtn.setAttribute("data-bookmark-remove", article.id);
-      removeBtn.setAttribute("aria-label", "お気に入りから外す");
-      removeBtn.textContent = "お気に入りから外す";
+      removeBtn.setAttribute("aria-label", t("bookmarkRemove"));
+      removeBtn.textContent = t("bookmarkRemove");
       actions.appendChild(removeBtn);
 
       card.append(meta, title, summary);
@@ -457,38 +589,37 @@
     const target = event.target;
     if (!(target instanceof Element)) return;
 
-    const toggle = target.closest("[data-bookmark-toggle]");
-    if (toggle instanceof HTMLButtonElement) {
-      const id = toggle.getAttribute("data-bookmark-toggle");
+    const toggleBtn = target.closest("[data-bookmark-toggle]");
+    if (toggleBtn instanceof HTMLButtonElement) {
+      const id = toggleBtn.getAttribute("data-bookmark-toggle");
       if (!id) return;
-      const nextSaved = !isSaved(id);
-      setSaved(id, nextSaved);
-      syncToggleButton(toggle);
+      const nextSaved = toggleBookmarkId(id);
+      syncAllToggles();
       updateCountIndicators();
       showToast({
-        message: nextSaved ? "お気に入りに追加しました" : "お気に入りから外しました",
-        showListLink: nextSaved,
+        message: nextSaved ? t("bookmarkAdded") : t("bookmarkRemoved"),
+        showLink: nextSaved,
       });
-      if (bookmarksRoot) renderBookmarksPage();
       return;
     }
 
-    const remove = target.closest("[data-bookmark-remove]");
-    if (remove instanceof HTMLButtonElement) {
-      const id = remove.getAttribute("data-bookmark-remove");
+    const removeBtn = target.closest("[data-bookmark-remove]");
+    if (removeBtn instanceof HTMLButtonElement) {
+      const id = removeBtn.getAttribute("data-bookmark-remove");
       if (!id) return;
-      setSaved(id, false);
+      writeBookmarkIds(readBookmarkIds().filter((x) => x !== id));
+      syncAllToggles();
       updateCountIndicators();
       showToast({
-        message: "お気に入りから外しました",
-        showListLink: false,
+        message: t("bookmarkRemoved"),
+        showLink: false,
       });
       renderBookmarksPage();
     }
   });
 
   window.addEventListener("storage", (event) => {
-    if (event.key !== BOOKMARKS_KEY && event.key !== null) return;
+    if (event.key !== null && event.key !== BOOKMARKS_KEY) return;
     syncAllToggles();
     updateCountIndicators();
     if (bookmarksRoot) renderBookmarksPage();
@@ -517,43 +648,41 @@
       }
     };
 
-    showStatus("記事一覧を読み込んでいます。");
+    showStatus(t("articlesLoading"));
 
     let articles = [];
     let categoryRows = [];
     try {
       const res = await fetch(articlesSrc, { credentials: "same-origin" });
-      if (!res.ok) throw new Error("bad status");
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const json = await res.json();
       articles = Array.isArray(json?.articles) ? json.articles : [];
       categoryRows = Array.isArray(json?.categories) ? json.categories : [];
     } catch {
-      showStatus("記事一覧を読み込めませんでした。時間をおいて再度お試しください。");
+      showStatus(t("articlesError"));
       return;
     }
 
-    const categories = [];
     const categoryLabels = new Map();
     const validIds = new Set();
     for (const row of categoryRows) {
-      if (!row || typeof row.id !== "string" || typeof row.label !== "string") continue;
-      categories.push({ id: row.id, label: row.label });
-      categoryLabels.set(row.id, row.label);
-      validIds.add(row.id);
+      if (row && typeof row.id === "string" && typeof row.label === "string") {
+        validIds.add(row.id);
+        categoryLabels.set(row.id, row.label);
+      }
     }
 
-    const published = articles.filter(
-      (article) => article && typeof article.id === "string" && ARTICLE_ID_RE.test(article.id)
-    );
-
-    const counts = new Map(categories.map((c) => [c.id, 0]));
+    const published = articles.filter((a) => a && typeof a.id === "string" && ARTICLE_ID_RE.test(a.id));
+    const counts = new Map();
+    for (const id of validIds) counts.set(id, 0);
     for (const article of published) {
-      for (const id of Array.isArray(article.categories) ? article.categories : []) {
+      if (!Array.isArray(article.categories)) continue;
+      for (const id of article.categories) {
         if (counts.has(id)) counts.set(id, counts.get(id) + 1);
       }
     }
 
-    if (filtersEl instanceof HTMLElement) {
+    if (filtersEl instanceof HTMLElement && categoryRows.length > 0) {
       filtersEl.replaceChildren();
       const makeChip = (id, label, count) => {
         const btn = document.createElement("button");
@@ -564,15 +693,15 @@
         btn.textContent = `${label} (${count})`;
         return btn;
       };
-      filtersEl.appendChild(makeChip("", "すべて", published.length));
-      for (const cat of categories) {
-        filtersEl.appendChild(makeChip(cat.id, cat.label, counts.get(cat.id) ?? 0));
+      filtersEl.appendChild(makeChip("", t("all"), published.length));
+      for (const row of categoryRows) {
+        filtersEl.appendChild(makeChip(row.id, row.label, counts.get(row.id) ?? 0));
       }
     }
 
     const readRequestedCategory = () => {
       const raw = new URLSearchParams(location.search).get("category");
-      if (raw == null || raw === "") return { id: "", unknown: false };
+      if (raw === null || raw === "") return { id: "", unknown: false };
       if (validIds.has(raw)) return { id: raw, unknown: false };
       return { id: "", unknown: true, raw };
     };
@@ -588,17 +717,17 @@
       }
 
       const visible = selected
-        ? published.filter((article) => Array.isArray(article.categories) && article.categories.includes(selected))
+        ? published.filter((a) => Array.isArray(a.categories) && a.categories.includes(selected))
         : published;
 
       if (countEl instanceof HTMLElement) {
-        countEl.textContent = `${visible.length}件の記事`;
+        countEl.textContent = t("articlesCount", { count: visible.length });
       }
 
       if (unknown) {
-        showStatus(`指定されたカテゴリ「${unknownRaw}」は見つからなかったため、すべての記事を表示しています。`);
+        showStatus(t("unknownCategory", { category: unknownRaw }));
       } else if (visible.length === 0) {
-        showStatus(selected ? "このカテゴリの記事はまだありません。" : "公開中の記事はありません。");
+        showStatus(selected ? t("emptyCategory") : t("emptyArticles"));
       } else if (statusEl instanceof HTMLElement) {
         statusEl.hidden = true;
         statusEl.textContent = "";
@@ -623,16 +752,17 @@
         const meta = document.createElement("p");
         meta.className = "site-article-card__meta";
         const date = typeof article.date === "string" ? article.date : "";
-        const issue = article.issue != null ? `第${article.issue}号` : "";
-        meta.textContent = [date, issue].filter(Boolean).join(" ・ ");
+        const issue = article.issue != null ? t("issueShort", { n: article.issue }) : "";
+        meta.textContent = [date, issue].filter(Boolean).join(t("metaSep"));
+        appendUntranslatedBadge(meta, article);
 
         const bookmarkBtn = document.createElement("button");
         bookmarkBtn.className = "site-bookmark-toggle";
         bookmarkBtn.type = "button";
         bookmarkBtn.setAttribute("data-bookmark-toggle", article.id);
         bookmarkBtn.setAttribute("aria-pressed", "false");
-        bookmarkBtn.setAttribute("aria-label", "お気に入りに追加");
-        bookmarkBtn.setAttribute("title", "お気に入りに追加");
+        bookmarkBtn.setAttribute("aria-label", t("bookmarkAdd"));
+        bookmarkBtn.setAttribute("title", t("bookmarkAdd"));
         bookmarkBtn.innerHTML = `<svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>`;
         syncToggleButton(bookmarkBtn);
 
@@ -647,11 +777,16 @@
             ? article.url
             : `./${date}/#tip-${article.number ?? ""}`;
         link.href = href;
+        if (article.translated === false) {
+          link.setAttribute("lang", "ja");
+          link.setAttribute("hreflang", "ja");
+        }
         link.innerHTML = headingHtml(article.title ?? "");
         title.appendChild(link);
 
         const summary = document.createElement("p");
         summary.className = "site-article-card__summary";
+        if (article.translated === false) summary.setAttribute("lang", "ja");
         summary.innerHTML = inlineHtml(article.summary ?? "");
 
         card.append(head, title, summary);
@@ -665,9 +800,11 @@
     const writeCategoryUrl = (categoryId, mode) => {
       const next = articlesPageHref(categoryId);
       const current = `${location.pathname.split("/").pop() || "articles.html"}${location.search}`;
-      if (current === next) return;
-      if (mode === "replace") history.replaceState({ category: categoryId || "" }, "", next);
-      else history.pushState({ category: categoryId || "" }, "", next);
+      if (current !== next) {
+        if (mode === "replace") history.replaceState({ category: categoryId || "" }, "", next);
+        else history.pushState({ category: categoryId || "" }, "", next);
+      }
+      syncSwitcherQuery();
     };
 
     const syncFromLocation = (mode = "none") => {
@@ -676,6 +813,8 @@
       if (requested.unknown && mode !== "none") writeCategoryUrl("", "replace");
       else if (!requested.unknown && requested.id === "" && location.search && mode !== "none") {
         writeCategoryUrl("", "replace");
+      } else {
+        syncSwitcherQuery();
       }
     };
 
@@ -700,6 +839,8 @@
     applyFilter(initial.id, { unknown: initial.unknown, unknownRaw: initial.raw || "" });
     if (initial.unknown || ((new URLSearchParams(location.search).get("category") ?? "") === "" && location.search)) {
       writeCategoryUrl("", "replace");
+    } else {
+      syncSwitcherQuery();
     }
   };
 

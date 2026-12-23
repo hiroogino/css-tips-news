@@ -1,11 +1,23 @@
 /**
- * H-9 確認案のページ骨格と、トップ・号別・お気に入り・このサイトについて の HTML を組み立てる。
+ * H-9 確認案のページ骨格と、トップ・記事一覧・号別・お気に入り・このサイトについて の HTML を多言語（ja / en / zh-hans / ko）で組み立てる。
  */
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { CATEGORIES, articlesHref, categoryLabel } from "./categories.mjs";
+import { CATEGORIES } from "./categories.mjs";
 import { codeKind, visibleSections } from "./validate-issue.mjs";
+import {
+  DEFAULT_LANG,
+  LANG_BY_ID,
+  LANG_DEFS,
+  applyTranslationToIssue,
+  fmt,
+  langPrefix,
+  langUrlPrefix,
+  loadDict,
+  localizedCategoryLabel,
+  sitePrefix,
+} from "./i18n.mjs";
 import {
   esc,
   firstSentence,
@@ -22,15 +34,7 @@ export const SITE_NAME = "CSS・HTML Tips";
 export const SITE_ORIGIN = "https://hiroogino.github.io/css-tips-news";
 export const OPERATOR_NAME = "hiroZkZk";
 export const COPYRIGHT = `© 2026 ${OPERATOR_NAME}`;
-export const SHARE_ON_X_TEXT =
-  "CSS・HTML Tips\nXの公開投稿と技術記事から、CSS・HTMLの実用的なTipsを毎日まとめて案内します。";
 export const SHARE_ON_X_VIA = "hiroHTMLCSSzkzk";
-export const SITE_TAGLINE = "技術の発見を、毎日の学びに。";
-export const OGP_IMAGE_ALT = "CSS・HTML Tips — 毎日更新。技術の発見を、毎日の学びに。";
-export const DEFAULT_DESCRIPTION =
-  "Xの公開投稿と公開技術記事から、CSS・HTMLの実用的なTipsを毎日まとめて元の投稿・記事へ案内するメディアです。";
-export const CODE_NOTE =
-  "掲載しているコードは、内容を分かりやすくするためにサイト側で用意した最小限のサンプル（例）です。正確な情報は、各記事の元の投稿・記事をご確認ください。";
 
 const BRAND_ICON = `<svg class="ods-header__icon" width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true" focusable="false">
   <rect x="0.75" y="0.75" width="28.5" height="28.5" rx="7.25" fill="var(--color-bg-icon)" stroke="var(--color-icon-brand)" stroke-width="1.5"></rect>
@@ -44,18 +48,32 @@ const EXTERNAL_ICON = `<svg class="ods-icon ods-icon--16" width="16" height="16"
 
 const X_SHARE_ICON = `<svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>`;
 
+const CHEVRON_ICON = `<svg class="site-lang-switcher__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg>`;
+
+const BOOKMARK_HEART_ICON = `<svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>`;
+
 export function absUrl(pathname) {
-  const path = pathname.startsWith("/") ? pathname : `/${pathname}`;
-  if (path === "/") return `${SITE_ORIGIN}/`;
-  return `${SITE_ORIGIN}${path}`;
+  const p = pathname.startsWith("/") ? pathname : `/${pathname}`;
+  if (p === "/") return `${SITE_ORIGIN}/`;
+  return `${SITE_ORIGIN}${p}`;
 }
 
-export function issuePath(date) {
-  return `/${date}/`;
+export function issuePath(date, lang = DEFAULT_LANG) {
+  return `${langUrlPrefix(lang)}/${date}/`;
 }
 
-function prefix(depth) {
-  return depth === 0 ? "./" : "../".repeat(depth);
+function pageAbsPath(pageType, lang, date = "") {
+  const pref = langUrlPrefix(lang);
+  if (pageType === "top") return pref ? `${pref}/` : "/";
+  if (pageType === "articles") return `${pref}/articles.html`;
+  if (pageType === "bookmarks") return `${pref}/bookmarks.html`;
+  if (pageType === "about") return `${pref}/about.html`;
+  if (pageType === "issue") return `${pref}/${date}/`;
+  return pref ? `${pref}/` : "/";
+}
+
+function safeJsonForScript(obj) {
+  return JSON.stringify(obj).replaceAll("<", "\u003c");
 }
 
 export function loadCloudflareWebAnalyticsToken() {
@@ -76,73 +94,112 @@ function renderCloudflareWebAnalytics() {
   return `<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "${token}"}'></script><!-- End Cloudflare Web Analytics -->`;
 }
 
-function issueHref(depth, date) {
-  return `${prefix(depth)}${date}/`;
+function issueHref(langDepth, date) {
+  return `${langPrefix(langDepth)}${date}/`;
 }
 
-function homeHref(depth) {
-  return `${prefix(depth)}index.html`;
+function jaIssueHref(siteDepth, date) {
+  return `${sitePrefix(siteDepth)}${date}/`;
 }
 
-function aboutHref(depth, hash = "") {
-  return `${prefix(depth)}about.html${hash}`;
+function homeHref(langDepth) {
+  return `${langPrefix(langDepth)}index.html`;
 }
 
-function bookmarksHref(depth) {
-  return `${prefix(depth)}bookmarks.html`;
+function aboutHref(langDepth, hash = "") {
+  return `${langPrefix(langDepth)}about.html${hash}`;
 }
 
-function articlesPageHref(depth) {
-  return articlesHref(depth);
+function bookmarksHref(langDepth) {
+  return `${langPrefix(langDepth)}bookmarks.html`;
 }
 
-export function renderCategoryTags(categoryIds, depth) {
+function articlesPageHref(langDepth, categoryId = "") {
+  const base = `${langPrefix(langDepth)}articles.html`;
+  if (!categoryId) return base;
+  return `${base}?category=${encodeURIComponent(categoryId)}`;
+}
+
+function renderCategoryTags(categoryIds, langDepth, dict) {
   const ids = Array.isArray(categoryIds) ? categoryIds.filter((id) => typeof id === "string" && id) : [];
   if (ids.length === 0) return "";
   const tags = ids
     .map((id) => {
-      const href = articlesHref(depth, id);
-      return `<a class="site-category-tag" href="${esc(href)}">${esc(categoryLabel(id))}</a>`;
+      const href = articlesPageHref(langDepth, id);
+      return `<a class="site-category-tag" href="${esc(href)}">${esc(localizedCategoryLabel(dict, id))}</a>`;
     })
     .join("");
   return `<p class="site-category-tags">${tags}</p>`;
 }
 
-function shareOnXHref() {
+function shareOnXHref(lang, dict) {
   const params = new URLSearchParams({
-    text: SHARE_ON_X_TEXT,
-    url: `${SITE_ORIGIN}/`,
+    text: dict.shareText,
+    url: absUrl(pageAbsPath("top", lang)),
     via: SHARE_ON_X_VIA,
   });
   return `https://x.com/intent/post?${params.toString()}`;
 }
 
-function renderHead({ title, description, canonical, depth, extraHead = "" }) {
-  const base = prefix(depth);
+function renderAlternateLinks(availableLangs, pageType, date = "") {
+  if (!availableLangs || availableLangs.length <= 1) return "";
+  const lines = availableLangs.map((l) => {
+    const def = LANG_BY_ID.get(l);
+    return `  <link rel="alternate" hreflang="${esc(def.hreflang)}" href="${esc(absUrl(pageAbsPath(pageType, l, date)))}" />`;
+  });
+  lines.push(`  <link rel="alternate" hreflang="x-default" href="${esc(absUrl(pageAbsPath(pageType, DEFAULT_LANG, date)))}" />`);
+  return lines.join("\n");
+}
+
+function renderOgLocaleAlternates(availableLangs, currentLang) {
+  if (!availableLangs || availableLangs.length <= 1) return "";
+  return availableLangs
+    .filter((l) => l !== currentLang)
+    .map((l) => `  <meta property="og:locale:alternate" content="${esc(LANG_BY_ID.get(l).ogLocale)}">`)
+    .join("\n");
+}
+
+function renderExtraFontLink(lang) {
+  if (lang === "zh-hans") {
+    return `  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap">`;
+  }
+  if (lang === "ko") {
+    return `  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">`;
+  }
+  return "";
+}
+
+function renderHead({ lang, dict, title, description, canonical, siteDepth, pageType, date = "", availableLangs, extraHead = "" }) {
+  const langDef = LANG_BY_ID.get(lang);
+  const base = sitePrefix(siteDepth);
   const image = absUrl("/assets/ogp.png");
+  const alternates = renderAlternateLinks(availableLangs, pageType, date);
+  const ogAlts = renderOgLocaleAlternates(availableLangs, lang);
+  const extraFont = renderExtraFontLink(lang);
+
   return `<!DOCTYPE html>
-<html lang="ja">
+<html lang="${esc(langDef.htmlLang)}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${esc(canonical)}">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="${esc(SITE_NAME)}">
-  <meta property="og:locale" content="ja_JP">
-  <meta property="og:title" content="${esc(title)}">
+${alternates ? alternates + "\n" : ""}  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="${esc(dict.siteName)}">
+  <meta property="og:locale" content="${esc(langDef.ogLocale)}">
+${ogAlts ? ogAlts + "\n" : ""}  <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${esc(canonical)}">
   <meta property="og:image" content="${esc(image)}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="${esc(OGP_IMAGE_ALT)}">
+  <meta property="og:image:alt" content="${esc(dict.ogpAlt)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${esc(image)}">
-  <meta name="twitter:image:alt" content="${esc(OGP_IMAGE_ALT)}">
+  <meta name="twitter:image:alt" content="${esc(dict.ogpAlt)}">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#EDA318">
   <link rel="icon" type="image/svg+xml" href="${base}assets/favicon.svg">
@@ -152,7 +209,7 @@ function renderHead({ title, description, canonical, depth, extraHead = "" }) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;400;500&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap">
-  <style>
+${extraFont ? extraFont + "\n" : ""}  <style>
     @font-face {
       font-family: "Noto Sans Mono CJK JP";
       src: local("Noto Sans Mono CJK JP"),
@@ -180,59 +237,98 @@ function renderHead({ title, description, canonical, depth, extraHead = "" }) {
 </head>`;
 }
 
-function renderHeader({ depth, current, latest }) {
+function switcherHref(siteDepth, targetLang, pageType, date, translatedLangsForIssue) {
+  const rootBase = sitePrefix(siteDepth);
+  const def = LANG_BY_ID.get(targetLang);
+  const dirPart = def.dir ? `${def.dir}/` : "";
+  if (pageType === "top") return `${rootBase}${dirPart}`;
+  if (pageType === "articles") return `${rootBase}${dirPart}articles.html`;
+  if (pageType === "bookmarks") return `${rootBase}${dirPart}bookmarks.html`;
+  if (pageType === "about") return `${rootBase}${dirPart}about.html`;
+  if (pageType === "issue") {
+    if (translatedLangsForIssue && translatedLangsForIssue.includes(targetLang)) {
+      return `${rootBase}${dirPart}${date}/`;
+    }
+    return `${rootBase}${dirPart}?untranslated=${encodeURIComponent(date)}`;
+  }
+  return `${rootBase}${dirPart}`;
+}
+
+function renderLanguageSwitcher({ lang, dict, siteDepth, pageType, date = "", availableLangs }) {
+  const currentDef = LANG_BY_ID.get(lang);
+  const options = LANG_DEFS.map((def) => {
+    const isCurrent = def.id === lang;
+    const href = switcherHref(siteDepth, def.id, pageType, date, availableLangs);
+    const preserveQuery = pageType === "articles" ? ' data-preserve-query="1"' : "";
+    const preserveHash = pageType === "issue" && availableLangs?.includes(def.id) ? ' data-preserve-hash="1"' : "";
+    return `            <li><a class="site-lang-switcher__option${isCurrent ? " site-lang-switcher__option--current" : ""}" href="${esc(href)}" lang="${esc(def.htmlLang)}" hreflang="${esc(def.hreflang)}"${isCurrent ? ' aria-current="true"' : ""}${preserveQuery}${preserveHash}>${esc(def.nativeName)}</a></li>`;
+  }).join("\n");
+
+  return `      <details class="site-lang-switcher" data-lang-switcher>
+        <summary class="site-lang-switcher__trigger" aria-label="${esc(dict.languageSwitcher.ariaLabel)}: ${esc(currentDef.nativeName)}">
+          <span class="site-lang-switcher__label">${esc(currentDef.nativeName)}</span>
+          ${CHEVRON_ICON}
+        </summary>
+        <ul class="site-lang-switcher__menu" aria-label="${esc(dict.languageSwitcher.menuLabel)}">
+${options}
+        </ul>
+      </details>`;
+}
+
+function renderHeader({ lang, dict, siteDepth, langDepth, current, latest, date = "", availableLangs }) {
   const topCurrent = current === "top";
   const articlesCurrent = current === "articles";
   const aboutCurrent = current === "about";
   const bookmarksCurrent = current === "bookmarks";
-  return `  <a class="site-skip-link" href="#main">本文へ移動</a>
+  return `  <a class="site-skip-link" href="#main">${esc(dict.skipToMain)}</a>
   <header class="ods-header">
     <div class="ods-header__bar">
-      <a class="ods-header__brand" href="${homeHref(depth)}">
+      <a class="ods-header__brand" href="${homeHref(langDepth)}">
         ${BRAND_ICON}
-        <span class="ods-header__brand-name">${esc(SITE_NAME)}</span>
+        <span class="ods-header__brand-name">${esc(dict.siteName)}</span>
       </a>
       <div class="ods-header__panel" id="ods-header-menu-media">
-        <nav class="ods-header__nav" aria-label="主要ナビゲーション">
+        <nav class="ods-header__nav" aria-label="${esc(dict.nav.ariaLabel)}">
           <ul class="ods-header__list">
           <li class="ods-header__item">
-            <a class="ods-header__link${topCurrent ? " ods-header__link--current" : ""}" href="${homeHref(depth)}"${topCurrent ? ' aria-current="page"' : ""}>
-              <span class="ods-header__link-label">トップ</span>
+            <a class="ods-header__link${topCurrent ? " ods-header__link--current" : ""}" href="${homeHref(langDepth)}"${topCurrent ? ' aria-current="page"' : ""}>
+              <span class="ods-header__link-label">${esc(dict.nav.top)}</span>
             </a>
           </li>
           <li class="ods-header__item">
-            <a class="ods-header__link${articlesCurrent ? " ods-header__link--current" : ""}" href="${articlesPageHref(depth)}"${articlesCurrent ? ' aria-current="page"' : ""}>
-              <span class="ods-header__link-label">記事一覧</span>
+            <a class="ods-header__link${articlesCurrent ? " ods-header__link--current" : ""}" href="${articlesPageHref(langDepth)}"${articlesCurrent ? ' aria-current="page"' : ""}>
+              <span class="ods-header__link-label">${esc(dict.nav.articles)}</span>
             </a>
           </li>
           <li class="ods-header__item">
-            <a class="ods-header__link" href="${homeHref(depth)}#backnumber">
-              <span class="ods-header__link-label">バックナンバー</span>
+            <a class="ods-header__link" href="${homeHref(langDepth)}#backnumber">
+              <span class="ods-header__link-label">${esc(dict.nav.backNumbers)}</span>
             </a>
           </li>
           <li class="ods-header__item">
-            <a class="ods-header__link${bookmarksCurrent ? " ods-header__link--current" : ""}" href="${bookmarksHref(depth)}"${bookmarksCurrent ? ' aria-current="page"' : ""}>
+            <a class="ods-header__link${bookmarksCurrent ? " ods-header__link--current" : ""}" href="${bookmarksHref(langDepth)}"${bookmarksCurrent ? ' aria-current="page"' : ""}>
               <span class="site-header-bookmarks-label">
-                <span class="ods-header__link-label">お気に入り</span>
+                <span class="ods-header__link-label">${esc(dict.nav.bookmarks)}</span>
                 <span class="site-bookmark-count" data-bookmark-count hidden></span>
               </span>
             </a>
           </li>
           <li class="ods-header__item">
-            <a class="ods-header__link${aboutCurrent ? " ods-header__link--current" : ""}" href="${aboutHref(depth)}"${aboutCurrent ? ' aria-current="page"' : ""}>
-              <span class="ods-header__link-label">このサイトについて</span>
+            <a class="ods-header__link${aboutCurrent ? " ods-header__link--current" : ""}" href="${aboutHref(langDepth)}"${aboutCurrent ? ' aria-current="page"' : ""}>
+              <span class="ods-header__link-label">${esc(dict.nav.about)}</span>
             </a>
           </li>
           </ul>
         </nav>
-        <a class="ods-button ods-button--primary ods-header__action" href="${issueHref(depth, latest.date)}">最新号を読む</a>
+        <a class="ods-button ods-button--primary ods-header__action" href="${issueHref(langDepth, latest.date)}">${esc(dict.nav.latest)}</a>
       </div>
+${renderLanguageSwitcher({ lang, dict, siteDepth, pageType: current, date, availableLangs })}
       <button
         class="ods-header__menu-button"
         type="button"
         aria-expanded="false"
         aria-controls="ods-header-menu-media"
-        aria-label="メニューを開く"
+        aria-label="${esc(dict.nav.menuOpen)}"
       >
         <span class="ods-header__bars" aria-hidden="true">
           <span class="ods-header__bar-line"></span>
@@ -245,70 +341,71 @@ function renderHeader({ depth, current, latest }) {
   </header>`;
 }
 
-function renderFooter({ depth, latest }) {
-  const base = prefix(depth);
+function renderFooter({ lang, dict, siteDepth, langDepth, latest }) {
+  const base = sitePrefix(siteDepth);
   const analytics = renderCloudflareWebAnalytics();
   return `  <footer class="ods-footer">
     <div class="ods-footer__inner">
       <div class="ods-footer__brand">
-        <p class="ods-footer__name">${esc(SITE_NAME)}</p>
+        <p class="ods-footer__name">${esc(dict.siteName)}</p>
         <p class="site-footer-thanks">
-          すべての元投稿・発信者のみなさまに感謝します<span class="site-footer-sep" aria-hidden="true">｜</span><a class="ods-link" href="${aboutHref(depth, "#contact")}">このサイトについて・訂正／削除窓口</a>
+          ${esc(dict.footer.thanks)}<span class="site-footer-sep" aria-hidden="true">｜</span><a class="ods-link" href="${aboutHref(langDepth, "#contact")}">${esc(dict.footer.contactLink)}</a>
         </p>
       </div>
-      <nav class="ods-footer__nav" aria-label="フッターナビゲーション">
+      <nav class="ods-footer__nav" aria-label="${esc(dict.footer.navAria)}">
         <ul class="ods-footer__list">
-          <li class="ods-footer__item"><a class="ods-footer__link" href="${homeHref(depth)}">トップ</a></li>
-          <li class="ods-footer__item"><a class="ods-footer__link" href="${articlesPageHref(depth)}">記事一覧</a></li>
-          <li class="ods-footer__item"><a class="ods-footer__link" href="${issueHref(depth, latest.date)}">最新号（第${esc(String(latest.issueNo))}号）</a></li>
-          <li class="ods-footer__item"><a class="ods-footer__link" href="${aboutHref(depth)}">このサイトについて</a></li>
+          <li class="ods-footer__item"><a class="ods-footer__link" href="${homeHref(langDepth)}">${esc(dict.nav.top)}</a></li>
+          <li class="ods-footer__item"><a class="ods-footer__link" href="${articlesPageHref(langDepth)}">${esc(dict.nav.articles)}</a></li>
+          <li class="ods-footer__item"><a class="ods-footer__link" href="${issueHref(langDepth, latest.date)}">${esc(fmt(dict.footer.latest, { n: latest.issueNo }))}</a></li>
+          <li class="ods-footer__item"><a class="ods-footer__link" href="${aboutHref(langDepth)}">${esc(dict.nav.about)}</a></li>
         </ul>
-        <a class="ods-button site-share-btn site-share-btn--ink" href="${esc(shareOnXHref())}" target="_blank" rel="noopener noreferrer">${X_SHARE_ICON}<span>Xでシェアする</span></a>
+        <a class="ods-button site-share-btn site-share-btn--ink" href="${esc(shareOnXHref(lang, dict))}" target="_blank" rel="noopener noreferrer">${X_SHARE_ICON}<span>${esc(dict.footer.shareOnX)}</span></a>
       </nav>
       <p class="ods-footer__copyright">${esc(COPYRIGHT)}</p>
     </div>
   </footer>
+  <script type="application/json" id="site-i18n">${safeJsonForScript(dict.js)}</script>
   <script src="${base}site.js" defer></script>
 ${analytics ? `  ${analytics}\n` : ""}</body>
 </html>
 `;
 }
 
-function wrapPage({ title, description, canonical, depth, current, latest, main, extraHead = "" }) {
-  return `${renderHead({ title, description, canonical, depth, extraHead })}
+function wrapPage({ lang, dict, title, description, canonical, siteDepth, langDepth, current, latest, main, date = "", availableLangs, extraHead = "" }) {
+  return `${renderHead({ lang, dict, title, description, canonical, siteDepth, pageType: current, date, availableLangs, extraHead })}
 <body data-product-type="media">
-${renderHeader({ depth, current, latest })}
+${renderHeader({ lang, dict, siteDepth, langDepth, current, latest, date, availableLangs })}
   <main id="main">
 ${main}
   </main>
-${renderFooter({ depth, latest })}`;
+${renderFooter({ lang, dict, siteDepth, langDepth, latest })}`;
 }
 
 function itemCount(issue) {
   return visibleSections(issue).reduce((n, s) => n + s.items.length, 0);
 }
 
-function cardMeta(item) {
+function cardMeta(item, dict) {
   const bits = [];
-  if (item.code) bits.push(`コード例（${langLabel(item.code.lang)}）`);
-  if (item.links?.length) bits.push(`出典 ${item.links.length}件`);
-  return bits.join(" ・ ");
+  if (item.code) bits.push(fmt(dict.top.cardCode, { lang: langLabel(item.code.lang) }));
+  if (item.links?.length) bits.push(fmt(dict.top.cardSources, { count: item.links.length }));
+  return bits.join(dict.top.metaSep);
 }
 
-function renderLatestCards(latest) {
-  const sections = visibleSections(latest.json);
+function renderLatestCards(latestIssue, lang, dict) {
+  const sections = visibleSections(latestIssue.json);
   const cards = [];
   for (const sec of sections) {
     for (const item of sec.items) {
       cards.push(`          <li>
             <div class="site-latest-card">
-              <a class="ods-card ods-card--link" href="${issueHref(0, latest.json.date)}#tip-${item.number}">
+              <a class="ods-card ods-card--link" href="${issueHref(0, latestIssue.json.date)}#tip-${item.number}">
                 <span class="ods-badge ods-badge--label">${esc(sec.title)}</span>
                 <h3 class="ods-card__title">${headingInline(item.title)}</h3>
-                <p class="ods-card__body">${inlineHtml(firstSentence(item.summary))}</p>
-                <p class="ods-card__meta">${esc(cardMeta(item))}</p>
+                <p class="ods-card__body">${inlineHtml(firstSentence(item.summary, lang))}</p>
+                <p class="ods-card__meta">${esc(cardMeta(item, dict))}</p>
               </a>
-              ${renderCategoryTags(item.categories, 0)}
+              ${renderCategoryTags(item.categories, 0, dict)}
             </div>
           </li>`);
     }
@@ -316,82 +413,122 @@ function renderLatestCards(latest) {
   return cards.join("\n");
 }
 
-function renderBacknumber(issuesNewestFirst) {
+function renderBacknumber(issuesNewestFirst, lang, dict, translationsByDate, siteDepth) {
   return issuesNewestFirst
     .map((x, i) => {
-      const latest = i === 0;
-      const label = latest ? `第${x.issueNo}号（最新号）` : `第${x.issueNo}号`;
-      const sections = visibleSections(x.json)
+      const tr = lang === DEFAULT_LANG ? null : translationsByDate?.get(x.json.date) ?? null;
+      const isTranslated = lang === DEFAULT_LANG || Boolean(tr);
+      const issueJson = tr ? applyTranslationToIssue(x.json, tr) : x.json;
+      const isLatest = i === 0;
+      const label = fmt(isLatest ? dict.top.issueLabelLatest : dict.top.issueLabel, { n: x.issueNo });
+      const href = isTranslated ? issueHref(0, x.json.date) : jaIssueHref(siteDepth, x.json.date);
+      const langAttrs = isTranslated ? "" : ' hreflang="ja" lang="ja"';
+      const badge = isTranslated ? "" : ` <span class="site-lang-badge">${esc(dict.untranslated.badge)}</span>`;
+      const sections = visibleSections(issueJson)
         .map((s) => s.title)
-        .join(" ／ ");
+        .join(dict.top.sectionSep);
+      const secLangAttr = isTranslated ? "" : ' lang="ja"';
       return `          <li class="ods-list__date-item">
             <time class="ods-list__date" datetime="${esc(x.json.date)}">${esc(x.json.date)}</time>
             <div class="archive-item__main">
               <div class="archive-item__head">
-                <a class="ods-link archive-item__issue" href="${issueHref(0, x.json.date)}">${esc(label)}</a>
-                <span class="archive-item__count">${itemCount(x.json)}件</span>
+                <a class="ods-link archive-item__issue" href="${esc(href)}"${langAttrs}>${esc(label)}</a>${badge}
+                <span class="archive-item__count">${esc(fmt(dict.top.itemCount, { count: itemCount(issueJson) }))}</span>
               </div>
-              <p class="archive-item__sections">${esc(sections)}</p>
+              <p class="archive-item__sections"${secLangAttr}>${esc(sections)}</p>
             </div>
           </li>`;
     })
     .join("\n");
 }
 
-export function renderIndexPage(issuesOldestFirst) {
+export function renderIndexPage(issuesOldestFirst, { lang = DEFAULT_LANG, translationsByDate = null } = {}) {
+  const dict = loadDict(lang);
+  const siteDepth = lang === DEFAULT_LANG ? 0 : 1;
   const issuesNewestFirst = [...issuesOldestFirst].reverse();
-  const latest = issuesNewestFirst[0];
-  const count = itemCount(latest.json);
-  const dates = issuesOldestFirst.map((x) => x.json.date);
+  const translatedNewest =
+    lang === DEFAULT_LANG
+      ? issuesNewestFirst[0]
+      : issuesNewestFirst.find((x) => translationsByDate?.has(x.json.date)) ?? issuesNewestFirst[0];
+  const latestTr = lang === DEFAULT_LANG ? null : translationsByDate?.get(translatedNewest.json.date) ?? null;
+  const latestRendered = {
+    ...translatedNewest,
+    json: latestTr ? applyTranslationToIssue(translatedNewest.json, latestTr) : translatedNewest.json,
+  };
+  const count = itemCount(latestRendered.json);
+
+  const translatedDates =
+    lang === DEFAULT_LANG
+      ? issuesOldestFirst.map((x) => x.json.date)
+      : issuesOldestFirst.filter((x) => translationsByDate?.has(x.json.date)).map((x) => x.json.date);
+  const allDates = issuesOldestFirst.map((x) => x.json.date);
+  const jaRoot = sitePrefix(siteDepth);
+
   const extraHead = `<script>
     (function () {
       var date = new URLSearchParams(location.search).get("date");
-      if (!date || !/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) return;
-      var known = ${JSON.stringify(dates)};
-      if (known.indexOf(date) !== -1) location.replace("./" + date + "/");
+      if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+      var translated = ${JSON.stringify(translatedDates)};
+      if (translated.indexOf(date) !== -1) { location.replace("./" + date + "/"); return; }
+      var all = ${JSON.stringify(allDates)};
+      if (all.indexOf(date) !== -1) location.replace(${JSON.stringify(jaRoot)} + date + "/");
     })();
   </script>`;
-  const title = `${SITE_NAME} — ${SITE_TAGLINE}`;
-  const description = DEFAULT_DESCRIPTION;
+
+  const title = `${dict.siteName} — ${dict.tagline}`;
+  const description = dict.description;
+
   const main = `    <section class="ods-hero ods-hero--has-note site-hero--top">
       <div class="ods-hero__inner">
         <div class="ods-hero__copy">
           <div class="site-hero-badges">
             <span class="ods-badge ods-badge--entry">
               <span class="ods-badge__dot" aria-hidden="true"></span>
-              毎日更新
+              ${esc(dict.hero.badgeDaily)}
             </span>
-            <span class="ods-badge ods-badge--beta">ベータ版</span>
+            <span class="ods-badge ods-badge--beta">${esc(dict.hero.badgeBeta)}</span>
           </div>
           <h1 class="ods-hero__title">
             <span class="ods-hero__brace" aria-hidden="true">{</span>CSS・<wbr>HTML <wbr>Tips<span class="ods-hero__brace" aria-hidden="true">}</span>
           </h1>
           <p class="ods-hero__lead">
-            技術の発見を、毎日の学びに。Xの公開投稿と公開技術記事から、CSS・HTMLの実用的なTipsを毎日まとめて元の投稿・記事へ案内します。
+            ${esc(dict.hero.lead)}
           </p>
           <div class="ods-hero__actions">
-            <a class="ods-button ods-button--primary" href="${issueHref(0, latest.json.date)}">第${esc(String(latest.issueNo))}号を読む</a>
-            <a class="ods-button ods-button--secondary" href="#backnumber">バックナンバーを見る</a>
+            <a class="ods-button ods-button--primary" href="${issueHref(0, latestRendered.json.date)}">${esc(fmt(dict.hero.readIssue, { n: latestRendered.issueNo }))}</a>
+            <a class="ods-button ods-button--secondary" href="#backnumber">${esc(dict.hero.viewBackNumbers)}</a>
           </div>
         </div>
-        <aside class="ods-hero__note" aria-label="コード例についての但し書き">
-          <p class="site-hero-note-title">コード例について</p>
-          <p class="site-hero-note-text">${esc(CODE_NOTE)}</p>
+        <aside class="ods-hero__note" aria-label="${esc(dict.codeNoteAria)}">
+          <p class="site-hero-note-title">${esc(dict.codeNoteTitle)}</p>
+          <p class="site-hero-note-text">${esc(dict.codeNote)}</p>
         </aside>
       </div>
     </section>
 
+    <div class="site-untranslated-banner-wrap" data-untranslated-notice data-ja-root="${esc(jaRoot)}" hidden>
+      <div class="site-container">
+        <div class="site-untranslated-banner" role="status">
+          <p class="site-untranslated-banner__text" data-untranslated-text></p>
+          <div class="site-untranslated-banner__actions">
+            <a class="ods-link" href="${esc(jaRoot)}" hreflang="ja" data-untranslated-link>${esc(dict.untranslated.bannerLink)}</a>
+            <button class="site-untranslated-banner__close" type="button" data-untranslated-close aria-label="${esc(dict.untranslated.dismiss)}">${esc(dict.untranslated.dismiss)}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <section class="site-section" aria-labelledby="latest-heading">
       <div class="site-container">
         <div class="site-section__head">
-          <h2 class="ods-heading ods-heading--2" id="latest-heading">最新号：<wbr>第${esc(String(latest.issueNo))}号（<span class="site-keep">${esc(latest.json.date)}</span>）</h2>
-          <p class="site-section__lead">${inlineHtml(latest.json.intro || `${count}件の Tips をまとめました。`)}</p>
+          <h2 class="ods-heading ods-heading--2" id="latest-heading">${fmt(dict.top.latestHeading, { n: esc(String(latestRendered.issueNo)), date: esc(latestRendered.json.date) })}</h2>
+          <p class="site-section__lead">${inlineHtml(latestRendered.json.intro || fmt(dict.top.latestFallbackLead, { count }))}</p>
         </div>
         <ul class="ods-card-list" style="--ods-card-list-columns: 2">
-${renderLatestCards(latest)}
+${renderLatestCards(latestRendered, lang, dict)}
         </ul>
         <div class="site-section__actions">
-          <a class="ods-button ods-button--primary" href="${issueHref(0, latest.json.date)}">第${esc(String(latest.issueNo))}号をコード例・出典付きで読む</a>
+          <a class="ods-button ods-button--primary" href="${issueHref(0, latestRendered.json.date)}">${esc(fmt(dict.top.readLatestWithCode, { n: latestRendered.issueNo }))}</a>
         </div>
       </div>
     </section>
@@ -399,42 +536,47 @@ ${renderLatestCards(latest)}
     <section class="site-section site-section--subtle" id="backnumber" aria-labelledby="backnumber-heading">
       <div class="site-container site-container--reading">
         <div class="site-section__head">
-          <h2 class="ods-heading ods-heading--2" id="backnumber-heading">バックナンバー（全${issuesOldestFirst.length}号）</h2>
-          <p class="site-section__lead">日付ごとのアーカイブ一覧です。</p>
+          <h2 class="ods-heading ods-heading--2" id="backnumber-heading">${esc(fmt(dict.top.backNumbersHeading, { total: issuesOldestFirst.length }))}</h2>
+          <p class="site-section__lead">${esc(dict.top.backNumbersLead)}</p>
         </div>
         <ul class="ods-list ods-list--date">
-${renderBacknumber(issuesNewestFirst)}
+${renderBacknumber(issuesNewestFirst, lang, dict, translationsByDate, siteDepth)}
         </ul>
       </div>
     </section>`;
 
   return wrapPage({
+    lang,
+    dict,
     title,
     description,
-    canonical: absUrl("/"),
-    depth: 0,
+    canonical: absUrl(pageAbsPath("top", lang)),
+    siteDepth,
+    langDepth: 0,
     current: "top",
-    latest: { date: latest.json.date, issueNo: latest.issueNo },
+    latest: { date: latestRendered.json.date, issueNo: latestRendered.issueNo },
+    availableLangs: LANG_DEFS.map((l) => l.id),
     main,
     extraHead,
   });
 }
 
-function renderNote(item) {
+function renderNote(item, dict) {
   if (!item.note) return "";
   const caution = item.note_type === "caution";
-  const label = caution ? "注意点" : "補足";
+  const label = caution ? dict.issue.noteCaution : dict.issue.noteInfo;
   return `            <div class="tip-note${caution ? " tip-note--caution" : ""}">
-              <span class="tip-note__label">${label}</span>
+              <span class="tip-note__label">${esc(label)}</span>
               <p class="tip-note__text">${inlineHtml(item.note)}</p>
             </div>`;
 }
 
-function renderCode(item) {
+function renderCode(item, dict) {
   if (!item.code) return "";
   const lang = langLabel(item.code.lang);
   const quoted = codeKind(item.code) === "quoted";
-  const badge = quoted ? "引用" : "例";
+  const badge = quoted ? dict.issue.codeQuoted : dict.issue.codeExample;
+  const copyAria = fmt(quoted ? dict.issue.copyAriaQuoted : dict.issue.copyAriaExample, { lang });
   const attr =
     quoted && typeof item.code.attribution === "string" && item.code.attribution.trim()
       ? `\n              <p class="tip-note__text">${esc(item.code.attribution.trim())}</p>`
@@ -443,18 +585,18 @@ function renderCode(item) {
               <figcaption class="ods-snippet__head">
                 <div class="site-snippet-meta">
                   <p class="ods-snippet__title ods-snippet__title--lang">${esc(lang)}</p>
-                  <span class="ods-badge ods-badge--example">${badge}</span>
+                  <span class="ods-badge ods-badge--example">${esc(badge)}</span>
                 </div>
                 <span class="ods-snippet__actions">
                   <span class="ods-snippet__status" role="status" aria-live="polite"></span>
-                  <button class="ods-button ods-button--secondary" type="button" data-copy-snippet aria-label="${esc(lang)}のコード${quoted ? "引用" : "例"}をコピー">コピー</button>
+                  <button class="ods-button ods-button--secondary" type="button" data-copy-snippet aria-label="${esc(copyAria)}">${esc(dict.issue.copy)}</button>
                 </span>
               </figcaption>${attr}
               <pre class="ods-snippet__code" tabindex="0"><code>${highlightCode(item.code.lang, item.code.content)}</code></pre>
             </figure>`;
 }
 
-function renderSources(item) {
+function renderSources(item, dict) {
   if (!item.links?.length) return "";
   const links = item.links
     .map(
@@ -463,51 +605,63 @@ function renderSources(item) {
     )
     .join("\n");
   return `            <div class="tip-sources">
-              <p class="tip-sources__title">出典・元の投稿／記事</p>
+              <p class="tip-sources__title">${esc(dict.issue.sourcesTitle)}</p>
               <ul class="tip-sources__list">
 ${links}
               </ul>
             </div>`;
 }
 
-const BOOKMARK_HEART_ICON = `<svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>`;
-
-function renderBookmarkToggle(item) {
+function renderBookmarkToggle(item, dict) {
   if (typeof item.id !== "string" || !item.id) return "";
-  return `              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="${esc(item.id)}" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加">${BOOKMARK_HEART_ICON}</button>`;
+  return `              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="${esc(item.id)}" aria-pressed="false" aria-label="${esc(dict.bookmarks.add)}" title="${esc(dict.bookmarks.add)}">${BOOKMARK_HEART_ICON}</button>`;
 }
 
-function renderIssueItem(item) {
+function renderIssueItem(item, dict) {
   const articleId = typeof item.id === "string" && item.id ? ` data-article-id="${esc(item.id)}"` : "";
-  const bookmarkBtn = renderBookmarkToggle(item);
-  const categoryTags = renderCategoryTags(item.categories, 1);
+  const bookmarkBtn = renderBookmarkToggle(item, dict);
+  const categoryTags = renderCategoryTags(item.categories, 1, dict);
   return `          <article class="ods-card tip-card" id="tip-${item.number}"${articleId}>
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3">${headingInline(item.title)}</h3>
 ${bookmarkBtn}
             </div>
 ${categoryTags ? `            ${categoryTags}\n` : ""}            <p class="tip-card__summary">${inlineHtml(item.summary)}</p>
-${[renderCode(item), renderNote(item), renderSources(item)].filter(Boolean).join("\n")}
+${[renderCode(item, dict), renderNote(item, dict), renderSources(item, dict)].filter(Boolean).join("\n")}
           </article>`;
 }
 
-export function renderIssuePage(entry, issuesOldestFirst) {
-  const latest = issuesOldestFirst[issuesOldestFirst.length - 1];
+export function renderIssuePage(
+  entry,
+  issuesOldestFirst,
+  { lang = DEFAULT_LANG, translation = null, translationsByDate = null, availableLangs = [DEFAULT_LANG] } = {}
+) {
+  const dict = loadDict(lang);
+  const siteDepth = lang === DEFAULT_LANG ? 1 : 2;
+  const issueJson = translation ? applyTranslationToIssue(entry.json, translation) : entry.json;
+
+  const issuesNewestFirst = [...issuesOldestFirst].reverse();
+  const latestForLang =
+    lang === DEFAULT_LANG
+      ? issuesNewestFirst[0]
+      : issuesNewestFirst.find((x) => translationsByDate?.has(x.json.date)) ?? issuesNewestFirst[0];
+
   const idx = issuesOldestFirst.findIndex((x) => x.json.date === entry.json.date);
   const prev = idx > 0 ? issuesOldestFirst[idx - 1] : null;
   const next = idx < issuesOldestFirst.length - 1 ? issuesOldestFirst[idx + 1] : null;
-  const sections = visibleSections(entry.json);
-  const count = itemCount(entry.json);
-  const issueTitle = entry.json.title || `${SITE_NAME} まとめ`;
-  const title = `第${entry.issueNo}号（${entry.json.date}）｜${SITE_NAME}`;
+
+  const sections = visibleSections(issueJson);
+  const count = itemCount(issueJson);
+  const issueTitle = issueJson.title || fmt(dict.issue.defaultTitle, { siteName: dict.siteName });
+  const title = fmt(dict.issue.pageTitle, { n: entry.issueNo, date: entry.json.date, siteName: dict.siteName });
   const description =
-    entry.json.intro ||
-    `${entry.json.date} の ${SITE_NAME} 第${entry.issueNo}号です。CSS・HTMLの実用的なTipsを${count}件まとめています。`;
+    issueJson.intro ||
+    fmt(dict.issue.defaultDescription, { date: entry.json.date, siteName: dict.siteName, n: entry.issueNo, count });
 
   const toc = sections
     .map(
       (sec, i) =>
-        `            <li><a class="ods-link" href="#section-${i + 1}">${esc(sec.title)}（${sec.items.length}件）</a></li>`
+        `            <li><a class="ods-link" href="#section-${i + 1}">${esc(fmt(dict.issue.tocItem, { title: sec.title, count: sec.items.length }))}</a></li>`
     )
     .join("\n");
 
@@ -517,47 +671,51 @@ export function renderIssuePage(entry, issuesOldestFirst) {
       return `        <section class="tip-section" id="section-${n}" aria-labelledby="section-heading-${n}">
           <h2 class="ods-heading ods-heading--2 tip-section__title" id="section-heading-${n}">${headingInline(sec.title)}</h2>
           <div class="tip-stack">
-${sec.items.map(renderIssueItem).join("\n")}
+${sec.items.map((item) => renderIssueItem(item, dict)).join("\n")}
           </div>
         </section>`;
     })
     .join("\n\n");
 
+  const neighborLink = (target, template) => {
+    const isTranslated = lang === DEFAULT_LANG || Boolean(translationsByDate?.has(target.json.date));
+    const href = isTranslated ? issueHref(1, target.json.date) : jaIssueHref(siteDepth, target.json.date);
+    const label = fmt(template, { n: target.issueNo, date: target.json.date });
+    const suffix = isTranslated ? "" : ` (${dict.untranslated.badge})`;
+    const langAttr = isTranslated ? "" : ' hreflang="ja"';
+    return `<a class="ods-button ods-button--secondary" href="${esc(href)}"${langAttr}>${esc(label + suffix)}</a>`;
+  };
+
   const prevLink = prev
-    ? `<a class="ods-button ods-button--secondary" href="${issueHref(1, prev.json.date)}">前の号：第${esc(String(prev.issueNo))}号（${esc(prev.json.date)}）</a>`
-    : `<p class="issue-footer-nav__note">創刊号です</p>`;
+    ? neighborLink(prev, dict.issue.prevIssue)
+    : `<p class="issue-footer-nav__note">${esc(dict.issue.firstIssueNote)}</p>`;
   const nextLink = next
-    ? `<a class="ods-button ods-button--secondary" href="${issueHref(1, next.json.date)}">次の号：第${esc(String(next.issueNo))}号（${esc(next.json.date)}）</a>`
-    : `<a class="ods-button ods-button--secondary" href="${homeHref(1)}#backnumber">バックナンバー一覧へ戻る</a>`;
+    ? neighborLink(next, dict.issue.nextIssue)
+    : `<a class="ods-button ods-button--secondary" href="${homeHref(1)}#backnumber">${esc(dict.issue.backToBackNumbers)}</a>`;
 
   const main = `    <section class="ods-hero ods-hero--has-note">
       <div class="ods-hero__inner">
         <div class="ods-hero__copy">
           <p class="site-hero-back">
-            <a class="ods-link" href="${homeHref(1)}">← トップへ戻る</a>
+            <a class="ods-link" href="${homeHref(1)}">${esc(dict.nav.backToTop)}</a>
           </p>
           <div class="site-hero-badges">
-            <span class="ods-badge ods-badge--entry">
-              <span class="ods-badge__dot" aria-hidden="true"></span>
-              毎日更新
-            </span>
-            <span class="ods-badge ods-badge--beta">ベータ版</span>
-            <span class="ods-badge ods-badge--label">第${esc(String(entry.issueNo))}号・${esc(entry.json.date)}</span>
+            <span class="ods-badge ods-badge--label">${esc(fmt(dict.issue.badge, { n: entry.issueNo, date: entry.json.date }))}</span>
           </div>
-          <h1 class="ods-heading ods-heading--1">第${esc(String(entry.issueNo))}号（<span class="site-keep">${esc(entry.json.date)}</span>）${headingInline(issueTitle)}</h1>
-          <p class="ods-hero__lead">${inlineHtml(entry.json.intro || description)}</p>
+          <h1 class="ods-heading ods-heading--1">${fmt(dict.issue.h1, { n: esc(String(entry.issueNo)), date: esc(entry.json.date), title: headingInline(issueTitle) })}</h1>
+          <p class="ods-hero__lead">${inlineHtml(issueJson.intro || description)}</p>
         </div>
-        <aside class="ods-hero__note" aria-label="コード例についての但し書き">
-          <p class="site-hero-note-title">コード例について</p>
-          <p class="site-hero-note-text">${esc(CODE_NOTE)}</p>
+        <aside class="ods-hero__note" aria-label="${esc(dict.codeNoteAria)}">
+          <p class="site-hero-note-title">${esc(dict.codeNoteTitle)}</p>
+          <p class="site-hero-note-text">${esc(dict.codeNote)}</p>
         </aside>
       </div>
     </section>
 
     <div class="site-section">
       <div class="site-container site-container--reading">
-        <nav class="site-toc" aria-label="この号の目次">
-          <p class="site-toc__title">この号のカテゴリ（全${count}件）</p>
+        <nav class="site-toc" aria-label="${esc(dict.issue.tocAria)}">
+          <p class="site-toc__title">${esc(fmt(dict.issue.tocTitle, { count }))}</p>
           <ul class="site-toc__list">
 ${toc}
           </ul>
@@ -565,7 +723,7 @@ ${toc}
 
 ${body}
 
-        <nav class="issue-footer-nav" aria-label="号の移動">
+        <nav class="issue-footer-nav" aria-label="${esc(dict.issue.footerNavAria)}">
           ${prevLink}
           ${nextLink}
         </nav>
@@ -573,27 +731,34 @@ ${body}
     </div>`;
 
   return wrapPage({
+    lang,
+    dict,
     title,
     description,
-    canonical: absUrl(issuePath(entry.json.date)),
-    depth: 1,
+    canonical: absUrl(pageAbsPath("issue", lang, entry.json.date)),
+    siteDepth,
+    langDepth: 1,
     current: "issue",
-    latest: { date: latest.json.date, issueNo: latest.issueNo },
+    date: entry.json.date,
+    availableLangs,
+    latest: { date: latestForLang.json.date, issueNo: latestForLang.issueNo },
     main,
   });
 }
 
-export function renderBookmarksPage(latest) {
-  const latestHref = issueHref(0, latest.json.date);
+export function renderBookmarksPage(latestForLang, { lang = DEFAULT_LANG } = {}) {
+  const dict = loadDict(lang);
+  const siteDepth = lang === DEFAULT_LANG ? 0 : 1;
+  const latestHref = issueHref(0, latestForLang.json.date);
   const main = `    <section class="ods-hero site-hero--favorites">
       <div class="ods-hero__inner">
         <div class="ods-hero__copy">
           <p class="site-hero-back">
-            <a class="ods-link" href="${homeHref(0)}">← トップへ戻る</a>
+            <a class="ods-link" href="${homeHref(0)}">${esc(dict.nav.backToTop)}</a>
           </p>
-          <h1 class="ods-heading ods-heading--1">お気に入り</h1>
+          <h1 class="ods-heading ods-heading--1">${esc(dict.bookmarks.heading)}</h1>
           <p class="ods-hero__lead">
-            号別ページでお気に入りに登録した記事を、あとから読み返せます。
+            ${esc(dict.bookmarks.lead)}
           </p>
         </div>
       </div>
@@ -602,7 +767,7 @@ export function renderBookmarksPage(latest) {
     <div class="site-section">
       <div class="site-container site-container--reading">
         <p class="site-bookmarks-note">
-          お気に入りの記事IDは、このブラウザの中だけ（localStorage）に残ります。ほかの端末やブラウザとは同期されません。
+          ${esc(dict.bookmarks.note)}
         </p>
         <div
           class="site-bookmarks"
@@ -612,13 +777,13 @@ export function renderBookmarksPage(latest) {
         >
           <p class="site-bookmarks-status" data-bookmarks-status hidden></p>
           <noscript>
-            <p class="site-bookmarks-status">お気に入りの表示には JavaScript が必要です。</p>
+            <p class="site-bookmarks-status">${esc(dict.bookmarks.noscript)}</p>
           </noscript>
           <div class="site-bookmarks-empty" data-bookmarks-empty hidden>
-            <h2 class="ods-heading ods-heading--2">お気に入りはまだありません</h2>
-            <p>号別ページの各記事にあるハートのボタンから、あとで読み返したい記事をお気に入りに追加できます。</p>
+            <h2 class="ods-heading ods-heading--2">${esc(dict.bookmarks.emptyHeading)}</h2>
+            <p>${esc(dict.bookmarks.emptyBody)}</p>
             <p>
-              <a class="ods-button ods-button--primary" href="${esc(latestHref)}">最新号を読む</a>
+              <a class="ods-button ods-button--primary" href="${esc(latestHref)}">${esc(dict.bookmarks.readLatest)}</a>
             </p>
           </div>
           <ul class="site-bookmarks-list" data-bookmarks-list hidden></ul>
@@ -627,13 +792,16 @@ export function renderBookmarksPage(latest) {
     </div>`;
 
   return wrapPage({
-    title: `お気に入り｜${SITE_NAME}`,
-    description:
-      "このブラウザでお気に入りに登録した CSS・HTML Tips の記事一覧です。登録内容は端末内だけに残り、ほかの端末とは同期されません。",
-    canonical: absUrl("/bookmarks.html"),
-    depth: 0,
+    lang,
+    dict,
+    title: fmt(dict.bookmarks.pageTitle, { siteName: dict.siteName }),
+    description: dict.bookmarks.description,
+    canonical: absUrl(pageAbsPath("bookmarks", lang)),
+    siteDepth,
+    langDepth: 0,
     current: "bookmarks",
-    latest: { date: latest.json.date, issueNo: latest.issueNo },
+    availableLangs: LANG_DEFS.map((l) => l.id),
+    latest: { date: latestForLang.json.date, issueNo: latestForLang.issueNo },
     main,
   });
 }
@@ -648,48 +816,54 @@ function countByCategory(articles) {
   return counts;
 }
 
-function renderArticleFilterChips(articles) {
+function renderArticleFilterChips(articles, dict) {
   const counts = countByCategory(articles);
   const chips = [
-    `            <button class="site-filter-chip" type="button" data-category-filter="" aria-pressed="true">すべて (${articles.length})</button>`,
+    `            <button class="site-filter-chip" type="button" data-category-filter="" aria-pressed="true">${esc(dict.articles.all)} (${articles.length})</button>`,
     ...CATEGORIES.map(
       (c) =>
-        `            <button class="site-filter-chip" type="button" data-category-filter="${esc(c.id)}" aria-pressed="false">${esc(c.label)} (${counts.get(c.id) ?? 0})</button>`
+        `            <button class="site-filter-chip" type="button" data-category-filter="${esc(c.id)}" aria-pressed="false">${esc(localizedCategoryLabel(dict, c.id))} (${counts.get(c.id) ?? 0})</button>`
     ),
   ];
   return chips.join("\n");
 }
 
-function renderArticlesNoscriptList(articles) {
+function renderArticlesNoscriptList(articles, dict) {
   return articles
     .map((article) => {
       const href = typeof article.url === "string" ? article.url : `./${article.date}/#tip-${article.number}`;
-      const issue = article.issue != null ? `第${article.issue}号` : "";
-      const meta = [article.date, issue].filter(Boolean).join(" ・ ");
+      const issue = article.issue != null ? fmt(dict.articles.issueShort, { n: article.issue }) : "";
+      const meta = [article.date, issue].filter(Boolean).join(dict.top.metaSep);
+      const untranslated = article.translated === false;
+      const badge = untranslated ? ` <span class="site-lang-badge">${esc(dict.untranslated.badge)}</span>` : "";
+      const langAttr = untranslated ? ' lang="ja"' : "";
+      const linkLangAttr = untranslated ? ' hreflang="ja" lang="ja"' : "";
       return `            <li>
               <article class="ods-card site-article-card">
-                <p class="site-article-card__meta">${esc(meta)}</p>
-                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="${esc(href)}">${headingInline(article.title ?? "")}</a></h2>
-                <p class="site-article-card__summary">${inlineHtml(article.summary ?? "")}</p>
-                ${renderCategoryTags(article.categories, 0)}
+                <p class="site-article-card__meta">${esc(meta)}${badge}</p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="${esc(href)}"${linkLangAttr}>${headingInline(article.title ?? "")}</a></h2>
+                <p class="site-article-card__summary"${langAttr}>${inlineHtml(article.summary ?? "")}</p>
+                ${renderCategoryTags(article.categories, 0, dict)}
               </article>
             </li>`;
     })
     .join("\n");
 }
 
-export function renderArticlesPage(latest, articlesIndex) {
+export function renderArticlesPage(latestForLang, articlesIndex, { lang = DEFAULT_LANG } = {}) {
+  const dict = loadDict(lang);
+  const siteDepth = lang === DEFAULT_LANG ? 0 : 1;
   const articles = Array.isArray(articlesIndex?.articles) ? articlesIndex.articles : [];
-  const latestHref = issueHref(0, latest.json.date);
+  const latestHref = issueHref(0, latestForLang.json.date);
   const main = `    <section class="ods-hero site-hero--articles">
       <div class="ods-hero__inner">
         <div class="ods-hero__copy">
           <p class="site-hero-back">
-            <a class="ods-link" href="${homeHref(0)}">← トップへ戻る</a>
+            <a class="ods-link" href="${homeHref(0)}">${esc(dict.nav.backToTop)}</a>
           </p>
-          <h1 class="ods-heading ods-heading--1">記事一覧</h1>
+          <h1 class="ods-heading ods-heading--1">${esc(dict.articles.heading)}</h1>
           <p class="ods-hero__lead">
-            公開中の記事を、カテゴリで横断して探せます。号をまたいで同じテーマの Tips を読み返せます。
+            ${esc(dict.articles.lead)}
           </p>
         </div>
       </div>
@@ -703,15 +877,15 @@ export function renderArticlesPage(latest, articlesIndex) {
           data-articles-src="./data/articles.json"
           data-latest-href="${esc(latestHref)}"
         >
-          <div class="site-filter-bar" role="group" aria-label="カテゴリで絞り込む" data-articles-filters>
-${renderArticleFilterChips(articles)}
+          <div class="site-filter-bar" role="group" aria-label="${esc(dict.articles.filterAria)}" data-articles-filters>
+${renderArticleFilterChips(articles, dict)}
           </div>
-          <p class="site-articles-count" data-articles-count>${articles.length}件の記事</p>
+          <p class="site-articles-count" data-articles-count>${esc(fmt(dict.articles.count, { count: articles.length }))}</p>
           <p class="site-articles-status" data-articles-status hidden></p>
           <noscript>
-            <p class="site-articles-status">カテゴリでの絞り込みには JavaScript が必要です。以下は公開中の記事一覧です。</p>
+            <p class="site-articles-status">${esc(dict.articles.noscript)}</p>
             <ul class="site-articles-list">
-${renderArticlesNoscriptList(articles)}
+${renderArticlesNoscriptList(articles, dict)}
             </ul>
           </noscript>
           <ul class="site-articles-list" data-articles-list hidden></ul>
@@ -720,48 +894,93 @@ ${renderArticlesNoscriptList(articles)}
     </div>`;
 
   return wrapPage({
-    title: `記事一覧｜${SITE_NAME}`,
-    description:
-      "CSS・HTML Tips の公開中の記事を、カテゴリで横断して探せる一覧です。レイアウトやアクセシビリティなど、号をまたいで同じテーマの Tips を読み返せます。",
-    canonical: absUrl("/articles.html"),
-    depth: 0,
+    lang,
+    dict,
+    title: fmt(dict.articles.pageTitle, { siteName: dict.siteName }),
+    description: dict.articles.description,
+    canonical: absUrl(pageAbsPath("articles", lang)),
+    siteDepth,
+    langDepth: 0,
     current: "articles",
-    latest: { date: latest.json.date, issueNo: latest.issueNo },
+    availableLangs: LANG_DEFS.map((l) => l.id),
+    latest: { date: latestForLang.json.date, issueNo: latestForLang.issueNo },
     main,
   });
 }
 
-export function renderAboutPage(latest, aboutMain) {
+export function renderAboutPage(latestForLang, aboutMain, { lang = DEFAULT_LANG } = {}) {
+  const dict = loadDict(lang);
+  const siteDepth = lang === DEFAULT_LANG ? 0 : 1;
   return wrapPage({
-    title: `このサイトについて｜${SITE_NAME}`,
-    description:
-      "CSS・HTML Tips の感謝メッセージ、編集方針、AI利用の説明、コード例の扱い、著作権・削除対応、問い合わせ窓口をまとめています。",
-    canonical: absUrl("/about.html"),
-    depth: 0,
+    lang,
+    dict,
+    title: fmt(dict.about.pageTitle, { siteName: dict.siteName }),
+    description: dict.about.description,
+    canonical: absUrl(pageAbsPath("about", lang)),
+    siteDepth,
+    langDepth: 0,
     current: "about",
-    latest: { date: latest.json.date, issueNo: latest.issueNo },
+    availableLangs: LANG_DEFS.map((l) => l.id),
+    latest: { date: latestForLang.json.date, issueNo: latestForLang.issueNo },
     main: aboutMain.replace(/\n$/, ""),
   });
 }
 
-export function renderSitemap(issuesOldestFirst, latestDate) {
-  const urls = [
-    { loc: absUrl("/"), lastmod: latestDate },
-    { loc: absUrl("/articles.html"), lastmod: latestDate },
-    { loc: absUrl("/about.html"), lastmod: latestDate },
-    { loc: absUrl("/bookmarks.html"), lastmod: latestDate },
-    ...issuesOldestFirst.map((x) => ({ loc: absUrl(issuePath(x.json.date)), lastmod: x.json.date })),
-  ];
-  const body = urls
-    .map(
-      (u) => `  <url>
+export function renderSitemap(issuesOldestFirst, latestDate, translationsMap = null) {
+  const allLangs = LANG_DEFS.map((l) => l.id);
+  const entries = [];
+
+  const pushGroup = (pageType, lastmod, langs, date = "") => {
+    const alts =
+      langs.length > 1
+        ? [
+            ...langs.map((l) => ({
+              hreflang: LANG_BY_ID.get(l).hreflang,
+              href: absUrl(pageAbsPath(pageType, l, date)),
+            })),
+            { hreflang: "x-default", href: absUrl(pageAbsPath(pageType, DEFAULT_LANG, date)) },
+          ]
+        : [];
+    for (const l of langs) {
+      entries.push({
+        loc: absUrl(pageAbsPath(pageType, l, date)),
+        lastmod,
+        alts,
+      });
+    }
+  };
+
+  pushGroup("top", latestDate, allLangs);
+  pushGroup("articles", latestDate, allLangs);
+  pushGroup("about", latestDate, allLangs);
+  pushGroup("bookmarks", latestDate, allLangs);
+
+  for (const x of issuesOldestFirst) {
+    const date = x.json.date;
+    const langs = [DEFAULT_LANG];
+    if (translationsMap) {
+      for (const l of allLangs) {
+        if (l !== DEFAULT_LANG && translationsMap.get(l)?.has(date)) langs.push(l);
+      }
+    }
+    pushGroup("issue", date, langs, date);
+  }
+
+  const body = entries
+    .map((u) => {
+      const altLines = u.alts
+        .map((a) => `    <xhtml:link rel="alternate" hreflang="${esc(a.hreflang)}" href="${esc(a.href)}" />`)
+        .join("\n");
+      return `  <url>
     <loc>${esc(u.loc)}</loc>
-    <lastmod>${esc(u.lastmod)}</lastmod>
-  </url>`
-    )
+    <lastmod>${esc(u.lastmod)}</lastmod>${altLines ? "\n" + altLines : ""}
+  </url>`;
+    })
     .join("\n");
+
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${body}
 </urlset>
 `;

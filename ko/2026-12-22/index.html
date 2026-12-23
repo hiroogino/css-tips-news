@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>제14호 (2026-12-22) | CSS・HTML Tips</title>
+  <meta name="description" content="지난 24시간 동안의 X 공개 게시물(일본어・영어)과 참고 기술 아티클에서 `iframe` 자동 높이 조절, `background-clip: border-area`, CSS `@function`과 `if()`, `text-autospace`, 폼 접근성 체크 등 실용적인 팁 9건을 정리했습니다.">
+  <link rel="canonical" href="https://hiroogino.github.io/css-tips-news/ko/2026-12-22/">
+  <link rel="alternate" hreflang="ja" href="https://hiroogino.github.io/css-tips-news/2026-12-22/" />
+  <link rel="alternate" hreflang="en" href="https://hiroogino.github.io/css-tips-news/en/2026-12-22/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://hiroogino.github.io/css-tips-news/zh-hans/2026-12-22/" />
+  <link rel="alternate" hreflang="ko" href="https://hiroogino.github.io/css-tips-news/ko/2026-12-22/" />
+  <link rel="alternate" hreflang="x-default" href="https://hiroogino.github.io/css-tips-news/2026-12-22/" />
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CSS・HTML Tips">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:title" content="제14호 (2026-12-22) | CSS・HTML Tips">
+  <meta property="og:description" content="지난 24시간 동안의 X 공개 게시물(일본어・영어)과 참고 기술 아티클에서 `iframe` 자동 높이 조절, `background-clip: border-area`, CSS `@function`과 `if()`, `text-autospace`, 폼 접근성 체크 등 실용적인 팁 9건을 정리했습니다.">
+  <meta property="og:url" content="https://hiroogino.github.io/css-tips-news/ko/2026-12-22/">
+  <meta property="og:image" content="https://hiroogino.github.io/css-tips-news/assets/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CSS・HTML Tips — 매일 업데이트. 실용적인 CSS・HTML 팁 모음.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="제14호 (2026-12-22) | CSS・HTML Tips">
+  <meta name="twitter:description" content="지난 24시간 동안의 X 공개 게시물(일본어・영어)과 참고 기술 아티클에서 `iframe` 자동 높이 조절, `background-clip: border-area`, CSS `@function`과 `if()`, `text-autospace`, 폼 접근성 체크 등 실용적인 팁 9건을 정리했습니다.">
+  <meta name="twitter:image" content="https://hiroogino.github.io/css-tips-news/assets/ogp.png">
+  <meta name="twitter:image:alt" content="CSS・HTML Tips — 매일 업데이트. 실용적인 CSS・HTML 팁 모음.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#EDA318">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="../../site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;400;500&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+  <style>
+    @font-face {
+      font-family: "Noto Sans Mono CJK JP";
+      src: local("Noto Sans Mono CJK JP"),
+           url("https://cdn.jsdelivr.net/gh/notofonts/noto-cjk@Sans2.004/Sans/Mono/NotoSansMonoCJKjp-Regular.otf") format("opentype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Noto Sans Mono CJK JP";
+      src: local("Noto Sans Mono CJK JP Bold"),
+           local("Noto Sans Mono CJK JP"),
+           url("https://cdn.jsdelivr.net/gh/notofonts/noto-cjk@Sans2.004/Sans/Mono/NotoSansMonoCJKjp-Bold.otf") format("opentype");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+  </style>
+  <link rel="stylesheet" href="../../ds/core.css">
+  <link rel="stylesheet" href="../../ds/theme-portfolio.css">
+  <link rel="stylesheet" href="../../ds/type-media.css">
+  <link rel="stylesheet" href="../../ds/components.css">
+  <link rel="stylesheet" href="../../site.css">
+  
+</head>
+<body data-product-type="media">
+  <a class="site-skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="ods-header">
+    <div class="ods-header__bar">
+      <a class="ods-header__brand" href="../index.html">
+        <svg class="ods-header__icon" width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true" focusable="false">
+  <rect x="0.75" y="0.75" width="28.5" height="28.5" rx="7.25" fill="var(--color-bg-icon)" stroke="var(--color-icon-brand)" stroke-width="1.5"></rect>
+  <rect x="8.75" y="7.75" width="12.5" height="14.5" rx="1.25" fill="var(--color-bg-default)" stroke="var(--color-icon-brand)" stroke-width="1.5"></rect>
+  <rect x="11" y="12" width="8" height="2" fill="var(--color-icon-brand)"></rect>
+  <rect x="11" y="16" width="6" height="2" fill="var(--color-icon-brand)"></rect>
+  <circle cx="21.5" cy="8.5" r="2.5" fill="var(--color-mark-dot)"></circle>
+</svg>
+        <span class="ods-header__brand-name">CSS・HTML Tips</span>
+      </a>
+      <div class="ods-header__panel" id="ods-header-menu-media">
+        <nav class="ods-header__nav" aria-label="주요 내비게이션">
+          <ul class="ods-header__list">
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="../index.html">
+              <span class="ods-header__link-label">홈</span>
+            </a>
+          </li>
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="../articles.html">
+              <span class="ods-header__link-label">글 목록</span>
+            </a>
+          </li>
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="../index.html#backnumber">
+              <span class="ods-header__link-label">지난 호</span>
+            </a>
+          </li>
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="../bookmarks.html">
+              <span class="site-header-bookmarks-label">
+                <span class="ods-header__link-label">즐겨찾기</span>
+                <span class="site-bookmark-count" data-bookmark-count hidden></span>
+              </span>
+            </a>
+          </li>
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="../about.html">
+              <span class="ods-header__link-label">사이트 소개</span>
+            </a>
+          </li>
+          </ul>
+        </nav>
+        <a class="ods-button ods-button--primary ods-header__action" href="../2026-12-23/">최신 호 읽기</a>
+      </div>
+      <details class="site-lang-switcher" data-lang-switcher>
+        <summary class="site-lang-switcher__trigger" aria-label="언어 전환: 한국어">
+          <span class="site-lang-switcher__label">한국어</span>
+          <svg class="site-lang-switcher__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg>
+        </summary>
+        <ul class="site-lang-switcher__menu" aria-label="표시 언어">
+            <li><a class="site-lang-switcher__option" href="../../2026-12-22/" lang="ja" hreflang="ja" data-preserve-hash="1">日本語</a></li>
+            <li><a class="site-lang-switcher__option" href="../../en/2026-12-22/" lang="en" hreflang="en" data-preserve-hash="1">English</a></li>
+            <li><a class="site-lang-switcher__option" href="../../zh-hans/2026-12-22/" lang="zh-Hans" hreflang="zh-Hans" data-preserve-hash="1">简体中文</a></li>
+            <li><a class="site-lang-switcher__option site-lang-switcher__option--current" href="../../ko/2026-12-22/" lang="ko" hreflang="ko" aria-current="true" data-preserve-hash="1">한국어</a></li>
+        </ul>
+      </details>
+      <button
+        class="ods-header__menu-button"
+        type="button"
+        aria-expanded="false"
+        aria-controls="ods-header-menu-media"
+        aria-label="메뉴 열기"
+      >
+        <span class="ods-header__bars" aria-hidden="true">
+          <span class="ods-header__bar-line"></span>
+          <span class="ods-header__bar-line"></span>
+          <span class="ods-header__bar-line"></span>
+        </span>
+      </button>
+    </div>
+    <div class="ods-header__backdrop"></div>
+  </header>
+  <main id="main">
+    <section class="ods-hero ods-hero--has-note">
+      <div class="ods-hero__inner">
+        <div class="ods-hero__copy">
+          <p class="site-hero-back">
+            <a class="ods-link" href="../index.html">← 홈으로 돌아가기</a>
+          </p>
+          <div class="site-hero-badges">
+            <span class="ods-badge ods-badge--label">제14호 · 2026-12-22</span>
+          </div>
+          <h1 class="ods-heading ods-heading--1">제14호 (<span class="site-keep">2026-12-22</span>) CSS・<wbr>HTML <wbr>Tips <wbr>모음</h1>
+          <p class="ods-hero__lead">지난 24시간 동안의 X 공개 게시물(일본어・영어)과 참고 기술 아티클에서 <code class="site-inline-code">iframe</code> 자동 높이 조절, <code class="site-inline-code">background-clip: border-area</code>, CSS <code class="site-inline-code">@function</code>과 <code class="site-inline-code">if()</code>, <code class="site-inline-code">text-autospace</code>, 폼 접근성 체크 등 실용적인 팁 9건을 정리했습니다.</p>
+        </div>
+        <aside class="ods-hero__note" aria-label="코드 예제에 대한 안내">
+          <p class="site-hero-note-title">코드 예제 안내</p>
+          <p class="site-hero-note-text">여기에 실린 코드는 이해를 돕기 위해 사이트에서 작성한 최소 예제입니다. 정확한 내용은 각 항목의 원문 게시물과 아티클을 확인해 주세요.</p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="site-section">
+      <div class="site-container site-container--reading">
+        <nav class="site-toc" aria-label="이 호의 목차">
+          <p class="site-toc__title">이 호의 카테고리 (총 9건)</p>
+          <ul class="site-toc__list">
+            <li><a class="ods-link" href="#section-1">최신 CSS・브라우저 기능 (4건)</a></li>
+            <li><a class="ods-link" href="#section-2">타이포그래피・UI 구현 CSS (2건)</a></li>
+            <li><a class="ods-link" href="#section-3">HTML・접근성 (2건)</a></li>
+            <li><a class="ods-link" href="#section-4">칼럼: 표준 HTML의 함정 다시 보기 (1건)</a></li>
+          </ul>
+        </nav>
+
+        <section class="tip-section" id="section-1" aria-labelledby="section-heading-1">
+          <h2 class="ods-heading ods-heading--2 tip-section__title" id="section-heading-1">최신 <wbr>CSS・<wbr>브라우저 <wbr>기능</h2>
+          <div class="tip-stack">
+          <article class="ods-card tip-card" id="tip-1" data-article-id="2026-12-22-01">
+            <div class="tip-card__head">
+              <h3 class="ods-heading ods-heading--3"><code class="site-inline-code">frame-sizing: content-height</code>로 <wbr><code class="site-inline-code">&lt;iframe&gt;</code> <wbr>높이를 <wbr>콘텐츠에 <wbr>자동 <wbr>맞춤 <wbr>(Chrome <wbr>154+)</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-22-01" aria-pressed="false" aria-label="즐겨찾기에 추가" title="즐겨찾기에 추가"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+            </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=layout">레이아웃</a><a class="site-category-tag" href="../articles.html?category=new-css">최신 CSS・브라우저 기능</a><a class="site-category-tag" href="../articles.html?category=html-forms">HTML・폼</a></p>
+            <p class="tip-card__summary"><code class="site-inline-code">&lt;iframe&gt;</code> 높이를 고정값으로 추측하거나 JS로 측정하지 않고, CSS <code class="site-inline-code">frame-sizing: content-height</code>(너비는 <code class="site-inline-code">content-width</code>, 논리 속성은 <code class="site-inline-code">content-block-size</code> / <code class="site-inline-code">content-inline-size</code>)만으로 임베드 콘텐츠에 맞출 수 있습니다. 부모와 자식 양쪽이 모두 옵트인하는 방식이며, 임베드 페이지의 <code class="site-inline-code">&lt;head&gt;</code>에 <code class="site-inline-code">&lt;meta name=&quot;responsive-embedded-sizing&quot;&gt;</code>를 추가해 크기 공유를 허용합니다.</p>
+            <figure class="ods-snippet">
+              <figcaption class="ods-snippet__head">
+                <div class="site-snippet-meta">
+                  <p class="ods-snippet__title ods-snippet__title--lang">CSS</p>
+                  <span class="ods-badge ods-badge--example">예제</span>
+                </div>
+                <span class="ods-snippet__actions">
+                  <span class="ods-snippet__status" role="status" aria-live="polite"></span>
+                  <button class="ods-button ods-button--secondary" type="button" data-copy-snippet aria-label="CSS 코드 예제 복사">복사</button>
+                </span>
+              </figcaption>
+              <pre class="ods-snippet__code" tabindex="0"><code>/* 부모 페이지 측 */
+<span class="ods-snippet__sel">iframe.embed</span> {
+  <span class="ods-snippet__prop">width</span>: <span class="ods-snippet__val">100%;</span>
+  <span class="ods-snippet__prop">frame-sizing</span>: <span class="ods-snippet__val">content-height;</span>
+}
+/* 임베드 페이지의 &lt;head&gt;에 아래 태그 추가
+<span class="ods-snippet__sel">&lt;meta name=&quot;responsive-embedded-sizing&quot; content=&quot;allow-origins=https://publisher.example&quot;&gt;</span>
+*/</code></pre>
+            </figure>
+            <div class="tip-note tip-note--caution">
+              <span class="tip-note__label">주의</span>
+              <p class="tip-note__text">Chrome 154부터 지원합니다. 무한 레이아웃 루프를 막기 위해 리사이즈는 초기 로드 시 1회만 실행되며, 높이가 동적으로 바뀔 때는 임베드 측에서 <code class="site-inline-code">window.requestResize()</code>를 호출해야 합니다.</p>
+            </div>
+            <div class="tip-sources">
+              <p class="tip-sources__title">출처・원문 게시물/아티클</p>
+              <ul class="tip-sources__list">
+                <li><a class="ods-link site-external-link" href="https://x.com/ChromiumDev/status/2135090538898510244" target="_blank" rel="noopener noreferrer"><span>@ChromiumDev 게시물 (CSS Wrapped 2026 소개)</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+              </ul>
+            </div>
+          </article>
+          <article class="ods-card tip-card" id="tip-2" data-article-id="2026-12-22-02">
+            <div class="tip-card__head">
+              <h3 class="ods-heading ods-heading--3"><code class="site-inline-code">background-clip: border-area</code>, <wbr>주요 <wbr>브라우저에서 <wbr>폭넓게 <wbr>지원</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-22-02" aria-pressed="false" aria-label="즐겨찾기에 추가" title="즐겨찾기에 추가"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+            </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=visual">색상・스타일・UI</a><a class="site-category-tag" href="../articles.html?category=new-css">최신 CSS・브라우저 기능</a></p>
+            <p class="tip-card__summary"><code class="site-inline-code">background-clip: border-area</code>를 지정하면 요소의 배경을 테두리(border) 영역에만 잘라 그릴 수 있습니다. 둥근 모서리의 그라데이션 테두리를 가상 요소나 래퍼, 마스크 없이 작성할 수 있어 기존 우회 기법을 깔끔하게 대체할 수 있습니다.</p>
+            <figure class="ods-snippet">
+              <figcaption class="ods-snippet__head">
+                <div class="site-snippet-meta">
+                  <p class="ods-snippet__title ods-snippet__title--lang">CSS</p>
+                  <span class="ods-badge ods-badge--example">예제</span>
+                </div>
+                <span class="ods-snippet__actions">
+                  <span class="ods-snippet__status" role="status" aria-live="polite"></span>
+                  <button class="ods-button ods-button--secondary" type="button" data-copy-snippet aria-label="CSS 코드 예제 복사">복사</button>
+                </span>
+              </figcaption>
+              <pre class="ods-snippet__code" tabindex="0"><code><span class="ods-snippet__sel">.gradient-border</span> {
+  <span class="ods-snippet__prop">border</span>: <span class="ods-snippet__val">4px solid transparent;</span>
+  <span class="ods-snippet__prop">border-radius</span>: <span class="ods-snippet__val">12px;</span>
+  <span class="ods-snippet__prop">background-image</span>: <span class="ods-snippet__val">linear-gradient(90deg, #3b82f6, #ec4899);</span>
+  <span class="ods-snippet__prop">background-origin</span>: <span class="ods-snippet__val">border-box;</span>
+  <span class="ods-snippet__prop">background-clip</span>: <span class="ods-snippet__val">border-area;</span>
+}</code></pre>
+            </figure>
+            <div class="tip-note">
+              <span class="tip-note__label">참고</span>
+              <p class="tip-note__text"><code class="site-inline-code">border-width</code>와 <code class="site-inline-code">border-style</code>은 그대로 반영되며, <code class="site-inline-code">border-color</code>의 투명도는 배경 클립에 영향을 주지 않습니다.</p>
+            </div>
+            <div class="tip-sources">
+              <p class="tip-sources__title">출처・원문 게시물/아티클</p>
+              <ul class="tip-sources__list">
+                <li><a class="ods-link site-external-link" href="https://x.com/stolinski/status/2135133209436229993" target="_blank" rel="noopener noreferrer"><span>@stolinski 게시물</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+                <li><a class="ods-link site-external-link" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background-clip" target="_blank" rel="noopener noreferrer"><span>background-clip (MDN)</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+              </ul>
+            </div>
+          </article>
+          <article class="ods-card tip-card" id="tip-3" data-article-id="2026-12-22-03">
+            <div class="tip-card__head">
+              <h3 class="ods-heading ods-heading--3"><code class="site-inline-code">@function</code>과 <wbr><code class="site-inline-code">if()</code>로 <wbr>여백 <wbr>계산과 <wbr>상태별 <wbr>배색을 <wbr>CSS만으로 <wbr>해결</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-22-03" aria-pressed="false" aria-label="즐겨찾기에 추가" title="즐겨찾기에 추가"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+            </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=new-css">최신 CSS・브라우저 기능</a></p>
+            <p class="tip-card__summary">CSS 사용자 정의 함수 <code class="site-inline-code">@function</code>으로 여백 배율 계산이나 색상 혼합을 한곳에 모으고, <code class="site-inline-code">if()</code>와 <code class="site-inline-code">style()</code> 쿼리로 상태에 따른 색상을 속성 안에서 바로 선택할 수 있습니다. 반복되는 계산과 조건 분기가 많은 컴포넌트 스타일을 간결하게 유지할 수 있습니다.</p>
+            <figure class="ods-snippet">
+              <figcaption class="ods-snippet__head">
+                <div class="site-snippet-meta">
+                  <p class="ods-snippet__title ods-snippet__title--lang">CSS</p>
+                  <span class="ods-badge ods-badge--example">예제</span>
+                </div>
+                <span class="ods-snippet__actions">
+                  <span class="ods-snippet__status" role="status" aria-live="polite"></span>
+                  <button class="ods-button ods-button--secondary" type="button" data-copy-snippet aria-label="CSS 코드 예제 복사">복사</button>
+                </span>
+              </figcaption>
+              <pre class="ods-snippet__code" tabindex="0"><code><span class="ods-snippet__sel">@function --space(--n &lt;number&gt;, --unit &lt;length&gt;: 8px) returns &lt;length&gt;</span> {
+  <span class="ods-snippet__prop">result</span>: <span class="ods-snippet__val">calc(var(--n) * var(--unit));</span>
+}
+<span class="ods-snippet__sel">.card</span> {
+  <span class="ods-snippet__prop">padding</span>: <span class="ods-snippet__val">--space(var(--density, 3));</span>
+  <span class="ods-snippet__prop">border-color</span>: <span class="ods-snippet__val">if(</span>
+<span class="ods-snippet__sel">    style(--status: complete): #087c66;</span>
+<span class="ods-snippet__sel">    style(--status: attention): #a14e12;</span>
+    <span class="ods-snippet__prop">else</span>: <span class="ods-snippet__val">#5658bd</span>
+<span class="ods-snippet__sel">  );</span>
+}</code></pre>
+            </figure>
+            <div class="tip-note tip-note--caution">
+              <span class="tip-note__label">주의</span>
+              <p class="tip-note__text">2026년 12월 기준 <code class="site-inline-code">if()</code>는 Chrome・Edge 137+ / Safari 27.3+, <code class="site-inline-code">@function</code>은 Chrome・Edge 139+ / Safari 27.3+에서 지원하며 Firefox는 미지원입니다. <code class="site-inline-code">@supports</code> 바깥에 기본 폴백 값을 함께 작성해 주세요.</p>
+            </div>
+            <div class="tip-sources">
+              <p class="tip-sources__title">출처・원문 게시물/아티클</p>
+              <ul class="tip-sources__list">
+                <li><a class="ods-link site-external-link" href="https://x.com/hiro_ghap1/status/2134968372399841687" target="_blank" rel="noopener noreferrer"><span>@hiro_ghap1 게시물</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+                <li><a class="ods-link site-external-link" href="https://zenn.dev/hiro_ghap1/articles/css-function-if-guide" target="_blank" rel="noopener noreferrer"><span>Zenn 해설 글 (@function과 if())</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+              </ul>
+            </div>
+          </article>
+          <article class="ods-card tip-card" id="tip-4" data-article-id="2026-12-22-04">
+            <div class="tip-card__head">
+              <h3 class="ods-heading ods-heading--3">Firefox <wbr>159에서 <wbr>Scroll-driven <wbr>animations <wbr>지원:<wbr> <wbr>JS <wbr>없는 <wbr>스크롤 <wbr>연동 <wbr>연출</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-22-04" aria-pressed="false" aria-label="즐겨찾기에 추가" title="즐겨찾기에 추가"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+            </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=animation">애니메이션・전환</a><a class="site-category-tag" href="../articles.html?category=new-css">최신 CSS・브라우저 기능</a></p>
+            <p class="tip-card__summary">Firefox 159에 CSS Scroll-driven animations가 구현되어, 시간 기반이 아니라 스크롤 위치에 연동되는 진행률 바, 패럴랙스, 등장 애니메이션을 JS 없이 작성할 수 있게 되었습니다. SVG 필터와 조합한 표현도 주요 환경에서 시험하기 쉬워졌습니다.</p>
+            <figure class="ods-snippet">
+              <figcaption class="ods-snippet__head">
+                <div class="site-snippet-meta">
+                  <p class="ods-snippet__title ods-snippet__title--lang">CSS</p>
+                  <span class="ods-badge ods-badge--example">예제</span>
+                </div>
+                <span class="ods-snippet__actions">
+                  <span class="ods-snippet__status" role="status" aria-live="polite"></span>
+                  <button class="ods-button ods-button--secondary" type="button" data-copy-snippet aria-label="CSS 코드 예제 복사">복사</button>
+                </span>
+              </figcaption>
+              <pre class="ods-snippet__code" tabindex="0"><code><span class="ods-snippet__sel">.reading-progress</span> {
+  <span class="ods-snippet__prop">transform-origin</span>: <span class="ods-snippet__val">left center;</span>
+  <span class="ods-snippet__prop">animation</span>: <span class="ods-snippet__val">grow-bar linear both;</span>
+  <span class="ods-snippet__prop">animation-timeline</span>: <span class="ods-snippet__val">scroll(root);</span>
+}
+<span class="ods-snippet__sel">@keyframes grow-bar</span> {
+  <span class="ods-snippet__sel">from</span> { transform: scaleX(0); }
+  <span class="ods-snippet__sel">to</span> { transform: scaleX(1); }
+}</code></pre>
+            </figure>
+            <div class="tip-note">
+              <span class="tip-note__label">참고</span>
+              <p class="tip-note__text">Firefox 공식 어드벤트 캘린더 19일 차에서도 소개되었습니다. 움직임을 줄이고 싶은 사용자를 위해 <code class="site-inline-code">prefers-reduced-motion</code> 대응과 함께 사용하는 것이 안전합니다.</p>
+            </div>
+            <div class="tip-sources">
+              <p class="tip-sources__title">출처・원문 게시물/아티클</p>
+              <ul class="tip-sources__list">
+                <li><a class="ods-link site-external-link" href="https://x.com/osugi_tools/status/2134989162751406510" target="_blank" rel="noopener noreferrer"><span>@osugi_tools 게시물</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+                <li><a class="ods-link site-external-link" href="https://x.com/jh3yy/status/2135000220962333154" target="_blank" rel="noopener noreferrer"><span>@jh3yy 게시물</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+                <li><a class="ods-link site-external-link" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations" target="_blank" rel="noopener noreferrer"><span>CSS scroll-driven animations (MDN)</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+              </ul>
+            </div>
+          </article>
+          </div>
+        </section>
+
+        <section class="tip-section" id="section-2" aria-labelledby="section-heading-2">
+          <h2 class="ods-heading ods-heading--2 tip-section__title" id="section-heading-2">타이포그래피・<wbr>UI <wbr>구현 <wbr>CSS</h2>
+          <div class="tip-stack">
+          <article class="ods-card tip-card" id="tip-5" data-article-id="2026-12-22-05">
+            <div class="tip-card__head">
+              <h3 class="ods-heading ods-heading--3"><code class="site-inline-code">text-autospace: normal</code>로 <wbr>CJK <wbr>문자와 <wbr>영숫자 <wbr>사이에 <wbr>1/8 <wbr>간격 <wbr>자동 <wbr>삽입</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-22-05" aria-pressed="false" aria-label="즐겨찾기에 추가" title="즐겨찾기에 추가"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+            </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=typography">타이포그래피</a></p>
+            <p class="tip-card__summary"><code class="site-inline-code">body</code> 등에 <code class="site-inline-code">text-autospace: normal</code>을 지정하면 한중일(CJK) 문자와 영문・숫자 사이에 약 1/8 폭의 간격이 자동으로 들어갑니다. 수동으로 공백을 넣지 않아도 날짜나 아이디가 섞인 문장이 읽기 좋게 정돈됩니다.</p>
+            <figure class="ods-snippet">
+              <figcaption class="ods-snippet__head">
+                <div class="site-snippet-meta">
+                  <p class="ods-snippet__title ods-snippet__title--lang">CSS</p>
+                  <span class="ods-badge ods-badge--example">예제</span>
+                </div>
+                <span class="ods-snippet__actions">
+                  <span class="ods-snippet__status" role="status" aria-live="polite"></span>
+                  <button class="ods-button ods-button--secondary" type="button" data-copy-snippet aria-label="CSS 코드 예제 복사">복사</button>
+                </span>
+              </figcaption>
+              <pre class="ods-snippet__code" tabindex="0"><code><span class="ods-snippet__sel">body</span> {
+  <span class="ods-snippet__prop">text-autospace</span>: <span class="ods-snippet__val">normal;</span>
+}</code></pre>
+            </figure>
+            <div class="tip-note tip-note--caution">
+              <span class="tip-note__label">주의</span>
+              <p class="tip-note__text">기존 수동 공백을 1/8 폭으로 맞춰 주는 <code class="site-inline-code">replace</code> 값은 2026년 12월 기준 주요 브라우저 미구현입니다. 또한 레이아웃 계산 비용이 소폭 늘어날 수 있는 점도 참고하세요.</p>
+            </div>
+            <div class="tip-sources">
+              <p class="tip-sources__title">출처・원문 게시물/아티클</p>
+              <ul class="tip-sources__list">
+                <li><a class="ods-link site-external-link" href="https://x.com/SuzuTomo2001/status/2134974869469376779" target="_blank" rel="noopener noreferrer"><span>@SuzuTomo2001 게시물</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+                <li><a class="ods-link site-external-link" href="https://zenn.dev/jigjp_engineer/articles/1a9bf1b3fbee0d" target="_blank" rel="noopener noreferrer"><span>Zenn 해설 글 (text-autospace 가이드)</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+              </ul>
+            </div>
+          </article>
+          <article class="ods-card tip-card" id="tip-6" data-article-id="2026-12-22-06">
+            <div class="tip-card__head">
+              <h3 class="ods-heading ods-heading--3"><code class="site-inline-code">scroll-snap</code> <wbr>기반으로 <wbr>모바일 <wbr>바텀 <wbr>시트를 <wbr>만드는 <wbr><code class="site-inline-code">pure-web-bottom-sheet</code></h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-22-06" aria-pressed="false" aria-label="즐겨찾기에 추가" title="즐겨찾기에 추가"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+            </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=layout">레이아웃</a><a class="site-category-tag" href="../articles.html?category=visual">색상・스타일・UI</a><a class="site-category-tag" href="../articles.html?category=animation">애니메이션・전환</a></p>
+            <p class="tip-card__summary">화면 아래에서 올라오는 바텀 시트를 JS 애니메이션 대신 브라우저 표준 <code class="site-inline-code">scroll-snap</code>, 스크롤 구동 애니메이션, <code class="site-inline-code">&lt;dialog&gt;</code>, Popover API 조합으로 구현한 경량 웹 컴포넌트 해설입니다. 외부 의존성 없이 터치와 키보드 조작을 모두 지원하는 설계가 참고할 만합니다.</p>
+            <div class="tip-note">
+              <span class="tip-note__label">참고</span>
+              <p class="tip-note__text">MIT 라이선스로 공개되어 있으며, 스와이프로 닫기 같은 보조 기능에만 최소한의 JS를 사용합니다.</p>
+            </div>
+            <div class="tip-sources">
+              <p class="tip-sources__title">출처・원문 게시물/아티클</p>
+              <ul class="tip-sources__list">
+                <li><a class="ods-link site-external-link" href="https://x.com/c_aca_webdesign/status/2134801022887637177" target="_blank" rel="noopener noreferrer"><span>@c_aca_webdesign 게시물</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+                <li><a class="ods-link site-external-link" href="https://coliss.com/articles/build-websites/operation/css/pure-web-bottom-sheet.html" target="_blank" rel="noopener noreferrer"><span>Coliss 해설 글 (pure-web-bottom-sheet)</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+              </ul>
+            </div>
+          </article>
+          </div>
+        </section>
+
+        <section class="tip-section" id="section-3" aria-labelledby="section-heading-3">
+          <h2 class="ods-heading ods-heading--2 tip-section__title" id="section-heading-3">HTML・<wbr>접근성</h2>
+          <div class="tip-stack">
+          <article class="ods-card tip-card" id="tip-7" data-article-id="2026-12-22-07">
+            <div class="tip-card__head">
+              <h3 class="ods-heading ods-heading--3"><code class="site-inline-code">&lt;img controls&gt;</code>로 <wbr>공간 <wbr>사진・<wbr>파노라마를 <wbr>JS <wbr>없이 <wbr>몰입형 <wbr>표시 <wbr>(visionOS <wbr>27)</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-22-07" aria-pressed="false" aria-label="즐겨찾기에 추가" title="즐겨찾기에 추가"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+            </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=html-forms">HTML・폼</a><a class="site-category-tag" href="../articles.html?category=new-css">최신 CSS・브라우저 기능</a></p>
+            <p class="tip-card__summary">visionOS 27 Safari에서는 <code class="site-inline-code">&lt;img&gt;</code>에 <code class="site-inline-code">controls</code> 속성만 붙여도 공간 사진과 파노라마 이미지를 전체 화면 몰입형으로 볼 수 있는 UI를 브라우저가 자동 제공합니다. 커스텀 버튼이나 JS 제어 코드를 작성할 필요가 없습니다.</p>
+            <figure class="ods-snippet">
+              <figcaption class="ods-snippet__head">
+                <div class="site-snippet-meta">
+                  <p class="ods-snippet__title ods-snippet__title--lang">HTML</p>
+                  <span class="ods-badge ods-badge--example">예제</span>
+                </div>
+                <span class="ods-snippet__actions">
+                  <span class="ods-snippet__status" role="status" aria-live="polite"></span>
+                  <button class="ods-button ods-button--secondary" type="button" data-copy-snippet aria-label="HTML 코드 예제 복사">복사</button>
+                </span>
+              </figcaption>
+              <pre class="ods-snippet__code" tabindex="0"><code><span class="ods-snippet__sel">&lt;img</span> <span class="ods-snippet__prop">src</span>=<span class="ods-snippet__val">&quot;spatial-photo.heic&quot;</span> <span class="ods-snippet__prop">alt</span>=<span class="ods-snippet__val">&quot;公園の風景&quot;</span> <span class="ods-snippet__sel">&gt;</span></code></pre>
+            </figure>
+            <div class="tip-note">
+              <span class="tip-note__label">참고</span>
+              <p class="tip-note__text">visionOS 27용 기능으로, 인라인에서는 일반 2D 이미지로 보이고 전체 화면 전환 시 공간・파노라마 모드로 바뀝니다. 미지원 브라우저에서는 속성이 무시되어 안전하게 폴백합니다.</p>
+            </div>
+            <div class="tip-sources">
+              <p class="tip-sources__title">출처・원문 게시물/아티클</p>
+              <ul class="tip-sources__list">
+                <li><a class="ods-link site-external-link" href="https://x.com/daruyanagi/status/2134809460904194341" target="_blank" rel="noopener noreferrer"><span>@daruyanagi 게시물</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+                <li><a class="ods-link site-external-link" href="https://webkit.org/blog/18691/introducing-img-controls-for-spatial-photos-and-panoramas/" target="_blank" rel="noopener noreferrer"><span>WebKit 블로그 (Introducing &lt;img controls&gt;)</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+              </ul>
+            </div>
+          </article>
+          <article class="ods-card tip-card" id="tip-8" data-article-id="2026-12-22-08">
+            <div class="tip-card__head">
+              <h3 class="ods-heading ods-heading--3">문의 <wbr>폼 <wbr>이탈을 <wbr>줄이는 <wbr>접근성 <wbr>기본 <wbr>체크 <wbr>4가지</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-22-08" aria-pressed="false" aria-label="즐겨찾기에 추가" title="즐겨찾기에 추가"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+            </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=a11y">접근성</a><a class="site-category-tag" href="../articles.html?category=html-forms">HTML・폼</a></p>
+            <p class="tip-card__summary">입력란에 플레이스홀더만 두지 않고 항상 보이는 <code class="site-inline-code">&lt;label&gt;</code>을 붙이고, 오류는 빨간색만으로 표시하지 않고 구체적인 문구로 안내하며, Tab 키 이동 순서를 자연스럽게 유지하고, 이미지 전송 버튼에 대체 텍스트(<code class="site-inline-code">aria-label</code> 등)를 붙이는 4가지만 지켜도 모두가 쓰기 편한 폼이 됩니다.</p>
+            <figure class="ods-snippet">
+              <figcaption class="ods-snippet__head">
+                <div class="site-snippet-meta">
+                  <p class="ods-snippet__title ods-snippet__title--lang">HTML</p>
+                  <span class="ods-badge ods-badge--example">예제</span>
+                </div>
+                <span class="ods-snippet__actions">
+                  <span class="ods-snippet__status" role="status" aria-live="polite"></span>
+                  <button class="ods-button ods-button--secondary" type="button" data-copy-snippet aria-label="HTML 코드 예제 복사">복사</button>
+                </span>
+              </figcaption>
+              <pre class="ods-snippet__code" tabindex="0"><code><span class="ods-snippet__sel">&lt;label</span> <span class="ods-snippet__prop">for</span>=<span class="ods-snippet__val">&quot;email&quot;</span><span class="ods-snippet__sel">&gt;</span>メールアドレス<span class="ods-snippet__sel">&lt;/label</span><span class="ods-snippet__sel">&gt;</span>
+<span class="ods-snippet__sel">&lt;input</span> <span class="ods-snippet__prop">id</span>=<span class="ods-snippet__val">&quot;email&quot;</span> <span class="ods-snippet__prop">name</span>=<span class="ods-snippet__val">&quot;email&quot;</span> <span class="ods-snippet__prop">type</span>=<span class="ods-snippet__val">&quot;email&quot;</span> <span class="ods-snippet__prop">aria-describedby</span>=<span class="ods-snippet__val">&quot;email-err&quot;</span> <span class="ods-snippet__prop">aria-invalid</span>=<span class="ods-snippet__val">&quot;true&quot;</span><span class="ods-snippet__sel">&gt;</span>
+<span class="ods-snippet__sel">&lt;p</span> <span class="ods-snippet__prop">id</span>=<span class="ods-snippet__val">&quot;email-err&quot;</span> <span class="ods-snippet__prop">role</span>=<span class="ods-snippet__val">&quot;alert&quot;</span><span class="ods-snippet__sel">&gt;</span>メールアドレスの形式が正しくありません<span class="ods-snippet__sel">&lt;/p</span><span class="ods-snippet__sel">&gt;</span></code></pre>
+            </figure>
+            <div class="tip-sources">
+              <p class="tip-sources__title">출처・원문 게시물/아티클</p>
+              <ul class="tip-sources__list">
+                <li><a class="ods-link site-external-link" href="https://x.com/kazm_n18/status/2134848852079575252" target="_blank" rel="noopener noreferrer"><span>@kazm_n18 게시물</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+              </ul>
+            </div>
+          </article>
+          </div>
+        </section>
+
+        <section class="tip-section" id="section-4" aria-labelledby="section-heading-4">
+          <h2 class="ods-heading ods-heading--2 tip-section__title" id="section-heading-4">칼럼:<wbr> <wbr>표준 <wbr>HTML의 <wbr>함정 <wbr>다시 <wbr>보기</h2>
+          <div class="tip-stack">
+          <article class="ods-card tip-card" id="tip-9" data-article-id="2026-12-22-09">
+            <div class="tip-card__head">
+              <h3 class="ods-heading ods-heading--3">표준 <wbr>HTML이라고 <wbr>무조건 <wbr>접근성이 <wbr>좋은 <wbr>것은 <wbr>아니다:<wbr> <wbr>쓰기 <wbr>전 <wbr>멈춰 <wbr>생각해 <wbr>볼 <wbr>요소・<wbr>속성 <wbr>3가지</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-22-09" aria-pressed="false" aria-label="즐겨찾기에 추가" title="즐겨찾기에 추가"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+            </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=column">칼럼</a><a class="site-category-tag" href="../articles.html?category=a11y">접근성</a><a class="site-category-tag" href="../articles.html?category=html-forms">HTML・폼</a></p>
+            <p class="tip-card__summary">HTMHell Advent Calendar 2026 20일 차 글에서는 명세의 한계나 잦은 오용 때문에 습관적으로 쓰지 말아야 할 대표 HTML로 <code class="site-inline-code">disabled</code> 속성, <code class="site-inline-code">&lt;select&gt;</code> 요소, <code class="site-inline-code">&lt;dialog&gt;</code> 요소를 꼽습니다. 표준 요소라도 그 UI가 정말 필요한지 비판적으로 돌아보는 시각이 실무에 도움이 됩니다.</p>
+            <div class="tip-note">
+              <span class="tip-note__label">참고</span>
+              <p class="tip-note__text">원문에서는 각 요소별로 피해야 할 상황과 사용해도 좋은 상황을 정리하고 있습니다.</p>
+            </div>
+            <div class="tip-sources">
+              <p class="tip-sources__title">출처・원문 게시물/아티클</p>
+              <ul class="tip-sources__list">
+                <li><a class="ods-link site-external-link" href="https://x.com/kazuhito/status/2134998514979512789" target="_blank" rel="noopener noreferrer"><span>@kazuhito 게시물</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+                <li><a class="ods-link site-external-link" href="https://www.htmhell.dev/adventcalendar/2026/20/" target="_blank" rel="noopener noreferrer"><span>HTMHell 아티클 (HTML I refuse to use)</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+              </ul>
+            </div>
+          </article>
+          </div>
+        </section>
+
+        <nav class="issue-footer-nav" aria-label="호 이동">
+          <a class="ods-button ods-button--secondary" href="../../2026-12-20/" hreflang="ja">이전 호: 제13호 (2026-12-20) (일본어)</a>
+          <a class="ods-button ods-button--secondary" href="../2026-12-23/">다음 호: 제15호 (2026-12-23)</a>
+        </nav>
+      </div>
+    </div>
+  </main>
+  <footer class="ods-footer">
+    <div class="ods-footer__inner">
+      <div class="ods-footer__brand">
+        <p class="ods-footer__name">CSS・HTML Tips</p>
+        <p class="site-footer-thanks">
+          지식을 공유해 주시는 모든 원작자분들께 감사드립니다<span class="site-footer-sep" aria-hidden="true">｜</span><a class="ods-link" href="../about.html#contact">사이트 소개・정정/삭제 문의</a>
+        </p>
+      </div>
+      <nav class="ods-footer__nav" aria-label="푸터 내비게이션">
+        <ul class="ods-footer__list">
+          <li class="ods-footer__item"><a class="ods-footer__link" href="../index.html">홈</a></li>
+          <li class="ods-footer__item"><a class="ods-footer__link" href="../articles.html">글 목록</a></li>
+          <li class="ods-footer__item"><a class="ods-footer__link" href="../2026-12-23/">최신 호 (제15호)</a></li>
+          <li class="ods-footer__item"><a class="ods-footer__link" href="../about.html">사이트 소개</a></li>
+        </ul>
+        <a class="ods-button site-share-btn site-share-btn--ink" href="https://x.com/intent/post?text=CSS%E3%83%BBHTML+Tips%0AX%EC%9D%98+%EA%B3%B5%EA%B0%9C+%EA%B2%8C%EC%8B%9C%EB%AC%BC%EA%B3%BC+%EA%B8%B0%EC%88%A0+%EC%95%84%ED%8B%B0%ED%81%B4%EC%97%90%EC%84%9C+%EC%8B%A4%EC%9A%A9%EC%A0%81%EC%9D%B8+CSS%E3%83%BBHTML+%ED%8C%81%EC%9D%84+%EB%A7%A4%EC%9D%BC+%EB%AA%A8%EC%95%84+%EC%95%88%EB%82%B4%ED%95%A9%EB%8B%88%EB%8B%A4.&amp;url=https%3A%2F%2Fhiroogino.github.io%2Fcss-tips-news%2Fko%2F&amp;via=hiroHTMLCSSzkzk" target="_blank" rel="noopener noreferrer"><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg><span>X에 공유하기</span></a>
+      </nav>
+      <p class="ods-footer__copyright">© 2026 hiroZkZk</p>
+    </div>
+  </footer>
+  <script type="application/json" id="site-i18n">{"menuOpen":"메뉴 열기","menuClose":"메뉴 닫기","copied":"복사했습니다","copyFailed":"복사하지 못했습니다","bookmarksCountAria":"즐겨찾기 {count}건","viewList":"목록 보기","closeToastAria":"알림 닫기","close":"닫기","bookmarkAdd":"즐겨찾기에 추가","bookmarkRemove":"즐겨찾기에서 제거","bookmarkAdded":"즐겨찾기에 추가했습니다","bookmarkRemoved":"즐겨찾기에서 제거했습니다","bookmarksLoading":"즐겨찾기를 불러오는 중입니다.","bookmarksError":"즐겨찾기 목록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.","articlesLoading":"글 목록을 불러오는 중입니다.","articlesError":"글 목록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.","all":"전체","articlesCount":"총 {count}건의 글","unknownCategory":"지정한 카테고리 \"{category}\"를 찾을 수 없어 전체 글을 표시합니다.","emptyCategory":"이 카테고리에 등록된 글이 아직 없습니다.","emptyArticles":"공개 중인 글이 없습니다.","issueShort":"제{n}호","metaSep":" · ","untranslatedBadge":"일본어","untranslatedBanner":"{date} 호는 현재 일본어판만 제공됩니다.","untranslatedBannerLink":"일본어판으로 읽기"}</script>
+  <script src="../../site.js" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3d3f135fa9024616bb56a9a07f6d828e"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
