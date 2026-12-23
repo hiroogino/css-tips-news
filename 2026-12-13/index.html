@@ -84,6 +84,14 @@
             </a>
           </li>
           <li class="ods-header__item">
+            <a class="ods-header__link" href="../bookmarks.html">
+              <span class="site-header-bookmarks-label">
+                <span class="ods-header__link-label">保存した記事</span>
+                <span class="site-bookmark-count" data-bookmark-count hidden></span>
+              </span>
+            </a>
+          </li>
+          <li class="ods-header__item">
             <a class="ods-header__link" href="../about.html">
               <span class="ods-header__link-label">このサイトについて</span>
             </a>
@@ -150,6 +158,7 @@
           <article class="ods-card tip-card" id="tip-1" data-article-id="2026-12-13-01">
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3"><code class="site-inline-code">text-box</code> <wbr>で文字の上下の余白を削り、<wbr><span class="site-keep">パディング</span>を見た目どおりにする</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-13-01" aria-pressed="false" aria-label="この記事を保存">保存</button>
             </div>
             <p class="tip-card__summary">通常の line-height では、フォントが文字の上下に見えない余白を足します。そのため 16px のパディングが実際は約23pxになり、フォントによっては文字が中央からずれます。<code class="site-inline-code">text-box: trim-both cap alphabetic</code> で、大文字の高さからベースラインまでに切り詰められます。</p>
             <figure class="ods-snippet">
@@ -181,6 +190,7 @@
           <article class="ods-card tip-card" id="tip-2" data-article-id="2026-12-13-02">
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3">横<span class="site-keep">スクロール</span>の行は <wbr>scroll <wbr>snap <wbr>で<span class="site-keep">カード</span>の位置に止める</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-13-02" aria-pressed="false" aria-label="この記事を保存">保存</button>
             </div>
             <p class="tip-card__summary">ポスターが横に並ぶ行をスワイプしたとき、1回ごとにカードの位置でぴたっと止まるようになります。</p>
             <figure class="ods-snippet">
@@ -220,6 +230,7 @@
           <article class="ods-card tip-card" id="tip-3" data-article-id="2026-12-13-03">
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3">XのWeb版の公開CSSから読み解いた12の小技</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-13-03" aria-pressed="false" aria-label="この記事を保存">保存</button>
             </div>
             <p class="tip-card__summary">X が Tailwind v4 に移ったあとの公開CSSを読んだスレッドです。テキストエリアと同じグリッドセル（<code class="site-inline-code">grid-area: 1 / 1</code>）に「鏡」の div を重ねてメンションを色付けする、スケルトンの光を <code class="site-inline-code">position: fixed</code> でそろえて <code class="site-inline-code">clip-path: inset(0)</code> で切り抜く（<code class="site-inline-code">overflow: hidden</code> では fixed 要素は切り抜かれない）、サイドメニューを高さのコンテナクエリで48pxごとに1行ずつ隠す、などが動画付きで紹介されています。</p>
             <div class="tip-note">
@@ -239,6 +250,7 @@
           <article class="ods-card tip-card" id="tip-4" data-article-id="2026-12-13-04">
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3"><code class="site-inline-code">@property</code> <wbr>で登録した数値1つで、<wbr><span class="site-keep">サイドバー</span>の開閉を<span class="site-keep">アニメーション</span>させる</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-13-04" aria-pressed="false" aria-label="この記事を保存">保存</button>
             </div>
             <p class="tip-card__summary"><code class="site-inline-code">--open</code> を <code class="site-inline-code">&lt;number&gt;</code> として登録すると 1 から 0 へトランジションでき、幅やラベルの透明度をその値の <code class="site-inline-code">calc()</code> で決められます。登録しないと一気に切り替わります（同じスレッドの7番目）。</p>
             <figure class="ods-snippet">
@@ -279,6 +291,7 @@
           <article class="ods-card tip-card" id="tip-5" data-article-id="2026-12-13-05">
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3"><code class="site-inline-code">corner-shape: squircle</code> <wbr>は同じ半径だと角が小さく見える</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-13-05" aria-pressed="false" aria-label="この記事を保存">保存</button>
             </div>
             <p class="tip-card__summary">X は <code class="site-inline-code">@supports</code> の中で半径を1.8倍にして、普通の24pxの角丸と見た目をそろえています（同じスレッドの8番目）。</p>
             <figure class="ods-snippet">
@@ -319,6 +332,7 @@
           <article class="ods-card tip-card" id="tip-6" data-article-id="2026-12-13-06">
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3">本文中に散らばる <wbr><code class="site-inline-code">&lt;style&gt;</code> <wbr><span class="site-keep">ブロック</span>は<span class="site-keep">キャッシュ</span>されない</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-13-06" aria-pressed="false" aria-label="この記事を保存">保存</button>
             </div>
             <p class="tip-card__summary">ページビルダーや CSS-in-JS は、HTML の本文に <code class="site-inline-code">&lt;style&gt;</code> ブロックを散らばらせがちです。そのCSSは単独でキャッシュできず、毎回のページ読み込みでHTMLと一緒に届くので、重複したルールで50〜100KBもHTMLが膨らむことが多い、という指摘です。</p>
             <div class="tip-note">
@@ -335,6 +349,7 @@
           <article class="ods-card tip-card" id="tip-7" data-article-id="2026-12-13-07">
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3">新しいCSSは「未対応でも困らないもの」から先に使う</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-13-07" aria-pressed="false" aria-label="この記事を保存">保存</button>
             </div>
             <p class="tip-card__summary"><code class="site-inline-code">text-wrap: balance</code> や <code class="site-inline-code">field-sizing</code> のように未対応でも自然に劣化する機能はすぐ使い、アンカーポジショニングのようにレイアウトが変わる機能は、まず機能クエリ（<code class="site-inline-code">@supports</code>）としっかりしたフォールバックを用意する、という考え方です。</p>
             <div class="tip-note">
@@ -351,6 +366,7 @@
           <article class="ods-card tip-card" id="tip-8" data-article-id="2026-12-13-08">
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3">Firefox <wbr>152 <wbr>で、<wbr>Web通知に「返信」などの<span class="site-keep">ボタン</span>を付けられる</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-13-08" aria-pressed="false" aria-label="この記事を保存">保存</button>
             </div>
             <p class="tip-card__summary">Web通知に「返信」や「スヌーズ」などのボタンを付けられる通知アクションが、Firefox 152 で使えるようになりました（Firefox のアドベントカレンダー12日目）。</p>
             <div class="tip-note">
@@ -367,6 +383,7 @@
           <article class="ods-card tip-card" id="tip-9" data-article-id="2026-12-13-09">
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3">stylelint <wbr>18.0.0 <wbr>と <wbr>stylelint-config-standard <wbr>40.0.0 <wbr>の組み合わせで<span class="site-keep">エラー</span>になる</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-13-09" aria-pressed="false" aria-label="この記事を保存">保存</button>
             </div>
             <p class="tip-card__summary">stylelint 18.0.0 で rule が1つ削除されましたが、stylelint-config-standard 40.0.0 がその rule を使っているため、組み合わせると検証した CSS 3ファイルすべてで「Unknown rule」エラーになり、終了コード2で止まったという報告です。</p>
             <div class="tip-note">

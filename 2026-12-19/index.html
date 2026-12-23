@@ -84,6 +84,14 @@
             </a>
           </li>
           <li class="ods-header__item">
+            <a class="ods-header__link" href="../bookmarks.html">
+              <span class="site-header-bookmarks-label">
+                <span class="ods-header__link-label">保存した記事</span>
+                <span class="site-bookmark-count" data-bookmark-count hidden></span>
+              </span>
+            </a>
+          </li>
+          <li class="ods-header__item">
             <a class="ods-header__link" href="../about.html">
               <span class="ods-header__link-label">このサイトについて</span>
             </a>
@@ -151,6 +159,7 @@
           <article class="ods-card tip-card" id="tip-1" data-article-id="2026-12-19-01">
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3"><code class="site-inline-code">calc-mix()</code> <wbr>と <wbr><code class="site-inline-code">progress()</code> <wbr>で流体<span class="site-keep">タイポグラフィ</span>を1行で書く（Safari <wbr>27.3）</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-19-01" aria-pressed="false" aria-label="この記事を保存">保存</button>
             </div>
             <p class="tip-card__summary">Safari 27.3 でサポートされた <code class="site-inline-code">calc-mix()</code> と <code class="site-inline-code">progress()</code> を組み合わせると、画面幅 <code class="site-inline-code">375px</code>〜<code class="site-inline-code">1280px</code> のあいだで文字サイズを <code class="site-inline-code">1.5rem</code> から <code class="site-inline-code">3rem</code> へ滑らかに変化させる流体タイポグラフィ（Fluid Typography）を複雑な計算式なしで書けます。</p>
             <figure class="ods-snippet">
@@ -182,6 +191,7 @@
           <article class="ods-card tip-card" id="tip-2" data-article-id="2026-12-19-02">
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3"><span class="site-keep">アンカー</span>配置の <wbr><code class="site-inline-code">position-try</code> <wbr>で反転しても <wbr><code class="site-inline-code">transform-origin</code> <wbr>は切り替わらない</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-19-02" aria-pressed="false" aria-label="この記事を保存">保存</button>
             </div>
             <p class="tip-card__summary">CSS Anchor Positioning で下の空きが足りずポップオーバーがアンカーの上側へ自動反転しても、<code class="site-inline-code">position-try</code> フォールバックが引き継ぐのは <code class="site-inline-code">inset</code>・<code class="site-inline-code">margin</code>・サイズのみで <code class="site-inline-code">transform-origin</code> は含まれません。指定した位置ではなく「実際に配置されたボックス」からアニメーションの起点を決める必要があります。</p>
             <div class="tip-note tip-note--caution">
@@ -198,6 +208,7 @@
           <article class="ods-card tip-card" id="tip-3" data-article-id="2026-12-19-03">
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3">Firefox <wbr>158 <wbr>で <wbr>JPEG <wbr>XL <wbr>が有効化：<wbr><span class="site-keep">プログレッシブ</span>描画と可逆再圧縮に対応</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-19-03" aria-pressed="false" aria-label="この記事を保存">保存</button>
             </div>
             <p class="tip-card__summary">Firefox のアドベントカレンダー18日目として、Firefox 158 で出荷された次世代画像形式 JPEG XL が紹介されています。読み込み中に段階的に鮮明になるプログレッシブ描画と、既存の JPEG 画像を画質劣化なしで再圧縮できる点が特長です。</p>
             <div class="tip-note">
@@ -221,6 +232,7 @@
           <article class="ods-card tip-card" id="tip-4" data-article-id="2026-12-19-04">
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3">Inter <wbr><span class="site-keep">フォント</span>の判別性を上げる <wbr>OpenType <wbr>設定：<wbr><code class="site-inline-code">cv05</code> <wbr>と <wbr><code class="site-inline-code">ss03</code></h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-19-04" aria-pressed="false" aria-label="この記事を保存">保存</button>
             </div>
             <p class="tip-card__summary">Inter フォントを使う際、<code class="site-inline-code">cv05</code> で小文字の <code class="site-inline-code">l</code> にカーブを付けて大文字の <code class="site-inline-code">I</code> や数字の <code class="site-inline-code">1</code> と区別しやすくし、<code class="site-inline-code">ss03</code> で引用符・アポストロフィ・カンマをカーブ形状に変える小技です。CSS の1行で指定できるほか、Figma の「Type settings → Details」からデザインシステムのテキストスタイルにも設定できます。</p>
             <figure class="ods-snippet">
@@ -250,6 +262,7 @@
           <article class="ods-card tip-card" id="tip-5" data-article-id="2026-12-19-05">
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3">JS <wbr>の高さ計測なしで<span class="site-keep">アコーディオン</span>を開閉：<wbr><code class="site-inline-code">grid-template-rows</code> <wbr>を <wbr><code class="site-inline-code">0fr</code> <wbr>→ <wbr><code class="site-inline-code">1fr</code> <wbr>に遷移</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-19-05" aria-pressed="false" aria-label="この記事を保存">保存</button>
             </div>
             <p class="tip-card__summary">Taiga UI のアコーディオン実装として紹介されている手法です。JavaScript で中身の要素高さを計測せず、純粋な CSS で <code class="site-inline-code">grid-template-rows</code> を <code class="site-inline-code">0fr</code> から <code class="site-inline-code">1fr</code> へトランジションさせるだけで滑らかな開閉アニメーションを実現できます。</p>
             <div class="tip-note">
@@ -267,6 +280,7 @@
           <article class="ods-card tip-card" id="tip-6" data-article-id="2026-12-19-06">
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3"><code class="site-inline-code">data-*</code> <wbr>属性と <wbr><code class="site-inline-code">attr()</code> <wbr>だけで作る <wbr>JS <wbr>なしの簡易<span class="site-keep">ツールチップ</span></h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-19-06" aria-pressed="false" aria-label="この記事を保存">保存</button>
             </div>
             <p class="tip-card__summary"><code class="site-inline-code">data-tip</code> 属性に持たせたテキストを、<code class="site-inline-code">::after</code> 擬似要素の <code class="site-inline-code">content: attr(data-tip)</code> と <code class="site-inline-code">position: absolute</code> でホバー時に表示する最小構成のツールチップパターンです。</p>
             <figure class="ods-snippet">
@@ -305,6 +319,7 @@
           <article class="ods-card tip-card" id="tip-7" data-article-id="2026-12-19-07">
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3">WordPress <wbr><span class="site-keep">ブロックテーマ</span>で本文<span class="site-keep">グループ</span>を <wbr><code class="site-inline-code">&lt;main&gt;</code> <wbr>にすると<span class="site-keep">スキップリンク</span>が機能する</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-19-07" aria-pressed="false" aria-label="この記事を保存">保存</button>
             </div>
             <p class="tip-card__summary">WordPress のブロックテーマでは、テンプレートで本文を囲むグループを選び「高度な設定」の「HTML 要素」を <code class="site-inline-code">&lt;main&gt;</code> に指定するだけで、ヘッダーを飛ばして本文へ移動できるスキップリンクが有効になります。公開ページで Tab キーを押して動作を確認できます。</p>
             <div class="tip-note">
@@ -327,6 +342,7 @@
           <article class="ods-card tip-card" id="tip-8" data-article-id="2026-12-19-08">
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3"><span class="site-keep">クライアント</span>に「<span class="site-keep">アクセシビリティ</span>対応は必要？」と聞かれたときの3つの理由</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-19-08" aria-pressed="false" aria-label="この記事を保存">保存</button>
             </div>
             <p class="tip-card__summary">アクセシビリティ対応の必要性を説明する軸として、(1) 改正障害者差別解消法による民間事業者への合理的配慮の義務化、(2) 見出し階層・<code class="site-inline-code">alt</code> 属性・セマンティックな HTML による SEO への好影響、(3) 読みやすさ・押しやすさ・情報整理による全ユーザーの UX 向上の3点を整理。「障害者向け」だけでなく「すべてのユーザーにとって使いやすいサイト作り」として伝える視点を紹介しています。</p>
             <div class="tip-sources">

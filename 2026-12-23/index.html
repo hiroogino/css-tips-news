@@ -84,6 +84,14 @@
             </a>
           </li>
           <li class="ods-header__item">
+            <a class="ods-header__link" href="../bookmarks.html">
+              <span class="site-header-bookmarks-label">
+                <span class="ods-header__link-label">保存した記事</span>
+                <span class="site-bookmark-count" data-bookmark-count hidden></span>
+              </span>
+            </a>
+          </li>
+          <li class="ods-header__item">
             <a class="ods-header__link" href="../about.html">
               <span class="ods-header__link-label">このサイトについて</span>
             </a>
@@ -151,6 +159,7 @@
           <article class="ods-card tip-card" id="tip-1" data-article-id="2026-12-23-01">
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3"><code class="site-inline-code">row-rule</code>・<wbr><code class="site-inline-code">rule-break</code>・<wbr><code class="site-inline-code">rule-inset</code> <wbr>で <wbr>Grid <wbr>/ <wbr>Flex <wbr>の <wbr>gap <wbr>に区切り線を描く</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-23-01" aria-pressed="false" aria-label="この記事を保存">保存</button>
             </div>
             <p class="tip-card__summary">CSS Gap Decorations を使うと、Grid や Flex コンテナの <code class="site-inline-code">gap</code> 領域に <code class="site-inline-code">row-rule</code> / <code class="site-inline-code">column-rule</code> で区切り線を直接描画でき、画面幅に応じた列数や折り返しの変化にも自動で追従します。交点での分割方法を決める <code class="site-inline-code">rule-break</code> や線の端を短くする <code class="site-inline-code">rule-inset</code>、<code class="site-inline-code">repeat()</code> による太さ・色の繰り返し指定まで整理されています。</p>
             <figure class="ods-snippet">
@@ -189,6 +198,7 @@
           <article class="ods-card tip-card" id="tip-2" data-article-id="2026-12-23-02">
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3"><code class="site-inline-code">scroll-state(scrolled)</code> <wbr>で下<span class="site-keep">スクロール</span>時だけ隠れる<span class="site-keep">ヘッダー</span>を <wbr>CSS <wbr>だけで実装</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-23-02" aria-pressed="false" aria-label="この記事を保存">保存</button>
             </div>
             <p class="tip-card__summary">Chrome チームの「CSS Wrapped 2026」実装解説から、下方向スクロール中だけ上部ナビゲーションを隠す UI を <code class="site-inline-code">@container scroll-state(scrolled: bottom)</code> で書く手法が紹介されています。<code class="site-inline-code">:not(:has(:focus-visible))</code> を組み合わせることで、キーボードフォーカスがヘッダー内にある間は隠れないよう配慮できます。</p>
             <figure class="ods-snippet">
@@ -233,6 +243,7 @@
           <article class="ods-card tip-card" id="tip-3" data-article-id="2026-12-23-03">
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3"><code class="site-inline-code">font-size-adjust</code> <wbr>で <wbr>Web <wbr><span class="site-keep">フォント</span>と<span class="site-keep">フォールバック</span>の見た目の<span class="site-keep">サイズ</span>差を抑える</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-23-03" aria-pressed="false" aria-label="この記事を保存">保存</button>
             </div>
             <p class="tip-card__summary">同じ <code class="site-inline-code">font-size</code> でも Web フォントと代替フォントでは小文字の高さ（x-height）が異なるため、読み込み完了時に文字の大きさや改行位置がガタつくことがあります。<code class="site-inline-code">font-size-adjust</code> に基準フォントの x-height 比率を指定しておくと、フォールバックフォントも同じ視覚サイズに自動スケーリングされます。</p>
             <figure class="ods-snippet">
@@ -265,6 +276,7 @@
           <article class="ods-card tip-card" id="tip-4" data-article-id="2026-12-23-04">
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3">JS <wbr>不要・<wbr>CSS <wbr>だけで<span class="site-keep">コード</span>を色分けする等幅<span class="site-keep">カラーフォント</span>「Geist <wbr>Mono <wbr>Highlight」</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-23-04" aria-pressed="false" aria-label="この記事を保存">保存</button>
             </div>
             <p class="tip-card__summary">OpenType の文脈字形選択とカラーフォント機能を組み合わせ、<code class="site-inline-code">&lt;textarea&gt;</code> や <code class="site-inline-code">&lt;pre&gt;</code> に CSS でフォントを指定するだけでキーワードや文字列を色分けできる実験的フォント「Geist Mono Highlight」が公開されました。言語指定や単語ごとの HTML タグ分割が不要で、<code class="site-inline-code">font-variation-settings</code> の <code class="site-inline-code">THME</code> 軸（0〜6）で配色テーマを切り替えられます。</p>
             <figure class="ods-snippet">
@@ -305,6 +317,7 @@
           <article class="ods-card tip-card" id="tip-5" data-article-id="2026-12-23-05">
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3">SVG <wbr>背景<span class="site-keep">アニメーション</span>は <wbr><code class="site-inline-code">transform</code> <wbr>と <wbr><code class="site-inline-code">opacity</code> <wbr>に絞り、<wbr><code class="site-inline-code">prefers-reduced-motion</code> <wbr>で止める</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-23-05" aria-pressed="false" aria-label="この記事を保存">保存</button>
             </div>
             <p class="tip-card__summary">JavaScript なしで SVG の背景アニメーションを作る際、<code class="site-inline-code">stroke-dashoffset</code> を変化させると毎フレームのパス再描画が発生して負荷が高くなります。グループごと <code class="site-inline-code">transform</code> や <code class="site-inline-code">opacity</code> で動かす構成にし、<code class="site-inline-code">prefers-reduced-motion: reduce</code> で停止させることで軽快さとアクセシビリティを両立できます。</p>
             <figure class="ods-snippet">
@@ -355,6 +368,7 @@
           <article class="ods-card tip-card" id="tip-6" data-article-id="2026-12-23-06">
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3">Figma <wbr>の <wbr>2 <wbr>層<span class="site-keep">トークン</span>を <wbr><code class="site-inline-code">light-dark()</code> <wbr>でそのまま <wbr>CSS <wbr>変数化する<span class="site-keep">ダークモード</span>実装</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-23-06" aria-pressed="false" aria-label="この記事を保存">保存</button>
             </div>
             <p class="tip-card__summary">Safari の Adaptive Dark Mode による意図しない自動変換を避けつつ、Figma で定義した「プリミティブ」と「役割」の 2 層カラーを CSS 変数と <code class="site-inline-code">light-dark()</code> に 1 対 1 で対応させる実践ガイドです。<code class="site-inline-code">:root</code> に <code class="site-inline-code">color-scheme: light dark</code> を宣言して色は <code class="site-inline-code">light-dark()</code> に集約し、影の強さなど色以外の調整だけ <code class="site-inline-code">prefers-color-scheme</code> を使う整理が明快です。</p>
             <figure class="ods-snippet">
@@ -400,6 +414,7 @@
           <article class="ods-card tip-card" id="tip-7" data-article-id="2026-12-23-07">
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3">AI <wbr><span class="site-keep">コーディング</span>（Vibe <wbr>Coding）が生む「<span class="site-keep">アクセシビリティ</span>負債」を防ぐ<span class="site-keep">ワークフロー</span></h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-23-07" aria-pressed="false" aria-label="この記事を保存">保存</button>
             </div>
             <p class="tip-card__summary">AI コーディングツールは学習データに含まれるアクセシブルでない実装パターンも高速に再現してしまい、自動チェッカーだけではその一部しか検出できません。生成前のプロンプトや指針で標準 HTML 要素やデザインシステム部品の利用を明記し、生成後のコードレビューと簡易な手動確認を定例化することが重要だと整理されています。</p>
             <div class="tip-sources">
@@ -413,6 +428,7 @@
           <article class="ods-card tip-card" id="tip-8" data-article-id="2026-12-23-08">
             <div class="tip-card__head">
               <h3 class="ods-heading ods-heading--3">2026年の<span class="site-keep">ウェブアクセシビリティ</span>振り返り：<wbr>欧州 <wbr>EAA <wbr>発効から <wbr>1 <wbr>年の動向</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-23-08" aria-pressed="false" aria-label="この記事を保存">保存</button>
             </div>
             <p class="tip-card__summary">「アクセシビリティ Advent Calendar 2026」22日目の記事として、2025年6月の欧州アクセシビリティ法（EAA）発効から 1 年間の動きを含む 2026 年の国内外トピックが振り返られています。フランスでの大手小売 EC に対する改善命令や、オランダ規制当局が導入した 4 段階の深刻度評価と是正期限の枠組みなど、実務にも関わる制度面の動きを把握できます。</p>
             <div class="tip-sources">
