@@ -1,5 +1,5 @@
 /**
- * H-9 確認案のページ骨格と、トップ・号別・保存した記事・このサイトについて の HTML を組み立てる。
+ * H-9 確認案のページ骨格と、トップ・号別・お気に入り・このサイトについて の HTML を組み立てる。
  */
 import { codeKind, visibleSections } from "./validate-issue.mjs";
 import {
@@ -166,7 +166,7 @@ function renderHeader({ depth, current, latest }) {
           <li class="ods-header__item">
             <a class="ods-header__link${bookmarksCurrent ? " ods-header__link--current" : ""}" href="${bookmarksHref(depth)}"${bookmarksCurrent ? ' aria-current="page"' : ""}>
               <span class="site-header-bookmarks-label">
-                <span class="ods-header__link-label">保存した記事</span>
+                <span class="ods-header__link-label">お気に入り</span>
                 <span class="site-bookmark-count" data-bookmark-count hidden></span>
               </span>
             </a>
@@ -422,7 +422,7 @@ const BOOKMARK_HEART_ICON = `<svg class="site-bookmark-toggle__icon" width="20" 
 
 function renderBookmarkToggle(item) {
   if (typeof item.id !== "string" || !item.id) return "";
-  return `              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="${esc(item.id)}" aria-pressed="false" aria-label="ブックマークに追加" title="ブックマークに追加">${BOOKMARK_HEART_ICON}</button>`;
+  return `              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="${esc(item.id)}" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加">${BOOKMARK_HEART_ICON}</button>`;
 }
 
 function renderIssueItem(item) {
@@ -545,9 +545,9 @@ export function renderBookmarksPage(latest) {
             </span>
             <span class="ods-badge ods-badge--beta">ベータ版</span>
           </div>
-          <h1 class="ods-heading ods-heading--1">保存した記事</h1>
+          <h1 class="ods-heading ods-heading--1">お気に入り</h1>
           <p class="ods-hero__lead">
-            号別ページでブックマークした記事を、あとから読み返せます。
+            号別ページでお気に入りに登録した記事を、あとから読み返せます。
           </p>
         </div>
       </div>
@@ -556,7 +556,7 @@ export function renderBookmarksPage(latest) {
     <div class="site-section">
       <div class="site-container site-container--reading">
         <p class="site-bookmarks-note">
-          保存した記事のIDは、このブラウザの中だけ（localStorage）に残ります。ほかの端末やブラウザとは同期されません。
+          お気に入りの記事IDは、このブラウザの中だけ（localStorage）に残ります。ほかの端末やブラウザとは同期されません。
         </p>
         <div
           class="site-bookmarks"
@@ -566,11 +566,11 @@ export function renderBookmarksPage(latest) {
         >
           <p class="site-bookmarks-status" data-bookmarks-status hidden></p>
           <noscript>
-            <p class="site-bookmarks-status">保存した記事の表示には JavaScript が必要です。</p>
+            <p class="site-bookmarks-status">お気に入りの表示には JavaScript が必要です。</p>
           </noscript>
           <div class="site-bookmarks-empty" data-bookmarks-empty hidden>
-            <h2 class="ods-heading ods-heading--2">保存した記事はまだありません</h2>
-            <p>号別ページの各記事にあるハートのボタンから、あとで読み返したい記事をブックマークできます。</p>
+            <h2 class="ods-heading ods-heading--2">お気に入りはまだありません</h2>
+            <p>号別ページの各記事にあるハートのボタンから、あとで読み返したい記事をお気に入りに追加できます。</p>
             <p>
               <a class="ods-button ods-button--primary" href="${esc(latestHref)}">最新号を読む</a>
             </p>
@@ -581,9 +581,9 @@ export function renderBookmarksPage(latest) {
     </div>`;
 
   return wrapPage({
-    title: `保存した記事｜${SITE_NAME}`,
+    title: `お気に入り｜${SITE_NAME}`,
     description:
-      "このブラウザに保存した CSS・HTML Tips の記事一覧です。保存内容は端末内だけに残り、ほかの端末とは同期されません。",
+      "このブラウザでお気に入りに登録した CSS・HTML Tips の記事一覧です。登録内容は端末内だけに残り、ほかの端末とは同期されません。",
     canonical: absUrl("/bookmarks.html"),
     depth: 0,
     current: "bookmarks",

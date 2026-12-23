@@ -96,7 +96,7 @@
     });
   });
 
-  // 保存した記事（localStorage に記事IDだけを残す）
+  // お気に入り（localStorage に記事IDだけを残す）
   const BOOKMARKS_KEY = "cssTipsBookmarksV1";
   const ARTICLE_ID_RE = /^\d{4}-\d{2}-\d{2}-\d{2}$/;
   const memoryIds = [];
@@ -167,7 +167,7 @@
       if (count > 0) {
         el.hidden = false;
         el.textContent = String(count);
-        el.setAttribute("aria-label", `保存した記事 ${count}件`);
+        el.setAttribute("aria-label", `お気に入り ${count}件`);
       } else {
         el.hidden = true;
         el.textContent = "";
@@ -254,7 +254,7 @@
     const id = btn.getAttribute("data-bookmark-toggle");
     if (!id) return;
     const saved = isSaved(id);
-    const label = saved ? "ブックマーク済み" : "ブックマークに追加";
+    const label = saved ? "お気に入りから外す" : "お気に入りに追加";
     btn.setAttribute("aria-pressed", saved ? "true" : "false");
     btn.setAttribute("aria-label", label);
     btn.setAttribute("title", label);
@@ -332,7 +332,7 @@
       }
     };
 
-    showStatus("保存した記事を読み込んでいます。");
+    showStatus("お気に入りを読み込んでいます。");
 
     let articles = [];
     try {
@@ -341,7 +341,7 @@
       const json = await res.json();
       articles = Array.isArray(json?.articles) ? json.articles : [];
     } catch {
-      showStatus("保存した記事の一覧を読み込めませんでした。時間をおいて再度お試しください。");
+      showStatus("お気に入りの一覧を読み込めませんでした。時間をおいて再度お試しください。");
       return;
     }
 
@@ -415,8 +415,8 @@
       removeBtn.className = "site-bookmark-remove";
       removeBtn.type = "button";
       removeBtn.setAttribute("data-bookmark-remove", article.id);
-      removeBtn.setAttribute("aria-label", "ブックマークを解除");
-      removeBtn.textContent = "ブックマークを解除";
+      removeBtn.setAttribute("aria-label", "お気に入りから外す");
+      removeBtn.textContent = "お気に入りから外す";
       actions.appendChild(removeBtn);
 
       card.append(meta, title, summary, actions);
@@ -438,7 +438,7 @@
       syncToggleButton(toggle);
       updateCountIndicators();
       showToast({
-        message: nextSaved ? "ブックマークに追加しました" : "ブックマークを解除しました",
+        message: nextSaved ? "お気に入りに追加しました" : "お気に入りから外しました",
         showListLink: nextSaved,
       });
       if (bookmarksRoot) renderBookmarksPage();
@@ -452,7 +452,7 @@
       setSaved(id, false);
       updateCountIndicators();
       showToast({
-        message: "ブックマークを解除しました",
+        message: "お気に入りから外しました",
         showListLink: false,
       });
       renderBookmarksPage();
