@@ -1,4 +1,4 @@
-# data/index.json、data/articles.json、posts/*.md、静的 HTML（articles.html・bookmarks.html を含む）、sitemap.xml、robots.txt を push のたびに再生成する。
+# data/index.json、data/articles.json、posts/*.md、日本語・多言語（en・zh-hans・ko）の静的 HTML、sitemap.xml、robots.txt を push のたびに再生成する。
 # GitHub Pages は「Deploy from a branch」（main /）のまま配信する。
 # このワークフローは Pages アーティファクトをアップロードせず、deploy-pages も呼ばない。
 # 生成物に差分があるときだけ GITHUB_TOKEN でコミットする。その push は
@@ -35,7 +35,7 @@ jobs:
 
       - name: Commit generated files when they change
         run: |
-          git add -A -- data/index.json data/articles.json posts index.html articles.html about.html bookmarks.html sitemap.xml robots.txt
+          git add -A -- data/index.json data/articles.json posts index.html articles.html about.html bookmarks.html sitemap.xml robots.txt en zh-hans ko
           git add -A -- $(find . -maxdepth 1 -type d -regex './[0-9]{4}-[0-9]{2}-[0-9]{2}' -print)
           git add -u -- .
           if git diff --cached --quiet; then

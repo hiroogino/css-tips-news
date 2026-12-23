@@ -6,9 +6,17 @@
   <title>CSS・HTML Tips — 技術の発見を、毎日の学びに。</title>
   <meta name="description" content="Xの公開投稿と公開技術記事から、CSS・HTMLの実用的なTipsを毎日まとめて元の投稿・記事へ案内するメディアです。">
   <link rel="canonical" href="https://hiroogino.github.io/css-tips-news/">
+  <link rel="alternate" hreflang="ja" href="https://hiroogino.github.io/css-tips-news/" />
+  <link rel="alternate" hreflang="en" href="https://hiroogino.github.io/css-tips-news/en/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://hiroogino.github.io/css-tips-news/zh-hans/" />
+  <link rel="alternate" hreflang="ko" href="https://hiroogino.github.io/css-tips-news/ko/" />
+  <link rel="alternate" hreflang="x-default" href="https://hiroogino.github.io/css-tips-news/" />
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CSS・HTML Tips">
   <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="ko_KR">
   <meta property="og:title" content="CSS・HTML Tips — 技術の発見を、毎日の学びに。">
   <meta property="og:description" content="Xの公開投稿と公開技術記事から、CSS・HTMLの実用的なTipsを毎日まとめて元の投稿・記事へ案内するメディアです。">
   <meta property="og:url" content="https://hiroogino.github.io/css-tips-news/">
@@ -57,9 +65,11 @@
   <script>
     (function () {
       var date = new URLSearchParams(location.search).get("date");
-      if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
-      var known = ["2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-22","2026-12-23"];
-      if (known.indexOf(date) !== -1) location.replace("./" + date + "/");
+      if (!date || !/^d{4}-d{2}-d{2}$/.test(date)) return;
+      var translated = ["2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-22","2026-12-23"];
+      if (translated.indexOf(date) !== -1) { location.replace("./" + date + "/"); return; }
+      var all = ["2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-22","2026-12-23"];
+      if (all.indexOf(date) !== -1) location.replace("./" + date + "/");
     })();
   </script>
 </head>
@@ -112,6 +122,18 @@
         </nav>
         <a class="ods-button ods-button--primary ods-header__action" href="./2026-12-23/">最新号を読む</a>
       </div>
+      <details class="site-lang-switcher" data-lang-switcher>
+        <summary class="site-lang-switcher__trigger" aria-label="言語を切り替え: 日本語">
+          <span class="site-lang-switcher__label">日本語</span>
+          <svg class="site-lang-switcher__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg>
+        </summary>
+        <ul class="site-lang-switcher__menu" aria-label="表示言語">
+            <li><a class="site-lang-switcher__option site-lang-switcher__option--current" href="./" lang="ja" hreflang="ja" aria-current="true">日本語</a></li>
+            <li><a class="site-lang-switcher__option" href="./en/" lang="en" hreflang="en">English</a></li>
+            <li><a class="site-lang-switcher__option" href="./zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+            <li><a class="site-lang-switcher__option" href="./ko/" lang="ko" hreflang="ko">한국어</a></li>
+        </ul>
+      </details>
       <button
         class="ods-header__menu-button"
         type="button"
@@ -156,6 +178,18 @@
         </aside>
       </div>
     </section>
+
+    <div class="site-untranslated-banner-wrap" data-untranslated-notice data-ja-root="./" hidden>
+      <div class="site-container">
+        <div class="site-untranslated-banner" role="status">
+          <p class="site-untranslated-banner__text" data-untranslated-text></p>
+          <div class="site-untranslated-banner__actions">
+            <a class="ods-link" href="./" hreflang="ja" data-untranslated-link>日本語版で読む</a>
+            <button class="site-untranslated-banner__close" type="button" data-untranslated-close aria-label="閉じる">閉じる</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <section class="site-section" aria-labelledby="latest-heading">
       <div class="site-container">
@@ -440,6 +474,7 @@
       <p class="ods-footer__copyright">© 2026 hiroZkZk</p>
     </div>
   </footer>
+  <script type="application/json" id="site-i18n">{"menuOpen":"メニューを開く","menuClose":"メニューを閉じる","copied":"コピーしました","copyFailed":"コピーできませんでした","bookmarksCountAria":"お気に入り {count}件","viewList":"一覧を見る","closeToastAria":"通知を閉じる","close":"閉じる","bookmarkAdd":"お気に入りに追加","bookmarkRemove":"お気に入りから外す","bookmarkAdded":"お気に入りに追加しました","bookmarkRemoved":"お気に入りから外しました","bookmarksLoading":"お気に入りを読み込んでいます。","bookmarksError":"お気に入りの一覧を読み込めませんでした。時間をおいて再度お試しください。","articlesLoading":"記事一覧を読み込んでいます。","articlesError":"記事一覧を読み込めませんでした。時間をおいて再度お試しください。","all":"すべて","articlesCount":"{count}件の記事","unknownCategory":"指定されたカテゴリ「{category}」は見つからなかったため、すべての記事を表示しています。","emptyCategory":"このカテゴリの記事はまだありません。","emptyArticles":"公開中の記事はありません。","issueShort":"第{n}号","metaSep":" ・ ","untranslatedBadge":"日本語","untranslatedBanner":"{date} 号は現在日本語版のみ公開しています。","untranslatedBannerLink":"日本語版で読む"}</script>
   <script src="./site.js" defer></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3d3f135fa9024616bb56a9a07f6d828e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Issue #14 (2026-12-22) | CSS・HTML Tips</title>
+  <meta name="description" content="9 practical CSS and HTML tips from public X posts (Japanese &amp; English) and linked technical articles over the past 24 hours, covering automatic iframe sizing, `background-clip: border-area`, CSS `@function` and `if()`, `text-autospace`, and form accessibility.">
+  <link rel="canonical" href="https://hiroogino.github.io/css-tips-news/en/2026-12-22/">
+  <link rel="alternate" hreflang="ja" href="https://hiroogino.github.io/css-tips-news/2026-12-22/" />
+  <link rel="alternate" hreflang="en" href="https://hiroogino.github.io/css-tips-news/en/2026-12-22/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://hiroogino.github.io/css-tips-news/zh-hans/2026-12-22/" />
+  <link rel="alternate" hreflang="ko" href="https://hiroogino.github.io/css-tips-news/ko/2026-12-22/" />
+  <link rel="alternate" hreflang="x-default" href="https://hiroogino.github.io/css-tips-news/2026-12-22/" />
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CSS・HTML Tips">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:title" content="Issue #14 (2026-12-22) | CSS・HTML Tips">
+  <meta property="og:description" content="9 practical CSS and HTML tips from public X posts (Japanese &amp; English) and linked technical articles over the past 24 hours, covering automatic iframe sizing, `background-clip: border-area`, CSS `@function` and `if()`, `text-autospace`, and form accessibility.">
+  <meta property="og:url" content="https://hiroogino.github.io/css-tips-news/en/2026-12-22/">
+  <meta property="og:image" content="https://hiroogino.github.io/css-tips-news/assets/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CSS・HTML Tips — Updated daily. Practical CSS and HTML tips from public posts and articles.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Issue #14 (2026-12-22) | CSS・HTML Tips">
+  <meta name="twitter:description" content="9 practical CSS and HTML tips from public X posts (Japanese &amp; English) and linked technical articles over the past 24 hours, covering automatic iframe sizing, `background-clip: border-area`, CSS `@function` and `if()`, `text-autospace`, and form accessibility.">
+  <meta name="twitter:image" content="https://hiroogino.github.io/css-tips-news/assets/ogp.png">
+  <meta name="twitter:image:alt" content="CSS・HTML Tips — Updated daily. Practical CSS and HTML tips from public posts and articles.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#EDA318">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="../../site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;400;500&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap">
+  <style>
+    @font-face {
+      font-family: "Noto Sans Mono CJK JP";
+      src: local("Noto Sans Mono CJK JP"),
+           url("https://cdn.jsdelivr.net/gh/notofonts/noto-cjk@Sans2.004/Sans/Mono/NotoSansMonoCJKjp-Regular.otf") format("opentype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Noto Sans Mono CJK JP";
+      src: local("Noto Sans Mono CJK JP Bold"),
+           local("Noto Sans Mono CJK JP"),
+           url("https://cdn.jsdelivr.net/gh/notofonts/noto-cjk@Sans2.004/Sans/Mono/NotoSansMonoCJKjp-Bold.otf") format("opentype");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+  </style>
+  <link rel="stylesheet" href="../../ds/core.css">
+  <link rel="stylesheet" href="../../ds/theme-portfolio.css">
+  <link rel="stylesheet" href="../../ds/type-media.css">
+  <link rel="stylesheet" href="../../ds/components.css">
+  <link rel="stylesheet" href="../../site.css">
+  
+</head>
+<body data-product-type="media">
+  <a class="site-skip-link" href="#main">Skip to main content</a>
+  <header class="ods-header">
+    <div class="ods-header__bar">
+      <a class="ods-header__brand" href="../index.html">
+        <svg class="ods-header__icon" width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true" focusable="false">
+  <rect x="0.75" y="0.75" width="28.5" height="28.5" rx="7.25" fill="var(--color-bg-icon)" stroke="var(--color-icon-brand)" stroke-width="1.5"></rect>
+  <rect x="8.75" y="7.75" width="12.5" height="14.5" rx="1.25" fill="var(--color-bg-default)" stroke="var(--color-icon-brand)" stroke-width="1.5"></rect>
+  <rect x="11" y="12" width="8" height="2" fill="var(--color-icon-brand)"></rect>
+  <rect x="11" y="16" width="6" height="2" fill="var(--color-icon-brand)"></rect>
+  <circle cx="21.5" cy="8.5" r="2.5" fill="var(--color-mark-dot)"></circle>
+</svg>
+        <span class="ods-header__brand-name">CSS・HTML Tips</span>
+      </a>
+      <div class="ods-header__panel" id="ods-header-menu-media">
+        <nav class="ods-header__nav" aria-label="Primary navigation">
+          <ul class="ods-header__list">
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="../index.html">
+              <span class="ods-header__link-label">Home</span>
+            </a>
+          </li>
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="../articles.html">
+              <span class="ods-header__link-label">Articles</span>
+            </a>
+          </li>
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="../index.html#backnumber">
+              <span class="ods-header__link-label">Back issues</span>
+            </a>
+          </li>
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="../bookmarks.html">
+              <span class="site-header-bookmarks-label">
+                <span class="ods-header__link-label">Favorites</span>
+                <span class="site-bookmark-count" data-bookmark-count hidden></span>
+              </span>
+            </a>
+          </li>
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="../about.html">
+              <span class="ods-header__link-label">About</span>
+            </a>
+          </li>
+          </ul>
+        </nav>
+        <a class="ods-button ods-button--primary ods-header__action" href="../2026-12-23/">Latest issue</a>
+      </div>
+      <details class="site-lang-switcher" data-lang-switcher>
+        <summary class="site-lang-switcher__trigger" aria-label="Switch language: English">
+          <span class="site-lang-switcher__label">English</span>
+          <svg class="site-lang-switcher__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg>
+        </summary>
+        <ul class="site-lang-switcher__menu" aria-label="Language">
+            <li><a class="site-lang-switcher__option" href="../../2026-12-22/" lang="ja" hreflang="ja" data-preserve-hash="1">日本語</a></li>
+            <li><a class="site-lang-switcher__option site-lang-switcher__option--current" href="../../en/2026-12-22/" lang="en" hreflang="en" aria-current="true" data-preserve-hash="1">English</a></li>
+            <li><a class="site-lang-switcher__option" href="../../zh-hans/2026-12-22/" lang="zh-Hans" hreflang="zh-Hans" data-preserve-hash="1">简体中文</a></li>
+            <li><a class="site-lang-switcher__option" href="../../ko/2026-12-22/" lang="ko" hreflang="ko" data-preserve-hash="1">한국어</a></li>
+        </ul>
+      </details>
+      <button
+        class="ods-header__menu-button"
+        type="button"
+        aria-expanded="false"
+        aria-controls="ods-header-menu-media"
+        aria-label="Open menu"
+      >
+        <span class="ods-header__bars" aria-hidden="true">
+          <span class="ods-header__bar-line"></span>
+          <span class="ods-header__bar-line"></span>
+          <span class="ods-header__bar-line"></span>
+        </span>
+      </button>
+    </div>
+    <div class="ods-header__backdrop"></div>
+  </header>
+  <main id="main">
+    <section class="ods-hero ods-hero--has-note">
+      <div class="ods-hero__inner">
+        <div class="ods-hero__copy">
+          <p class="site-hero-back">
+            <a class="ods-link" href="../index.html">← Back to Home</a>
+          </p>
+          <div class="site-hero-badges">
+            <span class="ods-badge ods-badge--label">Issue #14 · 2026-12-22</span>
+          </div>
+          <h1 class="ods-heading ods-heading--1">Issue #14 (<span class="site-keep">2026-12-22</span>) CSS・<wbr>HTML <wbr>Tips <wbr>Roundup</h1>
+          <p class="ods-hero__lead">9 practical CSS and HTML tips from public X posts (Japanese &amp; English) and linked technical articles over the past 24 hours, covering automatic iframe sizing, <code class="site-inline-code">background-clip: border-area</code>, CSS <code class="site-inline-code">@function</code> and <code class="site-inline-code">if()</code>, <code class="site-inline-code">text-autospace</code>, and form accessibility.</p>
+        </div>
+        <aside class="ods-hero__note" aria-label="Note about code examples">
+          <p class="site-hero-note-title">About code examples</p>
+          <p class="site-hero-note-text">Code snippets shown here are minimal examples written for clarity. Please refer to each original post or article for authoritative details.</p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="site-section">
+      <div class="site-container site-container--reading">
+        <nav class="site-toc" aria-label="Table of contents">
+          <p class="site-toc__title">In this issue (9 tips)</p>
+          <ul class="site-toc__list">
+            <li><a class="ods-link" href="#section-1">New CSS &amp; Browser Features (4)</a></li>
+            <li><a class="ods-link" href="#section-2">Typography &amp; UI CSS (2)</a></li>
+            <li><a class="ods-link" href="#section-3">HTML &amp; Accessibility (2)</a></li>
+            <li><a class="ods-link" href="#section-4">Column: Revisiting Standard HTML Pitfalls (1)</a></li>
+          </ul>
+        </nav>
+
+        <section class="tip-section" id="section-1" aria-labelledby="section-heading-1">
+          <h2 class="ods-heading ods-heading--2 tip-section__title" id="section-heading-1">New <wbr>CSS <wbr>&amp; <wbr>Browser <wbr>Features</h2>
+          <div class="tip-stack">
+          <article class="ods-card tip-card" id="tip-1" data-article-id="2026-12-22-01">
+            <div class="tip-card__head">
+              <h3 class="ods-heading ods-heading--3">Auto-size <wbr><code class="site-inline-code">&lt;iframe&gt;</code> <wbr>height <wbr>to <wbr>its <wbr>content <wbr>with <wbr><code class="site-inline-code">frame-sizing: content-height</code> <wbr>(Chrome <wbr>154+)</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-22-01" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+            </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=layout">Layout</a><a class="site-category-tag" href="../articles.html?category=new-css">New CSS &amp; Browser Features</a><a class="site-category-tag" href="../articles.html?category=html-forms">HTML &amp; Forms</a></p>
+            <p class="tip-card__summary">Instead of guessing a fixed <code class="site-inline-code">&lt;iframe&gt;</code> height or measuring it with JavaScript, CSS <code class="site-inline-code">frame-sizing: content-height</code> (plus <code class="site-inline-code">content-width</code> and logical <code class="site-inline-code">content-block-size</code> / <code class="site-inline-code">content-inline-size</code>) fits the frame to its embedded content. Both parent and child must opt in, with the embedded page adding <code class="site-inline-code">&lt;meta name=&quot;responsive-embedded-sizing&quot;&gt;</code> in its <code class="site-inline-code">&lt;head&gt;</code> to permit size sharing.</p>
+            <figure class="ods-snippet">
+              <figcaption class="ods-snippet__head">
+                <div class="site-snippet-meta">
+                  <p class="ods-snippet__title ods-snippet__title--lang">CSS</p>
+                  <span class="ods-badge ods-badge--example">Example</span>
+                </div>
+                <span class="ods-snippet__actions">
+                  <span class="ods-snippet__status" role="status" aria-live="polite"></span>
+                  <button class="ods-button ods-button--secondary" type="button" data-copy-snippet aria-label="Copy CSS code example">Copy</button>
+                </span>
+              </figcaption>
+              <pre class="ods-snippet__code" tabindex="0"><code>/* Parent page */
+<span class="ods-snippet__sel">iframe.embed</span> {
+  <span class="ods-snippet__prop">width</span>: <span class="ods-snippet__val">100%;</span>
+  <span class="ods-snippet__prop">frame-sizing</span>: <span class="ods-snippet__val">content-height;</span>
+}
+/* Add this inside the embedded page&#39;s &lt;head&gt;
+<span class="ods-snippet__sel">&lt;meta name=&quot;responsive-embedded-sizing&quot; content=&quot;allow-origins=https://publisher.example&quot;&gt;</span>
+*/</code></pre>
+            </figure>
+            <div class="tip-note tip-note--caution">
+              <span class="tip-note__label">Caution</span>
+              <p class="tip-note__text">Supported from Chrome 154. To avoid infinite layout loops, resizing runs once on load; if content height changes dynamically, the embedded page must call <code class="site-inline-code">window.requestResize()</code>.</p>
+            </div>
+            <div class="tip-sources">
+              <p class="tip-sources__title">Original post &amp; sources</p>
+              <ul class="tip-sources__list">
+                <li><a class="ods-link site-external-link" href="https://x.com/ChromiumDev/status/2135090538898510244" target="_blank" rel="noopener noreferrer"><span>Post by @ChromiumDev (CSS Wrapped 2026)</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+              </ul>
+            </div>
+          </article>
+          <article class="ods-card tip-card" id="tip-2" data-article-id="2026-12-22-02">
+            <div class="tip-card__head">
+              <h3 class="ods-heading ods-heading--3"><code class="site-inline-code">background-clip: border-area</code> <wbr>is <wbr>now <wbr>broadly <wbr>available <wbr>across <wbr>major <wbr>browsers</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-22-02" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+            </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=visual">Color, Visual &amp; UI</a><a class="site-category-tag" href="../articles.html?category=new-css">New CSS &amp; Browser Features</a></p>
+            <p class="tip-card__summary"><code class="site-inline-code">background-clip: border-area</code> clips an element&#39;s background strictly to its border painting region. Rounded gradient borders can now be written without pseudo-elements, wrapper elements, or masks, simplifying older CSS hacks.</p>
+            <figure class="ods-snippet">
+              <figcaption class="ods-snippet__head">
+                <div class="site-snippet-meta">
+                  <p class="ods-snippet__title ods-snippet__title--lang">CSS</p>
+                  <span class="ods-badge ods-badge--example">Example</span>
+                </div>
+                <span class="ods-snippet__actions">
+                  <span class="ods-snippet__status" role="status" aria-live="polite"></span>
+                  <button class="ods-button ods-button--secondary" type="button" data-copy-snippet aria-label="Copy CSS code example">Copy</button>
+                </span>
+              </figcaption>
+              <pre class="ods-snippet__code" tabindex="0"><code><span class="ods-snippet__sel">.gradient-border</span> {
+  <span class="ods-snippet__prop">border</span>: <span class="ods-snippet__val">4px solid transparent;</span>
+  <span class="ods-snippet__prop">border-radius</span>: <span class="ods-snippet__val">12px;</span>
+  <span class="ods-snippet__prop">background-image</span>: <span class="ods-snippet__val">linear-gradient(90deg, #3b82f6, #ec4899);</span>
+  <span class="ods-snippet__prop">background-origin</span>: <span class="ods-snippet__val">border-box;</span>
+  <span class="ods-snippet__prop">background-clip</span>: <span class="ods-snippet__val">border-area;</span>
+}</code></pre>
+            </figure>
+            <div class="tip-note">
+              <span class="tip-note__label">Note</span>
+              <p class="tip-note__text"><code class="site-inline-code">border-width</code> and <code class="site-inline-code">border-style</code> are respected, while the alpha transparency of <code class="site-inline-code">border-color</code> does not affect the clipped background.</p>
+            </div>
+            <div class="tip-sources">
+              <p class="tip-sources__title">Original post &amp; sources</p>
+              <ul class="tip-sources__list">
+                <li><a class="ods-link site-external-link" href="https://x.com/stolinski/status/2135133209436229993" target="_blank" rel="noopener noreferrer"><span>Post by @stolinski</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+                <li><a class="ods-link site-external-link" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background-clip" target="_blank" rel="noopener noreferrer"><span>background-clip (MDN)</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+              </ul>
+            </div>
+          </article>
+          <article class="ods-card tip-card" id="tip-3" data-article-id="2026-12-22-03">
+            <div class="tip-card__head">
+              <h3 class="ods-heading ods-heading--3">Handle <wbr>spacing <wbr>math <wbr>and <wbr>state-based <wbr>colors <wbr>purely <wbr>in <wbr>CSS <wbr>with <wbr><code class="site-inline-code">@function</code> <wbr>and <wbr><code class="site-inline-code">if()</code></h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-22-03" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+            </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=new-css">New CSS &amp; Browser Features</a></p>
+            <p class="tip-card__summary">CSS custom functions (<code class="site-inline-code">@function</code>) centralize spacing calculations and color mixing in one place, while <code class="site-inline-code">if()</code> combined with <code class="site-inline-code">style()</code> queries lets you pick state-dependent values right inside a property declaration. Components with repeated calculations or conditionals stay concise.</p>
+            <figure class="ods-snippet">
+              <figcaption class="ods-snippet__head">
+                <div class="site-snippet-meta">
+                  <p class="ods-snippet__title ods-snippet__title--lang">CSS</p>
+                  <span class="ods-badge ods-badge--example">Example</span>
+                </div>
+                <span class="ods-snippet__actions">
+                  <span class="ods-snippet__status" role="status" aria-live="polite"></span>
+                  <button class="ods-button ods-button--secondary" type="button" data-copy-snippet aria-label="Copy CSS code example">Copy</button>
+                </span>
+              </figcaption>
+              <pre class="ods-snippet__code" tabindex="0"><code><span class="ods-snippet__sel">@function --space(--n &lt;number&gt;, --unit &lt;length&gt;: 8px) returns &lt;length&gt;</span> {
+  <span class="ods-snippet__prop">result</span>: <span class="ods-snippet__val">calc(var(--n) * var(--unit));</span>
+}
+<span class="ods-snippet__sel">.card</span> {
+  <span class="ods-snippet__prop">padding</span>: <span class="ods-snippet__val">--space(var(--density, 3));</span>
+  <span class="ods-snippet__prop">border-color</span>: <span class="ods-snippet__val">if(</span>
+<span class="ods-snippet__sel">    style(--status: complete): #087c66;</span>
+<span class="ods-snippet__sel">    style(--status: attention): #a14e12;</span>
+    <span class="ods-snippet__prop">else</span>: <span class="ods-snippet__val">#5658bd</span>
+<span class="ods-snippet__sel">  );</span>
+}</code></pre>
+            </figure>
+            <div class="tip-note tip-note--caution">
+              <span class="tip-note__label">Caution</span>
+              <p class="tip-note__text">As of December 2026, <code class="site-inline-code">if()</code> is supported in Chrome/Edge 137+ and Safari 27.3+, and <code class="site-inline-code">@function</code> in Chrome/Edge 139+ and Safari 27.3+, while Firefox has not shipped them yet. Write a base fallback value outside <code class="site-inline-code">@supports</code> alongside them.</p>
+            </div>
+            <div class="tip-sources">
+              <p class="tip-sources__title">Original post &amp; sources</p>
+              <ul class="tip-sources__list">
+                <li><a class="ods-link site-external-link" href="https://x.com/hiro_ghap1/status/2134968372399841687" target="_blank" rel="noopener noreferrer"><span>Post by @hiro_ghap1</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+                <li><a class="ods-link site-external-link" href="https://zenn.dev/hiro_ghap1/articles/css-function-if-guide" target="_blank" rel="noopener noreferrer"><span>Zenn article (@function and if() guide)</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+              </ul>
+            </div>
+          </article>
+          <article class="ods-card tip-card" id="tip-4" data-article-id="2026-12-22-04">
+            <div class="tip-card__head">
+              <h3 class="ods-heading ods-heading--3">Scroll-driven <wbr>animations <wbr>land <wbr>in <wbr>Firefox <wbr>159:<wbr> <wbr>scroll-linked <wbr>effects <wbr>without <wbr>JavaScript</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-22-04" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+            </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=animation">Animation &amp; Transitions</a><a class="site-category-tag" href="../articles.html?category=new-css">New CSS &amp; Browser Features</a></p>
+            <p class="tip-card__summary">Firefox 159 ships CSS Scroll-driven animations, letting you build reading progress bars, parallax motion, and scroll reveal effects driven by scroll position instead of time—with zero JavaScript. Effects paired with SVG filters are now easier to try across major browsers.</p>
+            <figure class="ods-snippet">
+              <figcaption class="ods-snippet__head">
+                <div class="site-snippet-meta">
+                  <p class="ods-snippet__title ods-snippet__title--lang">CSS</p>
+                  <span class="ods-badge ods-badge--example">Example</span>
+                </div>
+                <span class="ods-snippet__actions">
+                  <span class="ods-snippet__status" role="status" aria-live="polite"></span>
+                  <button class="ods-button ods-button--secondary" type="button" data-copy-snippet aria-label="Copy CSS code example">Copy</button>
+                </span>
+              </figcaption>
+              <pre class="ods-snippet__code" tabindex="0"><code><span class="ods-snippet__sel">.reading-progress</span> {
+  <span class="ods-snippet__prop">transform-origin</span>: <span class="ods-snippet__val">left center;</span>
+  <span class="ods-snippet__prop">animation</span>: <span class="ods-snippet__val">grow-bar linear both;</span>
+  <span class="ods-snippet__prop">animation-timeline</span>: <span class="ods-snippet__val">scroll(root);</span>
+}
+<span class="ods-snippet__sel">@keyframes grow-bar</span> {
+  <span class="ods-snippet__sel">from</span> { transform: scaleX(0); }
+  <span class="ods-snippet__sel">to</span> { transform: scaleX(1); }
+}</code></pre>
+            </figure>
+            <div class="tip-note">
+              <span class="tip-note__label">Note</span>
+              <p class="tip-note__text">Featured on Day 19 of the official Firefox Advent Calendar. Pair with <code class="site-inline-code">prefers-reduced-motion</code> for users who prefer reduced motion.</p>
+            </div>
+            <div class="tip-sources">
+              <p class="tip-sources__title">Original post &amp; sources</p>
+              <ul class="tip-sources__list">
+                <li><a class="ods-link site-external-link" href="https://x.com/osugi_tools/status/2134989162751406510" target="_blank" rel="noopener noreferrer"><span>Post by @osugi_tools</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+                <li><a class="ods-link site-external-link" href="https://x.com/jh3yy/status/2135000220962333154" target="_blank" rel="noopener noreferrer"><span>Post by @jh3yy</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+                <li><a class="ods-link site-external-link" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations" target="_blank" rel="noopener noreferrer"><span>CSS scroll-driven animations (MDN)</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+              </ul>
+            </div>
+          </article>
+          </div>
+        </section>
+
+        <section class="tip-section" id="section-2" aria-labelledby="section-heading-2">
+          <h2 class="ods-heading ods-heading--2 tip-section__title" id="section-heading-2">Typography <wbr>&amp; <wbr>UI <wbr>CSS</h2>
+          <div class="tip-stack">
+          <article class="ods-card tip-card" id="tip-5" data-article-id="2026-12-22-05">
+            <div class="tip-card__head">
+              <h3 class="ods-heading ods-heading--3">Automatically <wbr>add <wbr>1/8-em <wbr>spacing <wbr>between <wbr>CJK <wbr>and <wbr>Latin <wbr>characters <wbr>with <wbr><code class="site-inline-code">text-autospace: normal</code></h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-22-05" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+            </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=typography">Typography</a></p>
+            <p class="tip-card__summary">Setting <code class="site-inline-code">text-autospace: normal</code> on <code class="site-inline-code">body</code> automatically inserts roughly a 1/8-em gap between CJK text and adjacent Latin letters or digits. Dates, handles, and mixed-script sentences read more cleanly without manually typing half-width spaces.</p>
+            <figure class="ods-snippet">
+              <figcaption class="ods-snippet__head">
+                <div class="site-snippet-meta">
+                  <p class="ods-snippet__title ods-snippet__title--lang">CSS</p>
+                  <span class="ods-badge ods-badge--example">Example</span>
+                </div>
+                <span class="ods-snippet__actions">
+                  <span class="ods-snippet__status" role="status" aria-live="polite"></span>
+                  <button class="ods-button ods-button--secondary" type="button" data-copy-snippet aria-label="Copy CSS code example">Copy</button>
+                </span>
+              </figcaption>
+              <pre class="ods-snippet__code" tabindex="0"><code><span class="ods-snippet__sel">body</span> {
+  <span class="ods-snippet__prop">text-autospace</span>: <span class="ods-snippet__val">normal;</span>
+}</code></pre>
+            </figure>
+            <div class="tip-note tip-note--caution">
+              <span class="tip-note__label">Caution</span>
+              <p class="tip-note__text">The <code class="site-inline-code">replace</code> value (which normalizes existing manual spaces to 1/8-em) is not yet implemented in major browsers as of December 2026. Keep in mind it also adds a slight layout calculation cost.</p>
+            </div>
+            <div class="tip-sources">
+              <p class="tip-sources__title">Original post &amp; sources</p>
+              <ul class="tip-sources__list">
+                <li><a class="ods-link site-external-link" href="https://x.com/SuzuTomo2001/status/2134974869469376779" target="_blank" rel="noopener noreferrer"><span>Post by @SuzuTomo2001</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+                <li><a class="ods-link site-external-link" href="https://zenn.dev/jigjp_engineer/articles/1a9bf1b3fbee0d" target="_blank" rel="noopener noreferrer"><span>Zenn article (Guide to text-autospace)</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+              </ul>
+            </div>
+          </article>
+          <article class="ods-card tip-card" id="tip-6" data-article-id="2026-12-22-06">
+            <div class="tip-card__head">
+              <h3 class="ods-heading ods-heading--3"><code class="site-inline-code">pure-web-bottom-sheet</code>:<wbr> <wbr>building <wbr>a <wbr>mobile <wbr>bottom <wbr>sheet <wbr>on <wbr><code class="site-inline-code">scroll-snap</code></h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-22-06" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+            </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=layout">Layout</a><a class="site-category-tag" href="../articles.html?category=visual">Color, Visual &amp; UI</a><a class="site-category-tag" href="../articles.html?category=animation">Animation &amp; Transitions</a></p>
+            <p class="tip-card__summary">A walkthrough of a lightweight Web Component that builds a slide-up bottom sheet using native <code class="site-inline-code">scroll-snap</code>, scroll-driven animations, <code class="site-inline-code">&lt;dialog&gt;</code>, and the Popover API instead of JavaScript animation loops. A practical reference for supporting touch and keyboard interaction with no external dependencies.</p>
+            <div class="tip-note">
+              <span class="tip-note__label">Note</span>
+              <p class="tip-note__text">Published under the MIT license, using minimal JavaScript only for helper interactions such as swipe-to-dismiss.</p>
+            </div>
+            <div class="tip-sources">
+              <p class="tip-sources__title">Original post &amp; sources</p>
+              <ul class="tip-sources__list">
+                <li><a class="ods-link site-external-link" href="https://x.com/c_aca_webdesign/status/2134801022887637177" target="_blank" rel="noopener noreferrer"><span>Post by @c_aca_webdesign</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+                <li><a class="ods-link site-external-link" href="https://coliss.com/articles/build-websites/operation/css/pure-web-bottom-sheet.html" target="_blank" rel="noopener noreferrer"><span>Coliss article (pure-web-bottom-sheet)</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+              </ul>
+            </div>
+          </article>
+          </div>
+        </section>
+
+        <section class="tip-section" id="section-3" aria-labelledby="section-heading-3">
+          <h2 class="ods-heading ods-heading--2 tip-section__title" id="section-heading-3">HTML <wbr>&amp; <wbr>Accessibility</h2>
+          <div class="tip-stack">
+          <article class="ods-card tip-card" id="tip-7" data-article-id="2026-12-22-07">
+            <div class="tip-card__head">
+              <h3 class="ods-heading ods-heading--3">Immersive <wbr>spatial <wbr>photos <wbr>and <wbr>panoramas <wbr>with <wbr><code class="site-inline-code">&lt;img controls&gt;</code> <wbr>and <wbr>no <wbr>JS <wbr>(visionOS <wbr>27)</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-22-07" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+            </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=html-forms">HTML &amp; Forms</a><a class="site-category-tag" href="../articles.html?category=new-css">New CSS &amp; Browser Features</a></p>
+            <p class="tip-card__summary">In Safari on visionOS 27, adding the <code class="site-inline-code">controls</code> attribute to <code class="site-inline-code">&lt;img&gt;</code> lets the browser provide native UI to view spatial photos and panoramas in full-screen immersive mode—eliminating custom buttons and JavaScript wiring.</p>
+            <figure class="ods-snippet">
+              <figcaption class="ods-snippet__head">
+                <div class="site-snippet-meta">
+                  <p class="ods-snippet__title ods-snippet__title--lang">HTML</p>
+                  <span class="ods-badge ods-badge--example">Example</span>
+                </div>
+                <span class="ods-snippet__actions">
+                  <span class="ods-snippet__status" role="status" aria-live="polite"></span>
+                  <button class="ods-button ods-button--secondary" type="button" data-copy-snippet aria-label="Copy HTML code example">Copy</button>
+                </span>
+              </figcaption>
+              <pre class="ods-snippet__code" tabindex="0"><code><span class="ods-snippet__sel">&lt;img</span> <span class="ods-snippet__prop">src</span>=<span class="ods-snippet__val">&quot;spatial-photo.heic&quot;</span> <span class="ods-snippet__prop">alt</span>=<span class="ods-snippet__val">&quot;公園の風景&quot;</span> <span class="ods-snippet__sel">&gt;</span></code></pre>
+            </figure>
+            <div class="tip-note">
+              <span class="tip-note__label">Note</span>
+              <p class="tip-note__text">Targets visionOS 27: images render as regular 2D inline and switch to spatial/panorama mode in full screen. Unsupported browsers safely ignore the attribute.</p>
+            </div>
+            <div class="tip-sources">
+              <p class="tip-sources__title">Original post &amp; sources</p>
+              <ul class="tip-sources__list">
+                <li><a class="ods-link site-external-link" href="https://x.com/daruyanagi/status/2134809460904194341" target="_blank" rel="noopener noreferrer"><span>Post by @daruyanagi</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+                <li><a class="ods-link site-external-link" href="https://webkit.org/blog/18691/introducing-img-controls-for-spatial-photos-and-panoramas/" target="_blank" rel="noopener noreferrer"><span>WebKit Blog (Introducing &lt;img controls&gt;)</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+              </ul>
+            </div>
+          </article>
+          <article class="ods-card tip-card" id="tip-8" data-article-id="2026-12-22-08">
+            <div class="tip-card__head">
+              <h3 class="ods-heading ods-heading--3">4 <wbr>basic <wbr>accessibility <wbr>checks <wbr>to <wbr>reduce <wbr>contact-form <wbr>drop-off</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-22-08" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+            </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=a11y">Accessibility</a><a class="site-category-tag" href="../articles.html?category=html-forms">HTML &amp; Forms</a></p>
+            <p class="tip-card__summary">Four fundamentals make forms significantly easier for everyone: pair inputs with a visible <code class="site-inline-code">&lt;label&gt;</code> rather than relying only on placeholders, explain errors in clear text instead of color alone, keep Tab focus order natural, and add accessible labels (such as <code class="site-inline-code">aria-label</code>) to image submit buttons.</p>
+            <figure class="ods-snippet">
+              <figcaption class="ods-snippet__head">
+                <div class="site-snippet-meta">
+                  <p class="ods-snippet__title ods-snippet__title--lang">HTML</p>
+                  <span class="ods-badge ods-badge--example">Example</span>
+                </div>
+                <span class="ods-snippet__actions">
+                  <span class="ods-snippet__status" role="status" aria-live="polite"></span>
+                  <button class="ods-button ods-button--secondary" type="button" data-copy-snippet aria-label="Copy HTML code example">Copy</button>
+                </span>
+              </figcaption>
+              <pre class="ods-snippet__code" tabindex="0"><code><span class="ods-snippet__sel">&lt;label</span> <span class="ods-snippet__prop">for</span>=<span class="ods-snippet__val">&quot;email&quot;</span><span class="ods-snippet__sel">&gt;</span>メールアドレス<span class="ods-snippet__sel">&lt;/label</span><span class="ods-snippet__sel">&gt;</span>
+<span class="ods-snippet__sel">&lt;input</span> <span class="ods-snippet__prop">id</span>=<span class="ods-snippet__val">&quot;email&quot;</span> <span class="ods-snippet__prop">name</span>=<span class="ods-snippet__val">&quot;email&quot;</span> <span class="ods-snippet__prop">type</span>=<span class="ods-snippet__val">&quot;email&quot;</span> <span class="ods-snippet__prop">aria-describedby</span>=<span class="ods-snippet__val">&quot;email-err&quot;</span> <span class="ods-snippet__prop">aria-invalid</span>=<span class="ods-snippet__val">&quot;true&quot;</span><span class="ods-snippet__sel">&gt;</span>
+<span class="ods-snippet__sel">&lt;p</span> <span class="ods-snippet__prop">id</span>=<span class="ods-snippet__val">&quot;email-err&quot;</span> <span class="ods-snippet__prop">role</span>=<span class="ods-snippet__val">&quot;alert&quot;</span><span class="ods-snippet__sel">&gt;</span>メールアドレスの形式が正しくありません<span class="ods-snippet__sel">&lt;/p</span><span class="ods-snippet__sel">&gt;</span></code></pre>
+            </figure>
+            <div class="tip-sources">
+              <p class="tip-sources__title">Original post &amp; sources</p>
+              <ul class="tip-sources__list">
+                <li><a class="ods-link site-external-link" href="https://x.com/kazm_n18/status/2134848852079575252" target="_blank" rel="noopener noreferrer"><span>Post by @kazm_n18</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+              </ul>
+            </div>
+          </article>
+          </div>
+        </section>
+
+        <section class="tip-section" id="section-4" aria-labelledby="section-heading-4">
+          <h2 class="ods-heading ods-heading--2 tip-section__title" id="section-heading-4">Column:<wbr> <wbr>Revisiting <wbr>Standard <wbr>HTML <wbr>Pitfalls</h2>
+          <div class="tip-stack">
+          <article class="ods-card tip-card" id="tip-9" data-article-id="2026-12-22-09">
+            <div class="tip-card__head">
+              <h3 class="ods-heading ods-heading--3">Standard <wbr>HTML <wbr>isn&#39;t <wbr>automatically <wbr>accessible:<wbr> <wbr>3 <wbr>elements <wbr>and <wbr>attributes <wbr>to <wbr>pause <wbr>before <wbr>using</h3>
+              <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-22-09" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+            </div>
+            <p class="site-category-tags"><a class="site-category-tag" href="../articles.html?category=column">Column</a><a class="site-category-tag" href="../articles.html?category=a11y">Accessibility</a><a class="site-category-tag" href="../articles.html?category=html-forms">HTML &amp; Forms</a></p>
+            <p class="tip-card__summary">Day 20 of the HTMHell Advent Calendar 2026 highlights three built-in features often misused or hindered by specification gaps: the <code class="site-inline-code">disabled</code> attribute, <code class="site-inline-code">&lt;select&gt;</code>, and <code class="site-inline-code">&lt;dialog&gt;</code>. Critically questioning whether a given UI pattern is needed at all pays off in real projects.</p>
+            <div class="tip-note">
+              <span class="tip-note__label">Note</span>
+              <p class="tip-note__text">The article breaks down when to avoid each feature and when it is appropriate to use.</p>
+            </div>
+            <div class="tip-sources">
+              <p class="tip-sources__title">Original post &amp; sources</p>
+              <ul class="tip-sources__list">
+                <li><a class="ods-link site-external-link" href="https://x.com/kazuhito/status/2134998514979512789" target="_blank" rel="noopener noreferrer"><span>Post by @kazuhito</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+                <li><a class="ods-link site-external-link" href="https://www.htmhell.dev/adventcalendar/2026/20/" target="_blank" rel="noopener noreferrer"><span>HTMHell article (HTML I refuse to use)</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li>
+              </ul>
+            </div>
+          </article>
+          </div>
+        </section>
+
+        <nav class="issue-footer-nav" aria-label="Issue navigation">
+          <a class="ods-button ods-button--secondary" href="../../2026-12-20/" hreflang="ja">Previous: Issue #13 (2026-12-20) (Japanese)</a>
+          <a class="ods-button ods-button--secondary" href="../2026-12-23/">Next: Issue #15 (2026-12-23)</a>
+        </nav>
+      </div>
+    </div>
+  </main>
+  <footer class="ods-footer">
+    <div class="ods-footer__inner">
+      <div class="ods-footer__brand">
+        <p class="ods-footer__name">CSS・HTML Tips</p>
+        <p class="site-footer-thanks">
+          Thank you to all the original authors and contributors<span class="site-footer-sep" aria-hidden="true">｜</span><a class="ods-link" href="../about.html#contact">About &amp; corrections / removal</a>
+        </p>
+      </div>
+      <nav class="ods-footer__nav" aria-label="Footer navigation">
+        <ul class="ods-footer__list">
+          <li class="ods-footer__item"><a class="ods-footer__link" href="../index.html">Home</a></li>
+          <li class="ods-footer__item"><a class="ods-footer__link" href="../articles.html">Articles</a></li>
+          <li class="ods-footer__item"><a class="ods-footer__link" href="../2026-12-23/">Latest (Issue #15)</a></li>
+          <li class="ods-footer__item"><a class="ods-footer__link" href="../about.html">About</a></li>
+        </ul>
+        <a class="ods-button site-share-btn site-share-btn--ink" href="https://x.com/intent/post?text=CSS%E3%83%BBHTML+Tips%0ADaily+roundups+of+practical+CSS+and+HTML+tips+curated+from+public+X+posts+and+technical+articles.&amp;url=https%3A%2F%2Fhiroogino.github.io%2Fcss-tips-news%2Fen%2F&amp;via=hiroHTMLCSSzkzk" target="_blank" rel="noopener noreferrer"><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg><span>Share on X</span></a>
+      </nav>
+      <p class="ods-footer__copyright">© 2026 hiroZkZk</p>
+    </div>
+  </footer>
+  <script type="application/json" id="site-i18n">{"menuOpen":"Open menu","menuClose":"Close menu","copied":"Copied","copyFailed":"Could not copy","bookmarksCountAria":"{count} favorites","viewList":"View list","closeToastAria":"Close notification","close":"Close","bookmarkAdd":"Add to favorites","bookmarkRemove":"Remove from favorites","bookmarkAdded":"Added to favorites","bookmarkRemoved":"Removed from favorites","bookmarksLoading":"Loading favorites...","bookmarksError":"Could not load favorites. Please try again later.","articlesLoading":"Loading articles...","articlesError":"Could not load articles. Please try again later.","all":"All","articlesCount":"{count} articles","unknownCategory":"Category \"{category}\" was not found. Showing all articles.","emptyCategory":"No articles in this category yet.","emptyArticles":"No published articles.","issueShort":"Issue #{n}","metaSep":" · ","untranslatedBadge":"Japanese","untranslatedBanner":"Issue {date} is currently available in Japanese only.","untranslatedBannerLink":"Read Japanese edition"}</script>
+  <script src="../../site.js" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3d3f135fa9024616bb56a9a07f6d828e"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

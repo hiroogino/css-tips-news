@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * data/YYYY-MM-DD.json を検証し、
+ * data/YYYY-MM-DD.json および data/i18n/{en,zh-hans,ko}/YYYY-MM-DD.json を検証し、
  *   - data/index.json（号一覧：日付の新しい順）
- *   - data/articles.json（公開中の記事一覧：新しい号が先）
+ *   - data/articles.json・{lang}/data/articles.json（公開中の記事一覧：新しい号が先）
  *   - posts/YYYY-MM-DD.md（同じ内容の Markdown）
- *   - index.html / articles.html / about.html / bookmarks.html / YYYY-MM-DD/index.html（H-9 の静的ページ）
- *   - sitemap.xml / robots.txt
+ *   - 日本語（ルート）と多言語（en / zh-hans / ko）の静的ページ
+ *   - sitemap.xml（hreflang 付き）/ robots.txt
  * を生成する。毎朝 JSON を足した後にこれを実行する。
  *
  * 使い方: node scripts/build.mjs
@@ -22,6 +22,13 @@ import {
   validateIssue,
   visibleSections,
 } from "./lib/validate-issue.mjs";
+import {
+  DEFAULT_LANG,
+  NON_DEFAULT_LANGS,
+  buildLocalizedArticlesIndex,
+  loadAndValidateTranslations,
+  loadDict,
+} from "./lib/i18n.mjs";
 import {
   SITE_NAME,
   renderAboutPage,
@@ -68,17 +75,22 @@ function toMarkdown(issue, issueNo) {
   return lines.join("\n").replace(/\n{3,}/g, "\n\n").trimEnd() + "\n";
 }
 
-async function removeStaleIssueDirs(keepDates) {
-  const entries = await readdir(ROOT, { withFileTypes: true });
+async function removeStaleIssueDirs(baseDir, keepDates) {
+  let entries;
+  try {
+    entries = await readdir(baseDir, { withFileTypes: true });
+  } catch {
+    return;
+  }
   for (const entry of entries) {
     if (!entry.isDirectory() || !DATE_RE.test(entry.name) || keepDates.has(entry.name)) continue;
-    const indexPath = path.join(ROOT, entry.name, "index.html");
+    const indexPath = path.join(baseDir, entry.name, "index.html");
     try {
       await stat(indexPath);
     } catch {
       continue;
     }
-    await rm(path.join(ROOT, entry.name), { recursive: true, force: true });
+    await rm(path.join(baseDir, entry.name), { recursive: true, force: true });
   }
 }
 
@@ -113,12 +125,31 @@ async function main() {
   const latest = withNo[withNo.length - 1];
   const newestFirst = [...withNo].reverse();
 
+  // 翻訳データ検証
+  const { map: translationsMap, errors: i18nErrors } = loadAndValidateTranslations(withNo);
+  if (i18nErrors.length) {
+    console.error("翻訳データ検証エラー:\n" + i18nErrors.map((e) => "  - " + e).join("\n"));
+    process.exit(1);
+  }
+
+  // 号ごとに公開済みの言語一覧を集計
+  const availableLangsByDate = new Map();
+  for (const x of withNo) {
+    const langs = [DEFAULT_LANG];
+    for (const lang of NON_DEFAULT_LANGS) {
+      if (translationsMap.get(lang)?.has(x.json.date)) langs.push(lang);
+    }
+    availableLangsByDate.set(x.json.date, langs);
+  }
+
+  // Markdown アーカイブ（日本語）
   await mkdir(POSTS_DIR, { recursive: true });
   for (const x of withNo) {
     await writeFile(path.join(POSTS_DIR, `${x.json.date}.md`), toMarkdown(x.json, x.issueNo), "utf8");
   }
   await writeFile(path.join(POSTS_DIR, "index.html"), renderPostsIndex(newestFirst), "utf8");
 
+  // data/index.json
   const index = {
     site_name: SITE_NAME,
     updated: latest.json.date,
@@ -135,6 +166,7 @@ async function main() {
   };
   await writeFile(path.join(DATA_DIR, "index.json"), JSON.stringify(index, null, 2) + "\n", "utf8");
 
+  // data/articles.json（日本語）
   const articlesIndex = buildArticlesIndex(newestFirst);
   const articlesErrors = validateArticlesIndex(articlesIndex, newestFirst);
   if (articlesErrors.length) {
@@ -143,25 +175,92 @@ async function main() {
   }
   await writeFile(path.join(DATA_DIR, "articles.json"), JSON.stringify(articlesIndex, null, 2) + "\n", "utf8");
 
-  const aboutMain = await readFile(ABOUT_TEMPLATE, "utf8");
-  await writeFile(path.join(ROOT, "index.html"), renderIndexPage(withNo), "utf8");
-  await writeFile(path.join(ROOT, "articles.html"), renderArticlesPage(latest, articlesIndex), "utf8");
-  await writeFile(path.join(ROOT, "about.html"), renderAboutPage(latest, aboutMain), "utf8");
-  await writeFile(path.join(ROOT, "bookmarks.html"), renderBookmarksPage(latest), "utf8");
+  // 日本語ページ（ルート）
+  const aboutMainJa = await readFile(ABOUT_TEMPLATE, "utf8");
+  await writeFile(path.join(ROOT, "index.html"), renderIndexPage(withNo, { lang: DEFAULT_LANG }), "utf8");
+  await writeFile(path.join(ROOT, "articles.html"), renderArticlesPage(latest, articlesIndex, { lang: DEFAULT_LANG }), "utf8");
+  await writeFile(path.join(ROOT, "about.html"), renderAboutPage(latest, aboutMainJa, { lang: DEFAULT_LANG }), "utf8");
+  await writeFile(path.join(ROOT, "bookmarks.html"), renderBookmarksPage(latest, { lang: DEFAULT_LANG }), "utf8");
 
-  const keepDates = new Set(withNo.map((x) => x.json.date));
+  const keepDatesJa = new Set(withNo.map((x) => x.json.date));
   for (const x of withNo) {
     const dir = path.join(ROOT, x.json.date);
     await mkdir(dir, { recursive: true });
-    await writeFile(path.join(dir, "index.html"), renderIssuePage(x, withNo), "utf8");
+    await writeFile(
+      path.join(dir, "index.html"),
+      renderIssuePage(x, withNo, {
+        lang: DEFAULT_LANG,
+        availableLangs: availableLangsByDate.get(x.json.date),
+      }),
+      "utf8"
+    );
   }
-  await removeStaleIssueDirs(keepDates);
+  await removeStaleIssueDirs(ROOT, keepDatesJa);
 
-  await writeFile(path.join(ROOT, "sitemap.xml"), renderSitemap(withNo, latest.json.date), "utf8");
+  // 多言語ページ（en / zh-hans / ko）
+  let translatedPagesCount = 0;
+  for (const lang of NON_DEFAULT_LANGS) {
+    const dict = loadDict(lang);
+    const translationsByDate = translationsMap.get(lang);
+    const langRoot = path.join(ROOT, lang);
+    const langDataDir = path.join(langRoot, "data");
+    await mkdir(langDataDir, { recursive: true });
+
+    const latestForLang = newestFirst.find((x) => translationsByDate?.has(x.json.date)) ?? latest;
+    const localizedArticles = buildLocalizedArticlesIndex(newestFirst, lang, translationsByDate, dict);
+    await writeFile(path.join(langDataDir, "articles.json"), JSON.stringify(localizedArticles, null, 2) + "\n", "utf8");
+
+    const aboutTemplatePath = path.join(ROOT, "templates", "i18n", lang, "about-main.html");
+    const aboutMain = await readFile(aboutTemplatePath, "utf8");
+
+    await writeFile(
+      path.join(langRoot, "index.html"),
+      renderIndexPage(withNo, { lang, translationsByDate }),
+      "utf8"
+    );
+    await writeFile(
+      path.join(langRoot, "articles.html"),
+      renderArticlesPage(latestForLang, localizedArticles, { lang }),
+      "utf8"
+    );
+    await writeFile(
+      path.join(langRoot, "about.html"),
+      renderAboutPage(latestForLang, aboutMain, { lang }),
+      "utf8"
+    );
+    await writeFile(
+      path.join(langRoot, "bookmarks.html"),
+      renderBookmarksPage(latestForLang, { lang }),
+      "utf8"
+    );
+
+    const keepDatesLang = new Set();
+    for (const x of withNo) {
+      const tr = translationsByDate?.get(x.json.date);
+      if (!tr) continue;
+      keepDatesLang.add(x.json.date);
+      const dir = path.join(langRoot, x.json.date);
+      await mkdir(dir, { recursive: true });
+      await writeFile(
+        path.join(dir, "index.html"),
+        renderIssuePage(x, withNo, {
+          lang,
+          translation: tr,
+          translationsByDate,
+          availableLangs: availableLangsByDate.get(x.json.date),
+        }),
+        "utf8"
+      );
+      translatedPagesCount += 1;
+    }
+    await removeStaleIssueDirs(langRoot, keepDatesLang);
+  }
+
+  await writeFile(path.join(ROOT, "sitemap.xml"), renderSitemap(withNo, latest.json.date, translationsMap), "utf8");
   await writeFile(path.join(ROOT, "robots.txt"), renderRobots(), "utf8");
 
   console.log(
-    `OK: ${withNo.length} 号 / data/index.json・data/articles.json・posts/*.md・静的HTML（articles.html・bookmarks.html を含む）・sitemap.xml・robots.txt を更新しました（最新: ${index.updated}）`
+    `OK: ${withNo.length} 号 / 多言語（en・zh-hans・ko、翻訳済み号ページ計${translatedPagesCount}ページ）・data/index.json・data/articles.json・posts/*.md・静的HTML・sitemap.xml・robots.txt を更新しました（最新: ${index.updated}）`
   );
 }
 

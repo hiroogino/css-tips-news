@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-23",
+  "lang": "zh-hans",
+  "status": "published",
+  "source_updated": "2026-12-23",
+  "title": "CSS・HTML Tips 精选",
+  "intro": "整理过去 24 小时内 X 公开帖子（日语・英语）及相关技术文章中的 8 条实用技巧，涵盖 CSS Gap Decorations、`scroll-state(scrolled)` 导航隐藏、`font-size-adjust`、SVG 动画优化、深色模式变量设计与 AI 时代的无障碍实践。",
+  "sections": [
+    {
+      "index": 1,
+      "title": "CSS 新特性与浏览器功能"
+    },
+    {
+      "index": 2,
+      "title": "排版与动画 CSS"
+    },
+    {
+      "index": 3,
+      "title": "深色模式设计与实现"
+    },
+    {
+      "index": 4,
+      "title": "专栏：AI 时代的无障碍访问与 2026 年动向"
+    }
+  ],
+  "items": {
+    "2026-12-23-01": {
+      "title": "使用 `row-rule`、`rule-break`、`rule-inset` 在 Grid / Flex 的 gap 中绘制分隔线",
+      "summary": "借助 CSS Gap Decorations，可直接通过 `row-rule` / `column-rule` 在 Grid 与 Flex 容器的 `gap` 区域绘制分隔线，并在视口宽度变化导致列数或换行改变时自动跟随。文章还系统介绍了控制交点断开的 `rule-break`、缩短线段的 `rule-inset` 以及 `repeat()` 重复样式写法。",
+      "note": "已在 Chrome 149 与 Edge 149 支持，Firefox 与 Safari 尚未支持（Baseline: Limited availability）。建议将其用作缺失也不影响阅读的视觉增强，或配合 `@supports (row-rule: 1px solid #000)` 做渐进判断。",
+      "link_labels": [
+        "@hiro_ghap1 的帖子",
+        "Zenn：用 CSS row-rule・column-rule 在 Grid 与 Flex 的 gap 中绘制分隔线"
+      ]
+    },
+    "2026-12-23-02": {
+      "title": "用 `scroll-state(scrolled)` 纯 CSS 实现向下滚动时自动隐藏页眉",
+      "summary": "来自 Chrome 团队《CSS Wrapped 2026》实现解析：通过 `@container scroll-state(scrolled: bottom)` 即可在向下滚动时自动隐藏顶部导航栏。搭配 `:not(:has(:focus-visible))` 还能确保键盘焦点位于页眉内时不误隐藏。",
+      "note": "在不支持的浏览器中页眉会保持顶部固定，适合作为渐进增强引入。原文也补充说明，由于 `:target-current` 不会自动向辅助技术暴露 `aria-current`，需要少量 JS 补齐。",
+      "link_labels": [
+        "@webstandardsdev 的帖子",
+        "Chrome for Developers：CSS Wrapped 2026: How we built it"
+      ]
+    },
+    "2026-12-23-03": {
+      "title": "用 `font-size-adjust` 减小 Web 字体与回退字体的视觉字号差异",
+      "summary": "即使 `font-size` 相同，Web 字体与系统回退字体的小写字母高度（x-height）也常有差异，容易在字体加载完成时引起字号与换行抖动。通过 `font-size-adjust` 指定基准字体的 x-height 比例，即可让回退字体自动缩放到相近的视觉大小。",
+      "note": "数值需与目标基准字体的 x-height 比例匹配（示例中按 Inter 设为约 `0.55`）。",
+      "link_labels": [
+        "@aviralj02 的帖子"
+      ]
+    },
+    "2026-12-23-04": {
+      "title": "无需 JS、纯 CSS 实现代码高亮的等宽彩色字体“Geist Mono Highlight”",
+      "summary": "实验性字体 Geist Mono Highlight 结合 OpenType 上下文替换与彩色字体特性，只需在 `<textarea>` 或 `<pre>` 中通过 CSS 指定字体即可为关键字和字符串着色。无需标注语言或拆分 HTML 标签，还可通过 `font-variation-settings` 的 `THME` 轴（0–6）切换配色主题。",
+      "note": "由于不依赖分语言的语法词典，这款实验性字体可能将普通文本误判为关键字或遗漏部分代码关键字，且着色按单行独立进行。",
+      "link_labels": [
+        "@gihyojp 的帖子",
+        "gihyo.jp：无需 JavaScript、纯 CSS 高亮代码的等宽彩色字体 Geist Mono Highlight"
+      ]
+    },
+    "2026-12-23-05": {
+      "title": "SVG 背景动画只动 `transform` 与 `opacity`，并配合 `prefers-reduced-motion` 停止",
+      "summary": "无 JS 制作 SVG 背景动画时，修改 `stroke-dashoffset` 会触发逐帧路径重绘导致性能开销偏高。改为对分组整体操作 `transform` 与 `opacity`，并在 `prefers-reduced-motion: reduce` 下停止动画，可兼顾流畅度与无障碍体验。",
+      "note": "这是兼顾系统减弱动态效果偏好与合成层性能的基础写法。",
+      "link_labels": [
+        "@Lokendratwt 的帖子"
+      ]
+    },
+    "2026-12-23-06": {
+      "title": "用 `light-dark()` 将 Figma 双层颜色令牌直接映射为 CSS 变量的深色模式方案",
+      "summary": "一份兼顾避开 Safari Adaptive Dark Mode 意外反色的实战指南：将 Figma 中“基础色（Primitive）”与“语义角色（Semantic）”双层颜色与 CSS 变量及 `light-dark()` 一一对应。在 `:root` 声明 `color-scheme: light dark` 后，颜色统一交由 `light-dark()` 管理，仅阴影强弱等非颜色调整留给 `prefers-color-scheme`。",
+      "note": "`light-dark()` 仅适用于颜色值，阴影或图片切换等非颜色调整仍需配合 `@media (prefers-color-scheme: dark)`。",
+      "link_labels": [
+        "@nri_netcom_pr 的帖子",
+        "NRI Netcom Blog：面向设计师的深色模式实现指南（Figma & CSS）"
+      ]
+    },
+    "2026-12-23-07": {
+      "title": "防范 AI 编程（Vibe Coding）产生“无障碍技术债”的工作流",
+      "summary": "AI 编程工具也会高速复现训练数据中的低无障碍写法，而自动化检测工具只能发现其中一部分问题。文章提出在生成前的提示词与规范中明确要求使用标准 HTML 元素与设计系统组件，并在生成后将代码评审与轻量人工检查常态化。",
+      "link_labels": [
+        "@robleto 的帖子",
+        "Smashing Magazine：The Accessibility Debt Of Vibe Coding"
+      ]
+    },
+    "2026-12-23-08": {
+      "title": "2026 年 Web 无障碍年度回顾：欧盟 EAA 生效一周年动向",
+      "summary": "作为《Accessibility Advent Calendar 2026》第 22 篇，文章回顾了 2025 年 6 月欧盟无障碍法案（EAA）生效满一年以来的日本及全球动态，包括法国对大型零售电商下达整改令、荷兰监管机构引入四级严重度与整改期限框架等与实务相关的制度进展。",
+      "link_labels": [
+        "@motchie 的帖子",
+        "Accessible & Usable：2026 年 Web 无障碍年度回顾"
+      ]
+    }
+  }
+}

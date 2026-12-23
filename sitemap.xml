@@ -1,20 +1,149 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://hiroogino.github.io/css-tips-news/</loc>
     <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hiroogino.github.io/css-tips-news/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiroogino.github.io/css-tips-news/en/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hiroogino.github.io/css-tips-news/zh-hans/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hiroogino.github.io/css-tips-news/ko/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hiroogino.github.io/css-tips-news/" />
+  </url>
+  <url>
+    <loc>https://hiroogino.github.io/css-tips-news/en/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hiroogino.github.io/css-tips-news/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiroogino.github.io/css-tips-news/en/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hiroogino.github.io/css-tips-news/zh-hans/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hiroogino.github.io/css-tips-news/ko/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hiroogino.github.io/css-tips-news/" />
+  </url>
+  <url>
+    <loc>https://hiroogino.github.io/css-tips-news/zh-hans/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hiroogino.github.io/css-tips-news/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiroogino.github.io/css-tips-news/en/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hiroogino.github.io/css-tips-news/zh-hans/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hiroogino.github.io/css-tips-news/ko/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hiroogino.github.io/css-tips-news/" />
+  </url>
+  <url>
+    <loc>https://hiroogino.github.io/css-tips-news/ko/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hiroogino.github.io/css-tips-news/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiroogino.github.io/css-tips-news/en/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hiroogino.github.io/css-tips-news/zh-hans/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hiroogino.github.io/css-tips-news/ko/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hiroogino.github.io/css-tips-news/" />
   </url>
   <url>
     <loc>https://hiroogino.github.io/css-tips-news/articles.html</loc>
     <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hiroogino.github.io/css-tips-news/articles.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiroogino.github.io/css-tips-news/en/articles.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hiroogino.github.io/css-tips-news/zh-hans/articles.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hiroogino.github.io/css-tips-news/ko/articles.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hiroogino.github.io/css-tips-news/articles.html" />
+  </url>
+  <url>
+    <loc>https://hiroogino.github.io/css-tips-news/en/articles.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hiroogino.github.io/css-tips-news/articles.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiroogino.github.io/css-tips-news/en/articles.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hiroogino.github.io/css-tips-news/zh-hans/articles.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hiroogino.github.io/css-tips-news/ko/articles.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hiroogino.github.io/css-tips-news/articles.html" />
+  </url>
+  <url>
+    <loc>https://hiroogino.github.io/css-tips-news/zh-hans/articles.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hiroogino.github.io/css-tips-news/articles.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiroogino.github.io/css-tips-news/en/articles.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hiroogino.github.io/css-tips-news/zh-hans/articles.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hiroogino.github.io/css-tips-news/ko/articles.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hiroogino.github.io/css-tips-news/articles.html" />
+  </url>
+  <url>
+    <loc>https://hiroogino.github.io/css-tips-news/ko/articles.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hiroogino.github.io/css-tips-news/articles.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiroogino.github.io/css-tips-news/en/articles.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hiroogino.github.io/css-tips-news/zh-hans/articles.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hiroogino.github.io/css-tips-news/ko/articles.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hiroogino.github.io/css-tips-news/articles.html" />
   </url>
   <url>
     <loc>https://hiroogino.github.io/css-tips-news/about.html</loc>
     <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hiroogino.github.io/css-tips-news/about.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiroogino.github.io/css-tips-news/en/about.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hiroogino.github.io/css-tips-news/zh-hans/about.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hiroogino.github.io/css-tips-news/ko/about.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hiroogino.github.io/css-tips-news/about.html" />
+  </url>
+  <url>
+    <loc>https://hiroogino.github.io/css-tips-news/en/about.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hiroogino.github.io/css-tips-news/about.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiroogino.github.io/css-tips-news/en/about.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hiroogino.github.io/css-tips-news/zh-hans/about.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hiroogino.github.io/css-tips-news/ko/about.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hiroogino.github.io/css-tips-news/about.html" />
+  </url>
+  <url>
+    <loc>https://hiroogino.github.io/css-tips-news/zh-hans/about.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hiroogino.github.io/css-tips-news/about.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiroogino.github.io/css-tips-news/en/about.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hiroogino.github.io/css-tips-news/zh-hans/about.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hiroogino.github.io/css-tips-news/ko/about.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hiroogino.github.io/css-tips-news/about.html" />
+  </url>
+  <url>
+    <loc>https://hiroogino.github.io/css-tips-news/ko/about.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hiroogino.github.io/css-tips-news/about.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiroogino.github.io/css-tips-news/en/about.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hiroogino.github.io/css-tips-news/zh-hans/about.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hiroogino.github.io/css-tips-news/ko/about.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hiroogino.github.io/css-tips-news/about.html" />
   </url>
   <url>
     <loc>https://hiroogino.github.io/css-tips-news/bookmarks.html</loc>
     <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hiroogino.github.io/css-tips-news/bookmarks.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiroogino.github.io/css-tips-news/en/bookmarks.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hiroogino.github.io/css-tips-news/zh-hans/bookmarks.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hiroogino.github.io/css-tips-news/ko/bookmarks.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hiroogino.github.io/css-tips-news/bookmarks.html" />
+  </url>
+  <url>
+    <loc>https://hiroogino.github.io/css-tips-news/en/bookmarks.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hiroogino.github.io/css-tips-news/bookmarks.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiroogino.github.io/css-tips-news/en/bookmarks.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hiroogino.github.io/css-tips-news/zh-hans/bookmarks.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hiroogino.github.io/css-tips-news/ko/bookmarks.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hiroogino.github.io/css-tips-news/bookmarks.html" />
+  </url>
+  <url>
+    <loc>https://hiroogino.github.io/css-tips-news/zh-hans/bookmarks.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hiroogino.github.io/css-tips-news/bookmarks.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiroogino.github.io/css-tips-news/en/bookmarks.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hiroogino.github.io/css-tips-news/zh-hans/bookmarks.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hiroogino.github.io/css-tips-news/ko/bookmarks.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hiroogino.github.io/css-tips-news/bookmarks.html" />
+  </url>
+  <url>
+    <loc>https://hiroogino.github.io/css-tips-news/ko/bookmarks.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hiroogino.github.io/css-tips-news/bookmarks.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiroogino.github.io/css-tips-news/en/bookmarks.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hiroogino.github.io/css-tips-news/zh-hans/bookmarks.html" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hiroogino.github.io/css-tips-news/ko/bookmarks.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hiroogino.github.io/css-tips-news/bookmarks.html" />
   </url>
   <url>
     <loc>https://hiroogino.github.io/css-tips-news/2026-12-08/</loc>
@@ -71,9 +200,73 @@
   <url>
     <loc>https://hiroogino.github.io/css-tips-news/2026-12-22/</loc>
     <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hiroogino.github.io/css-tips-news/2026-12-22/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiroogino.github.io/css-tips-news/en/2026-12-22/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hiroogino.github.io/css-tips-news/zh-hans/2026-12-22/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hiroogino.github.io/css-tips-news/ko/2026-12-22/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hiroogino.github.io/css-tips-news/2026-12-22/" />
+  </url>
+  <url>
+    <loc>https://hiroogino.github.io/css-tips-news/en/2026-12-22/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hiroogino.github.io/css-tips-news/2026-12-22/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiroogino.github.io/css-tips-news/en/2026-12-22/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hiroogino.github.io/css-tips-news/zh-hans/2026-12-22/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hiroogino.github.io/css-tips-news/ko/2026-12-22/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hiroogino.github.io/css-tips-news/2026-12-22/" />
+  </url>
+  <url>
+    <loc>https://hiroogino.github.io/css-tips-news/zh-hans/2026-12-22/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hiroogino.github.io/css-tips-news/2026-12-22/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiroogino.github.io/css-tips-news/en/2026-12-22/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hiroogino.github.io/css-tips-news/zh-hans/2026-12-22/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hiroogino.github.io/css-tips-news/ko/2026-12-22/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hiroogino.github.io/css-tips-news/2026-12-22/" />
+  </url>
+  <url>
+    <loc>https://hiroogino.github.io/css-tips-news/ko/2026-12-22/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hiroogino.github.io/css-tips-news/2026-12-22/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiroogino.github.io/css-tips-news/en/2026-12-22/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hiroogino.github.io/css-tips-news/zh-hans/2026-12-22/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hiroogino.github.io/css-tips-news/ko/2026-12-22/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hiroogino.github.io/css-tips-news/2026-12-22/" />
   </url>
   <url>
     <loc>https://hiroogino.github.io/css-tips-news/2026-12-23/</loc>
     <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hiroogino.github.io/css-tips-news/2026-12-23/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiroogino.github.io/css-tips-news/en/2026-12-23/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hiroogino.github.io/css-tips-news/zh-hans/2026-12-23/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hiroogino.github.io/css-tips-news/ko/2026-12-23/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hiroogino.github.io/css-tips-news/2026-12-23/" />
+  </url>
+  <url>
+    <loc>https://hiroogino.github.io/css-tips-news/en/2026-12-23/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hiroogino.github.io/css-tips-news/2026-12-23/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiroogino.github.io/css-tips-news/en/2026-12-23/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hiroogino.github.io/css-tips-news/zh-hans/2026-12-23/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hiroogino.github.io/css-tips-news/ko/2026-12-23/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hiroogino.github.io/css-tips-news/2026-12-23/" />
+  </url>
+  <url>
+    <loc>https://hiroogino.github.io/css-tips-news/zh-hans/2026-12-23/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hiroogino.github.io/css-tips-news/2026-12-23/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiroogino.github.io/css-tips-news/en/2026-12-23/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hiroogino.github.io/css-tips-news/zh-hans/2026-12-23/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hiroogino.github.io/css-tips-news/ko/2026-12-23/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hiroogino.github.io/css-tips-news/2026-12-23/" />
+  </url>
+  <url>
+    <loc>https://hiroogino.github.io/css-tips-news/ko/2026-12-23/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hiroogino.github.io/css-tips-news/2026-12-23/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hiroogino.github.io/css-tips-news/en/2026-12-23/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://hiroogino.github.io/css-tips-news/zh-hans/2026-12-23/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://hiroogino.github.io/css-tips-news/ko/2026-12-23/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hiroogino.github.io/css-tips-news/2026-12-23/" />
   </url>
 </urlset>

@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS・HTML Tips — 매일의 기술 발견을 실무 배움으로.</title>
+  <meta name="description" content="X의 공개 게시물과 기술 아티클에서 실용적인 CSS・HTML 팁을 매일 모아 원문으로 안내하는 미디어입니다.">
+  <link rel="canonical" href="https://hiroogino.github.io/css-tips-news/ko/">
+  <link rel="alternate" hreflang="ja" href="https://hiroogino.github.io/css-tips-news/" />
+  <link rel="alternate" hreflang="en" href="https://hiroogino.github.io/css-tips-news/en/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://hiroogino.github.io/css-tips-news/zh-hans/" />
+  <link rel="alternate" hreflang="ko" href="https://hiroogino.github.io/css-tips-news/ko/" />
+  <link rel="alternate" hreflang="x-default" href="https://hiroogino.github.io/css-tips-news/" />
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CSS・HTML Tips">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:title" content="CSS・HTML Tips — 매일의 기술 발견을 실무 배움으로.">
+  <meta property="og:description" content="X의 공개 게시물과 기술 아티클에서 실용적인 CSS・HTML 팁을 매일 모아 원문으로 안내하는 미디어입니다.">
+  <meta property="og:url" content="https://hiroogino.github.io/css-tips-news/ko/">
+  <meta property="og:image" content="https://hiroogino.github.io/css-tips-news/assets/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CSS・HTML Tips — 매일 업데이트. 실용적인 CSS・HTML 팁 모음.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CSS・HTML Tips — 매일의 기술 발견을 실무 배움으로.">
+  <meta name="twitter:description" content="X의 공개 게시물과 기술 아티클에서 실용적인 CSS・HTML 팁을 매일 모아 원문으로 안내하는 미디어입니다.">
+  <meta name="twitter:image" content="https://hiroogino.github.io/css-tips-news/assets/ogp.png">
+  <meta name="twitter:image:alt" content="CSS・HTML Tips — 매일 업데이트. 실용적인 CSS・HTML 팁 모음.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#EDA318">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;400;500&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+  <style>
+    @font-face {
+      font-family: "Noto Sans Mono CJK JP";
+      src: local("Noto Sans Mono CJK JP"),
+           url("https://cdn.jsdelivr.net/gh/notofonts/noto-cjk@Sans2.004/Sans/Mono/NotoSansMonoCJKjp-Regular.otf") format("opentype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Noto Sans Mono CJK JP";
+      src: local("Noto Sans Mono CJK JP Bold"),
+           local("Noto Sans Mono CJK JP"),
+           url("https://cdn.jsdelivr.net/gh/notofonts/noto-cjk@Sans2.004/Sans/Mono/NotoSansMonoCJKjp-Bold.otf") format("opentype");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+  </style>
+  <link rel="stylesheet" href="../ds/core.css">
+  <link rel="stylesheet" href="../ds/theme-portfolio.css">
+  <link rel="stylesheet" href="../ds/type-media.css">
+  <link rel="stylesheet" href="../ds/components.css">
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    (function () {
+      var date = new URLSearchParams(location.search).get("date");
+      if (!date || !/^d{4}-d{2}-d{2}$/.test(date)) return;
+      var translated = ["2026-12-22","2026-12-23"];
+      if (translated.indexOf(date) !== -1) { location.replace("./" + date + "/"); return; }
+      var all = ["2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-22","2026-12-23"];
+      if (all.indexOf(date) !== -1) location.replace("../" + date + "/");
+    })();
+  </script>
+</head>
+<body data-product-type="media">
+  <a class="site-skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="ods-header">
+    <div class="ods-header__bar">
+      <a class="ods-header__brand" href="./index.html">
+        <svg class="ods-header__icon" width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true" focusable="false">
+  <rect x="0.75" y="0.75" width="28.5" height="28.5" rx="7.25" fill="var(--color-bg-icon)" stroke="var(--color-icon-brand)" stroke-width="1.5"></rect>
+  <rect x="8.75" y="7.75" width="12.5" height="14.5" rx="1.25" fill="var(--color-bg-default)" stroke="var(--color-icon-brand)" stroke-width="1.5"></rect>
+  <rect x="11" y="12" width="8" height="2" fill="var(--color-icon-brand)"></rect>
+  <rect x="11" y="16" width="6" height="2" fill="var(--color-icon-brand)"></rect>
+  <circle cx="21.5" cy="8.5" r="2.5" fill="var(--color-mark-dot)"></circle>
+</svg>
+        <span class="ods-header__brand-name">CSS・HTML Tips</span>
+      </a>
+      <div class="ods-header__panel" id="ods-header-menu-media">
+        <nav class="ods-header__nav" aria-label="주요 내비게이션">
+          <ul class="ods-header__list">
+          <li class="ods-header__item">
+            <a class="ods-header__link ods-header__link--current" href="./index.html" aria-current="page">
+              <span class="ods-header__link-label">홈</span>
+            </a>
+          </li>
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="./articles.html">
+              <span class="ods-header__link-label">글 목록</span>
+            </a>
+          </li>
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="./index.html#backnumber">
+              <span class="ods-header__link-label">지난 호</span>
+            </a>
+          </li>
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="./bookmarks.html">
+              <span class="site-header-bookmarks-label">
+                <span class="ods-header__link-label">즐겨찾기</span>
+                <span class="site-bookmark-count" data-bookmark-count hidden></span>
+              </span>
+            </a>
+          </li>
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="./about.html">
+              <span class="ods-header__link-label">사이트 소개</span>
+            </a>
+          </li>
+          </ul>
+        </nav>
+        <a class="ods-button ods-button--primary ods-header__action" href="./2026-12-23/">최신 호 읽기</a>
+      </div>
+      <details class="site-lang-switcher" data-lang-switcher>
+        <summary class="site-lang-switcher__trigger" aria-label="언어 전환: 한국어">
+          <span class="site-lang-switcher__label">한국어</span>
+          <svg class="site-lang-switcher__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg>
+        </summary>
+        <ul class="site-lang-switcher__menu" aria-label="표시 언어">
+            <li><a class="site-lang-switcher__option" href="../" lang="ja" hreflang="ja">日本語</a></li>
+            <li><a class="site-lang-switcher__option" href="../en/" lang="en" hreflang="en">English</a></li>
+            <li><a class="site-lang-switcher__option" href="../zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+            <li><a class="site-lang-switcher__option site-lang-switcher__option--current" href="../ko/" lang="ko" hreflang="ko" aria-current="true">한국어</a></li>
+        </ul>
+      </details>
+      <button
+        class="ods-header__menu-button"
+        type="button"
+        aria-expanded="false"
+        aria-controls="ods-header-menu-media"
+        aria-label="메뉴 열기"
+      >
+        <span class="ods-header__bars" aria-hidden="true">
+          <span class="ods-header__bar-line"></span>
+          <span class="ods-header__bar-line"></span>
+          <span class="ods-header__bar-line"></span>
+        </span>
+      </button>
+    </div>
+    <div class="ods-header__backdrop"></div>
+  </header>
+  <main id="main">
+    <section class="ods-hero ods-hero--has-note site-hero--top">
+      <div class="ods-hero__inner">
+        <div class="ods-hero__copy">
+          <div class="site-hero-badges">
+            <span class="ods-badge ods-badge--entry">
+              <span class="ods-badge__dot" aria-hidden="true"></span>
+              매일 업데이트
+            </span>
+            <span class="ods-badge ods-badge--beta">베타</span>
+          </div>
+          <h1 class="ods-hero__title">
+            <span class="ods-hero__brace" aria-hidden="true">{</span>CSS・<wbr>HTML <wbr>Tips<span class="ods-hero__brace" aria-hidden="true">}</span>
+          </h1>
+          <p class="ods-hero__lead">
+            X의 공개 게시물과 기술 아티클에서 실용적인 CSS・HTML 팁을 매일 정리해 원문으로 안내합니다.
+          </p>
+          <div class="ods-hero__actions">
+            <a class="ods-button ods-button--primary" href="./2026-12-23/">제15호 읽기</a>
+            <a class="ods-button ods-button--secondary" href="#backnumber">지난 호 보기</a>
+          </div>
+        </div>
+        <aside class="ods-hero__note" aria-label="코드 예제에 대한 안내">
+          <p class="site-hero-note-title">코드 예제 안내</p>
+          <p class="site-hero-note-text">여기에 실린 코드는 이해를 돕기 위해 사이트에서 작성한 최소 예제입니다. 정확한 내용은 각 항목의 원문 게시물과 아티클을 확인해 주세요.</p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="site-untranslated-banner-wrap" data-untranslated-notice data-ja-root="../" hidden>
+      <div class="site-container">
+        <div class="site-untranslated-banner" role="status">
+          <p class="site-untranslated-banner__text" data-untranslated-text></p>
+          <div class="site-untranslated-banner__actions">
+            <a class="ods-link" href="../" hreflang="ja" data-untranslated-link>일본어판으로 읽기</a>
+            <button class="site-untranslated-banner__close" type="button" data-untranslated-close aria-label="닫기">닫기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="site-section" aria-labelledby="latest-heading">
+      <div class="site-container">
+        <div class="site-section__head">
+          <h2 class="ods-heading ods-heading--2" id="latest-heading">최신 호: 제15호 (<span class="site-keep">2026-12-23</span>)</h2>
+          <p class="site-section__lead">지난 24시간 동안의 X 공개 게시물(일본어・영어)과 참고 기술 아티클에서 CSS Gap Decorations, <code class="site-inline-code">scroll-state(scrolled)</code> 헤더 제어, <code class="site-inline-code">font-size-adjust</code>, SVG 애니메이션 최적화, 다크 모드 토큰 설계, AI 시대의 접근성까지 실용적인 팁 8건을 정리했습니다.</p>
+        </div>
+        <ul class="ods-card-list" style="--ods-card-list-columns: 2">
+          <li>
+            <div class="site-latest-card">
+              <a class="ods-card ods-card--link" href="./2026-12-23/#tip-1">
+                <span class="ods-badge ods-badge--label">최신 CSS・브라우저 기능</span>
+                <h3 class="ods-card__title"><code class="site-inline-code">row-rule</code>・<wbr><code class="site-inline-code">rule-break</code>・<wbr><code class="site-inline-code">rule-inset</code>으로 <wbr>Grid <wbr>/ <wbr>Flex <wbr><code class="site-inline-code">gap</code>에 <wbr>구분선 <wbr>그리기</h3>
+                <p class="ods-card__body">CSS Gap Decorations를 사용하면 Grid나 Flex 컨테이너의 <code class="site-inline-code">gap</code> 영역에 <code class="site-inline-code">row-rule</code> / <code class="site-inline-code">column-rule</code>로 구분선을 직접 그릴 수 있으며, 화면 너비에 따라 열 수나 줄바꿈이 바뀌어도 자동으로 맞춰집니다.</p>
+                <p class="ods-card__meta">코드 예제 (CSS) · 출처 2건</p>
+              </a>
+              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=layout">레이아웃</a><a class="site-category-tag" href="./articles.html?category=visual">색상・스타일・UI</a><a class="site-category-tag" href="./articles.html?category=new-css">최신 CSS・브라우저 기능</a></p>
+            </div>
+          </li>
+          <li>
+            <div class="site-latest-card">
+              <a class="ods-card ods-card--link" href="./2026-12-23/#tip-2">
+                <span class="ods-badge ods-badge--label">최신 CSS・브라우저 기능</span>
+                <h3 class="ods-card__title"><code class="site-inline-code">scroll-state(scrolled)</code>로 <wbr>아래로 <wbr>스크롤할 <wbr>때만 <wbr>숨겨지는 <wbr>헤더를 <wbr>CSS만으로 <wbr>구현</h3>
+                <p class="ods-card__body">Chrome 팀의 &#39;CSS Wrapped 2026&#39; 구현 해설에서 아래 방향 스크롤 중에만 상단 내비게이션을 숨기는 UI를 <code class="site-inline-code">@container scroll-state(scrolled: bottom)</code>으로 작성하는 기법을 소개합니다.</p>
+                <p class="ods-card__meta">코드 예제 (CSS) · 출처 2건</p>
+              </a>
+              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=animation">애니메이션・전환</a><a class="site-category-tag" href="./articles.html?category=new-css">최신 CSS・브라우저 기능</a><a class="site-category-tag" href="./articles.html?category=a11y">접근성</a></p>
+            </div>
+          </li>
+          <li>
+            <div class="site-latest-card">
+              <a class="ods-card ods-card--link" href="./2026-12-23/#tip-3">
+                <span class="ods-badge ods-badge--label">타이포그래피・애니메이션 CSS</span>
+                <h3 class="ods-card__title"><code class="site-inline-code">font-size-adjust</code>로 <wbr>웹 <wbr>폰트와 <wbr>폴백 <wbr>폰트의 <wbr>시각적 <wbr>크기 <wbr>차이 <wbr>줄이기</h3>
+                <p class="ods-card__body">같은 <code class="site-inline-code">font-size</code>라도 웹 폰트와 대체 폰트는 소문자 높이(x-height)가 달라, 폰트 로딩 완료 시 글자 크기나 줄바꿈 위치가 흔들릴 수 있습니다.</p>
+                <p class="ods-card__meta">코드 예제 (CSS) · 출처 1건</p>
+              </a>
+              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=typography">타이포그래피</a></p>
+            </div>
+          </li>
+          <li>
+            <div class="site-latest-card">
+              <a class="ods-card ods-card--link" href="./2026-12-23/#tip-4">
+                <span class="ods-badge ods-badge--label">타이포그래피・애니메이션 CSS</span>
+                <h3 class="ods-card__title">JS <wbr>없이 <wbr>CSS만으로 <wbr>코드를 <wbr>구문 <wbr>강조하는 <wbr>고정폭 <wbr>컬러 <wbr>폰트 <wbr>&#39;Geist <wbr>Mono <wbr>Highlight&#39;</h3>
+                <p class="ods-card__body">OpenType 문맥 글리프 치환과 컬러 폰트 기능을 결합해, <code class="site-inline-code">&lt;textarea&gt;</code>나 <code class="site-inline-code">&lt;pre&gt;</code>에 CSS로 폰트만 지정해도 키워드와 문자열에 색을 입힐 수 있는 실험적 폰트 &#39;Geist Mono Highlight&#39;가 공개되었습니다.</p>
+                <p class="ods-card__meta">코드 예제 (CSS) · 출처 2건</p>
+              </a>
+              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=typography">타이포그래피</a><a class="site-category-tag" href="./articles.html?category=visual">색상・스타일・UI</a></p>
+            </div>
+          </li>
+          <li>
+            <div class="site-latest-card">
+              <a class="ods-card ods-card--link" href="./2026-12-23/#tip-5">
+                <span class="ods-badge ods-badge--label">타이포그래피・애니메이션 CSS</span>
+                <h3 class="ods-card__title">SVG <wbr>배경 <wbr>애니메이션은 <wbr><code class="site-inline-code">transform</code>과 <wbr><code class="site-inline-code">opacity</code>로 <wbr>제한하고 <wbr><code class="site-inline-code">prefers-reduced-motion</code>에서 <wbr>정지</h3>
+                <p class="ods-card__body">JS 없이 SVG 배경 애니메이션을 만들 때 <code class="site-inline-code">stroke-dashoffset</code>을 변화시키면 매 프레임 경로를 다시 그려 부하가 커집니다.</p>
+                <p class="ods-card__meta">코드 예제 (CSS) · 출처 1건</p>
+              </a>
+              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=animation">애니메이션・전환</a><a class="site-category-tag" href="./articles.html?category=a11y">접근성</a><a class="site-category-tag" href="./articles.html?category=perf-tools">성능・도구</a></p>
+            </div>
+          </li>
+          <li>
+            <div class="site-latest-card">
+              <a class="ods-card ods-card--link" href="./2026-12-23/#tip-6">
+                <span class="ods-badge ods-badge--label">다크 모드 설계・구현</span>
+                <h3 class="ods-card__title">Figma의 <wbr>2계층 <wbr>토큰을 <wbr><code class="site-inline-code">light-dark()</code>로 <wbr>그대로 <wbr>CSS <wbr>변수화하는 <wbr>다크 <wbr>모드 <wbr>구현</h3>
+                <p class="ods-card__body">Safari Adaptive Dark Mode의 의도치 않은 자동 변환을 피하면서 Figma에서 정의한 &#39;프리미티브&#39;와 &#39;역할&#39; 2계층 색상을 CSS 변수와 <code class="site-inline-code">light-dark()</code>에 1대1로 대응시키는 실전 가이드입니다.</p>
+                <p class="ods-card__meta">코드 예제 (CSS) · 출처 2건</p>
+              </a>
+              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=visual">색상・스타일・UI</a></p>
+            </div>
+          </li>
+          <li>
+            <div class="site-latest-card">
+              <a class="ods-card ods-card--link" href="./2026-12-23/#tip-7">
+                <span class="ods-badge ods-badge--label">칼럼: AI 시대의 접근성과 2026년 동향</span>
+                <h3 class="ods-card__title">AI <wbr>코딩(Vibe <wbr>Coding)이 <wbr>만드는 <wbr>&#39;접근성 <wbr>부채&#39;를 <wbr>막는 <wbr>워크플로</h3>
+                <p class="ods-card__body">AI 코딩 도구는 학습 데이터에 포함된 접근성이 낮은 구현 패턴도 빠르게 재현하며, 자동 검사 도구만으로는 그 일부만 잡아낼 수 있습니다.</p>
+                <p class="ods-card__meta">출처 2건</p>
+              </a>
+              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=column">칼럼</a><a class="site-category-tag" href="./articles.html?category=a11y">접근성</a></p>
+            </div>
+          </li>
+          <li>
+            <div class="site-latest-card">
+              <a class="ods-card ods-card--link" href="./2026-12-23/#tip-8">
+                <span class="ods-badge ods-badge--label">칼럼: AI 시대의 접근성과 2026년 동향</span>
+                <h3 class="ods-card__title">2026년 <wbr>웹 <wbr>접근성 <wbr>회고:<wbr> <wbr>유럽 <wbr>EAA <wbr>발효 <wbr>1년의 <wbr>동향</h3>
+                <p class="ods-card__body">&#39;접근성 어드벤트 캘린더 2026&#39; 22일 차 글로, 2025년 6월 유럽 접근성법(EAA) 발효 이후 1년간의 움직임을 포함한 2026년 국내외 주요 소식을 돌아봅니다.</p>
+                <p class="ods-card__meta">출처 2건</p>
+              </a>
+              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=column">칼럼</a><a class="site-category-tag" href="./articles.html?category=a11y">접근성</a></p>
+            </div>
+          </li>
+        </ul>
+        <div class="site-section__actions">
+          <a class="ods-button ods-button--primary" href="./2026-12-23/">제15호 코드 예제・출처와 함께 읽기</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="site-section site-section--subtle" id="backnumber" aria-labelledby="backnumber-heading">
+      <div class="site-container site-container--reading">
+        <div class="site-section__head">
+          <h2 class="ods-heading ods-heading--2" id="backnumber-heading">지난 호 (총 15호)</h2>
+          <p class="site-section__lead">날짜별 아카이브입니다. 아직 번역되지 않은 호는 일본어판으로 연결됩니다.</p>
+        </div>
+        <ul class="ods-list ods-list--date">
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-23">2026-12-23</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="./2026-12-23/">제15호 (최신)</a>
+                <span class="archive-item__count">8건</span>
+              </div>
+              <p class="archive-item__sections">최신 CSS・브라우저 기능 / 타이포그래피・애니메이션 CSS / 다크 모드 설계・구현 / 칼럼: AI 시대의 접근성과 2026년 동향</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-22">2026-12-22</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="./2026-12-22/">제14호</a>
+                <span class="archive-item__count">9건</span>
+              </div>
+              <p class="archive-item__sections">최신 CSS・브라우저 기능 / 타이포그래피・UI 구현 CSS / HTML・접근성 / 칼럼: 표준 HTML의 함정 다시 보기</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-20">2026-12-20</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="../2026-12-20/" hreflang="ja" lang="ja">제13호</a> <span class="site-lang-badge">일본어</span>
+                <span class="archive-item__count">9건</span>
+              </div>
+              <p class="archive-item__sections" lang="ja">新しいCSS・ブラウザ機能 / レイアウト・色管理のCSS / HTML・マークアップ・アクセシビリティ / コラム：アクセシビリティと AI 時代の UI 設計</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-19">2026-12-19</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="../2026-12-19/" hreflang="ja" lang="ja">제12호</a> <span class="site-lang-badge">일본어</span>
+                <span class="archive-item__count">8건</span>
+              </div>
+              <p class="archive-item__sections" lang="ja">新しいCSS・ブラウザ機能 / タイポグラフィ・レイアウト・UIの小技 / HTML・アクセシビリティ / コラム：アクセシビリティ対応をクライアントに伝える視点</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-18">2026-12-18</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="../2026-12-18/" hreflang="ja" lang="ja">제11호</a> <span class="site-lang-badge">일본어</span>
+                <span class="archive-item__count">8건</span>
+              </div>
+              <p class="archive-item__sections" lang="ja">新しいCSS・ブラウザ機能 / レイアウト・表現・遷移のCSS / HTML・アクセシビリティ</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-17">2026-12-17</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="../2026-12-17/" hreflang="ja" lang="ja">제10호</a> <span class="site-lang-badge">일본어</span>
+                <span class="archive-item__count">8건</span>
+              </div>
+              <p class="archive-item__sections" lang="ja">Safari 27.3 で先に使える新機能 / 形と装飾 / レイアウト・HTMLの小技</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-16">2026-12-16</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="../2026-12-16/" hreflang="ja" lang="ja">제9호</a> <span class="site-lang-badge">일본어</span>
+                <span class="archive-item__count">7건</span>
+              </div>
+              <p class="archive-item__sections" lang="ja">Safari 27.3 の新しいCSS / Safari 27.3 の新しいHTML・UI / 表現・パフォーマンス</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-15">2026-12-15</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="../2026-12-15/" hreflang="ja" lang="ja">제8호</a> <span class="site-lang-badge">일본어</span>
+                <span class="archive-item__count">8건</span>
+              </div>
+              <p class="archive-item__sections" lang="ja">HTML・フォーム・アクセシビリティ / CSSの基本テクニック / JavaScript・Next.js</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-14">2026-12-14</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="../2026-12-14/" hreflang="ja" lang="ja">제7호</a> <span class="site-lang-badge">일본어</span>
+                <span class="archive-item__count">7건</span>
+              </div>
+              <p class="archive-item__sections" lang="ja">レイアウト・セレクター / SVG・これからのCSS / アクセシビリティ・UI・セキュリティ</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-13">2026-12-13</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="../2026-12-13/" hreflang="ja" lang="ja">제6호</a> <span class="site-lang-badge">일본어</span>
+                <span class="archive-item__count">9건</span>
+              </div>
+              <p class="archive-item__sections" lang="ja">文字・レイアウト / XのWeb版の公開CSSから学ぶ / パフォーマンス・ブラウザ対応・ツール</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-12">2026-12-12</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="../2026-12-12/" hreflang="ja" lang="ja">제5호</a> <span class="site-lang-badge">일본어</span>
+                <span class="archive-item__count">9건</span>
+              </div>
+              <p class="archive-item__sections" lang="ja">フォーム・レイアウト / アニメーション・メディア / アクセシビリティ・パフォーマンス</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-11">2026-12-11</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="../2026-12-11/" hreflang="ja" lang="ja">제4호</a> <span class="site-lang-badge">일본어</span>
+                <span class="archive-item__count">9건</span>
+              </div>
+              <p class="archive-item__sections" lang="ja">アニメーション・文字の見た目 / UIパーツ / 画像・印刷・HTML / ブラウザ・ツールの更新</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-10">2026-12-10</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="../2026-12-10/" hreflang="ja" lang="ja">제3호</a> <span class="site-lang-badge">일본어</span>
+                <span class="archive-item__count">7건</span>
+              </div>
+              <p class="archive-item__sections" lang="ja">レイアウト / アクセシビリティ・ブラウザの設定 / ツール / コラム：2026年のCSS振り返り</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-09">2026-12-09</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="../2026-12-09/" hreflang="ja" lang="ja">제2호</a> <span class="site-lang-badge">일본어</span>
+                <span class="archive-item__count">10건</span>
+              </div>
+              <p class="archive-item__sections" lang="ja">レイアウト・単位 / 色・見た目 / インタラクション・アニメーション / HTML・パフォーマンス / コラム</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-08">2026-12-08</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="../2026-12-08/" hreflang="ja" lang="ja">제1호</a> <span class="site-lang-badge">일본어</span>
+                <span class="archive-item__count">10건</span>
+              </div>
+              <p class="archive-item__sections" lang="ja">新機能・新しめのHTML/CSS / アニメーション / レイアウト・日本語組版</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="ods-footer">
+    <div class="ods-footer__inner">
+      <div class="ods-footer__brand">
+        <p class="ods-footer__name">CSS・HTML Tips</p>
+        <p class="site-footer-thanks">
+          지식을 공유해 주시는 모든 원작자분들께 감사드립니다<span class="site-footer-sep" aria-hidden="true">｜</span><a class="ods-link" href="./about.html#contact">사이트 소개・정정/삭제 문의</a>
+        </p>
+      </div>
+      <nav class="ods-footer__nav" aria-label="푸터 내비게이션">
+        <ul class="ods-footer__list">
+          <li class="ods-footer__item"><a class="ods-footer__link" href="./index.html">홈</a></li>
+          <li class="ods-footer__item"><a class="ods-footer__link" href="./articles.html">글 목록</a></li>
+          <li class="ods-footer__item"><a class="ods-footer__link" href="./2026-12-23/">최신 호 (제15호)</a></li>
+          <li class="ods-footer__item"><a class="ods-footer__link" href="./about.html">사이트 소개</a></li>
+        </ul>
+        <a class="ods-button site-share-btn site-share-btn--ink" href="https://x.com/intent/post?text=CSS%E3%83%BBHTML+Tips%0AX%EC%9D%98+%EA%B3%B5%EA%B0%9C+%EA%B2%8C%EC%8B%9C%EB%AC%BC%EA%B3%BC+%EA%B8%B0%EC%88%A0+%EC%95%84%ED%8B%B0%ED%81%B4%EC%97%90%EC%84%9C+%EC%8B%A4%EC%9A%A9%EC%A0%81%EC%9D%B8+CSS%E3%83%BBHTML+%ED%8C%81%EC%9D%84+%EB%A7%A4%EC%9D%BC+%EB%AA%A8%EC%95%84+%EC%95%88%EB%82%B4%ED%95%A9%EB%8B%88%EB%8B%A4.&amp;url=https%3A%2F%2Fhiroogino.github.io%2Fcss-tips-news%2Fko%2F&amp;via=hiroHTMLCSSzkzk" target="_blank" rel="noopener noreferrer"><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg><span>X에 공유하기</span></a>
+      </nav>
+      <p class="ods-footer__copyright">© 2026 hiroZkZk</p>
+    </div>
+  </footer>
+  <script type="application/json" id="site-i18n">{"menuOpen":"메뉴 열기","menuClose":"메뉴 닫기","copied":"복사했습니다","copyFailed":"복사하지 못했습니다","bookmarksCountAria":"즐겨찾기 {count}건","viewList":"목록 보기","closeToastAria":"알림 닫기","close":"닫기","bookmarkAdd":"즐겨찾기에 추가","bookmarkRemove":"즐겨찾기에서 제거","bookmarkAdded":"즐겨찾기에 추가했습니다","bookmarkRemoved":"즐겨찾기에서 제거했습니다","bookmarksLoading":"즐겨찾기를 불러오는 중입니다.","bookmarksError":"즐겨찾기 목록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.","articlesLoading":"글 목록을 불러오는 중입니다.","articlesError":"글 목록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.","all":"전체","articlesCount":"총 {count}건의 글","unknownCategory":"지정한 카테고리 \"{category}\"를 찾을 수 없어 전체 글을 표시합니다.","emptyCategory":"이 카테고리에 등록된 글이 아직 없습니다.","emptyArticles":"공개 중인 글이 없습니다.","issueShort":"제{n}호","metaSep":" · ","untranslatedBadge":"일본어","untranslatedBanner":"{date} 호는 현재 일본어판만 제공됩니다.","untranslatedBannerLink":"일본어판으로 읽기"}</script>
+  <script src="../site.js" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3d3f135fa9024616bb56a9a07f6d828e"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

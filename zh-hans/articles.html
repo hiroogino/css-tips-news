@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>文章一览｜CSS・HTML Tips</title>
+  <meta name="description" content="按分类跨期检索 CSS・HTML Tips 已发布的全部文章。">
+  <link rel="canonical" href="https://hiroogino.github.io/css-tips-news/zh-hans/articles.html">
+  <link rel="alternate" hreflang="ja" href="https://hiroogino.github.io/css-tips-news/articles.html" />
+  <link rel="alternate" hreflang="en" href="https://hiroogino.github.io/css-tips-news/en/articles.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://hiroogino.github.io/css-tips-news/zh-hans/articles.html" />
+  <link rel="alternate" hreflang="ko" href="https://hiroogino.github.io/css-tips-news/ko/articles.html" />
+  <link rel="alternate" hreflang="x-default" href="https://hiroogino.github.io/css-tips-news/articles.html" />
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CSS・HTML Tips">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:title" content="文章一览｜CSS・HTML Tips">
+  <meta property="og:description" content="按分类跨期检索 CSS・HTML Tips 已发布的全部文章。">
+  <meta property="og:url" content="https://hiroogino.github.io/css-tips-news/zh-hans/articles.html">
+  <meta property="og:image" content="https://hiroogino.github.io/css-tips-news/assets/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CSS・HTML Tips — 每日更新。精选实用的 CSS 与 HTML 技巧。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="文章一览｜CSS・HTML Tips">
+  <meta name="twitter:description" content="按分类跨期检索 CSS・HTML Tips 已发布的全部文章。">
+  <meta name="twitter:image" content="https://hiroogino.github.io/css-tips-news/assets/ogp.png">
+  <meta name="twitter:image:alt" content="CSS・HTML Tips — 每日更新。精选实用的 CSS 与 HTML 技巧。">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#EDA318">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;400;500&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap">
+  <style>
+    @font-face {
+      font-family: "Noto Sans Mono CJK JP";
+      src: local("Noto Sans Mono CJK JP"),
+           url("https://cdn.jsdelivr.net/gh/notofonts/noto-cjk@Sans2.004/Sans/Mono/NotoSansMonoCJKjp-Regular.otf") format("opentype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Noto Sans Mono CJK JP";
+      src: local("Noto Sans Mono CJK JP Bold"),
+           local("Noto Sans Mono CJK JP"),
+           url("https://cdn.jsdelivr.net/gh/notofonts/noto-cjk@Sans2.004/Sans/Mono/NotoSansMonoCJKjp-Bold.otf") format("opentype");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+  </style>
+  <link rel="stylesheet" href="../ds/core.css">
+  <link rel="stylesheet" href="../ds/theme-portfolio.css">
+  <link rel="stylesheet" href="../ds/type-media.css">
+  <link rel="stylesheet" href="../ds/components.css">
+  <link rel="stylesheet" href="../site.css">
+  
+</head>
+<body data-product-type="media">
+  <a class="site-skip-link" href="#main">跳至正文</a>
+  <header class="ods-header">
+    <div class="ods-header__bar">
+      <a class="ods-header__brand" href="./index.html">
+        <svg class="ods-header__icon" width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true" focusable="false">
+  <rect x="0.75" y="0.75" width="28.5" height="28.5" rx="7.25" fill="var(--color-bg-icon)" stroke="var(--color-icon-brand)" stroke-width="1.5"></rect>
+  <rect x="8.75" y="7.75" width="12.5" height="14.5" rx="1.25" fill="var(--color-bg-default)" stroke="var(--color-icon-brand)" stroke-width="1.5"></rect>
+  <rect x="11" y="12" width="8" height="2" fill="var(--color-icon-brand)"></rect>
+  <rect x="11" y="16" width="6" height="2" fill="var(--color-icon-brand)"></rect>
+  <circle cx="21.5" cy="8.5" r="2.5" fill="var(--color-mark-dot)"></circle>
+</svg>
+        <span class="ods-header__brand-name">CSS・HTML Tips</span>
+      </a>
+      <div class="ods-header__panel" id="ods-header-menu-media">
+        <nav class="ods-header__nav" aria-label="主导航">
+          <ul class="ods-header__list">
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="./index.html">
+              <span class="ods-header__link-label">首页</span>
+            </a>
+          </li>
+          <li class="ods-header__item">
+            <a class="ods-header__link ods-header__link--current" href="./articles.html" aria-current="page">
+              <span class="ods-header__link-label">文章一览</span>
+            </a>
+          </li>
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="./index.html#backnumber">
+              <span class="ods-header__link-label">往期</span>
+            </a>
+          </li>
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="./bookmarks.html">
+              <span class="site-header-bookmarks-label">
+                <span class="ods-header__link-label">收藏</span>
+                <span class="site-bookmark-count" data-bookmark-count hidden></span>
+              </span>
+            </a>
+          </li>
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="./about.html">
+              <span class="ods-header__link-label">关于本站</span>
+            </a>
+          </li>
+          </ul>
+        </nav>
+        <a class="ods-button ods-button--primary ods-header__action" href="./2026-12-23/">阅读最新期</a>
+      </div>
+      <details class="site-lang-switcher" data-lang-switcher>
+        <summary class="site-lang-switcher__trigger" aria-label="切换语言: 简体中文">
+          <span class="site-lang-switcher__label">简体中文</span>
+          <svg class="site-lang-switcher__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg>
+        </summary>
+        <ul class="site-lang-switcher__menu" aria-label="显示语言">
+            <li><a class="site-lang-switcher__option" href="../articles.html" lang="ja" hreflang="ja" data-preserve-query="1">日本語</a></li>
+            <li><a class="site-lang-switcher__option" href="../en/articles.html" lang="en" hreflang="en" data-preserve-query="1">English</a></li>
+            <li><a class="site-lang-switcher__option site-lang-switcher__option--current" href="../zh-hans/articles.html" lang="zh-Hans" hreflang="zh-Hans" aria-current="true" data-preserve-query="1">简体中文</a></li>
+            <li><a class="site-lang-switcher__option" href="../ko/articles.html" lang="ko" hreflang="ko" data-preserve-query="1">한국어</a></li>
+        </ul>
+      </details>
+      <button
+        class="ods-header__menu-button"
+        type="button"
+        aria-expanded="false"
+        aria-controls="ods-header-menu-media"
+        aria-label="打开菜单"
+      >
+        <span class="ods-header__bars" aria-hidden="true">
+          <span class="ods-header__bar-line"></span>
+          <span class="ods-header__bar-line"></span>
+          <span class="ods-header__bar-line"></span>
+        </span>
+      </button>
+    </div>
+    <div class="ods-header__backdrop"></div>
+  </header>
+  <main id="main">
+    <section class="ods-hero site-hero--articles">
+      <div class="ods-hero__inner">
+        <div class="ods-hero__copy">
+          <p class="site-hero-back">
+            <a class="ods-link" href="./index.html">← 返回首页</a>
+          </p>
+          <h1 class="ods-heading ods-heading--1">文章一览</h1>
+          <p class="ods-hero__lead">
+            按分类跨期查找已发布的技巧文章。尚未翻译的往期文章将跳转至日语版。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="site-section">
+      <div class="site-container">
+        <div
+          class="site-articles"
+          data-articles-root
+          data-articles-src="./data/articles.json"
+          data-latest-href="./2026-12-23/"
+        >
+          <div class="site-filter-bar" role="group" aria-label="按分类筛选" data-articles-filters>
+            <button class="site-filter-chip" type="button" data-category-filter="" aria-pressed="true">全部 (126)</button>
+            <button class="site-filter-chip" type="button" data-category-filter="new-css" aria-pressed="false">CSS 新特性与浏览器功能 (45)</button>
+            <button class="site-filter-chip" type="button" data-category-filter="layout" aria-pressed="false">布局 (27)</button>
+            <button class="site-filter-chip" type="button" data-category-filter="visual" aria-pressed="false">色彩・视觉・UI (35)</button>
+            <button class="site-filter-chip" type="button" data-category-filter="animation" aria-pressed="false">动画与过渡 (18)</button>
+            <button class="site-filter-chip" type="button" data-category-filter="typography" aria-pressed="false">排版与字体 (16)</button>
+            <button class="site-filter-chip" type="button" data-category-filter="html-forms" aria-pressed="false">HTML 与表单 (32)</button>
+            <button class="site-filter-chip" type="button" data-category-filter="a11y" aria-pressed="false">无障碍访问 (23)</button>
+            <button class="site-filter-chip" type="button" data-category-filter="perf-tools" aria-pressed="false">性能与工具 (19)</button>
+            <button class="site-filter-chip" type="button" data-category-filter="column" aria-pressed="false">专栏 (9)</button>
+          </div>
+          <p class="site-articles-count" data-articles-count>共 126 篇文章</p>
+          <p class="site-articles-status" data-articles-status hidden></p>
+          <noscript>
+            <p class="site-articles-status">按分类筛选需要启用 JavaScript。以下为已发布的文章列表。</p>
+            <ul class="site-articles-list">
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-23 · 第15期</p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="./2026-12-23/#tip-1">使用 <wbr><code class="site-inline-code">row-rule</code>、<wbr><code class="site-inline-code">rule-break</code>、<wbr><code class="site-inline-code">rule-inset</code> <wbr>在 <wbr>Grid <wbr>/ <wbr>Flex <wbr>的 <wbr>gap <wbr>中绘制分隔线</a></h2>
+                <p class="site-article-card__summary">借助 CSS Gap Decorations，可直接通过 <code class="site-inline-code">row-rule</code> / <code class="site-inline-code">column-rule</code> 在 Grid 与 Flex 容器的 <code class="site-inline-code">gap</code> 区域绘制分隔线，并在视口宽度变化导致列数或换行改变时自动跟随。文章还系统介绍了控制交点断开的 <code class="site-inline-code">rule-break</code>、缩短线段的 <code class="site-inline-code">rule-inset</code> 以及 <code class="site-inline-code">repeat()</code> 重复样式写法。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=layout">布局</a><a class="site-category-tag" href="./articles.html?category=visual">色彩・视觉・UI</a><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-23 · 第15期</p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="./2026-12-23/#tip-2">用 <wbr><code class="site-inline-code">scroll-state(scrolled)</code> <wbr>纯 <wbr>CSS <wbr>实现向下滚动时自动隐藏页眉</a></h2>
+                <p class="site-article-card__summary">来自 Chrome 团队《CSS Wrapped 2026》实现解析：通过 <code class="site-inline-code">@container scroll-state(scrolled: bottom)</code> 即可在向下滚动时自动隐藏顶部导航栏。搭配 <code class="site-inline-code">:not(:has(:focus-visible))</code> 还能确保键盘焦点位于页眉内时不误隐藏。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=animation">动画与过渡</a><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a><a class="site-category-tag" href="./articles.html?category=a11y">无障碍访问</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-23 · 第15期</p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="./2026-12-23/#tip-3">用 <wbr><code class="site-inline-code">font-size-adjust</code> <wbr>减小 <wbr>Web <wbr>字体与回退字体的视觉字号差异</a></h2>
+                <p class="site-article-card__summary">即使 <code class="site-inline-code">font-size</code> 相同，Web 字体与系统回退字体的小写字母高度（x-height）也常有差异，容易在字体加载完成时引起字号与换行抖动。通过 <code class="site-inline-code">font-size-adjust</code> 指定基准字体的 x-height 比例，即可让回退字体自动缩放到相近的视觉大小。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=typography">排版与字体</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-23 · 第15期</p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="./2026-12-23/#tip-4">无需 <wbr>JS、<wbr>纯 <wbr>CSS <wbr>实现代码高亮的等宽彩色字体“Geist <wbr>Mono <wbr>Highlight”</a></h2>
+                <p class="site-article-card__summary">实验性字体 Geist Mono Highlight 结合 OpenType 上下文替换与彩色字体特性，只需在 <code class="site-inline-code">&lt;textarea&gt;</code> 或 <code class="site-inline-code">&lt;pre&gt;</code> 中通过 CSS 指定字体即可为关键字和字符串着色。无需标注语言或拆分 HTML 标签，还可通过 <code class="site-inline-code">font-variation-settings</code> 的 <code class="site-inline-code">THME</code> 轴（0–6）切换配色主题。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=typography">排版与字体</a><a class="site-category-tag" href="./articles.html?category=visual">色彩・视觉・UI</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-23 · 第15期</p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="./2026-12-23/#tip-5">SVG <wbr>背景动画只动 <wbr><code class="site-inline-code">transform</code> <wbr>与 <wbr><code class="site-inline-code">opacity</code>，并配合 <wbr><code class="site-inline-code">prefers-reduced-motion</code> <wbr>停止</a></h2>
+                <p class="site-article-card__summary">无 JS 制作 SVG 背景动画时，修改 <code class="site-inline-code">stroke-dashoffset</code> 会触发逐帧路径重绘导致性能开销偏高。改为对分组整体操作 <code class="site-inline-code">transform</code> 与 <code class="site-inline-code">opacity</code>，并在 <code class="site-inline-code">prefers-reduced-motion: reduce</code> 下停止动画，可兼顾流畅度与无障碍体验。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=animation">动画与过渡</a><a class="site-category-tag" href="./articles.html?category=a11y">无障碍访问</a><a class="site-category-tag" href="./articles.html?category=perf-tools">性能与工具</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-23 · 第15期</p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="./2026-12-23/#tip-6">用 <wbr><code class="site-inline-code">light-dark()</code> <wbr>将 <wbr>Figma <wbr>双层颜色令牌直接映射为 <wbr>CSS <wbr>变量的深色模式方案</a></h2>
+                <p class="site-article-card__summary">一份兼顾避开 Safari Adaptive Dark Mode 意外反色的实战指南：将 Figma 中“基础色（Primitive）”与“语义角色（Semantic）”双层颜色与 CSS 变量及 <code class="site-inline-code">light-dark()</code> 一一对应。在 <code class="site-inline-code">:root</code> 声明 <code class="site-inline-code">color-scheme: light dark</code> 后，颜色统一交由 <code class="site-inline-code">light-dark()</code> 管理，仅阴影强弱等非颜色调整留给 <code class="site-inline-code">prefers-color-scheme</code>。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=visual">色彩・视觉・UI</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-23 · 第15期</p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="./2026-12-23/#tip-7">防范 <wbr>AI <wbr>编程（Vibe <wbr>Coding）产生“无障碍技术债”的工作流</a></h2>
+                <p class="site-article-card__summary">AI 编程工具也会高速复现训练数据中的低无障碍写法，而自动化检测工具只能发现其中一部分问题。文章提出在生成前的提示词与规范中明确要求使用标准 HTML 元素与设计系统组件，并在生成后将代码评审与轻量人工检查常态化。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=column">专栏</a><a class="site-category-tag" href="./articles.html?category=a11y">无障碍访问</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-23 · 第15期</p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="./2026-12-23/#tip-8">2026 <wbr>年 <wbr>Web <wbr>无障碍年度回顾：<wbr>欧盟 <wbr>EAA <wbr>生效一周年动向</a></h2>
+                <p class="site-article-card__summary">作为《Accessibility Advent Calendar 2026》第 22 篇，文章回顾了 2025 年 6 月欧盟无障碍法案（EAA）生效满一年以来的日本及全球动态，包括法国对大型零售电商下达整改令、荷兰监管机构引入四级严重度与整改期限框架等与实务相关的制度进展。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=column">专栏</a><a class="site-category-tag" href="./articles.html?category=a11y">无障碍访问</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-22 · 第14期</p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="./2026-12-22/#tip-1">用 <wbr><code class="site-inline-code">frame-sizing: content-height</code> <wbr>让 <wbr><code class="site-inline-code">&lt;iframe&gt;</code> <wbr>高度自动贴合内容（Chrome <wbr>154+）</a></h2>
+                <p class="site-article-card__summary">无需猜测固定高度或用 JS 测量，只需为 <code class="site-inline-code">&lt;iframe&gt;</code> 设置 <code class="site-inline-code">frame-sizing: content-height</code>（宽度为 <code class="site-inline-code">content-width</code>，逻辑属性为 <code class="site-inline-code">content-block-size</code> / <code class="site-inline-code">content-inline-size</code>），即可自动匹配嵌入内容尺寸。该特性采用父子双向开启机制，嵌入页需在 <code class="site-inline-code">&lt;head&gt;</code> 中加入 <code class="site-inline-code">&lt;meta name=&quot;responsive-embedded-sizing&quot;&gt;</code> 允许共享尺寸。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=layout">布局</a><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a><a class="site-category-tag" href="./articles.html?category=html-forms">HTML 与表单</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-22 · 第14期</p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="./2026-12-22/#tip-2"><code class="site-inline-code">background-clip: border-area</code> <wbr>已在主流浏览器广泛可用</a></h2>
+                <p class="site-article-card__summary"><code class="site-inline-code">background-clip: border-area</code> 可将元素背景严格裁剪到边框绘制区域内。无需伪元素、额外包裹层或遮罩即可实现圆角渐变边框，大幅简化旧有的变通写法。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=visual">色彩・视觉・UI</a><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-22 · 第14期</p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="./2026-12-22/#tip-3">借助 <wbr><code class="site-inline-code">@function</code> <wbr>与 <wbr><code class="site-inline-code">if()</code>，仅用 <wbr>CSS <wbr>完成间距计算与状态配色</a></h2>
+                <p class="site-article-card__summary">使用 CSS 自定义函数 <code class="site-inline-code">@function</code> 集中管理间距倍率或混色逻辑，再结合 <code class="site-inline-code">if()</code> 与 <code class="site-inline-code">style()</code> 查询在属性内直接按状态选择颜色，让包含重复计算与条件分支的组件样式更简洁。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-22 · 第14期</p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="./2026-12-22/#tip-4">Firefox <wbr>159 <wbr>支持 <wbr>Scroll-driven <wbr>animations：<wbr>无 <wbr>JS <wbr>实现滚动联动动效</a></h2>
+                <p class="site-article-card__summary">Firefox 159 正式实现 CSS 滚动驱动动画（Scroll-driven animations），阅读进度条、视差与入场显现等效果可按滚动位置驱动而不再依赖时间轴或 JS。配合 SVG 滤镜的动效也更容易在主流浏览器中测试。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=animation">动画与过渡</a><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-22 · 第14期</p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="./2026-12-22/#tip-5">用 <wbr><code class="site-inline-code">text-autospace: normal</code> <wbr>在中日韩文字与西文数字间自动留出 <wbr>1/8 <wbr>间距</a></h2>
+                <p class="site-article-card__summary">在 <code class="site-inline-code">body</code> 等元素上指定 <code class="site-inline-code">text-autospace: normal</code>，即可在中日韩文字（CJK）与英文字母、数字之间自动插入约 1/8 字宽的空隙。无需手动敲半角空格，含日期或账号名的混排正文也能更清晰易读。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=typography">排版与字体</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-22 · 第14期</p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="./2026-12-22/#tip-6">基于 <wbr><code class="site-inline-code">scroll-snap</code> <wbr>实现移动端底部抽屉的 <wbr><code class="site-inline-code">pure-web-bottom-sheet</code></a></h2>
+                <p class="site-article-card__summary">介绍如何不依赖 JS 动画，而是结合原生 <code class="site-inline-code">scroll-snap</code>、滚动驱动动画以及 <code class="site-inline-code">&lt;dialog&gt;</code> 和 Popover API 实现从屏幕底部滑出的轻量级 Web Component。无第三方依赖即可兼顾触控与键盘操作，设计思路值得参考。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=layout">布局</a><a class="site-category-tag" href="./articles.html?category=visual">色彩・视觉・UI</a><a class="site-category-tag" href="./articles.html?category=animation">动画与过渡</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-22 · 第14期</p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="./2026-12-22/#tip-7">用 <wbr><code class="site-inline-code">&lt;img controls&gt;</code> <wbr>无 <wbr>JS <wbr>沉浸式展示空间照片与全景图（visionOS <wbr>27）</a></h2>
+                <p class="site-article-card__summary">在 visionOS 27 的 Safari 中，只需给 <code class="site-inline-code">&lt;img&gt;</code> 加上 <code class="site-inline-code">controls</code> 属性，浏览器就会自动提供空间照片与全景图的全屏沉浸式查看界面，无需编写自定义按钮和 JS 控制逻辑。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=html-forms">HTML 与表单</a><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-22 · 第14期</p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="./2026-12-22/#tip-8">减少联系表单流失的 <wbr>4 <wbr>项基础无障碍检查</a></h2>
+                <p class="site-article-card__summary">做到 4 点即可让表单对所有用户都更友好：输入框不只放占位符而是配备常驻可见的 <code class="site-inline-code">&lt;label&gt;</code>；错误提示不只靠红色而是给出具体说明文字；确保 Tab 键焦点顺序自然；为图片提交按钮提供替代文本（如 <code class="site-inline-code">aria-label</code>）。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=a11y">无障碍访问</a><a class="site-category-tag" href="./articles.html?category=html-forms">HTML 与表单</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-22 · 第14期</p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="./2026-12-22/#tip-9">并非“原生 <wbr>HTML <wbr>就天然无障碍”：<wbr>使用前值得三思的 <wbr>3 <wbr>个元素与属性</a></h2>
+                <p class="site-article-card__summary">HTMHell Advent Calendar 2026 第 20 天的文章指出，<code class="site-inline-code">disabled</code> 属性、<code class="site-inline-code">&lt;select&gt;</code> 元素与 <code class="site-inline-code">&lt;dialog&gt;</code> 元素因规范差异和常见误用，不宜未经思考就直接使用。即便是标准元素，也应先审视“这个 UI 是否真的必要”。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=column">专栏</a><a class="site-category-tag" href="./articles.html?category=a11y">无障碍访问</a><a class="site-category-tag" href="./articles.html?category=html-forms">HTML 与表单</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-20 · 第13期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-20/#tip-1" hreflang="ja" lang="ja">CSS <wbr>Typed <wbr>OM <wbr>が <wbr>Baseline <wbr>に到達（Firefox <wbr>161〜）：<wbr><code class="site-inline-code">getComputedStyle</code> <wbr>の文字列<span class="site-keep">パース</span>から脱却</a></h2>
+                <p class="site-article-card__summary" lang="ja">Firefox 161 の対応により CSS Typed Object Model が全主要ブラウザで使える Baseline Newly available になりました（Chrome 66〜、Safari 16.4〜）。<code class="site-inline-code">element.computedStyleMap().get()</code> で CSS の値を文字列ではなく <code class="site-inline-code">value</code> と <code class="site-inline-code">unit</code> を持つオブジェクトとして取得でき、<code class="site-inline-code">parseFloat()</code> と単位結合による文字列処理を避けられます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a><a class="site-category-tag" href="./articles.html?category=perf-tools">性能与工具</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-20 · 第13期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-20/#tip-2" hreflang="ja" lang="ja"><code class="site-inline-code">text-overflow: &lt;string&gt;</code> <wbr>で1行省略の記号を任意の文字列にする（Chrome <wbr>157・<wbr>Safari <wbr>27.3 <wbr>Beta〜）</a></h2>
+                <p class="site-article-card__summary" lang="ja">1行テキストのはみ出し省略を <code class="site-inline-code">…</code>（<code class="site-inline-code">ellipsis</code>）ではなく <code class="site-inline-code">&quot;—&quot;</code> など任意の文字列で表示できる <code class="site-inline-code">text-overflow: &lt;string&gt;</code> が、Firefox に続き Chrome 157 で実装され、Safari 27.3 Beta でも対応が進んでいます。ブロックコンテナに <code class="site-inline-code">white-space: nowrap</code> と <code class="site-inline-code">overflow-inline: hidden</code> を併せて指定します。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=typography">排版与字体</a><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-20 · 第13期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-20/#tip-3" hreflang="ja" lang="ja"><span class="site-keep">ツールチップ</span>配置に論理<span class="site-keep">プロパティ</span> <wbr><code class="site-inline-code">inset-block-end</code> <wbr>/ <wbr><code class="site-inline-code">inset-inline-start</code> <wbr>を使う</a></h2>
+                <p class="site-article-card__summary" lang="ja">絶対配置でツールチップを要素の上に配置する際、<code class="site-inline-code">bottom</code> / <code class="site-inline-code">left</code> ではなく <code class="site-inline-code">inset-block-end: 100%</code> と <code class="site-inline-code">inset-inline-start: 50%</code> を使う書き方です。物理方向ではなく論理方向で指定することで、書字方向が変わっても配置を合わせやすくなります。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=layout">布局</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-20 · 第13期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-20/#tip-4" hreflang="ja" lang="ja">CSS <wbr>変数の色管理は<span class="site-keep">スペース</span>区切り＋<code class="site-inline-code">rgb(var(--color) / 0.8)</code> <wbr>に統一する</a></h2>
+                <p class="site-article-card__summary" lang="ja">色用の CSS カスタムプロパティを <code class="site-inline-code">--primary: 37 99 235;</code> のようにスペース区切りの数値で持ち、使う側で <code class="site-inline-code">rgb(var(--primary) / 0.1)</code> のように <code class="site-inline-code">/</code> で透明度を指定する手法です。透明度違いの変数を量産せずに済み、<code class="site-inline-code">oklch()</code> 等ほかの新しい色関数のスペース区切り記法とも揃えやすくなります。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=visual">色彩・视觉・UI</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-20 · 第13期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-20/#tip-5" hreflang="ja" lang="ja">Flex <wbr>内で<span class="site-keep">テキスト</span>がはみ出すときは子要素に <wbr><code class="site-inline-code">min-width: 0</code> <wbr>を指定する</a></h2>
+                <p class="site-article-card__summary" lang="ja">Flexbox の横並びレイアウトでテキストが枠からはみ出したり <code class="site-inline-code">text-overflow: ellipsis</code> が効かないのは、Flex アイテムが既定で縮小しないためです。テキストを持つ子要素に <code class="site-inline-code">min-width: 0</code> と <code class="site-inline-code">overflow: hidden</code>・<code class="site-inline-code">text-overflow: ellipsis</code> を指定すると正しく収まります。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=layout">布局</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-20 · 第13期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-20/#tip-6" hreflang="ja" lang="ja"><span class="site-keep">ワンタイムコード</span>入力欄は <wbr><code class="site-inline-code">autocomplete=&quot;one-time-code&quot;</code> <wbr>で1<span class="site-keep">タップ</span>入力に対応させる</a></h2>
+                <p class="site-article-card__summary" lang="ja">SMS 等の認証コード入力欄に <code class="site-inline-code">inputmode=&quot;numeric&quot;</code> を付けるだけでは数字キーボードが出るだけで手入力が必要ですが、<code class="site-inline-code">autocomplete=&quot;one-time-code&quot;</code> を加えると Safari 等でメッセージから届いたコードがキーボード上に提案され、1タップで入力できます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=html-forms">HTML 与表单</a><a class="site-category-tag" href="./articles.html?category=a11y">无障碍访问</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-20 · 第13期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-20/#tip-7" hreflang="ja" lang="ja">Markuplint <wbr>v5.11.0 <wbr>で策定中の実験的 <wbr>HTML <wbr>要素・<wbr>属性を大量追加、<wbr><code class="site-inline-code">no-experimental-features</code> <wbr>で検知可能に</a></h2>
+                <p class="site-article-card__summary" lang="ja">HTML リンターの Markuplint v5.11.0 で、策定中の提案に基づく実験的な要素 7 件・属性 36 件・グローバル属性 4 件・属性値 8 件が追加されました。提案どおりのマークアップを「未知」と誤検知せず、実験的機能を使いたくない場合は <code class="site-inline-code">no-experimental-features</code> ルール（既定プリセット外）で個別に警告できます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=perf-tools">性能与工具</a><a class="site-category-tag" href="./articles.html?category=html-forms">HTML 与表单</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-20 · 第13期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-20/#tip-8" hreflang="ja" lang="ja"><span class="site-keep">アクセシビリティ</span>・<wbr><span class="site-keep">オーバーレイ</span>の<span class="site-keep">サプライチェーン</span>攻撃事例から考える「HTML <wbr>本体で直す」原則</a></h2>
+                <p class="site-article-card__summary" lang="ja">Report URI が、UserWay のアクセシビリティウィジェット CDN が改ざんされカードスキマーが配信されていたサプライチェーン攻撃を報告しました。サードパーティのオーバーレイスクリプトは WCAG の課題を根本解決しないうえ全ページにセキュリティリスクを持ち込むため、外部スクリプトに頼らず HTML 本体を修正すべきだという指摘です。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=column">专栏</a><a class="site-category-tag" href="./articles.html?category=a11y">无障碍访问</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-20 · 第13期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-20/#tip-9" hreflang="ja" lang="ja">AI <wbr>に画面を作らせるときの「<span class="site-keep">デザインハーネス</span>」の組み方 <wbr><span class="site-keep">7 パターン</span></a></h2>
+                <p class="site-article-card__summary" lang="ja">AI に UI を生成させるときにデザインを崩さないための 7 つの仕組み（DESIGN.md、既存画面参照、CSS 変数・<code class="site-inline-code">@theme</code>・Stylelint/ESLint/型チェック、Figma MCP、テンプレート枠、Playwright による VRT＋axe-core＋別 AI レビュー、SKILL.md 配布）を整理したまとめです。トークン・型・静的検査を土台に、薄い <code class="site-inline-code">DESIGN.md</code> と VRT・axe-core 検査を重ねる構成が推奨されています。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=column">专栏</a><a class="site-category-tag" href="./articles.html?category=perf-tools">性能与工具</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-19 · 第12期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-19/#tip-1" hreflang="ja" lang="ja"><code class="site-inline-code">calc-mix()</code> <wbr>と <wbr><code class="site-inline-code">progress()</code> <wbr>で流体<span class="site-keep">タイポグラフィ</span>を1行で書く（Safari <wbr>27.3）</a></h2>
+                <p class="site-article-card__summary" lang="ja">Safari 27.3 でサポートされた <code class="site-inline-code">calc-mix()</code> と <code class="site-inline-code">progress()</code> を組み合わせると、画面幅 <code class="site-inline-code">375px</code>〜<code class="site-inline-code">1280px</code> のあいだで文字サイズを <code class="site-inline-code">1.5rem</code> から <code class="site-inline-code">3rem</code> へ滑らかに変化させる流体タイポグラフィ（Fluid Typography）を複雑な計算式なしで書けます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=typography">排版与字体</a><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-19 · 第12期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-19/#tip-2" hreflang="ja" lang="ja"><span class="site-keep">アンカー</span>配置の <wbr><code class="site-inline-code">position-try</code> <wbr>で反転しても <wbr><code class="site-inline-code">transform-origin</code> <wbr>は切り替わらない</a></h2>
+                <p class="site-article-card__summary" lang="ja">CSS Anchor Positioning で下の空きが足りずポップオーバーがアンカーの上側へ自動反転しても、<code class="site-inline-code">position-try</code> フォールバックが引き継ぐのは <code class="site-inline-code">inset</code>・<code class="site-inline-code">margin</code>・サイズのみで <code class="site-inline-code">transform-origin</code> は含まれません。指定した位置ではなく「実際に配置されたボックス」からアニメーションの起点を決める必要があります。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=layout">布局</a><a class="site-category-tag" href="./articles.html?category=animation">动画与过渡</a><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-19 · 第12期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-19/#tip-3" hreflang="ja" lang="ja">Firefox <wbr>158 <wbr>で <wbr>JPEG <wbr>XL <wbr>が有効化：<wbr><span class="site-keep">プログレッシブ</span>描画と可逆再圧縮に対応</a></h2>
+                <p class="site-article-card__summary" lang="ja">Firefox のアドベントカレンダー18日目として、Firefox 158 で出荷された次世代画像形式 JPEG XL が紹介されています。読み込み中に段階的に鮮明になるプログレッシブ描画と、既存の JPEG 画像を画質劣化なしで再圧縮できる点が特長です。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=perf-tools">性能与工具</a><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-19 · 第12期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-19/#tip-4" hreflang="ja" lang="ja">Inter <wbr><span class="site-keep">フォント</span>の判別性を上げる <wbr>OpenType <wbr>設定：<wbr><code class="site-inline-code">cv05</code> <wbr>と <wbr><code class="site-inline-code">ss03</code></a></h2>
+                <p class="site-article-card__summary" lang="ja">Inter フォントを使う際、<code class="site-inline-code">cv05</code> で小文字の <code class="site-inline-code">l</code> にカーブを付けて大文字の <code class="site-inline-code">I</code> や数字の <code class="site-inline-code">1</code> と区別しやすくし、<code class="site-inline-code">ss03</code> で引用符・アポストロフィ・カンマをカーブ形状に変える小技です。CSS の1行で指定できるほか、Figma の「Type settings → Details」からデザインシステムのテキストスタイルにも設定できます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=typography">排版与字体</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-19 · 第12期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-19/#tip-5" hreflang="ja" lang="ja">JS <wbr>の高さ計測なしで<span class="site-keep">アコーディオン</span>を開閉：<wbr><code class="site-inline-code">grid-template-rows</code> <wbr>を <wbr><code class="site-inline-code">0fr</code> <wbr>→ <wbr><code class="site-inline-code">1fr</code> <wbr>に遷移</a></h2>
+                <p class="site-article-card__summary" lang="ja">Taiga UI のアコーディオン実装として紹介されている手法です。JavaScript で中身の要素高さを計測せず、純粋な CSS で <code class="site-inline-code">grid-template-rows</code> を <code class="site-inline-code">0fr</code> から <code class="site-inline-code">1fr</code> へトランジションさせるだけで滑らかな開閉アニメーションを実現できます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=animation">动画与过渡</a><a class="site-category-tag" href="./articles.html?category=layout">布局</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-19 · 第12期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-19/#tip-6" hreflang="ja" lang="ja"><code class="site-inline-code">data-*</code> <wbr>属性と <wbr><code class="site-inline-code">attr()</code> <wbr>だけで作る <wbr>JS <wbr>なしの簡易<span class="site-keep">ツールチップ</span></a></h2>
+                <p class="site-article-card__summary" lang="ja"><code class="site-inline-code">data-tip</code> 属性に持たせたテキストを、<code class="site-inline-code">::after</code> 擬似要素の <code class="site-inline-code">content: attr(data-tip)</code> と <code class="site-inline-code">position: absolute</code> でホバー時に表示する最小構成のツールチップパターンです。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=visual">色彩・视觉・UI</a><a class="site-category-tag" href="./articles.html?category=html-forms">HTML 与表单</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-19 · 第12期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-19/#tip-7" hreflang="ja" lang="ja">WordPress <wbr><span class="site-keep">ブロックテーマ</span>で本文<span class="site-keep">グループ</span>を <wbr><code class="site-inline-code">&lt;main&gt;</code> <wbr>にすると<span class="site-keep">スキップリンク</span>が機能する</a></h2>
+                <p class="site-article-card__summary" lang="ja">WordPress のブロックテーマでは、テンプレートで本文を囲むグループを選び「高度な設定」の「HTML 要素」を <code class="site-inline-code">&lt;main&gt;</code> に指定するだけで、ヘッダーを飛ばして本文へ移動できるスキップリンクが有効になります。公開ページで Tab キーを押して動作を確認できます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=a11y">无障碍访问</a><a class="site-category-tag" href="./articles.html?category=html-forms">HTML 与表单</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-19 · 第12期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-19/#tip-8" hreflang="ja" lang="ja"><span class="site-keep">クライアント</span>に「<span class="site-keep">アクセシビリティ</span>対応は必要？」と聞かれたときの3つの理由</a></h2>
+                <p class="site-article-card__summary" lang="ja">アクセシビリティ対応の必要性を説明する軸として、(1) 改正障害者差別解消法による民間事業者への合理的配慮の義務化、(2) 見出し階層・<code class="site-inline-code">alt</code> 属性・セマンティックな HTML による SEO への好影響、(3) 読みやすさ・押しやすさ・情報整理による全ユーザーの UX 向上の3点を整理。「障害者向け」だけでなく「すべてのユーザーにとって使いやすいサイト作り」として伝える視点を紹介しています。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=column">专栏</a><a class="site-category-tag" href="./articles.html?category=a11y">无障碍访问</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-18 · 第11期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-18/#tip-1" hreflang="ja" lang="ja">Safariの適応型<span class="site-keep">ダークモード</span>による自動変換は <wbr><code class="site-inline-code">color-scheme: light only</code> <wbr>で防げる</a></h2>
+                <p class="site-article-card__summary" lang="ja">Safari 27.3の適応型ダークモードでは、ライト専用サイトの背景や文字色が自動変換され、写真上の文字・<code class="site-inline-code">mix-blend-mode</code>・画像内文字・ロゴの色が意図せず崩れることがあります。ライトモードのみ対応のサイトなら、<code class="site-inline-code">&lt;meta name=&quot;color-scheme&quot; content=&quot;light only&quot;&gt;</code>（または <code class="site-inline-code">:root { color-scheme: light only; }</code>）を1行追加するだけで自動変換を防げます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=visual">色彩・视觉・UI</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-18 · 第11期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-18/#tip-2" hreflang="ja" lang="ja"><code class="site-inline-code">attr()</code> <wbr>が <wbr>URL <wbr>以外のあらゆる <wbr>CSS <wbr><span class="site-keep">プロパティ</span>で使える（Firefox <wbr>155〜）</a></h2>
+                <p class="site-article-card__summary" lang="ja">これまで主に <code class="site-inline-code">content</code> プロパティでしか使えなかった CSS の <code class="site-inline-code">attr()</code> が、URL 以外のあらゆるプロパティ（幅や色など）で使えるようになりました。HTML 属性の値を型指定やフォールバック値付きでそのままスタイルに反映できます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-18 · 第11期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-18/#tip-3" hreflang="ja" lang="ja">Firefox <wbr>Nightly <wbr>164 <wbr>で「順不同<span class="site-keep">ストリーミング</span> <wbr>HTML」に対応</a></h2>
+                <p class="site-article-card__summary" lang="ja">サーバーから HTML をストリーミングしつつ、後から届いた断片をページの任意の位置へ差し込める「out-of-order streaming HTML」に、Firefox Nightly 164 も対応したという報告です。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=html-forms">HTML 与表单</a><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a><a class="site-category-tag" href="./articles.html?category=perf-tools">性能与工具</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-18 · 第11期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-18/#tip-4" hreflang="ja" lang="ja">JavaScript <wbr>なしで、<wbr>一覧<span class="site-keep">サムネイル</span>から詳細画像へ広がる <wbr>View <wbr>Transition</a></h2>
+                <p class="site-article-card__summary" lang="ja">一覧ページと詳細ページの両方で <code class="site-inline-code">@view-transition { navigation: auto; }</code> を読み込み、対応する画像同士に同じ <code class="site-inline-code">view-transition-name</code> を付けると、JSなしでサムネイルが大きく広がるページ遷移が作れます。<code class="site-inline-code">prefers-reduced-motion: reduce</code> で <code class="site-inline-code">navigation: none;</code> にしておくと、動きを減らすOS設定にも配慮できます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=animation">动画与过渡</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-18 · 第11期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-18/#tip-5" hreflang="ja" lang="ja"><code class="site-inline-code">text-emphasis</code> <wbr>で、<wbr>各文字の上に記号（圏点・<wbr>装飾）を付ける</a></h2>
+                <p class="site-article-card__summary" lang="ja"><code class="site-inline-code">text-emphasis</code> を使うと、要素内の1文字ずつに指定した記号と色を上へ配置できます。日本語や中国語の圏点（傍点）向けとして作られたプロパティですが、見出しにアクセントを付ける装飾にも活用できます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=typography">排版与字体</a><a class="site-category-tag" href="./articles.html?category=visual">色彩・视觉・UI</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-18 · 第11期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-18/#tip-6" hreflang="ja" lang="ja">画像を枠に合わせて歪ませない基本<span class="site-keep">セット</span>：<wbr><code class="site-inline-code">aspect-ratio</code> <wbr>+ <wbr><code class="site-inline-code">object-fit: cover</code></a></h2>
+                <p class="site-article-card__summary" lang="ja">画像を枠のサイズに合わせると縦横に引き伸ばされてしまう問題は、<code class="site-inline-code">aspect-ratio</code> で比率を固定し <code class="site-inline-code">object-fit: cover</code> を組み合わせることで防げます。元の縦横比を保ったまま、枠からはみ出る部分だけをきれいに切り抜けます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=layout">布局</a><a class="site-category-tag" href="./articles.html?category=visual">色彩・视觉・UI</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-18 · 第11期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-18/#tip-7" hreflang="ja" lang="ja">現在<span class="site-keep">ページ</span>の<span class="site-keep">リンク</span>は <wbr><code class="site-inline-code">.active</code> <wbr>ではなく <wbr><code class="site-inline-code">aria-current=&quot;page&quot;</code> <wbr>で示す</a></h2>
+                <p class="site-article-card__summary" lang="ja">マルチページサイトのナビゲーションで現在表示中のリンクに <code class="site-inline-code">aria-current=&quot;page&quot;</code> を付けておくと、ブラウザやスクリーンリーダーに現在地を伝えられます。CSS でも <code class="site-inline-code">a[aria-current=&quot;page&quot;]</code> で直接スタイルを当てられるため、装飾専用の <code class="site-inline-code">.active</code> クラスを減らせます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=a11y">无障碍访问</a><a class="site-category-tag" href="./articles.html?category=html-forms">HTML 与表单</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-18 · 第11期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-18/#tip-8" hreflang="ja" lang="ja">AIが作ったWeb<span class="site-keep">サイト</span>で人間が<span class="site-keep">レビュー</span>すべき<span class="site-keep">アクセシビリティ</span>5項目</a></h2>
+                <p class="site-article-card__summary" lang="ja">AIが生成したWebサイトは見た目が整っていても、スクリーンリーダーで読むと意味が通らないケースが多いという指摘です。セマンティックなHTML（<code class="site-inline-code">div</code> 地獄の回避）、見出し階層の飛び（<code class="site-inline-code">h1</code>→<code class="site-inline-code">h3</code> など）、色のコントラスト比、キーボードナビゲーション、適切なARIA属性の5点は人間によるレビューと修正が欠かせません。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=a11y">无障碍访问</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-17 · 第10期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-17/#tip-1" hreflang="ja" lang="ja"><code class="site-inline-code">headingoffset</code> <wbr>で、<wbr>置く場所に合わせて見出しの<span class="site-keep">レベル</span>を下げる</a></h2>
+                <p class="site-article-card__summary" lang="ja">同じコンポーネントでも、ページによって置かれる深さが違うと見出しのレベルが合わなくなります。<code class="site-inline-code">headingoffset</code> 属性を付けると、その中の見出しのレベルをまとめて下げられるので、1つのマークアップをどこにでも使えます。<code class="site-inline-code">headingreset</code> 属性もあわせて追加されました。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=html-forms">HTML 与表单</a><a class="site-category-tag" href="./articles.html?category=a11y">无障碍访问</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-17 · 第10期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-17/#tip-2" hreflang="ja" lang="ja"><code class="site-inline-code">wrap-inside: avoid</code> <wbr>で、<wbr>人名や日付の途中で改行させない</a></h2>
+                <p class="site-article-card__summary" lang="ja">人名や日付の途中で改行されると読みにくくなります。<code class="site-inline-code">wrap-inside: avoid</code> を付けると、そのまとまりをできるだけ1行に収めるようブラウザに頼めます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=typography">排版与字体</a><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-17 · 第10期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-17/#tip-3" hreflang="ja" lang="ja"><code class="site-inline-code">white-space-trim</code> <wbr>で、<wbr>HTMLの改行が作るすき間を消す</a></h2>
+                <p class="site-article-card__summary" lang="ja">HTMLを読みやすくするために <code class="site-inline-code">&lt;sup&gt;</code> などを別の行に書くと、その改行が空白になり、脚注番号が単語から離れてしまいます。<code class="site-inline-code">white-space-trim: discard-before</code> を指定すると、要素の直前の空白を取り除けます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=typography">排版与字体</a><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-17 · 第10期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-17/#tip-4" hreflang="ja" lang="ja"><code class="site-inline-code">inherit()</code>・<wbr><code class="site-inline-code">ident()</code>・<wbr><code class="site-inline-code">calc-mix()</code> <wbr>で、<wbr><span class="site-keep">カスタムプロパティ</span>をもっと便利に</a></h2>
+                <p class="site-article-card__summary" lang="ja"><code class="site-inline-code">inherit()</code> は親要素のカスタムプロパティの値を読み、<code class="site-inline-code">ident()</code> は文字列と数値から名前を組み立てます。<code class="site-inline-code">calc-mix()</code> は <code class="site-inline-code">color-mix()</code> の数値版で、複数の値を割合で混ぜます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-17 · 第10期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-17/#tip-5" hreflang="ja" lang="ja"><code class="site-inline-code">border-shape</code> <wbr>で、<wbr>枠線と影を好きな形に沿わせる</a></h2>
+                <p class="site-article-card__summary" lang="ja"><code class="site-inline-code">border-shape</code> は、要素の枠線を六角形やフキダシなど好きな形にするプロパティです。輪郭を変えると枠線・影・フォーカスリングもその形に沿うので、切り抜き・枠線・影を1つの要素にまとめられます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=visual">色彩・视觉・UI</a><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-17 · 第10期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-17/#tip-6" hreflang="ja" lang="ja"><code class="site-inline-code">box-decoration-break: clone</code> <wbr>で、<wbr>折り返した行ごとに背景や角丸を付ける</a></h2>
+                <p class="site-article-card__summary" lang="ja">インライン要素が改行で分かれると、初期値の <code class="site-inline-code">slice</code> では装飾が途中で切れます。<code class="site-inline-code">clone</code> を指定すると行ごとに背景・角丸・paddingなどが付くので、マーカーを引いたような見出しを作れます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=visual">色彩・视觉・UI</a><a class="site-category-tag" href="./articles.html?category=typography">排版与字体</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-17 · 第10期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-17/#tip-7" hreflang="ja" lang="ja"><span class="site-keep">フッター</span>を画面の下に置く（position:<wbr> <wbr>fixed <wbr>は使わない）</a></h2>
+                <p class="site-article-card__summary" lang="ja">中身が短いページでもフッターを画面の下に置くには、body を縦向きのFlexboxにして、フッターに <code class="site-inline-code">margin-top: auto</code> を付けます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=layout">布局</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-17 · 第10期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-17/#tip-8" hreflang="ja" lang="ja"><code class="site-inline-code">&lt;video&gt;</code> <wbr>の <wbr><code class="site-inline-code">poster</code> <wbr>属性で、<wbr>再生前の<span class="site-keep">サムネイル</span>を指定する</a></h2>
+                <p class="site-article-card__summary" lang="ja"><code class="site-inline-code">&lt;video&gt;</code> の <code class="site-inline-code">poster</code> 属性で画像を指定すると、再生前に黒い画面が出るのを防げます。地味ですが、第一印象を左右します。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=html-forms">HTML 与表单</a><a class="site-category-tag" href="./articles.html?category=visual">色彩・视觉・UI</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-16 · 第9期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-16/#tip-1" hreflang="ja" lang="ja"><code class="site-inline-code">if()</code> <wbr>で条件ごとの値を宣言の中に書く</a></h2>
+                <p class="site-article-card__summary" lang="ja">Safari 27.3 で CSS の <code class="site-inline-code">if()</code> 関数に対応しました。投稿では、スタイルクエリと組み合わせて、スライダーの値に応じて背景色を切り替えるデモが紹介されています。条件には <code class="site-inline-code">media()</code>、<code class="site-inline-code">supports()</code>、カスタムプロパティを調べる <code class="site-inline-code">style()</code> が使えます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-16 · 第9期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-16/#tip-2" hreflang="ja" lang="ja"><code class="site-inline-code">random-item()</code> <wbr>で背景色と文字色を<span class="site-keep">ペア</span>で<span class="site-keep">ランダム</span>に選ぶ</a></h2>
+                <p class="site-article-card__summary" lang="ja">タグの背景色をランダムにすると、文字色との組み合わせによっては読みにくくなります。<code class="site-inline-code">random-item()</code> は同じ名前を付けると2つのリストから同じ位置の値を選ぶので、背景色と文字色を最初からペアで指定できます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a><a class="site-category-tag" href="./articles.html?category=visual">色彩・视觉・UI</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-16 · 第9期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-16/#tip-3" hreflang="ja" lang="ja"><code class="site-inline-code">interactive-widget</code> <wbr>で、<wbr><span class="site-keep">キーボード</span>が開いたときの<span class="site-keep">レイアウト</span>の動きを決める</a></h2>
+                <p class="site-article-card__summary" lang="ja">viewport の meta タグの <code class="site-inline-code">interactive-widget</code> で、スマホの画面キーボードが開いたときにどこを縮めるかをWebアプリ側で指定できるようになりました。入力欄の下に固定したメッセージバーなどが隠れる問題の対策になります。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=html-forms">HTML 与表单</a><a class="site-category-tag" href="./articles.html?category=layout">布局</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-16 · 第9期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-16/#tip-4" hreflang="ja" lang="ja"><code class="site-inline-code">&lt;dialog closedby&gt;</code> <wbr>で、<wbr>外側<span class="site-keep">クリック</span>やEscで閉じられる<span class="site-keep">モーダル</span>をHTMLだけで</a></h2>
+                <p class="site-article-card__summary" lang="ja"><code class="site-inline-code">closedby=&quot;any&quot;</code> を付けると、ダイアログの外側をクリックしたときやEscキーで閉じられます。<code class="site-inline-code">closerequest</code> はEscなどの「閉じる操作」だけ、<code class="site-inline-code">none</code> は自前のUIでだけ閉じる指定です。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=html-forms">HTML 与表单</a><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-16 · 第9期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-16/#tip-5" hreflang="ja" lang="ja"><span class="site-keep">ツールチップ</span>には <wbr><code class="site-inline-code">popover=&quot;hint&quot;</code>：<wbr>開いても<span class="site-keep">メニュー</span>を閉じない</a></h2>
+                <p class="site-article-card__summary" lang="ja"><code class="site-inline-code">popover=&quot;auto&quot;</code> を開くと、ほかの <code class="site-inline-code">auto</code> のポップオーバーは閉じます。<code class="site-inline-code">hint</code> は <code class="site-inline-code">auto</code> には手を出さず、ほかの <code class="site-inline-code">hint</code> だけを閉じるので、メニューを説明するツールチップを出してもメニューが閉じません。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=html-forms">HTML 与表单</a><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-16 · 第9期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-16/#tip-6" hreflang="ja" lang="ja">Safari <wbr>の「<span class="site-keep">アダプティブダークモード</span>」で、<wbr><span class="site-keep">ライト</span>専用<span class="site-keep">サイト</span>も暗く表示される</a></h2>
+                <p class="site-article-card__summary" lang="ja">Safari 27.3 で、端末がダークモードのときにライトモードしかないサイトもSafariが暗く変換して表示する機能が入りました。ウェブ制作者は今から注意が必要だ、という指摘です。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=visual">色彩・视觉・UI</a><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-16 · 第9期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-16/#tip-7" hreflang="ja" lang="ja">Three.js <wbr>の3D演出を、<wbr>ほぼCSSだけで再現したら<span class="site-keep">コード</span>が98%減った</a></h2>
+                <p class="site-article-card__summary" lang="ja">Three.js で作った3Dのランディングページを、スクロール連動アニメーション・アンカーポジショニング・3D変形・重ねたグラデーションだけで再現した例です。アニメーション部分は gzip 後で 144.7KB から 2.4KB に減ったそうです。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=animation">动画与过渡</a><a class="site-category-tag" href="./articles.html?category=perf-tools">性能与工具</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-15 · 第8期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-15/#tip-1" hreflang="ja" lang="ja"><span class="site-keep">フォーム</span>の<span class="site-keep">スパム</span>対策：<wbr>人には見えない入力欄（<span class="site-keep">ハニーポット</span>）を1つ置く</a></h2>
+                <p class="site-article-card__summary" lang="ja">人には見えない入力欄を1つ用意し、そこに値が入っていたら送信を弾くだけの手軽なスパム対策です。JavaScriptを使わずHTMLで仕込めます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=html-forms">HTML 与表单</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-15 · 第8期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-15/#tip-2" hreflang="ja" lang="ja"><code class="site-inline-code">alt</code> <wbr>は画像の役割で書き分ける（内容を伝える写真／飾り／文字入り画像）</a></h2>
+                <p class="site-article-card__summary" lang="ja">内容を伝える写真は「何を伝えたい写真か」を書き、飾りの画像は <code class="site-inline-code">alt=&quot;&quot;</code> にして読み上げを飛ばし、文字が入った画像はその文字をそのまま全部書きます。迷ったら、電話で人に説明するつもりで書くと長さが決まるそうです。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=a11y">无障碍访问</a><a class="site-category-tag" href="./articles.html?category=html-forms">HTML 与表单</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-15 · 第8期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-15/#tip-3" hreflang="ja" lang="ja">閉じる<span class="site-keep">ボタン</span>を <wbr><code class="site-inline-code">div</code> <wbr>/ <wbr><code class="site-inline-code">span</code> <wbr>で作らない</a></h2>
+                <p class="site-article-card__summary" lang="ja">ネット広告の「×」ボタンは <code class="site-inline-code">div</code> や <code class="site-inline-code">span</code> で作った疑似ボタンが多く、キーボードやスクリーンリーダーでは閉じられないことがある、という指摘です。自分のUIでは閉じるボタンを <code class="site-inline-code">button</code> 要素で作り、何のボタンかを名前で伝えます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=a11y">无障碍访问</a><a class="site-category-tag" href="./articles.html?category=html-forms">HTML 与表单</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-15 · 第8期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-15/#tip-4" hreflang="ja" lang="ja">背景だけ薄くしたいときは <wbr><code class="site-inline-code">opacity</code> <wbr>ではなく背景色の透明度で</a></h2>
+                <p class="site-article-card__summary" lang="ja"><code class="site-inline-code">opacity</code> は箱の中身ごと透明にするので、上に乗った文字まで薄くなります。背景だけを薄くしたいときは <code class="site-inline-code">background-color</code> 側で透明度を指定します。写真の上に文字を載せる帯でよく使う書き方です。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=visual">色彩・视觉・UI</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-15 · 第8期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-15/#tip-5" hreflang="ja" lang="ja"><code class="site-inline-code">:has()</code> <wbr>で中身に応じて親の<span class="site-keep">スタイル</span>を変える</a></h2>
+                <p class="site-article-card__summary" lang="ja"><code class="site-inline-code">.card:has(img)</code> のように書くと、画像を含むカードだけ余白をなくす、といった指定ができます。子要素を判定するためだけのJavaScriptやクラスが要りません。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=visual">色彩・视觉・UI</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-15 · 第8期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-15/#tip-6" hreflang="ja" lang="ja">長い<span class="site-keep">コード</span>例は <wbr><code class="site-inline-code">pre { overflow-x: auto; }</code> <wbr>で横<span class="site-keep">スクロール</span>に</a></h2>
+                <p class="site-article-card__summary" lang="ja">長いコードが折り返されたり、はみ出してスマホのレイアウトを崩したりする代わりに、ブロックの中だけ横にスクロールするようになります。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=layout">布局</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-15 · 第8期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-15/#tip-7" hreflang="ja" lang="ja"><span class="site-keep">テキストファイル</span>を文字列のまま <wbr><code class="site-inline-code">import</code> <wbr>できる（Firefox）</a></h2>
+                <p class="site-article-card__summary" lang="ja"><code class="site-inline-code">with { type: &quot;text&quot; }</code> を付けて <code class="site-inline-code">import</code> すると、ファイルの中身を文字列として受け取れます。Firefox 147 で入った CSS モジュールの import に続き、テキストモジュールの import が Firefox 153 で使えるようになったという紹介です。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=perf-tools">性能与工具</a><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-15 · 第8期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-15/#tip-8" hreflang="ja" lang="ja">Next.js：<wbr>PPR（Partial <wbr>Prerendering）と <wbr>nonce <wbr>を使った <wbr>Strict <wbr>CSP <wbr>は、<wbr>標準ではそのまま両立しない</a></h2>
+                <p class="site-article-card__summary" lang="ja">PPR のシェルはビルド時に作られ、全員に同じものを配るため、リクエストごとに変える nonce を付けられません。公式の回避策は <code class="site-inline-code">connection()</code> などで動的レンダリングに戻すことですが、それでは PPR を諦めることになります。また <code class="site-inline-code">experimental.sri</code> で <code class="site-inline-code">integrity</code> が付くのは外部スクリプトだけで、RSC のインラインスクリプトは許可されない、と記事は指摘しています。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=perf-tools">性能与工具</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-14 · 第7期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-14/#tip-1" hreflang="ja" lang="ja">scroll-snap：<wbr><code class="site-inline-code">scroll-padding-inline</code> <wbr>は線をずらすだけ。<wbr>両端の<span class="site-keep">カード</span>は <wbr><code class="site-inline-code">:first-child</code> <wbr>/ <wbr><code class="site-inline-code">:last-child</code> <wbr>で止める</a></h2>
+                <p class="site-article-card__summary" lang="ja"><code class="site-inline-code">scroll-padding-inline</code> はそろえる基準の線を内側にずらすだけで、スクロールできる範囲は広がりません。そのため左端にそろえる設定だと、最後のほうのカードは線まで届きません。最初のカードを <code class="site-inline-code">start</code>、最後のカードを <code class="site-inline-code">end</code> にそろえ、枠に同じ値の padding を足すと両端もきれいに止まります。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=layout">布局</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-14 · 第7期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-14/#tip-2" hreflang="ja" lang="ja">CSSの3つの「balance」：<wbr><code class="site-inline-code">text-wrap: balance</code> <wbr>/ <wbr><code class="site-inline-code">pretty</code> <wbr>と <wbr><code class="site-inline-code">flex-wrap: balance</code></a></h2>
+                <p class="site-article-card__summary" lang="ja"><code class="site-inline-code">text-wrap: balance</code> は見出しの各行の長さをそろえ、<code class="site-inline-code">text-wrap: pretty</code> は最終行に1語だけ残るのを防ぎます。<code class="site-inline-code">flex-wrap: balance</code> は、文字ではなくフレックスアイテムの各行の数をそろえるものとして紹介されています（動画付き）。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=typography">排版与字体</a><a class="site-category-tag" href="./articles.html?category=layout">布局</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-14 · 第7期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-14/#tip-3" hreflang="ja" lang="ja"><code class="site-inline-code">:empty</code> <wbr>は空白や改行が1つでもあると当たらない</a></h2>
+                <p class="site-article-card__summary" lang="ja">テンプレートで開始タグと終了タグを別の行に書くだけで <code class="site-inline-code">:empty</code> が外れるので、「中身がないときに余白ごと消す」用途でつまずきます。タグの間を詰めて出力するか、中身がないときは要素ごと出さないようにします。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=visual">色彩・视觉・UI</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-14 · 第7期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-14/#tip-4" hreflang="ja" lang="ja"><code class="site-inline-code">link-parameters</code> <wbr>で、<wbr>同じ外部SVGを画像ごとに色分けする</a></h2>
+                <p class="site-article-card__summary" lang="ja"><code class="site-inline-code">&lt;img&gt;</code> や <code class="site-inline-code">background-image</code> で読み込んだSVGにはページのCSSが届きませんが、<code class="site-inline-code">link-parameters</code> で読み込む側の要素ごとに値を渡せます。SVG側では <code class="site-inline-code">env(--名前, 既定値)</code> で受け取ります。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=visual">色彩・视觉・UI</a><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-14 · 第7期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-14/#tip-5" hreflang="ja" lang="ja"><code class="site-inline-code">:focus-visible</code> <wbr>で、<wbr><span class="site-keep">キーボード</span>操作のときだけはっきりした<span class="site-keep">フォーカスリング</span>を出す</a></h2>
+                <p class="site-article-card__summary" lang="ja"><code class="site-inline-code">:focus-visible</code> に太めの outline と <code class="site-inline-code">outline-offset</code> を指定すると、キーボードで移動したときにフォーカスの位置が分かりやすくなります。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=a11y">无障碍访问</a><a class="site-category-tag" href="./articles.html?category=visual">色彩・视觉・UI</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-14 · 第7期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-14/#tip-6" hreflang="ja" lang="ja">送信<span class="site-keep">ボタン</span>に <wbr><code class="site-inline-code">cursor: pointer</code> <wbr>を指定して、<wbr>押せることを伝える</a></h2>
+                <p class="site-article-card__summary" lang="ja"><code class="site-inline-code">input[type=&quot;submit&quot;]</code> は、カーソルを合わせても指の形にならないことがあります。<code class="site-inline-code">cursor: pointer</code> を指定すると、クリックできることが伝わりやすくなります。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=a11y">无障碍访问</a><a class="site-category-tag" href="./articles.html?category=html-forms">HTML 与表单</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-14 · 第7期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-14/#tip-7" hreflang="ja" lang="ja">60秒でできる<span class="site-keep">クリックジャッキング</span>対策の<span class="site-keep">チェック</span></a></h2>
+                <p class="site-article-card__summary" lang="ja">公開中のアプリのURLを iframe で読み込むだけのローカルHTMLを作って開きます。中にアプリが表示されたら、どのサイトからでも埋め込めてしまう状態です。空の枠とコンソールのエラーが出れば正常です。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=perf-tools">性能与工具</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-13 · 第6期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-13/#tip-1" hreflang="ja" lang="ja"><code class="site-inline-code">text-box</code> <wbr>で文字の上下の余白を削り、<wbr><span class="site-keep">パディング</span>を見た目どおりにする</a></h2>
+                <p class="site-article-card__summary" lang="ja">通常の line-height では、フォントが文字の上下に見えない余白を足します。そのため 16px のパディングが実際は約23pxになり、フォントによっては文字が中央からずれます。<code class="site-inline-code">text-box: trim-both cap alphabetic</code> で、大文字の高さからベースラインまでに切り詰められます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=typography">排版与字体</a><a class="site-category-tag" href="./articles.html?category=layout">布局</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-13 · 第6期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-13/#tip-2" hreflang="ja" lang="ja">横<span class="site-keep">スクロール</span>の行は <wbr>scroll <wbr>snap <wbr>で<span class="site-keep">カード</span>の位置に止める</a></h2>
+                <p class="site-article-card__summary" lang="ja">ポスターが横に並ぶ行をスワイプしたとき、1回ごとにカードの位置でぴたっと止まるようになります。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=layout">布局</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-13 · 第6期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-13/#tip-3" hreflang="ja" lang="ja">XのWeb版の公開CSSから読み解いた12の小技</a></h2>
+                <p class="site-article-card__summary" lang="ja">X が Tailwind v4 に移ったあとの公開CSSを読んだスレッドです。テキストエリアと同じグリッドセル（<code class="site-inline-code">grid-area: 1 / 1</code>）に「鏡」の div を重ねてメンションを色付けする、スケルトンの光を <code class="site-inline-code">position: fixed</code> でそろえて <code class="site-inline-code">clip-path: inset(0)</code> で切り抜く（<code class="site-inline-code">overflow: hidden</code> では fixed 要素は切り抜かれない）、サイドメニューを高さのコンテナクエリで48pxごとに1行ずつ隠す、などが動画付きで紹介されています。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=visual">色彩・视觉・UI</a><a class="site-category-tag" href="./articles.html?category=layout">布局</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-13 · 第6期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-13/#tip-4" hreflang="ja" lang="ja"><code class="site-inline-code">@property</code> <wbr>で登録した数値1つで、<wbr><span class="site-keep">サイドバー</span>の開閉を<span class="site-keep">アニメーション</span>させる</a></h2>
+                <p class="site-article-card__summary" lang="ja"><code class="site-inline-code">--open</code> を <code class="site-inline-code">&lt;number&gt;</code> として登録すると 1 から 0 へトランジションでき、幅やラベルの透明度をその値の <code class="site-inline-code">calc()</code> で決められます。登録しないと一気に切り替わります（同じスレッドの7番目）。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=animation">动画与过渡</a><a class="site-category-tag" href="./articles.html?category=layout">布局</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-13 · 第6期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-13/#tip-5" hreflang="ja" lang="ja"><code class="site-inline-code">corner-shape: squircle</code> <wbr>は同じ半径だと角が小さく見える</a></h2>
+                <p class="site-article-card__summary" lang="ja">X は <code class="site-inline-code">@supports</code> の中で半径を1.8倍にして、普通の24pxの角丸と見た目をそろえています（同じスレッドの8番目）。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=visual">色彩・视觉・UI</a><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-13 · 第6期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-13/#tip-6" hreflang="ja" lang="ja">本文中に散らばる <wbr><code class="site-inline-code">&lt;style&gt;</code> <wbr><span class="site-keep">ブロック</span>は<span class="site-keep">キャッシュ</span>されない</a></h2>
+                <p class="site-article-card__summary" lang="ja">ページビルダーや CSS-in-JS は、HTML の本文に <code class="site-inline-code">&lt;style&gt;</code> ブロックを散らばらせがちです。そのCSSは単独でキャッシュできず、毎回のページ読み込みでHTMLと一緒に届くので、重複したルールで50〜100KBもHTMLが膨らむことが多い、という指摘です。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=perf-tools">性能与工具</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-13 · 第6期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-13/#tip-7" hreflang="ja" lang="ja">新しいCSSは「未対応でも困らないもの」から先に使う</a></h2>
+                <p class="site-article-card__summary" lang="ja"><code class="site-inline-code">text-wrap: balance</code> や <code class="site-inline-code">field-sizing</code> のように未対応でも自然に劣化する機能はすぐ使い、アンカーポジショニングのようにレイアウトが変わる機能は、まず機能クエリ（<code class="site-inline-code">@supports</code>）としっかりしたフォールバックを用意する、という考え方です。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a><a class="site-category-tag" href="./articles.html?category=perf-tools">性能与工具</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-13 · 第6期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-13/#tip-8" hreflang="ja" lang="ja">Firefox <wbr>152 <wbr>で、<wbr>Web通知に「返信」などの<span class="site-keep">ボタン</span>を付けられる</a></h2>
+                <p class="site-article-card__summary" lang="ja">Web通知に「返信」や「スヌーズ」などのボタンを付けられる通知アクションが、Firefox 152 で使えるようになりました（Firefox のアドベントカレンダー12日目）。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a><a class="site-category-tag" href="./articles.html?category=html-forms">HTML 与表单</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-13 · 第6期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-13/#tip-9" hreflang="ja" lang="ja">stylelint <wbr>18.0.0 <wbr>と <wbr>stylelint-config-standard <wbr>40.0.0 <wbr>の組み合わせで<span class="site-keep">エラー</span>になる</a></h2>
+                <p class="site-article-card__summary" lang="ja">stylelint 18.0.0 で rule が1つ削除されましたが、stylelint-config-standard 40.0.0 がその rule を使っているため、組み合わせると検証した CSS 3ファイルすべてで「Unknown rule」エラーになり、終了コード2で止まったという報告です。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=perf-tools">性能与工具</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-12 · 第5期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-12/#tip-1" hreflang="ja" lang="ja"><code class="site-inline-code">field-sizing: content</code> <wbr>で、<wbr>入力に合わせて広がる<span class="site-keep">テキストエリア</span></a></h2>
+                <p class="site-article-card__summary" lang="ja">テキストエリアや入力欄が、入力された内容に合わせて大きくなります。JavaScriptは要りません。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=html-forms">HTML 与表单</a><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-12 · 第5期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-12/#tip-2" hreflang="ja" lang="ja"><code class="site-inline-code">column-rule</code> <wbr>の罫線が<span class="site-keep">グリッド</span>や<span class="site-keep">フレックス</span>でも使える</a></h2>
+                <p class="site-article-card__summary" lang="ja">段組み用だった <code class="site-inline-code">column-rule</code> で、グリッドやフレックスの隙間にも罫線を引けるようになっている、という投稿です（MDN の <code class="site-inline-code">column-rule</code> のページを引用）。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=layout">布局</a><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-12 · 第5期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-12/#tip-3" hreflang="ja" lang="ja">固定<span class="site-keep">ヘッダー</span>の下に<span class="site-keep">アンカー</span>先が隠れるなら <wbr><code class="site-inline-code">scroll-margin-top</code></a></h2>
+                <p class="site-article-card__summary" lang="ja"><code class="site-inline-code">#services</code> などのリンクで飛んだとき、見出しが固定ナビの下に隠れてしまう問題は1行で直せます。値はナビの高さに合わせます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=layout">布局</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-12 · 第5期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-12/#tip-4" hreflang="ja" lang="ja"><code class="site-inline-code">border-image</code> <wbr>で画像を9分割して、<wbr>角を崩さずに飾り枠を作る</a></h2>
+                <p class="site-article-card__summary" lang="ja">飾り枠の画像をそのまま伸ばすと角の飾りまで横に伸びます。<code class="site-inline-code">border-image</code> なら画像を9分割して、角はそのままで辺だけを伸ばせます。各プロパティの違いをデモ付きで note にまとめた記事です。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=visual">色彩・视觉・UI</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-12 · 第5期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-12/#tip-5" hreflang="ja" lang="ja">Firefox <wbr>162 <wbr>で<span class="site-keep">ページ</span>間の <wbr>View <wbr>Transitions <wbr>が使える</a></h2>
+                <p class="site-article-card__summary" lang="ja">ページをまたぐ（クロスドキュメントの）View Transitions が Firefox 162 で使えるようになったという紹介です。同じページ内の View Transitions との違いや、デバッグのしかたも紹介されています。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=animation">动画与过渡</a><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-12 · 第5期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-12/#tip-6" hreflang="ja" lang="ja"><code class="site-inline-code">video</code> <wbr>と <wbr><code class="site-inline-code">audio</code> <wbr>をCSSでどこまで<span class="site-keep">スタイリング</span>できるか（Declan <wbr>Chidlow <wbr>の記事）</a></h2>
+                <p class="site-article-card__summary" lang="ja">動画や音声の要素をスタイリングしたいときに、何ができるのかをまとめた記事です。@css のアカウントが紹介しています。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=visual">色彩・视觉・UI</a><a class="site-category-tag" href="./articles.html?category=html-forms">HTML 与表单</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-12 · 第5期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-12/#tip-7" hreflang="ja" lang="ja"><span class="site-keep">イージング</span>の動きを見比べられる<span class="site-keep">ツール</span></a></h2>
+                <p class="site-article-card__summary" lang="ja">なんとなく <code class="site-inline-code">ease</code> で済ませがちなイージングを、種類ごとに並べて動きを見比べられるツールです。ボタンや画面遷移のアニメーションの動きを選ぶときに使えます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=animation">动画与过渡</a><a class="site-category-tag" href="./articles.html?category=perf-tools">性能与工具</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-12 · 第5期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-12/#tip-8" hreflang="ja" lang="ja">音だけに頼らないUI：<wbr>字幕とWAI-ARIAで知らせる</a></h2>
+                <p class="site-article-card__summary" lang="ja">エラーや処理完了を音だけで知らせるアプリ、字幕のない動画、電話だけの問い合わせ窓口は、聞こえない人が使えません。HTMLで字幕を付ける方法や、WAI-ARIAを使った通知の工夫を紹介するアドベントカレンダーの記事です。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=a11y">无障碍访问</a><a class="site-category-tag" href="./articles.html?category=html-forms">HTML 与表单</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-12 · 第5期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-12/#tip-9" hreflang="ja" lang="ja">AIが作る<span class="site-keep">サイト</span>は複雑なSPAばかりで、<wbr>Core <wbr>Web <wbr>Vitals <wbr>が悪くなる（@PerfNowConf <wbr>での講演）</a></h2>
+                <p class="site-article-card__summary" lang="ja">AIが生成した10万以上のサイトを調べると、ほとんどは普通のHTMLで十分な内容なのに、複雑なSPAとして作られていました。そのずれが Core Web Vitals を悪くしている、という講演の動画が公開されました。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=perf-tools">性能与工具</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-11 · 第4期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-11/#tip-1" hreflang="ja" lang="ja"><code class="site-inline-code">sibling-index()</code> <wbr>で、<wbr>ずらして出す<span class="site-keep">アニメーション</span>を <wbr><code class="site-inline-code">--i</code> <wbr>なしで書く</a></h2>
+                <p class="site-article-card__summary" lang="ja">これまでは <code class="site-inline-code">:nth-child()</code> を並べたり、JSで各要素に <code class="site-inline-code">--i</code> を設定したりしていましたが、<code class="site-inline-code">sibling-index()</code> で要素が自分の位置を知れるようになりました。要素を増やしたり減らしたりしても番号は自動で更新されます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=animation">动画与过渡</a><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-11 · 第4期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-11/#tip-2" hreflang="ja" lang="ja">太い縁取り文字は <wbr><code class="site-inline-code">paint-order: stroke fill</code> <wbr>で字の形を保つ</a></h2>
+                <p class="site-article-card__summary" lang="ja"><code class="site-inline-code">-webkit-text-stroke</code> の線は文字の輪郭を中心に描かれるので、半分が塗りの上に重なります。太い縁取りだと字が細くなり、16pxではほぼ中抜きになります。<code class="site-inline-code">paint-order: stroke fill</code> で線を塗りの下に描くと字の形が残ります。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=typography">排版与字体</a><a class="site-category-tag" href="./articles.html?category=visual">色彩・视觉・UI</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-11 · 第4期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-11/#tip-3" hreflang="ja" lang="ja">見出しの最後の行に1語だけ残るなら <wbr><code class="site-inline-code">text-wrap: balance</code></a></h2>
+                <p class="site-article-card__summary" lang="ja">最後の行に1語だけ残る見出しは未完成に見えます。<code class="site-inline-code">text-wrap: balance</code> で各行の長さがそろい、見出しがきれいに折り返されます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=typography">排版与字体</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-11 · 第4期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-11/#tip-4" hreflang="ja" lang="ja"><span class="site-keep">ポップオーバー</span>と<span class="site-keep">アンカー</span>配置で作る<span class="site-keep">コンテキストメニュー</span>（Master.dev <wbr>の記事）</a></h2>
+                <p class="site-article-card__summary" lang="ja">ボタンに <code class="site-inline-code">command=&quot;toggle-popover&quot;</code> と <code class="site-inline-code">commandfor</code> を付けてJSなしで開閉し、<code class="site-inline-code">anchor-name</code> と <code class="site-inline-code">position-anchor</code>、<code class="site-inline-code">position-area</code> でボタンの横にメニューを配置する方法の解説です。<code class="site-inline-code">transition-behavior: allow-discrete</code> で <code class="site-inline-code">display: none</code> からの開閉もアニメーションさせています。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=html-forms">HTML 与表单</a><a class="site-category-tag" href="./articles.html?category=visual">色彩・视觉・UI</a><a class="site-category-tag" href="./articles.html?category=layout">布局</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-11 · 第4期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-11/#tip-5" hreflang="ja" lang="ja"><code class="site-inline-code">object-fit</code> <wbr>は値の選び方で迷う：<wbr>全体を見せるか、<wbr>枠を埋めるか（CodeGrid）</a></h2>
+                <p class="site-article-card__summary" lang="ja"><code class="site-inline-code">object-fit</code> はもうブラウザ対応を気にせず使えるので、迷うのは値の選び方です。画像の全体を見せたいのか枠を埋めたいのかから、<code class="site-inline-code">contain</code>・<code class="site-inline-code">scale-down</code>・<code class="site-inline-code">cover</code> と <code class="site-inline-code">object-position</code> の使い分けを整理した記事です。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=layout">布局</a><a class="site-category-tag" href="./articles.html?category=visual">色彩・视觉・UI</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-11 · 第4期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-11/#tip-6" hreflang="ja" lang="ja">請求書のPDFはJS<span class="site-keep">ライブラリ</span>ではなく <wbr><code class="site-inline-code">@media print</code> <wbr>で作る</a></h2>
+                <p class="site-article-card__summary" lang="ja">ページを画像にしてぼやけさせる2MBのJS製PDFライブラリを使わず、請求書部分を <code class="site-inline-code">@media print</code> で切り出す方法です。くっきりしたベクターのPDFになり、色も正確で、追加の容量はかかりません。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=visual">色彩・视觉・UI</a><a class="site-category-tag" href="./articles.html?category=perf-tools">性能与工具</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-11 · 第4期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-11/#tip-7" hreflang="ja" lang="ja"><code class="site-inline-code">&lt;meta name=&quot;theme-color&quot;&gt;</code> <wbr>で<span class="site-keep">スマホ</span>の<span class="site-keep">アドレスバー</span>を<span class="site-keep">ブランドカラー</span>に</a></h2>
+                <p class="site-article-card__summary" lang="ja">スマホのブラウザのアドレスバーの色を、ブランドカラーに合わせられます。なくても困りませんが、細部までこだわった印象になります。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=html-forms">HTML 与表单</a><a class="site-category-tag" href="./articles.html?category=visual">色彩・视觉・UI</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-11 · 第4期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-11/#tip-8" hreflang="ja" lang="ja">Chrome <wbr>159 <wbr>で追加されたCSSの機能4つ（<span class="site-keep">コリス</span>）</a></h2>
+                <p class="site-article-card__summary" lang="ja"><code class="site-inline-code">AccentColor</code> / <code class="site-inline-code">AccentColorText</code> が要素に指定した <code class="site-inline-code">accent-color</code> を反映するようになり、フォーム部品と独自UIの色をそろえやすくなりました。ほかに、<code class="site-inline-code">background-*</code> の算出値がレイヤー数に合わせて切り詰められなくなったこと、<code class="site-inline-code">CSSImportRule.styleSheet</code> が <code class="site-inline-code">null</code> を返せるようになったこと、<code class="site-inline-code">overflow: auto clip</code> のような単一軸のスクロールコンテナでのスクロールスナップの改善です。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-11 · 第4期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-11/#tip-9" hreflang="ja" lang="ja">TypeScript <wbr>7.1 <wbr>RC：<wbr>CSSやJSONのimport <wbr>attributesを型で検査できる</a></h2>
+                <p class="site-article-card__summary" lang="ja">アンビエントモジュール宣言にimport attributesを書けるようになり、JSONやCSSをインポートするときに属性の書き忘れがエラーになり、属性に合った型も付くようになります。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=perf-tools">性能与工具</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-10 · 第3期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-10/#tip-1" hreflang="ja" lang="ja"><span class="site-keep">グリッド</span>の中で <wbr><code class="site-inline-code">position: sticky</code> <wbr>が効かないときは <wbr><code class="site-inline-code">align-self: start</code></a></h2>
+                <p class="site-article-card__summary" lang="ja">グリッドの子要素は行の高さいっぱいに伸びるので、サイドバーが隣の記事と同じ高さになり、貼り付く余地がなくなってページと一緒に流れてしまいます。<code class="site-inline-code">align-self: start</code> で伸びるのを止めると貼り付きます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=layout">布局</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-10 · 第3期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-10/#tip-2" hreflang="ja" lang="ja">Safariで動画が自動再生されない・<wbr><span class="site-keep">アニメーション</span>が動かないときは、<wbr>端末の設定も疑う</a></h2>
+                <p class="site-article-card__summary" lang="ja">低電力モードがオンだとSafariで動画が自動再生されず、「視差効果を減らす」がオンだとアニメーションが出ません。不具合報告を受けたら、まずこの2つを確かめると早いです。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=a11y">无障碍访问</a><a class="site-category-tag" href="./articles.html?category=animation">动画与过渡</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-10 · 第3期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-10/#tip-3" hreflang="ja" lang="ja">AIが画像を説明できても、<wbr>代替<span class="site-keep">テキスト</span>などの基本対応は必要</a></h2>
+                <p class="site-article-card__summary" lang="ja">生まれつき全盲でVoiceOverを使う方の投稿です。AIは数字の読み間違いや推測による説明をすることがあるので、画像の適切な代替テキスト、スクリーンリーダーで分かるボタンの名前と役割、申し込みや購入を最後まで操作できることが今も大切だと書かれています。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=a11y">无障碍访问</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-10 · 第3期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-10/#tip-4" hreflang="ja" lang="ja">HTML-in-Canvasで作る<span class="site-keep">アクセシブル</span>なUI（Zenn記事）</a></h2>
+                <p class="site-article-card__summary" lang="ja">Canvasで描くUIをアクセシブルにする方法を扱ったZennの記事の紹介です。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=a11y">无障碍访问</a><a class="site-category-tag" href="./articles.html?category=html-forms">HTML 与表单</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-10 · 第3期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-10/#tip-5" hreflang="ja" lang="ja"><code class="site-inline-code">body</code> <wbr>に<span class="site-keep">クラス</span>を1つ付けるだけで素のHTMLを整える「modest-ui」</a></h2>
+                <p class="site-article-card__summary" lang="ja">ネイティブのHTML要素をまとめて装飾する小さなCSSライブラリです。初期は白黒で、テーマを変えやすくなっています。JavaScriptなしでプロトタイプや管理画面の見た目を手早く整えたいときに向いています。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=perf-tools">性能与工具</a><a class="site-category-tag" href="./articles.html?category=visual">色彩・视觉・UI</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-10 · 第3期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-10/#tip-6" hreflang="ja" lang="ja">Chromeの「CSS <wbr>Wrapped <wbr>2026」</a></h2>
+                <p class="site-article-card__summary" lang="ja">Chrome DevRelが今年のCSS・UIの新機能33個をまとめています。focusgroup、スクロールで始まるアニメーション、要素単位のView Transitions、gap decorations、text-fit、<code class="site-inline-code">contrast-color()</code> などです。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=column">专栏</a><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-10 · 第3期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-10/#tip-7" hreflang="ja" lang="ja">2026年にBaselineになったCSS機能5つ</a></h2>
+                <p class="site-article-card__summary" lang="ja"><code class="site-inline-code">@scope</code>、コンテナのスタイルクエリ、<code class="site-inline-code">sibling-*</code> 関数、<code class="site-inline-code">progress()</code>、スクロール駆動アニメーションの5つを振り返る記事です。主要ブラウザで使えるようになった機能なので、学び直しの優先度を決めるのに役立ちます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=column">专栏</a><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-09 · 第2期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-09/#tip-1" hreflang="ja" lang="ja"><span class="site-keep">スマホ</span>での <wbr><code class="site-inline-code">vh</code> <wbr>/ <wbr><code class="site-inline-code">svh</code> <wbr>/ <wbr><code class="site-inline-code">lvh</code> <wbr>/ <wbr><code class="site-inline-code">dvh</code> <wbr>の違い</a></h2>
+                <p class="site-article-card__summary" lang="ja"><code class="site-inline-code">vh</code> は <code class="site-inline-code">lvh</code> と同じで、ツールバーが隠れたときの高さです。<code class="site-inline-code">svh</code> はツールバーが出ているときの高さ、<code class="site-inline-code">dvh</code> はツールバーの出入りに合わせて変わります。図付きで分かりやすいです。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=layout">布局</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-09 · 第2期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-09/#tip-2" hreflang="ja" lang="ja"><span class="site-keep">ホバー</span>で太字にしても<span class="site-keep">ナビ</span>がずれないようにする</a></h2>
+                <p class="site-article-card__summary" lang="ja">太字にしたときの幅を <code class="site-inline-code">::after</code> で先に確保しておくやり方です。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=layout">布局</a><a class="site-category-tag" href="./articles.html?category=typography">排版与字体</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-09 · 第2期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-09/#tip-3" hreflang="ja" lang="ja"><span class="site-keep">アンカーポジショニング</span>を使う<span class="site-keep">ライブラリ</span>「Anchored <wbr>Auto <wbr>Layout」</a></h2>
+                <p class="site-article-card__summary" lang="ja">JavaScriptなしで、要素に追従するレイアウトを作れます。プロダクトツアーのようなUIに向いています。data属性に書く方式で、<code class="site-inline-code">attr()</code> を使うため、投稿によると今のところChrome・Edgeだけで動きます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=layout">布局</a><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-09 · 第2期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-09/#tip-4" hreflang="ja" lang="ja"><code class="site-inline-code">contrast-color()</code> <wbr>で、<wbr>背景色に合わせて文字色を自動で切り替える</a></h2>
+                <p class="site-article-card__summary" lang="ja">黒と白のうち読みやすい方をブラウザが選ぶので、ユーザーがタグに黄色を選んでも白い文字が見えなくなりません。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=visual">色彩・视觉・UI</a><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a><a class="site-category-tag" href="./articles.html?category=a11y">无障碍访问</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-09 · 第2期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-09/#tip-5" hreflang="ja" lang="ja"><code class="site-inline-code">scroll-state()</code> <wbr>で、<wbr>貼り付いている間だけ<span class="site-keep">ヘッダー</span>に影を付ける</a></h2>
+                <p class="site-article-card__summary" lang="ja">CSSだけで作れます。WordPressのブロックテーマ向けの投稿で、対応していないブラウザへの対策や、動きを減らす設定（reduced motion）への対応も書かれています。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=visual">色彩・视觉・UI</a><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-09 · 第2期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-09/#tip-6" hreflang="ja" lang="ja"><code class="site-inline-code">&lt;details name&gt;</code> <wbr>と <wbr><code class="site-inline-code">:has()</code> <wbr>で作る、<wbr>CSSだけの<span class="site-keep">アコーディオン</span></a></h2>
+                <p class="site-article-card__summary" lang="ja">同じ <code class="site-inline-code">name</code> を付けた <code class="site-inline-code">&lt;details&gt;</code> は、一度に1つしか開きません。開いている項目の前後を <code class="site-inline-code">:has()</code> で分け、<code class="site-inline-code">linear()</code> でばねのような動きを付け、<code class="site-inline-code">interpolate-size</code> で高さをアニメーションさせています。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=html-forms">HTML 与表单</a><a class="site-category-tag" href="./articles.html?category=animation">动画与过渡</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-09 · 第2期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-09/#tip-7" hreflang="ja" lang="ja"><span class="site-keep">ページ</span>遷移で画像がつながって見える演出をCSSだけで作る</a></h2>
+                <p class="site-article-card__summary" lang="ja">View Transitionsで要素を共有したり、フェード・スライド・ズームを付けたりできます。時間やイージングもCSSで調整できます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=animation">动画与过渡</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-09 · 第2期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-09/#tip-8" hreflang="ja" lang="ja"><span class="site-keep">カード</span>全体を<span class="site-keep">リンク</span>にするときは、<wbr><code class="site-inline-code">&lt;a&gt;</code> <wbr>を入れ子にしない</a></h2>
+                <p class="site-article-card__summary" lang="ja"><code class="site-inline-code">&lt;a&gt;</code> の中に別の <code class="site-inline-code">&lt;a&gt;</code> は入れられません。リンク先が同じなら、中のリンクは <code class="site-inline-code">&lt;span&gt;</code> にします。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=html-forms">HTML 与表单</a><a class="site-category-tag" href="./articles.html?category=a11y">无障碍访问</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-09 · 第2期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-09/#tip-9" hreflang="ja" lang="ja">画像の多い<span class="site-keep">ページ</span>は <wbr><code class="site-inline-code">loading=&quot;lazy&quot;</code> <wbr>と <wbr>width・<wbr>height <wbr>を指定する</a></h2>
+                <p class="site-article-card__summary" lang="ja">画面から遠い画像は後で読み込まれ、先に場所を確保するのでレイアウトがずれません。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=perf-tools">性能与工具</a><a class="site-category-tag" href="./articles.html?category=html-forms">HTML 与表单</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-09 · 第2期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-09/#tip-10" hreflang="ja" lang="ja">「AIで失敗しがちなHTML<span class="site-keep">コーディング</span>」（ICS <wbr>池田泰延さん）</a></h2>
+                <p class="site-article-card__summary" lang="ja">AIで作ったサイトにありがちな問題をまとめた記事です。紫のグラデーションや絵文字の使いすぎ、古いCSSの書き方、JSでわざわざ自作してしまう処理などを取り上げています。AIのコードを見直すときのチェックリストになります。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=column">专栏</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-08 · 第1期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-08/#tip-1" hreflang="ja" lang="ja"><code class="site-inline-code">interestfor</code> <wbr>属性で、<wbr>JSなしの<span class="site-keep">ホバーカード</span></a></h2>
+                <p class="site-article-card__summary" lang="ja"><code class="site-inline-code">interestfor</code> にポップオーバーのidを書いておくと、ホバー・フォーカス・長押しでカードが開きます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a><a class="site-category-tag" href="./articles.html?category=html-forms">HTML 与表单</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-08 · 第1期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-08/#tip-2" hreflang="ja" lang="ja"><code class="site-inline-code">border-shape</code> <wbr>で<span class="site-keep">フキダシ</span>の形を調整</a></h2>
+                <p class="site-article-card__summary" lang="ja">新しい <code class="site-inline-code">border-shape</code> プロパティで、フキダシのしっぽの位置を簡単に変えられます。詳しくは投稿内の動画で、ICS MEDIA の入門記事も出ています（<a class="ods-link" href="https://x.com/webcreatorbox/status/2129720041176498589" rel="noopener noreferrer" target="_blank">@webcreatorbox の投稿</a>）。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a><a class="site-category-tag" href="./articles.html?category=visual">色彩・视觉・UI</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-08 · 第1期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-08/#tip-3" hreflang="ja" lang="ja"><code class="site-inline-code">scroll-target-group</code> <wbr>と <wbr><code class="site-inline-code">:target-current</code> <wbr>で、<wbr>CSSだけの目次<span class="site-keep">ハイライト</span></a></h2>
+                <p class="site-article-card__summary" lang="ja">JSでスクロールを監視しなくても、目次の「今読んでいる場所」の表示が切り替わります。<code class="site-inline-code">:target</code> との違いを比べられるデモ付きです。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a><a class="site-category-tag" href="./articles.html?category=visual">色彩・视觉・UI</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-08 · 第1期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-08/#tip-4" hreflang="ja" lang="ja"><code class="site-inline-code">command=&quot;request-close&quot;</code> <wbr>で、<wbr><span class="site-keep">ダイアログ</span>を閉じる前に確認する</a></h2>
+                <p class="site-article-card__summary" lang="ja">入力途中なら <code class="site-inline-code">cancel</code> イベントで閉じるのを止められます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=html-forms">HTML 与表单</a><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-08 · 第1期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-08/#tip-5" hreflang="ja" lang="ja"><code class="site-inline-code">animation-timeline: view()</code> <wbr>で、<wbr>JSなしの<span class="site-keep">スクロール</span>連動<span class="site-keep">アニメーション</span></a></h2>
+                <p class="site-article-card__summary" lang="ja">要素が画面に入ってくるのに合わせて動かせます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=animation">动画与过渡</a><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-08 · 第1期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-08/#tip-6" hreflang="ja" lang="ja"><code class="site-inline-code">animation-composition: add</code> <wbr>で、<wbr>同じ<span class="site-keep">プロパティ</span>の<span class="site-keep">アニメーション</span>を重ねる</a></h2>
+                <p class="site-article-card__summary" lang="ja"><code class="site-inline-code">transform</code> に浮遊と回転の2つのアニメーションをかけると、普通は後のものしか効きません。<code class="site-inline-code">add</code> にすると両方が合わさるので、ラッパー要素を足さずに済みます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=animation">动画与过渡</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-08 · 第1期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-08/#tip-7" hreflang="ja" lang="ja"><code class="site-inline-code">@property</code> <wbr>で、<wbr><span class="site-keep">クリック</span>位置から広がる円形<span class="site-keep">リビール</span></a></h2>
+                <p class="site-article-card__summary" lang="ja">半径をキーワードで指定するとアニメーションしないので、<code class="site-inline-code">--r</code> をパーセントとして登録してから動かしています。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=animation">动画与过渡</a><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-08 · 第1期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-08/#tip-8" hreflang="ja" lang="ja"><code class="site-inline-code">&lt;wbr&gt;</code> <wbr>と <wbr><code class="site-inline-code">word-break: keep-all</code> <wbr>で、<wbr>日本語の変な改行を防ぐ</a></h2>
+                <p class="site-article-card__summary" lang="ja">文節ごとに <code class="site-inline-code">&lt;wbr&gt;</code> を入れておき、次のCSSと組み合わせます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=typography">排版与字体</a><a class="site-category-tag" href="./articles.html?category=html-forms">HTML 与表单</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-08 · 第1期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-08/#tip-9" hreflang="ja" lang="ja"><code class="site-inline-code">anchor-scope</code> <wbr>で、<wbr><span class="site-keep">カード</span>ごとに同じ<span class="site-keep">アンカー</span>名を使い回す</a></h2>
+                <p class="site-article-card__summary" lang="ja">カードごとにスコープを切ると、各バッジが自分のカード内のアバターに付きます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=layout">布局</a><a class="site-category-tag" href="./articles.html?category=new-css">CSS 新特性与浏览器功能</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-08 · 第1期 <span class="site-lang-badge">日语版</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-08/#tip-10" hreflang="ja" lang="ja"><code class="site-inline-code">:nth-child(… of …)</code> <wbr>で、<wbr>絞り込み後の行だけ縞模様にする</a></h2>
+                <p class="site-article-card__summary" lang="ja"><code class="site-inline-code">:nth-child(even)</code> だと隠した行も数えてしまうので、表示されている行だけを数えます。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=layout">布局</a><a class="site-category-tag" href="./articles.html?category=visual">色彩・视觉・UI</a></p>
+              </article>
+            </li>
+            </ul>
+          </noscript>
+          <ul class="site-articles-list" data-articles-list hidden></ul>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="ods-footer">
+    <div class="ods-footer__inner">
+      <div class="ods-footer__brand">
+        <p class="ods-footer__name">CSS・HTML Tips</p>
+        <p class="site-footer-thanks">
+          衷心感谢所有分享知识的原作者与创作者<span class="site-footer-sep" aria-hidden="true">｜</span><a class="ods-link" href="./about.html#contact">关于本站・勘误／删除申请</a>
+        </p>
+      </div>
+      <nav class="ods-footer__nav" aria-label="页脚导航">
+        <ul class="ods-footer__list">
+          <li class="ods-footer__item"><a class="ods-footer__link" href="./index.html">首页</a></li>
+          <li class="ods-footer__item"><a class="ods-footer__link" href="./articles.html">文章一览</a></li>
+          <li class="ods-footer__item"><a class="ods-footer__link" href="./2026-12-23/">最新一期（第15期）</a></li>
+          <li class="ods-footer__item"><a class="ods-footer__link" href="./about.html">关于本站</a></li>
+        </ul>
+        <a class="ods-button site-share-btn site-share-btn--ink" href="https://x.com/intent/post?text=CSS%E3%83%BBHTML+Tips%0A%E6%AF%8F%E6%97%A5%E7%B2%BE%E9%80%89%E6%9D%A5%E8%87%AA+X+%E5%85%AC%E5%BC%80%E5%B8%96%E5%AD%90%E4%B8%8E%E6%8A%80%E6%9C%AF%E6%96%87%E7%AB%A0%E7%9A%84%E5%AE%9E%E7%94%A8+CSS%E3%83%BBHTML+%E6%8A%80%E5%B7%A7%E3%80%82&amp;url=https%3A%2F%2Fhiroogino.github.io%2Fcss-tips-news%2Fzh-hans%2F&amp;via=hiroHTMLCSSzkzk" target="_blank" rel="noopener noreferrer"><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg><span>分享到 X</span></a>
+      </nav>
+      <p class="ods-footer__copyright">© 2026 hiroZkZk</p>
+    </div>
+  </footer>
+  <script type="application/json" id="site-i18n">{"menuOpen":"打开菜单","menuClose":"关闭菜单","copied":"已复制","copyFailed":"复制失败","bookmarksCountAria":"收藏 {count} 篇","viewList":"查看列表","closeToastAria":"关闭提示","close":"关闭","bookmarkAdd":"加入收藏","bookmarkRemove":"取消收藏","bookmarkAdded":"已加入收藏","bookmarkRemoved":"已取消收藏","bookmarksLoading":"正在加载收藏列表…","bookmarksError":"无法加载收藏列表，请稍后重试。","articlesLoading":"正在加载文章列表…","articlesError":"无法加载文章列表，请稍后重试。","all":"全部","articlesCount":"共 {count} 篇文章","unknownCategory":"未找到分类“{category}”，已显示全部文章。","emptyCategory":"该分类下暂无文章。","emptyArticles":"暂无已发布文章。","issueShort":"第{n}期","metaSep":" · ","untranslatedBadge":"日语版","untranslatedBanner":"{date} 期目前仅提供日语版。","untranslatedBannerLink":"查看日语版"}</script>
+  <script src="../site.js" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3d3f135fa9024616bb56a9a07f6d828e"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-22",
+  "lang": "zh-hans",
+  "status": "published",
+  "source_updated": "2026-12-22",
+  "title": "CSS・HTML Tips 精选",
+  "intro": "整理过去 24 小时内 X 公开帖子（日语・英语）及相关技术文章中的 9 条实用技巧，涵盖 iframe 自适应高度、`background-clip: border-area`、CSS `@function` 与 `if()`、`text-autospace` 混排间距及表单无障碍检查。",
+  "sections": [
+    {
+      "index": 1,
+      "title": "CSS 新特性与浏览器功能"
+    },
+    {
+      "index": 2,
+      "title": "排版与 UI 实现 CSS"
+    },
+    {
+      "index": 3,
+      "title": "HTML 与无障碍访问"
+    },
+    {
+      "index": 4,
+      "title": "专栏：重新审视标准 HTML 的常见陷阱"
+    }
+  ],
+  "items": {
+    "2026-12-22-01": {
+      "title": "用 `frame-sizing: content-height` 让 `<iframe>` 高度自动贴合内容（Chrome 154+）",
+      "summary": "无需猜测固定高度或用 JS 测量，只需为 `<iframe>` 设置 `frame-sizing: content-height`（宽度为 `content-width`，逻辑属性为 `content-block-size` / `content-inline-size`），即可自动匹配嵌入内容尺寸。该特性采用父子双向开启机制，嵌入页需在 `<head>` 中加入 `<meta name=\"responsive-embedded-sizing\">` 允许共享尺寸。",
+      "note": "自 Chrome 154 起支持。为防止布局死循环，默认仅在加载时调整一次；若内容高度会动态变化，嵌入页需主动调用 `window.requestResize()`。",
+      "code_replacements": {
+        "/* 親ページ側 */": "/* 父页面侧 */",
+        "/* 埋め込み側の <head> に以下を記述": "/* 在嵌入页面的 <head> 中添加以下内容"
+      },
+      "link_labels": [
+        "@ChromiumDev 的帖子（CSS Wrapped 2026 介绍）"
+      ]
+    },
+    "2026-12-22-02": {
+      "title": "`background-clip: border-area` 已在主流浏览器广泛可用",
+      "summary": "`background-clip: border-area` 可将元素背景严格裁剪到边框绘制区域内。无需伪元素、额外包裹层或遮罩即可实现圆角渐变边框，大幅简化旧有的变通写法。",
+      "note": "会遵循 `border-width` 与 `border-style`，而 `border-color` 的透明度不会影响背景裁剪结果。",
+      "link_labels": [
+        "@stolinski 的帖子",
+        "background-clip（MDN）"
+      ]
+    },
+    "2026-12-22-03": {
+      "title": "借助 `@function` 与 `if()`，仅用 CSS 完成间距计算与状态配色",
+      "summary": "使用 CSS 自定义函数 `@function` 集中管理间距倍率或混色逻辑，再结合 `if()` 与 `style()` 查询在属性内直接按状态选择颜色，让包含重复计算与条件分支的组件样式更简洁。",
+      "note": "截至 2026 年 12 月，`if()` 已在 Chrome/Edge 137+ 与 Safari 27.3+ 支持，`@function` 已在 Chrome/Edge 139+ 与 Safari 27.3+ 支持，Firefox 尚未支持。请同时在 `@supports` 之外提供基础回退值。",
+      "link_labels": [
+        "@hiro_ghap1 的帖子",
+        "Zenn 解析文章（@function 与 if()）"
+      ]
+    },
+    "2026-12-22-04": {
+      "title": "Firefox 159 支持 Scroll-driven animations：无 JS 实现滚动联动动效",
+      "summary": "Firefox 159 正式实现 CSS 滚动驱动动画（Scroll-driven animations），阅读进度条、视差与入场显现等效果可按滚动位置驱动而不再依赖时间轴或 JS。配合 SVG 滤镜的动效也更容易在主流浏览器中测试。",
+      "note": "Firefox 官方圣诞倒数日历第 19 天也介绍了此特性。建议搭配 `prefers-reduced-motion` 照顾偏好减少动效的用户。",
+      "link_labels": [
+        "@osugi_tools 的帖子",
+        "@jh3yy 的帖子",
+        "CSS scroll-driven animations（MDN）"
+      ]
+    },
+    "2026-12-22-05": {
+      "title": "用 `text-autospace: normal` 在中日韩文字与西文数字间自动留出 1/8 间距",
+      "summary": "在 `body` 等元素上指定 `text-autospace: normal`，即可在中日韩文字（CJK）与英文字母、数字之间自动插入约 1/8 字宽的空隙。无需手动敲半角空格，含日期或账号名的混排正文也能更清晰易读。",
+      "note": "截至 2026 年 12 月，可将已有手动空格统一为 1/8 宽度的 `replace` 值在主流浏览器中尚未实现。另外需留意该属性会略微增加排版计算开销。",
+      "link_labels": [
+        "@SuzuTomo2001 的帖子",
+        "Zenn 解析文章（text-autospace 使用指南）"
+      ]
+    },
+    "2026-12-22-06": {
+      "title": "基于 `scroll-snap` 实现移动端底部抽屉的 `pure-web-bottom-sheet`",
+      "summary": "介绍如何不依赖 JS 动画，而是结合原生 `scroll-snap`、滚动驱动动画以及 `<dialog>` 和 Popover API 实现从屏幕底部滑出的轻量级 Web Component。无第三方依赖即可兼顾触控与键盘操作，设计思路值得参考。",
+      "note": "以 MIT 协议开源，仅在滑动关闭等辅助交互处使用极少量 JS。",
+      "link_labels": [
+        "@c_aca_webdesign 的帖子",
+        "Coliss 解析文章（pure-web-bottom-sheet）"
+      ]
+    },
+    "2026-12-22-07": {
+      "title": "用 `<img controls>` 无 JS 沉浸式展示空间照片与全景图（visionOS 27）",
+      "summary": "在 visionOS 27 的 Safari 中，只需给 `<img>` 加上 `controls` 属性，浏览器就会自动提供空间照片与全景图的全屏沉浸式查看界面，无需编写自定义按钮和 JS 控制逻辑。",
+      "note": "面向 visionOS 27 的功能：行内显示时为普通 2D 图片，全屏时切换为空间/全景模式。不支持的浏览器会自动忽略该属性，安全回退。",
+      "link_labels": [
+        "@daruyanagi 的帖子",
+        "WebKit 官方博客（Introducing <img controls>）"
+      ]
+    },
+    "2026-12-22-08": {
+      "title": "减少联系表单流失的 4 项基础无障碍检查",
+      "summary": "做到 4 点即可让表单对所有用户都更友好：输入框不只放占位符而是配备常驻可见的 `<label>`；错误提示不只靠红色而是给出具体说明文字；确保 Tab 键焦点顺序自然；为图片提交按钮提供替代文本（如 `aria-label`）。",
+      "link_labels": [
+        "@kazm_n18 的帖子"
+      ]
+    },
+    "2026-12-22-09": {
+      "title": "并非“原生 HTML 就天然无障碍”：使用前值得三思的 3 个元素与属性",
+      "summary": "HTMHell Advent Calendar 2026 第 20 天的文章指出，`disabled` 属性、`<select>` 元素与 `<dialog>` 元素因规范差异和常见误用，不宜未经思考就直接使用。即便是标准元素，也应先审视“这个 UI 是否真的必要”。",
+      "note": "原文针对每个元素分别梳理了应避免的场景与适合使用的场景。",
+      "link_labels": [
+        "@kazuhito 的帖子",
+        "HTMHell 文章（HTML I refuse to use）"
+      ]
+    }
+  }
+}

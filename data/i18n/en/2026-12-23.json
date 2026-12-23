@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-23",
+  "lang": "en",
+  "status": "published",
+  "source_updated": "2026-12-23",
+  "title": "CSS・HTML Tips Roundup",
+  "intro": "8 practical CSS and HTML tips from public X posts (Japanese & English) and linked technical articles over the past 24 hours, covering CSS Gap Decorations, scroll-aware headers with `scroll-state(scrolled)`, `font-size-adjust`, SVG animation performance, dark-mode token architecture, and accessibility in the AI era.",
+  "sections": [
+    {
+      "index": 1,
+      "title": "New CSS & Browser Features"
+    },
+    {
+      "index": 2,
+      "title": "Typography & Animation CSS"
+    },
+    {
+      "index": 3,
+      "title": "Dark Mode Architecture & Implementation"
+    },
+    {
+      "index": 4,
+      "title": "Column: Accessibility in the AI Era & 2026 Trends"
+    }
+  ],
+  "items": {
+    "2026-12-23-01": {
+      "title": "Draw dividers inside Grid and Flex gaps with `row-rule`, `rule-break`, and `rule-inset`",
+      "summary": "CSS Gap Decorations let you draw divider lines directly inside Grid and Flex `gap` tracks with `row-rule` and `column-rule`, adapting automatically as columns wrap across viewport widths. The guide also covers `rule-break` for intersection behavior, `rule-inset` to shorten line ends, and `repeat()` for alternating widths and colors.",
+      "note": "Supported in Chrome 149 and Edge 149, but not yet in Firefox or Safari (Baseline: Limited availability). Use it as progressive visual enhancement or guard it with `@supports (row-rule: 1px solid #000)`.",
+      "link_labels": [
+        "Post by @hiro_ghap1",
+        "Zenn: Drawing Grid & Flex gap dividers with row-rule and column-rule"
+      ]
+    },
+    "2026-12-23-02": {
+      "title": "CSS-only auto-hiding header on downward scroll using `scroll-state(scrolled)`",
+      "summary": "From the Chrome team's CSS Wrapped 2026 case study, `@container scroll-state(scrolled: bottom)` hides the top navigation bar while scrolling down without JavaScript. Combining it with `:not(:has(:focus-visible))` keeps the header visible whenever keyboard focus is inside.",
+      "note": "In unsupported browsers the header simply stays pinned at the top, making it an easy progressive enhancement. The article also notes using a small JS helper because `:target-current` does not automatically expose `aria-current` to assistive technologies.",
+      "link_labels": [
+        "Post by @webstandardsdev",
+        "Chrome for Developers: CSS Wrapped 2026: How we built it"
+      ]
+    },
+    "2026-12-23-03": {
+      "title": "Reduce visual size shifts between web fonts and fallbacks with `font-size-adjust`",
+      "summary": "Even at the same `font-size`, web fonts and fallback fonts often differ in lowercase x-height, causing text size and line breaks to jump once the font loads. Setting `font-size-adjust` to the target font's x-height ratio automatically scales fallback fonts to match visually.",
+      "note": "Match the numeric value to the x-height ratio of your primary font (`0.55` is a rough target for Inter in the example).",
+      "link_labels": [
+        "Post by @aviralj02"
+      ]
+    },
+    "2026-12-23-04": {
+      "title": "\"Geist Mono Highlight\": a color monospace font that syntax-highlights code in pure CSS",
+      "summary": "Combining OpenType contextual alternates with color-font tables, the experimental font Geist Mono Highlight colors keywords and strings inside `<textarea>` or `<pre>` using CSS alone. No language tagging or per-token HTML spans are needed, and the `THME` axis (`0`–`6`) in `font-variation-settings` switches color themes.",
+      "note": "Because this experimental font does not use per-language grammar dictionaries, it can miscolor prose words as keywords or miss language-specific tokens. Highlighting also operates one line at a time.",
+      "link_labels": [
+        "Post by @gihyojp",
+        "gihyo.jp: Geist Mono Highlight — CSS-only syntax highlighting color font"
+      ]
+    },
+    "2026-12-23-05": {
+      "title": "Keep SVG background animations to `transform` and `opacity`, and pause for `prefers-reduced-motion`",
+      "summary": "When animating background SVGs without JavaScript, animating `stroke-dashoffset` forces per-frame path repainting and increases CPU cost. Animating a whole group via `transform` and `opacity`—and disabling motion under `prefers-reduced-motion: reduce`—balances smooth performance with accessibility.",
+      "note": "A solid baseline pattern: stick to compositor-friendly properties while respecting users who opt into reduced motion at the OS level.",
+      "link_labels": [
+        "Post by @Lokendratwt"
+      ]
+    },
+    "2026-12-23-06": {
+      "title": "Mapping two-tier Figma color tokens directly to CSS custom properties with `light-dark()`",
+      "summary": "A practical guide to avoiding Safari's unintended Adaptive Dark Mode inversions by mapping Figma's primitive and semantic color tiers one-to-one into CSS variables and `light-dark()`. Declaring `color-scheme: light dark` on `:root` centralizes colors in `light-dark()`, leaving `prefers-color-scheme` only for non-color adjustments like shadow intensity.",
+      "note": "Because `light-dark()` applies only to color values, pair it with `@media (prefers-color-scheme: dark)` for non-color changes such as shadows or image swaps.",
+      "link_labels": [
+        "Post by @nri_netcom_pr",
+        "NRI Netcom Blog: Designer's Guide to Dark Mode (Figma & CSS)"
+      ]
+    },
+    "2026-12-23-07": {
+      "title": "A workflow to prevent \"accessibility debt\" from AI coding (Vibe Coding)",
+      "summary": "AI coding tools rapidly reproduce inaccessible patterns present in training data, and automated checkers catch only a fraction of those issues. Specifying semantic HTML and design-system components up front in prompts and guidelines, then pairing code review with quick manual checks, helps keep debt from piling up.",
+      "link_labels": [
+        "Post by @robleto",
+        "Smashing Magazine: The Accessibility Debt Of Vibe Coding"
+      ]
+    },
+    "2026-12-23-08": {
+      "title": "2026 Web Accessibility Year in Review: one year after the European Accessibility Act (EAA)",
+      "summary": "Day 22 of the Accessibility Advent Calendar 2026 reviews key developments in Japan and abroad—including the first year since the EU's European Accessibility Act (EAA) took effect in June 2025. It covers practical regulatory actions such as remediation orders against major French e-commerce retailers and the Dutch regulator's four-tier severity and deadline framework.",
+      "link_labels": [
+        "Post by @motchie",
+        "Accessible & Usable: 2026 Web Accessibility Year in Review"
+      ]
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-22",
+  "lang": "en",
+  "status": "published",
+  "source_updated": "2026-12-22",
+  "title": "CSS・HTML Tips Roundup",
+  "intro": "9 practical CSS and HTML tips from public X posts (Japanese & English) and linked technical articles over the past 24 hours, covering automatic iframe sizing, `background-clip: border-area`, CSS `@function` and `if()`, `text-autospace`, and form accessibility.",
+  "sections": [
+    {
+      "index": 1,
+      "title": "New CSS & Browser Features"
+    },
+    {
+      "index": 2,
+      "title": "Typography & UI CSS"
+    },
+    {
+      "index": 3,
+      "title": "HTML & Accessibility"
+    },
+    {
+      "index": 4,
+      "title": "Column: Revisiting Standard HTML Pitfalls"
+    }
+  ],
+  "items": {
+    "2026-12-22-01": {
+      "title": "Auto-size `<iframe>` height to its content with `frame-sizing: content-height` (Chrome 154+)",
+      "summary": "Instead of guessing a fixed `<iframe>` height or measuring it with JavaScript, CSS `frame-sizing: content-height` (plus `content-width` and logical `content-block-size` / `content-inline-size`) fits the frame to its embedded content. Both parent and child must opt in, with the embedded page adding `<meta name=\"responsive-embedded-sizing\">` in its `<head>` to permit size sharing.",
+      "note": "Supported from Chrome 154. To avoid infinite layout loops, resizing runs once on load; if content height changes dynamically, the embedded page must call `window.requestResize()`.",
+      "code_replacements": {
+        "/* 親ページ側 */": "/* Parent page */",
+        "/* 埋め込み側の <head> に以下を記述": "/* Add this inside the embedded page's <head>"
+      },
+      "link_labels": [
+        "Post by @ChromiumDev (CSS Wrapped 2026)"
+      ]
+    },
+    "2026-12-22-02": {
+      "title": "`background-clip: border-area` is now broadly available across major browsers",
+      "summary": "`background-clip: border-area` clips an element's background strictly to its border painting region. Rounded gradient borders can now be written without pseudo-elements, wrapper elements, or masks, simplifying older CSS hacks.",
+      "note": "`border-width` and `border-style` are respected, while the alpha transparency of `border-color` does not affect the clipped background.",
+      "link_labels": [
+        "Post by @stolinski",
+        "background-clip (MDN)"
+      ]
+    },
+    "2026-12-22-03": {
+      "title": "Handle spacing math and state-based colors purely in CSS with `@function` and `if()`",
+      "summary": "CSS custom functions (`@function`) centralize spacing calculations and color mixing in one place, while `if()` combined with `style()` queries lets you pick state-dependent values right inside a property declaration. Components with repeated calculations or conditionals stay concise.",
+      "note": "As of December 2026, `if()` is supported in Chrome/Edge 137+ and Safari 27.3+, and `@function` in Chrome/Edge 139+ and Safari 27.3+, while Firefox has not shipped them yet. Write a base fallback value outside `@supports` alongside them.",
+      "link_labels": [
+        "Post by @hiro_ghap1",
+        "Zenn article (@function and if() guide)"
+      ]
+    },
+    "2026-12-22-04": {
+      "title": "Scroll-driven animations land in Firefox 159: scroll-linked effects without JavaScript",
+      "summary": "Firefox 159 ships CSS Scroll-driven animations, letting you build reading progress bars, parallax motion, and scroll reveal effects driven by scroll position instead of time—with zero JavaScript. Effects paired with SVG filters are now easier to try across major browsers.",
+      "note": "Featured on Day 19 of the official Firefox Advent Calendar. Pair with `prefers-reduced-motion` for users who prefer reduced motion.",
+      "link_labels": [
+        "Post by @osugi_tools",
+        "Post by @jh3yy",
+        "CSS scroll-driven animations (MDN)"
+      ]
+    },
+    "2026-12-22-05": {
+      "title": "Automatically add 1/8-em spacing between CJK and Latin characters with `text-autospace: normal`",
+      "summary": "Setting `text-autospace: normal` on `body` automatically inserts roughly a 1/8-em gap between CJK text and adjacent Latin letters or digits. Dates, handles, and mixed-script sentences read more cleanly without manually typing half-width spaces.",
+      "note": "The `replace` value (which normalizes existing manual spaces to 1/8-em) is not yet implemented in major browsers as of December 2026. Keep in mind it also adds a slight layout calculation cost.",
+      "link_labels": [
+        "Post by @SuzuTomo2001",
+        "Zenn article (Guide to text-autospace)"
+      ]
+    },
+    "2026-12-22-06": {
+      "title": "`pure-web-bottom-sheet`: building a mobile bottom sheet on `scroll-snap`",
+      "summary": "A walkthrough of a lightweight Web Component that builds a slide-up bottom sheet using native `scroll-snap`, scroll-driven animations, `<dialog>`, and the Popover API instead of JavaScript animation loops. A practical reference for supporting touch and keyboard interaction with no external dependencies.",
+      "note": "Published under the MIT license, using minimal JavaScript only for helper interactions such as swipe-to-dismiss.",
+      "link_labels": [
+        "Post by @c_aca_webdesign",
+        "Coliss article (pure-web-bottom-sheet)"
+      ]
+    },
+    "2026-12-22-07": {
+      "title": "Immersive spatial photos and panoramas with `<img controls>` and no JS (visionOS 27)",
+      "summary": "In Safari on visionOS 27, adding the `controls` attribute to `<img>` lets the browser provide native UI to view spatial photos and panoramas in full-screen immersive mode—eliminating custom buttons and JavaScript wiring.",
+      "note": "Targets visionOS 27: images render as regular 2D inline and switch to spatial/panorama mode in full screen. Unsupported browsers safely ignore the attribute.",
+      "link_labels": [
+        "Post by @daruyanagi",
+        "WebKit Blog (Introducing <img controls>)"
+      ]
+    },
+    "2026-12-22-08": {
+      "title": "4 basic accessibility checks to reduce contact-form drop-off",
+      "summary": "Four fundamentals make forms significantly easier for everyone: pair inputs with a visible `<label>` rather than relying only on placeholders, explain errors in clear text instead of color alone, keep Tab focus order natural, and add accessible labels (such as `aria-label`) to image submit buttons.",
+      "link_labels": [
+        "Post by @kazm_n18"
+      ]
+    },
+    "2026-12-22-09": {
+      "title": "Standard HTML isn't automatically accessible: 3 elements and attributes to pause before using",
+      "summary": "Day 20 of the HTMHell Advent Calendar 2026 highlights three built-in features often misused or hindered by specification gaps: the `disabled` attribute, `<select>`, and `<dialog>`. Critically questioning whether a given UI pattern is needed at all pays off in real projects.",
+      "note": "The article breaks down when to avoid each feature and when it is appropriate to use.",
+      "link_labels": [
+        "Post by @kazuhito",
+        "HTMHell article (HTML I refuse to use)"
+      ]
+    }
+  }
+}

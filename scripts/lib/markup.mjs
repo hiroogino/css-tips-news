@@ -100,10 +100,33 @@ export function langLabel(lang) {
   return raw.toUpperCase();
 }
 
-export function firstSentence(text) {
+export function firstSentence(text, lang = "ja") {
   const src = String(text ?? "").trim();
-  const m = src.match(/^[\s\S]*?[。．]/);
-  return (m ? m[0] : src).trim();
+  if (!src) return "";
+  if (lang === "ja" || lang === "zh-hans") {
+    const m = src.match(/^[\s\S]*?[。．]/);
+    return (m ? m[0] : src).trim();
+  }
+  // 英語・韓国語など：インラインコード（`...`）内のドットを避けて最初の文末で切る
+  let inCode = false;
+  for (let i = 0; i < src.length; i++) {
+    const ch = src[i];
+    if (ch === "`") {
+      inCode = !inCode;
+      continue;
+    }
+    if (inCode) continue;
+    if (ch === "。" || ch === "．") {
+      return src.slice(0, i + 1).trim();
+    }
+    if (ch === "." || ch === "!" || ch === "?") {
+      const next = src[i + 1];
+      if (next === undefined || /\s/.test(next)) {
+        return src.slice(0, i + 1).trim();
+      }
+    }
+  }
+  return src;
 }
 
 export function highlightCode(lang, content) {

@@ -18,6 +18,7 @@
  * エラーがあれば終了コード 1。
  */
 import { readdir, readFile } from "node:fs/promises";
+import { loadAndValidateTranslations } from "./lib/i18n.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -367,6 +368,21 @@ async function main() {
         console.log(`[${mark(true)}] ${row.url}${expanded} （HTTP ${http.status}${extra}）`);
       }
     }
+  }
+
+  printSection("多言語翻訳データ");
+  const allForI18n = withIssueNumbers(
+    [...existing, { file: path.basename(jsonPath), json: issue }].sort((a, b) => a.json.date.localeCompare(b.json.date))
+  );
+  const { map: trMap, errors: i18nErrors } = loadAndValidateTranslations(allForI18n);
+  if (i18nErrors.length) {
+    for (const e of i18nErrors) {
+      console.log(`[${mark(false)}] ${e}`);
+      errors.push(e);
+    }
+  } else {
+    const counts = [...trMap.entries()].map(([l, m]) => `${l}:${m.size}号`).join(" / ");
+    console.log(`[${mark(true)}] 多言語翻訳データの整合性に問題ありません（${counts}）`);
   }
 
   if (warnings.length) {

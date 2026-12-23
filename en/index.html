@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS・HTML Tips — Daily CSS &amp; HTML discoveries for everyday practice.</title>
+  <meta name="description" content="Daily roundups of practical CSS and HTML tips curated from public X posts and technical articles, linking directly back to the original authors.">
+  <link rel="canonical" href="https://hiroogino.github.io/css-tips-news/en/">
+  <link rel="alternate" hreflang="ja" href="https://hiroogino.github.io/css-tips-news/" />
+  <link rel="alternate" hreflang="en" href="https://hiroogino.github.io/css-tips-news/en/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://hiroogino.github.io/css-tips-news/zh-hans/" />
+  <link rel="alternate" hreflang="ko" href="https://hiroogino.github.io/css-tips-news/ko/" />
+  <link rel="alternate" hreflang="x-default" href="https://hiroogino.github.io/css-tips-news/" />
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CSS・HTML Tips">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:title" content="CSS・HTML Tips — Daily CSS &amp; HTML discoveries for everyday practice.">
+  <meta property="og:description" content="Daily roundups of practical CSS and HTML tips curated from public X posts and technical articles, linking directly back to the original authors.">
+  <meta property="og:url" content="https://hiroogino.github.io/css-tips-news/en/">
+  <meta property="og:image" content="https://hiroogino.github.io/css-tips-news/assets/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CSS・HTML Tips — Updated daily. Practical CSS and HTML tips from public posts and articles.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CSS・HTML Tips — Daily CSS &amp; HTML discoveries for everyday practice.">
+  <meta name="twitter:description" content="Daily roundups of practical CSS and HTML tips curated from public X posts and technical articles, linking directly back to the original authors.">
+  <meta name="twitter:image" content="https://hiroogino.github.io/css-tips-news/assets/ogp.png">
+  <meta name="twitter:image:alt" content="CSS・HTML Tips — Updated daily. Practical CSS and HTML tips from public posts and articles.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#EDA318">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;400;500&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap">
+  <style>
+    @font-face {
+      font-family: "Noto Sans Mono CJK JP";
+      src: local("Noto Sans Mono CJK JP"),
+           url("https://cdn.jsdelivr.net/gh/notofonts/noto-cjk@Sans2.004/Sans/Mono/NotoSansMonoCJKjp-Regular.otf") format("opentype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Noto Sans Mono CJK JP";
+      src: local("Noto Sans Mono CJK JP Bold"),
+           local("Noto Sans Mono CJK JP"),
+           url("https://cdn.jsdelivr.net/gh/notofonts/noto-cjk@Sans2.004/Sans/Mono/NotoSansMonoCJKjp-Bold.otf") format("opentype");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+  </style>
+  <link rel="stylesheet" href="../ds/core.css">
+  <link rel="stylesheet" href="../ds/theme-portfolio.css">
+  <link rel="stylesheet" href="../ds/type-media.css">
+  <link rel="stylesheet" href="../ds/components.css">
+  <link rel="stylesheet" href="../site.css">
+  <script>
+    (function () {
+      var date = new URLSearchParams(location.search).get("date");
+      if (!date || !/^d{4}-d{2}-d{2}$/.test(date)) return;
+      var translated = ["2026-12-22","2026-12-23"];
+      if (translated.indexOf(date) !== -1) { location.replace("./" + date + "/"); return; }
+      var all = ["2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-22","2026-12-23"];
+      if (all.indexOf(date) !== -1) location.replace("../" + date + "/");
+    })();
+  </script>
+</head>
+<body data-product-type="media">
+  <a class="site-skip-link" href="#main">Skip to main content</a>
+  <header class="ods-header">
+    <div class="ods-header__bar">
+      <a class="ods-header__brand" href="./index.html">
+        <svg class="ods-header__icon" width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true" focusable="false">
+  <rect x="0.75" y="0.75" width="28.5" height="28.5" rx="7.25" fill="var(--color-bg-icon)" stroke="var(--color-icon-brand)" stroke-width="1.5"></rect>
+  <rect x="8.75" y="7.75" width="12.5" height="14.5" rx="1.25" fill="var(--color-bg-default)" stroke="var(--color-icon-brand)" stroke-width="1.5"></rect>
+  <rect x="11" y="12" width="8" height="2" fill="var(--color-icon-brand)"></rect>
+  <rect x="11" y="16" width="6" height="2" fill="var(--color-icon-brand)"></rect>
+  <circle cx="21.5" cy="8.5" r="2.5" fill="var(--color-mark-dot)"></circle>
+</svg>
+        <span class="ods-header__brand-name">CSS・HTML Tips</span>
+      </a>
+      <div class="ods-header__panel" id="ods-header-menu-media">
+        <nav class="ods-header__nav" aria-label="Primary navigation">
+          <ul class="ods-header__list">
+          <li class="ods-header__item">
+            <a class="ods-header__link ods-header__link--current" href="./index.html" aria-current="page">
+              <span class="ods-header__link-label">Home</span>
+            </a>
+          </li>
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="./articles.html">
+              <span class="ods-header__link-label">Articles</span>
+            </a>
+          </li>
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="./index.html#backnumber">
+              <span class="ods-header__link-label">Back issues</span>
+            </a>
+          </li>
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="./bookmarks.html">
+              <span class="site-header-bookmarks-label">
+                <span class="ods-header__link-label">Favorites</span>
+                <span class="site-bookmark-count" data-bookmark-count hidden></span>
+              </span>
+            </a>
+          </li>
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="./about.html">
+              <span class="ods-header__link-label">About</span>
+            </a>
+          </li>
+          </ul>
+        </nav>
+        <a class="ods-button ods-button--primary ods-header__action" href="./2026-12-23/">Latest issue</a>
+      </div>
+      <details class="site-lang-switcher" data-lang-switcher>
+        <summary class="site-lang-switcher__trigger" aria-label="Switch language: English">
+          <span class="site-lang-switcher__label">English</span>
+          <svg class="site-lang-switcher__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg>
+        </summary>
+        <ul class="site-lang-switcher__menu" aria-label="Language">
+            <li><a class="site-lang-switcher__option" href="../" lang="ja" hreflang="ja">日本語</a></li>
+            <li><a class="site-lang-switcher__option site-lang-switcher__option--current" href="../en/" lang="en" hreflang="en" aria-current="true">English</a></li>
+            <li><a class="site-lang-switcher__option" href="../zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+            <li><a class="site-lang-switcher__option" href="../ko/" lang="ko" hreflang="ko">한국어</a></li>
+        </ul>
+      </details>
+      <button
+        class="ods-header__menu-button"
+        type="button"
+        aria-expanded="false"
+        aria-controls="ods-header-menu-media"
+        aria-label="Open menu"
+      >
+        <span class="ods-header__bars" aria-hidden="true">
+          <span class="ods-header__bar-line"></span>
+          <span class="ods-header__bar-line"></span>
+          <span class="ods-header__bar-line"></span>
+        </span>
+      </button>
+    </div>
+    <div class="ods-header__backdrop"></div>
+  </header>
+  <main id="main">
+    <section class="ods-hero ods-hero--has-note site-hero--top">
+      <div class="ods-hero__inner">
+        <div class="ods-hero__copy">
+          <div class="site-hero-badges">
+            <span class="ods-badge ods-badge--entry">
+              <span class="ods-badge__dot" aria-hidden="true"></span>
+              Updated daily
+            </span>
+            <span class="ods-badge ods-badge--beta">Beta</span>
+          </div>
+          <h1 class="ods-hero__title">
+            <span class="ods-hero__brace" aria-hidden="true">{</span>CSS・<wbr>HTML <wbr>Tips<span class="ods-hero__brace" aria-hidden="true">}</span>
+          </h1>
+          <p class="ods-hero__lead">
+            Practical CSS and HTML tips curated daily from public X posts and technical articles, linking straight back to the original sources.
+          </p>
+          <div class="ods-hero__actions">
+            <a class="ods-button ods-button--primary" href="./2026-12-23/">Read Issue #15</a>
+            <a class="ods-button ods-button--secondary" href="#backnumber">Browse back issues</a>
+          </div>
+        </div>
+        <aside class="ods-hero__note" aria-label="Note about code examples">
+          <p class="site-hero-note-title">About code examples</p>
+          <p class="site-hero-note-text">Code snippets shown here are minimal examples written for clarity. Please refer to each original post or article for authoritative details.</p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="site-untranslated-banner-wrap" data-untranslated-notice data-ja-root="../" hidden>
+      <div class="site-container">
+        <div class="site-untranslated-banner" role="status">
+          <p class="site-untranslated-banner__text" data-untranslated-text></p>
+          <div class="site-untranslated-banner__actions">
+            <a class="ods-link" href="../" hreflang="ja" data-untranslated-link>Read Japanese edition</a>
+            <button class="site-untranslated-banner__close" type="button" data-untranslated-close aria-label="Close">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="site-section" aria-labelledby="latest-heading">
+      <div class="site-container">
+        <div class="site-section__head">
+          <h2 class="ods-heading ods-heading--2" id="latest-heading">Latest: Issue #15 (<span class="site-keep">2026-12-23</span>)</h2>
+          <p class="site-section__lead">8 practical CSS and HTML tips from public X posts (Japanese &amp; English) and linked technical articles over the past 24 hours, covering CSS Gap Decorations, scroll-aware headers with <code class="site-inline-code">scroll-state(scrolled)</code>, <code class="site-inline-code">font-size-adjust</code>, SVG animation performance, dark-mode token architecture, and accessibility in the AI era.</p>
+        </div>
+        <ul class="ods-card-list" style="--ods-card-list-columns: 2">
+          <li>
+            <div class="site-latest-card">
+              <a class="ods-card ods-card--link" href="./2026-12-23/#tip-1">
+                <span class="ods-badge ods-badge--label">New CSS &amp; Browser Features</span>
+                <h3 class="ods-card__title">Draw <wbr>dividers <wbr>inside <wbr>Grid <wbr>and <wbr>Flex <wbr>gaps <wbr>with <wbr><code class="site-inline-code">row-rule</code>, <wbr><code class="site-inline-code">rule-break</code>, <wbr>and <wbr><code class="site-inline-code">rule-inset</code></h3>
+                <p class="ods-card__body">CSS Gap Decorations let you draw divider lines directly inside Grid and Flex <code class="site-inline-code">gap</code> tracks with <code class="site-inline-code">row-rule</code> and <code class="site-inline-code">column-rule</code>, adapting automatically as columns wrap across viewport widths.</p>
+                <p class="ods-card__meta">Code (CSS) · 2 source(s)</p>
+              </a>
+              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=layout">Layout</a><a class="site-category-tag" href="./articles.html?category=visual">Color, Visual &amp; UI</a><a class="site-category-tag" href="./articles.html?category=new-css">New CSS &amp; Browser Features</a></p>
+            </div>
+          </li>
+          <li>
+            <div class="site-latest-card">
+              <a class="ods-card ods-card--link" href="./2026-12-23/#tip-2">
+                <span class="ods-badge ods-badge--label">New CSS &amp; Browser Features</span>
+                <h3 class="ods-card__title">CSS-only <wbr>auto-hiding <wbr>header <wbr>on <wbr>downward <wbr>scroll <wbr>using <wbr><code class="site-inline-code">scroll-state(scrolled)</code></h3>
+                <p class="ods-card__body">From the Chrome team&#39;s CSS Wrapped 2026 case study, <code class="site-inline-code">@container scroll-state(scrolled: bottom)</code> hides the top navigation bar while scrolling down without JavaScript.</p>
+                <p class="ods-card__meta">Code (CSS) · 2 source(s)</p>
+              </a>
+              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=animation">Animation &amp; Transitions</a><a class="site-category-tag" href="./articles.html?category=new-css">New CSS &amp; Browser Features</a><a class="site-category-tag" href="./articles.html?category=a11y">Accessibility</a></p>
+            </div>
+          </li>
+          <li>
+            <div class="site-latest-card">
+              <a class="ods-card ods-card--link" href="./2026-12-23/#tip-3">
+                <span class="ods-badge ods-badge--label">Typography &amp; Animation CSS</span>
+                <h3 class="ods-card__title">Reduce <wbr>visual <wbr>size <wbr>shifts <wbr>between <wbr>web <wbr>fonts <wbr>and <wbr>fallbacks <wbr>with <wbr><code class="site-inline-code">font-size-adjust</code></h3>
+                <p class="ods-card__body">Even at the same <code class="site-inline-code">font-size</code>, web fonts and fallback fonts often differ in lowercase x-height, causing text size and line breaks to jump once the font loads.</p>
+                <p class="ods-card__meta">Code (CSS) · 1 source(s)</p>
+              </a>
+              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=typography">Typography</a></p>
+            </div>
+          </li>
+          <li>
+            <div class="site-latest-card">
+              <a class="ods-card ods-card--link" href="./2026-12-23/#tip-4">
+                <span class="ods-badge ods-badge--label">Typography &amp; Animation CSS</span>
+                <h3 class="ods-card__title">&quot;Geist <wbr>Mono <wbr>Highlight&quot;:<wbr> <wbr>a <wbr>color <wbr>monospace <wbr>font <wbr>that <wbr>syntax-highlights <wbr>code <wbr>in <wbr>pure <wbr>CSS</h3>
+                <p class="ods-card__body">Combining OpenType contextual alternates with color-font tables, the experimental font Geist Mono Highlight colors keywords and strings inside <code class="site-inline-code">&lt;textarea&gt;</code> or <code class="site-inline-code">&lt;pre&gt;</code> using CSS alone.</p>
+                <p class="ods-card__meta">Code (CSS) · 2 source(s)</p>
+              </a>
+              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=typography">Typography</a><a class="site-category-tag" href="./articles.html?category=visual">Color, Visual &amp; UI</a></p>
+            </div>
+          </li>
+          <li>
+            <div class="site-latest-card">
+              <a class="ods-card ods-card--link" href="./2026-12-23/#tip-5">
+                <span class="ods-badge ods-badge--label">Typography &amp; Animation CSS</span>
+                <h3 class="ods-card__title">Keep <wbr>SVG <wbr>background <wbr>animations <wbr>to <wbr><code class="site-inline-code">transform</code> <wbr>and <wbr><code class="site-inline-code">opacity</code>, <wbr>and <wbr>pause <wbr>for <wbr><code class="site-inline-code">prefers-reduced-motion</code></h3>
+                <p class="ods-card__body">When animating background SVGs without JavaScript, animating <code class="site-inline-code">stroke-dashoffset</code> forces per-frame path repainting and increases CPU cost.</p>
+                <p class="ods-card__meta">Code (CSS) · 1 source(s)</p>
+              </a>
+              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=animation">Animation &amp; Transitions</a><a class="site-category-tag" href="./articles.html?category=a11y">Accessibility</a><a class="site-category-tag" href="./articles.html?category=perf-tools">Performance &amp; Tools</a></p>
+            </div>
+          </li>
+          <li>
+            <div class="site-latest-card">
+              <a class="ods-card ods-card--link" href="./2026-12-23/#tip-6">
+                <span class="ods-badge ods-badge--label">Dark Mode Architecture &amp; Implementation</span>
+                <h3 class="ods-card__title">Mapping <wbr>two-tier <wbr>Figma <wbr>color <wbr>tokens <wbr>directly <wbr>to <wbr>CSS <wbr>custom <wbr>properties <wbr>with <wbr><code class="site-inline-code">light-dark()</code></h3>
+                <p class="ods-card__body">A practical guide to avoiding Safari&#39;s unintended Adaptive Dark Mode inversions by mapping Figma&#39;s primitive and semantic color tiers one-to-one into CSS variables and <code class="site-inline-code">light-dark()</code>.</p>
+                <p class="ods-card__meta">Code (CSS) · 2 source(s)</p>
+              </a>
+              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=visual">Color, Visual &amp; UI</a></p>
+            </div>
+          </li>
+          <li>
+            <div class="site-latest-card">
+              <a class="ods-card ods-card--link" href="./2026-12-23/#tip-7">
+                <span class="ods-badge ods-badge--label">Column: Accessibility in the AI Era &amp; 2026 Trends</span>
+                <h3 class="ods-card__title">A <wbr>workflow <wbr>to <wbr>prevent <wbr>&quot;accessibility <wbr>debt&quot; <wbr>from <wbr>AI <wbr>coding <wbr>(Vibe <wbr>Coding)</h3>
+                <p class="ods-card__body">AI coding tools rapidly reproduce inaccessible patterns present in training data, and automated checkers catch only a fraction of those issues.</p>
+                <p class="ods-card__meta">2 source(s)</p>
+              </a>
+              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=column">Column</a><a class="site-category-tag" href="./articles.html?category=a11y">Accessibility</a></p>
+            </div>
+          </li>
+          <li>
+            <div class="site-latest-card">
+              <a class="ods-card ods-card--link" href="./2026-12-23/#tip-8">
+                <span class="ods-badge ods-badge--label">Column: Accessibility in the AI Era &amp; 2026 Trends</span>
+                <h3 class="ods-card__title">2026 <wbr>Web <wbr>Accessibility <wbr>Year <wbr>in <wbr>Review:<wbr> <wbr>one <wbr>year <wbr>after <wbr>the <wbr>European <wbr>Accessibility <wbr>Act <wbr>(EAA)</h3>
+                <p class="ods-card__body">Day 22 of the Accessibility Advent Calendar 2026 reviews key developments in Japan and abroad—including the first year since the EU&#39;s European Accessibility Act (EAA) took effect in June 2025.</p>
+                <p class="ods-card__meta">2 source(s)</p>
+              </a>
+              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=column">Column</a><a class="site-category-tag" href="./articles.html?category=a11y">Accessibility</a></p>
+            </div>
+          </li>
+        </ul>
+        <div class="site-section__actions">
+          <a class="ods-button ods-button--primary" href="./2026-12-23/">Read Issue #15 with code &amp; sources</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="site-section site-section--subtle" id="backnumber" aria-labelledby="backnumber-heading">
+      <div class="site-container site-container--reading">
+        <div class="site-section__head">
+          <h2 class="ods-heading ods-heading--2" id="backnumber-heading">Back issues (15 issues)</h2>
+          <p class="site-section__lead">Chronological archive. Older issues not yet translated link to the Japanese edition.</p>
+        </div>
+        <ul class="ods-list ods-list--date">
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-23">2026-12-23</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="./2026-12-23/">Issue #15 (Latest)</a>
+                <span class="archive-item__count">8 tips</span>
+              </div>
+              <p class="archive-item__sections">New CSS &amp; Browser Features / Typography &amp; Animation CSS / Dark Mode Architecture &amp; Implementation / Column: Accessibility in the AI Era &amp; 2026 Trends</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-22">2026-12-22</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="./2026-12-22/">Issue #14</a>
+                <span class="archive-item__count">9 tips</span>
+              </div>
+              <p class="archive-item__sections">New CSS &amp; Browser Features / Typography &amp; UI CSS / HTML &amp; Accessibility / Column: Revisiting Standard HTML Pitfalls</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-20">2026-12-20</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="../2026-12-20/" hreflang="ja" lang="ja">Issue #13</a> <span class="site-lang-badge">Japanese</span>
+                <span class="archive-item__count">9 tips</span>
+              </div>
+              <p class="archive-item__sections" lang="ja">新しいCSS・ブラウザ機能 / レイアウト・色管理のCSS / HTML・マークアップ・アクセシビリティ / コラム：アクセシビリティと AI 時代の UI 設計</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-19">2026-12-19</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="../2026-12-19/" hreflang="ja" lang="ja">Issue #12</a> <span class="site-lang-badge">Japanese</span>
+                <span class="archive-item__count">8 tips</span>
+              </div>
+              <p class="archive-item__sections" lang="ja">新しいCSS・ブラウザ機能 / タイポグラフィ・レイアウト・UIの小技 / HTML・アクセシビリティ / コラム：アクセシビリティ対応をクライアントに伝える視点</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-18">2026-12-18</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="../2026-12-18/" hreflang="ja" lang="ja">Issue #11</a> <span class="site-lang-badge">Japanese</span>
+                <span class="archive-item__count">8 tips</span>
+              </div>
+              <p class="archive-item__sections" lang="ja">新しいCSS・ブラウザ機能 / レイアウト・表現・遷移のCSS / HTML・アクセシビリティ</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-17">2026-12-17</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="../2026-12-17/" hreflang="ja" lang="ja">Issue #10</a> <span class="site-lang-badge">Japanese</span>
+                <span class="archive-item__count">8 tips</span>
+              </div>
+              <p class="archive-item__sections" lang="ja">Safari 27.3 で先に使える新機能 / 形と装飾 / レイアウト・HTMLの小技</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-16">2026-12-16</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="../2026-12-16/" hreflang="ja" lang="ja">Issue #9</a> <span class="site-lang-badge">Japanese</span>
+                <span class="archive-item__count">7 tips</span>
+              </div>
+              <p class="archive-item__sections" lang="ja">Safari 27.3 の新しいCSS / Safari 27.3 の新しいHTML・UI / 表現・パフォーマンス</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-15">2026-12-15</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="../2026-12-15/" hreflang="ja" lang="ja">Issue #8</a> <span class="site-lang-badge">Japanese</span>
+                <span class="archive-item__count">8 tips</span>
+              </div>
+              <p class="archive-item__sections" lang="ja">HTML・フォーム・アクセシビリティ / CSSの基本テクニック / JavaScript・Next.js</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-14">2026-12-14</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="../2026-12-14/" hreflang="ja" lang="ja">Issue #7</a> <span class="site-lang-badge">Japanese</span>
+                <span class="archive-item__count">7 tips</span>
+              </div>
+              <p class="archive-item__sections" lang="ja">レイアウト・セレクター / SVG・これからのCSS / アクセシビリティ・UI・セキュリティ</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-13">2026-12-13</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="../2026-12-13/" hreflang="ja" lang="ja">Issue #6</a> <span class="site-lang-badge">Japanese</span>
+                <span class="archive-item__count">9 tips</span>
+              </div>
+              <p class="archive-item__sections" lang="ja">文字・レイアウト / XのWeb版の公開CSSから学ぶ / パフォーマンス・ブラウザ対応・ツール</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-12">2026-12-12</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="../2026-12-12/" hreflang="ja" lang="ja">Issue #5</a> <span class="site-lang-badge">Japanese</span>
+                <span class="archive-item__count">9 tips</span>
+              </div>
+              <p class="archive-item__sections" lang="ja">フォーム・レイアウト / アニメーション・メディア / アクセシビリティ・パフォーマンス</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-11">2026-12-11</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="../2026-12-11/" hreflang="ja" lang="ja">Issue #4</a> <span class="site-lang-badge">Japanese</span>
+                <span class="archive-item__count">9 tips</span>
+              </div>
+              <p class="archive-item__sections" lang="ja">アニメーション・文字の見た目 / UIパーツ / 画像・印刷・HTML / ブラウザ・ツールの更新</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-10">2026-12-10</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="../2026-12-10/" hreflang="ja" lang="ja">Issue #3</a> <span class="site-lang-badge">Japanese</span>
+                <span class="archive-item__count">7 tips</span>
+              </div>
+              <p class="archive-item__sections" lang="ja">レイアウト / アクセシビリティ・ブラウザの設定 / ツール / コラム：2026年のCSS振り返り</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-09">2026-12-09</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="../2026-12-09/" hreflang="ja" lang="ja">Issue #2</a> <span class="site-lang-badge">Japanese</span>
+                <span class="archive-item__count">10 tips</span>
+              </div>
+              <p class="archive-item__sections" lang="ja">レイアウト・単位 / 色・見た目 / インタラクション・アニメーション / HTML・パフォーマンス / コラム</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-08">2026-12-08</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="../2026-12-08/" hreflang="ja" lang="ja">Issue #1</a> <span class="site-lang-badge">Japanese</span>
+                <span class="archive-item__count">10 tips</span>
+              </div>
+              <p class="archive-item__sections" lang="ja">新機能・新しめのHTML/CSS / アニメーション / レイアウト・日本語組版</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="ods-footer">
+    <div class="ods-footer__inner">
+      <div class="ods-footer__brand">
+        <p class="ods-footer__name">CSS・HTML Tips</p>
+        <p class="site-footer-thanks">
+          Thank you to all the original authors and contributors<span class="site-footer-sep" aria-hidden="true">｜</span><a class="ods-link" href="./about.html#contact">About &amp; corrections / removal</a>
+        </p>
+      </div>
+      <nav class="ods-footer__nav" aria-label="Footer navigation">
+        <ul class="ods-footer__list">
+          <li class="ods-footer__item"><a class="ods-footer__link" href="./index.html">Home</a></li>
+          <li class="ods-footer__item"><a class="ods-footer__link" href="./articles.html">Articles</a></li>
+          <li class="ods-footer__item"><a class="ods-footer__link" href="./2026-12-23/">Latest (Issue #15)</a></li>
+          <li class="ods-footer__item"><a class="ods-footer__link" href="./about.html">About</a></li>
+        </ul>
+        <a class="ods-button site-share-btn site-share-btn--ink" href="https://x.com/intent/post?text=CSS%E3%83%BBHTML+Tips%0ADaily+roundups+of+practical+CSS+and+HTML+tips+curated+from+public+X+posts+and+technical+articles.&amp;url=https%3A%2F%2Fhiroogino.github.io%2Fcss-tips-news%2Fen%2F&amp;via=hiroHTMLCSSzkzk" target="_blank" rel="noopener noreferrer"><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg><span>Share on X</span></a>
+      </nav>
+      <p class="ods-footer__copyright">© 2026 hiroZkZk</p>
+    </div>
+  </footer>
+  <script type="application/json" id="site-i18n">{"menuOpen":"Open menu","menuClose":"Close menu","copied":"Copied","copyFailed":"Could not copy","bookmarksCountAria":"{count} favorites","viewList":"View list","closeToastAria":"Close notification","close":"Close","bookmarkAdd":"Add to favorites","bookmarkRemove":"Remove from favorites","bookmarkAdded":"Added to favorites","bookmarkRemoved":"Removed from favorites","bookmarksLoading":"Loading favorites...","bookmarksError":"Could not load favorites. Please try again later.","articlesLoading":"Loading articles...","articlesError":"Could not load articles. Please try again later.","all":"All","articlesCount":"{count} articles","unknownCategory":"Category \"{category}\" was not found. Showing all articles.","emptyCategory":"No articles in this category yet.","emptyArticles":"No published articles.","issueShort":"Issue #{n}","metaSep":" · ","untranslatedBadge":"Japanese","untranslatedBanner":"Issue {date} is currently available in Japanese only.","untranslatedBannerLink":"Read Japanese edition"}</script>
+  <script src="../site.js" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3d3f135fa9024616bb56a9a07f6d828e"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
