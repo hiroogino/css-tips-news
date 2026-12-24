@@ -51,7 +51,7 @@ css-tips-news/
 | URL | 表示 |
 | --- | --- |
 | `./` | トップ（最新号カード一覧＋バックナンバー） |
-| `./articles.html` | 公開中の記事一覧。`?category=layout` などでカテゴリ絞り込み |
+| `./articles.html` | 公開中の記事一覧。`?category=layout` でカテゴリ絞り込み、`?q=grid` でキーワード検索 |
 | `./YYYY-MM-DD/` | 指定した日付の号 |
 | `./about.html` | このサイトについて |
 | `./bookmarks.html` | このブラウザのお気に入り |

@@ -887,11 +887,37 @@ export function renderArticlesPage(latestForLang, articlesIndex, { lang = DEFAUL
           data-articles-src="./data/articles.json"
           data-latest-href="${esc(latestHref)}"
         >
+          <form class="site-articles-search" role="search" data-articles-search hidden>
+            <label class="site-sr-only" for="articles-search">${esc(dict.articles.searchLabel)}</label>
+            <div class="site-articles-search__field">
+              <input
+                class="site-articles-search__input"
+                id="articles-search"
+                type="search"
+                name="q"
+                autocomplete="off"
+                enterkeyhint="search"
+                placeholder="${esc(dict.articles.searchPlaceholder)}"
+                data-articles-search-input
+              >
+              <button
+                class="site-articles-search__clear"
+                type="button"
+                hidden
+                data-articles-search-clear
+                aria-label="${esc(dict.articles.searchClear)}"
+              ><span aria-hidden="true">×</span></button>
+            </div>
+          </form>
           <div class="site-filter-bar" role="group" aria-label="${esc(dict.articles.filterAria)}" data-articles-filters>
 ${renderArticleFilterChips(articles, dict)}
           </div>
           <p class="site-articles-count" data-articles-count>${esc(fmt(dict.articles.count, { count: articles.length }))}</p>
           <p class="site-articles-status" data-articles-status hidden></p>
+          <div class="site-articles-empty" data-articles-empty hidden>
+            <p data-articles-empty-message>${esc(dict.articles.emptySearch)}</p>
+            <button class="ods-button ods-button--secondary" type="button" data-articles-empty-clear>${esc(dict.articles.clearFilters)}</button>
+          </div>
           <noscript>
             <p class="site-articles-status">${esc(dict.articles.noscript)}</p>
             <ul class="site-articles-list">

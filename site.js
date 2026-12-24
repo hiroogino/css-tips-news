@@ -29,6 +29,11 @@
     untranslatedBannerLink: "日本語版で読む",
     backToTopAria: "ページ上部へ戻る",
     loadMore: "もっと見る（残り {n} 件）",
+    searchLabel: "記事を検索",
+    searchPlaceholder: "キーワード・プロパティ名で検索（例：grid, popover）",
+    searchClear: "検索をクリア",
+    emptySearch: "該当する記事がありません",
+    clearFilters: "条件をクリア",
   };
 
   let I18N = DEFAULT_I18N;
@@ -632,10 +637,25 @@
 
   const articlesRoot = document.querySelector("[data-articles-root]");
 
-  const articlesPageHref = (categoryId) => {
-    const path = "articles.html";
-    if (!categoryId) return path;
-    return `${path}?category=${encodeURIComponent(categoryId)}`;
+  const articlesPageHref = (categoryId, query = "") => {
+    const params = new URLSearchParams();
+    const q = String(query ?? "");
+    if (q.trim()) params.set("q", q);
+    if (categoryId) params.set("category", categoryId);
+    const qs = params.toString();
+    return qs ? `articles.html?${qs}` : "articles.html";
+  };
+
+  const normalizeSearchText = (value) => String(value ?? "").normalize("NFKC").toLowerCase();
+
+  const splitSearchTerms = (query) =>
+    normalizeSearchText(query)
+      .split(/[\s\u3000]+/u)
+      .filter(Boolean);
+
+  const queryForUrl = (query) => {
+    const value = String(query ?? "");
+    return value.trim() ? value : "";
   };
 
   const renderArticlesPage = async () => {
@@ -646,9 +666,16 @@
     const listEl = articlesRoot.querySelector("[data-articles-list]");
     const loadMoreBtn = articlesRoot.querySelector("[data-articles-load-more]");
     const loadMoreWrap = articlesRoot.querySelector("[data-articles-load-more-wrap]");
+    const searchForm = articlesRoot.querySelector("[data-articles-search]");
+    const searchInput = articlesRoot.querySelector("[data-articles-search-input]");
+    const searchClearBtn = articlesRoot.querySelector("[data-articles-search-clear]");
+    const emptyEl = articlesRoot.querySelector("[data-articles-empty]");
+    const emptyClearBtn = articlesRoot.querySelector("[data-articles-empty-clear]");
     const articlesSrc = articlesRoot.getAttribute("data-articles-src") || "./data/articles.json";
     const ARTICLES_PAGE_SIZE = 24;
     let visibleLimit = ARTICLES_PAGE_SIZE;
+    let selectedCategory = "";
+    let searchQuery = "";
 
     const setLoadMoreVisible = (visible, remaining = 0) => {
       if (loadMoreBtn instanceof HTMLButtonElement) {
@@ -736,9 +763,55 @@
       return { id: "", unknown: true, raw };
     };
 
-    const applyFilter = (categoryId, { unknown = false, unknownRaw = "" } = {}) => {
+    const readRequestedQuery = () => new URLSearchParams(location.search).get("q") ?? "";
+
+    const articleSearchHaystack = (article) => {
+      const labels = Array.isArray(article.categories)
+        ? article.categories.map((id) => categoryLabels.get(id) || id)
+        : [];
+      return normalizeSearchText([article.title, article.summary, ...labels].filter(Boolean).join(" "));
+    };
+
+    const articleMatchesQuery = (article, terms) => {
+      if (terms.length === 0) return true;
+      const haystack = articleSearchHaystack(article);
+      return terms.every((term) => haystack.includes(term));
+    };
+
+    const syncSearchClearButton = () => {
+      if (!(searchClearBtn instanceof HTMLButtonElement) || !(searchInput instanceof HTMLInputElement)) return;
+      searchClearBtn.hidden = searchInput.value.length === 0;
+    };
+
+    const setEmptyStateVisible = (visible) => {
+      if (emptyEl instanceof HTMLElement) emptyEl.hidden = !visible;
+    };
+
+    const revealFilteredCards = () => {
+      refreshCardReveal();
+      requestAnimationFrame(() => {
+        refreshCardReveal();
+        const viewportH = window.innerHeight || 0;
+        document.querySelectorAll(".site-article-card").forEach((card) => {
+          if (!(card instanceof HTMLElement)) return;
+          if (card.closest("[hidden]")) return;
+          if (!card.classList.contains("is-card-pending")) return;
+          const rect = card.getBoundingClientRect();
+          if (rect.bottom > 0 && rect.top < viewportH) {
+            card.classList.remove("is-card-pending", "is-card-revealing");
+            card.style.removeProperty("opacity");
+            card.style.removeProperty("transform");
+          }
+        });
+      });
+    };
+
+    const applyFilter = (categoryId, { unknown = false, unknownRaw = "", query = searchQuery } = {}) => {
       visibleLimit = ARTICLES_PAGE_SIZE;
       const selected = categoryId && validIds.has(categoryId) ? categoryId : "";
+      selectedCategory = selected;
+      searchQuery = String(query ?? "");
+      const terms = splitSearchTerms(searchQuery);
       if (filtersEl instanceof HTMLElement) {
         filtersEl.querySelectorAll("[data-category-filter]").forEach((btn) => {
           if (!(btn instanceof HTMLButtonElement)) return;
@@ -747,21 +820,36 @@
         });
       }
 
-      const visible = selected
-        ? published.filter((a) => Array.isArray(a.categories) && a.categories.includes(selected))
-        : published;
+      const visible = published.filter((article) => {
+        if (selected && !(Array.isArray(article.categories) && article.categories.includes(selected))) {
+          return false;
+        }
+        return articleMatchesQuery(article, terms);
+      });
 
       if (countEl instanceof HTMLElement) {
         countEl.textContent = t("articlesCount", { count: visible.length });
       }
 
+      const hasActiveFilters = Boolean(selected) || terms.length > 0;
       if (unknown) {
         showStatus(t("unknownCategory", { category: unknownRaw }));
+        setEmptyStateVisible(false);
+      } else if (visible.length === 0 && hasActiveFilters) {
+        if (statusEl instanceof HTMLElement) {
+          statusEl.hidden = true;
+          statusEl.textContent = "";
+        }
+        setEmptyStateVisible(true);
       } else if (visible.length === 0) {
-        showStatus(selected ? t("emptyCategory") : t("emptyArticles"));
+        showStatus(t("emptyArticles"));
+        setEmptyStateVisible(false);
       } else if (statusEl instanceof HTMLElement) {
         statusEl.hidden = true;
         statusEl.textContent = "";
+        setEmptyStateVisible(false);
+      } else {
+        setEmptyStateVisible(false);
       }
 
       if (!(listEl instanceof HTMLElement)) {
@@ -830,29 +918,90 @@
         listEl.appendChild(li);
       }
       applyArticlesPaging();
-      refreshCardReveal();
+      revealFilteredCards();
     };
 
-    const writeCategoryUrl = (categoryId, mode) => {
-      const next = articlesPageHref(categoryId);
+    const writeArticlesUrl = (categoryId, query, mode) => {
+      const next = articlesPageHref(categoryId, queryForUrl(query));
       const current = `${location.pathname.split("/").pop() || "articles.html"}${location.search}`;
       if (current !== next) {
-        if (mode === "replace") history.replaceState({ category: categoryId || "" }, "", next);
-        else history.pushState({ category: categoryId || "" }, "", next);
+        const state = { category: categoryId || "", q: queryForUrl(query) };
+        if (mode === "replace") history.replaceState(state, "", next);
+        else history.pushState(state, "", next);
       }
       syncSwitcherQuery();
     };
 
+    const applySearchQuery = (query, { syncInput = false } = {}) => {
+      searchQuery = String(query ?? "");
+      if (syncInput && searchInput instanceof HTMLInputElement) searchInput.value = searchQuery;
+      syncSearchClearButton();
+    };
+
     const syncFromLocation = (mode = "none") => {
       const requested = readRequestedCategory();
-      applyFilter(requested.id, { unknown: requested.unknown, unknownRaw: requested.raw || "" });
-      if (requested.unknown && mode !== "none") writeCategoryUrl("", "replace");
-      else if (!requested.unknown && requested.id === "" && location.search && mode !== "none") {
-        writeCategoryUrl("", "replace");
+      const requestedQuery = readRequestedQuery();
+      applySearchQuery(requestedQuery, { syncInput: true });
+      applyFilter(requested.id, {
+        unknown: requested.unknown,
+        unknownRaw: requested.raw || "",
+        query: requestedQuery,
+      });
+      if (mode !== "none") {
+        const nextCategory = requested.unknown ? "" : requested.id;
+        writeArticlesUrl(nextCategory, requestedQuery, "replace");
       } else {
         syncSwitcherQuery();
       }
     };
+
+    if (searchForm instanceof HTMLFormElement) {
+      searchForm.hidden = false;
+      searchForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+      });
+    }
+    if (searchInput instanceof HTMLInputElement) {
+      searchInput.placeholder = t("searchPlaceholder");
+      const searchLabel = searchForm?.querySelector("label[for='articles-search']");
+      if (searchLabel) searchLabel.textContent = t("searchLabel");
+    }
+    if (searchClearBtn instanceof HTMLButtonElement) {
+      searchClearBtn.setAttribute("aria-label", t("searchClear"));
+    }
+    if (emptyEl instanceof HTMLElement) {
+      const emptyMessage = emptyEl.querySelector("[data-articles-empty-message]");
+      if (emptyMessage) emptyMessage.textContent = t("emptySearch");
+    }
+    if (emptyClearBtn instanceof HTMLButtonElement) {
+      emptyClearBtn.textContent = t("clearFilters");
+    }
+
+    if (searchInput instanceof HTMLInputElement) {
+      searchInput.addEventListener("input", () => {
+        applySearchQuery(searchInput.value);
+        writeArticlesUrl(selectedCategory, searchQuery, "replace");
+        applyFilter(selectedCategory, { query: searchQuery });
+      });
+    }
+
+    if (searchClearBtn instanceof HTMLButtonElement) {
+      searchClearBtn.addEventListener("click", () => {
+        applySearchQuery("", { syncInput: true });
+        writeArticlesUrl(selectedCategory, "", "replace");
+        applyFilter(selectedCategory, { query: "" });
+        if (searchInput instanceof HTMLInputElement) searchInput.focus();
+      });
+    }
+
+    if (emptyClearBtn instanceof HTMLButtonElement) {
+      emptyClearBtn.addEventListener("click", () => {
+        applySearchQuery("", { syncInput: true });
+        writeArticlesUrl("", "", "replace");
+        applyFilter("", { query: "" });
+        if (searchInput instanceof HTMLInputElement) searchInput.focus();
+      });
+    }
 
     if (filtersEl instanceof HTMLElement) {
       filtersEl.addEventListener("click", (event) => {
@@ -861,8 +1010,8 @@
         const btn = target.closest("[data-category-filter]");
         if (!(btn instanceof HTMLButtonElement)) return;
         const id = btn.getAttribute("data-category-filter") || "";
-        writeCategoryUrl(id, "push");
-        applyFilter(id);
+        writeArticlesUrl(id, searchQuery, "push");
+        applyFilter(id, { query: searchQuery });
       });
     }
 
@@ -870,7 +1019,7 @@
       loadMoreBtn.addEventListener("click", () => {
         visibleLimit += ARTICLES_PAGE_SIZE;
         applyArticlesPaging();
-        refreshCardReveal();
+        revealFilteredCards();
       });
     }
 
@@ -879,13 +1028,7 @@
       syncFromLocation("none");
     });
 
-    const initial = readRequestedCategory();
-    applyFilter(initial.id, { unknown: initial.unknown, unknownRaw: initial.raw || "" });
-    if (initial.unknown || ((new URLSearchParams(location.search).get("category") ?? "") === "" && location.search)) {
-      writeCategoryUrl("", "replace");
-    } else {
-      syncSwitcherQuery();
-    }
+    syncFromLocation("replace");
   };
 
   const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;

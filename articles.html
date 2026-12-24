@@ -164,6 +164,28 @@
           data-articles-src="./data/articles.json"
           data-latest-href="./2026-12-24/"
         >
+          <form class="site-articles-search" role="search" data-articles-search hidden>
+            <label class="site-sr-only" for="articles-search">記事を検索</label>
+            <div class="site-articles-search__field">
+              <input
+                class="site-articles-search__input"
+                id="articles-search"
+                type="search"
+                name="q"
+                autocomplete="off"
+                enterkeyhint="search"
+                placeholder="キーワード・プロパティ名で検索（例：grid, popover）"
+                data-articles-search-input
+              >
+              <button
+                class="site-articles-search__clear"
+                type="button"
+                hidden
+                data-articles-search-clear
+                aria-label="検索をクリア"
+              ><span aria-hidden="true">×</span></button>
+            </div>
+          </form>
           <div class="site-filter-bar" role="group" aria-label="カテゴリで絞り込む" data-articles-filters>
             <button class="site-filter-chip" type="button" data-category-filter="" aria-pressed="true">すべて (135)</button>
             <button class="site-filter-chip" type="button" data-category-filter="new-css" aria-pressed="false">新しいCSS・ブラウザ機能 (48)</button>
@@ -178,8 +200,12 @@
           </div>
           <p class="site-articles-count" data-articles-count>135件の記事</p>
           <p class="site-articles-status" data-articles-status hidden></p>
+          <div class="site-articles-empty" data-articles-empty hidden>
+            <p data-articles-empty-message>該当する記事がありません</p>
+            <button class="ods-button ods-button--secondary" type="button" data-articles-empty-clear>条件をクリア</button>
+          </div>
           <noscript>
-            <p class="site-articles-status">カテゴリでの絞り込みには JavaScript が必要です。以下は公開中の記事一覧です。</p>
+            <p class="site-articles-status">カテゴリでの絞り込みと検索には JavaScript が必要です。以下は公開中の記事一覧です。</p>
             <ul class="site-articles-list">
             <li>
               <article class="ods-card site-article-card">
@@ -1294,7 +1320,7 @@
   <button class="site-back-to-top" type="button" hidden inert data-back-to-top aria-label="ページ上部へ戻る">
     <svg class="site-back-to-top__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg>
   </button>
-  <script type="application/json" id="site-i18n">{"menuOpen":"メニューを開く","menuClose":"メニューを閉じる","copied":"コピーしました","copyFailed":"コピーできませんでした","bookmarksCountAria":"お気に入り {count}件","viewList":"一覧を見る","closeToastAria":"通知を閉じる","close":"閉じる","bookmarkAdd":"お気に入りに追加","bookmarkRemove":"お気に入りから外す","bookmarkAdded":"お気に入りに追加しました","bookmarkRemoved":"お気に入りから外しました","bookmarksLoading":"お気に入りを読み込んでいます。","bookmarksError":"お気に入りの一覧を読み込めませんでした。時間をおいて再度お試しください。","articlesLoading":"記事一覧を読み込んでいます。","articlesError":"記事一覧を読み込めませんでした。時間をおいて再度お試しください。","all":"すべて","articlesCount":"{count}件の記事","unknownCategory":"指定されたカテゴリ「{category}」は見つからなかったため、すべての記事を表示しています。","emptyCategory":"このカテゴリの記事はまだありません。","emptyArticles":"公開中の記事はありません。","issueShort":"第{n}号","metaSep":" ・ ","untranslatedBadge":"日本語","untranslatedBanner":"{date} 号は現在日本語版のみ公開しています。","untranslatedBannerLink":"日本語版で読む","backToTopAria":"ページ上部へ戻る","loadMore":"もっと見る（残り {n} 件）"}</script>
+  <script type="application/json" id="site-i18n">{"menuOpen":"メニューを開く","menuClose":"メニューを閉じる","copied":"コピーしました","copyFailed":"コピーできませんでした","bookmarksCountAria":"お気に入り {count}件","viewList":"一覧を見る","closeToastAria":"通知を閉じる","close":"閉じる","bookmarkAdd":"お気に入りに追加","bookmarkRemove":"お気に入りから外す","bookmarkAdded":"お気に入りに追加しました","bookmarkRemoved":"お気に入りから外しました","bookmarksLoading":"お気に入りを読み込んでいます。","bookmarksError":"お気に入りの一覧を読み込めませんでした。時間をおいて再度お試しください。","articlesLoading":"記事一覧を読み込んでいます。","articlesError":"記事一覧を読み込めませんでした。時間をおいて再度お試しください。","all":"すべて","articlesCount":"{count}件の記事","unknownCategory":"指定されたカテゴリ「{category}」は見つからなかったため、すべての記事を表示しています。","emptyCategory":"このカテゴリの記事はまだありません。","emptyArticles":"公開中の記事はありません。","issueShort":"第{n}号","metaSep":" ・ ","untranslatedBadge":"日本語","untranslatedBanner":"{date} 号は現在日本語版のみ公開しています。","untranslatedBannerLink":"日本語版で読む","backToTopAria":"ページ上部へ戻る","loadMore":"もっと見る（残り {n} 件）","searchLabel":"記事を検索","searchPlaceholder":"キーワード・プロパティ名で検索（例：grid, popover）","searchClear":"検索をクリア","emptySearch":"該当する記事がありません","clearFilters":"条件をクリア"}</script>
   <script src="./site.js" defer></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3d3f135fa9024616bb56a9a07f6d828e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
