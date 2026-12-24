@@ -54,8 +54,6 @@ const BOOKMARK_HEART_ICON = `<svg class="site-bookmark-toggle__icon" width="20" 
 
 const BACK_TO_TOP_ICON = `<svg class="site-back-to-top__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg>`;
 
-const GSAP_VERSION = "3.15.1";
-
 export function absUrl(pathname) {
   const p = pathname.startsWith("/") ? pathname : `/${pathname}`;
   if (p === "/") return `${SITE_ORIGIN}/`;
@@ -377,8 +375,6 @@ function renderFooter({ lang, dict, siteDepth, langDepth, latest }) {
   </footer>
 ${renderBackToTop(dict)}
   <script type="application/json" id="site-i18n">${safeJsonForScript(dict.js)}</script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@${GSAP_VERSION}/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@${GSAP_VERSION}/dist/ScrollTrigger.min.js" defer></script>
   <script src="${base}site.js" defer></script>
 ${analytics ? `  ${analytics}\n` : ""}</body>
 </html>
@@ -903,6 +899,9 @@ ${renderArticlesNoscriptList(articles, dict)}
             </ul>
           </noscript>
           <ul class="site-articles-list" data-articles-list hidden></ul>
+          <div class="site-articles-load-more-wrap" data-articles-load-more-wrap hidden>
+            <button class="ods-button ods-button--secondary site-articles-load-more" type="button" data-articles-load-more hidden></button>
+          </div>
         </div>
       </div>
     </div>`;

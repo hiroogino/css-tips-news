@@ -152,6 +152,7 @@
     "untranslatedBadge": "일본어",
     "untranslatedBanner": "{date} 호는 현재 일본어판만 제공됩니다.",
     "untranslatedBannerLink": "일본어판으로 읽기",
-    "backToTopAria": "맨 위로 이동"
+    "backToTopAria": "맨 위로 이동",
+    "loadMore": "더 보기 ({n}개 남음)"
   }
 }
