@@ -640,8 +640,11 @@
   const articlesPageHref = (categoryId, query = "") => {
     const params = new URLSearchParams();
     const q = String(query ?? "");
-    if (q.trim()) params.set("q", q);
-    if (categoryId) params.set("category", categoryId);
+    if (q.trim()) {
+      params.set("q", q);
+    } else if (categoryId) {
+      params.set("category", categoryId);
+    }
     const qs = params.toString();
     return qs ? `articles.html?${qs}` : "articles.html";
   };
@@ -657,6 +660,8 @@
     const value = String(query ?? "");
     return value.trim() ? value : "";
   };
+
+  const isSearchActive = (query) => splitSearchTerms(query).length > 0;
 
   const renderArticlesPage = async () => {
     if (!(articlesRoot instanceof HTMLElement)) return;
@@ -806,12 +811,22 @@
       });
     };
 
+    const syncSearchChrome = (searching) => {
+      articlesRoot.classList.toggle("is-searching", searching);
+      if (filtersEl instanceof HTMLElement) filtersEl.hidden = searching;
+      if (emptyClearBtn instanceof HTMLButtonElement) {
+        emptyClearBtn.textContent = searching ? t("searchClear") : t("clearFilters");
+      }
+    };
+
     const applyFilter = (categoryId, { unknown = false, unknownRaw = "", query = searchQuery } = {}) => {
       visibleLimit = ARTICLES_PAGE_SIZE;
       const selected = categoryId && validIds.has(categoryId) ? categoryId : "";
       selectedCategory = selected;
       searchQuery = String(query ?? "");
       const terms = splitSearchTerms(searchQuery);
+      const searching = terms.length > 0;
+      syncSearchChrome(searching);
       if (filtersEl instanceof HTMLElement) {
         filtersEl.querySelectorAll("[data-category-filter]").forEach((btn) => {
           if (!(btn instanceof HTMLButtonElement)) return;
@@ -821,7 +836,7 @@
       }
 
       const visible = published.filter((article) => {
-        if (selected && !(Array.isArray(article.categories) && article.categories.includes(selected))) {
+        if (!searching && selected && !(Array.isArray(article.categories) && article.categories.includes(selected))) {
           return false;
         }
         return articleMatchesQuery(article, terms);
@@ -831,8 +846,8 @@
         countEl.textContent = t("articlesCount", { count: visible.length });
       }
 
-      const hasActiveFilters = Boolean(selected) || terms.length > 0;
-      if (unknown) {
+      const hasActiveFilters = Boolean(selected) || searching;
+      if (unknown && !searching) {
         showStatus(t("unknownCategory", { category: unknownRaw }));
         setEmptyStateVisible(false);
       } else if (visible.length === 0 && hasActiveFilters) {
@@ -996,9 +1011,15 @@
 
     if (emptyClearBtn instanceof HTMLButtonElement) {
       emptyClearBtn.addEventListener("click", () => {
+        const searching = isSearchActive(searchQuery);
         applySearchQuery("", { syncInput: true });
-        writeArticlesUrl("", "", "replace");
-        applyFilter("", { query: "" });
+        if (searching) {
+          writeArticlesUrl(selectedCategory, "", "replace");
+          applyFilter(selectedCategory, { query: "" });
+        } else {
+          writeArticlesUrl("", "", "replace");
+          applyFilter("", { query: "" });
+        }
         if (searchInput instanceof HTMLInputElement) searchInput.focus();
       });
     }

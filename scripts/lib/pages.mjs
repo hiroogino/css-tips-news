@@ -912,7 +912,7 @@ export function renderArticlesPage(latestForLang, articlesIndex, { lang = DEFAUL
           <div class="site-filter-bar" role="group" aria-label="${esc(dict.articles.filterAria)}" data-articles-filters>
 ${renderArticleFilterChips(articles, dict)}
           </div>
-          <p class="site-articles-count" data-articles-count>${esc(fmt(dict.articles.count, { count: articles.length }))}</p>
+          <p class="site-articles-count" data-articles-count aria-live="polite">${esc(fmt(dict.articles.count, { count: articles.length }))}</p>
           <p class="site-articles-status" data-articles-status hidden></p>
           <div class="site-articles-empty" data-articles-empty hidden>
             <p data-articles-empty-message>${esc(dict.articles.emptySearch)}</p>
