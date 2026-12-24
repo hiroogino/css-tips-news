@@ -81,8 +81,13 @@
     "filterAria": "カテゴリで絞り込む",
     "all": "すべて",
     "count": "{count}件の記事",
-    "noscript": "カテゴリでの絞り込みには JavaScript が必要です。以下は公開中の記事一覧です。",
-    "issueShort": "第{n}号"
+    "noscript": "カテゴリでの絞り込みと検索には JavaScript が必要です。以下は公開中の記事一覧です。",
+    "issueShort": "第{n}号",
+    "searchLabel": "記事を検索",
+    "searchPlaceholder": "キーワード・プロパティ名で検索（例：grid, popover）",
+    "searchClear": "検索をクリア",
+    "emptySearch": "該当する記事がありません",
+    "clearFilters": "条件をクリア"
   },
   "bookmarks": {
     "pageTitle": "お気に入り｜{siteName}",
@@ -153,6 +158,11 @@
     "untranslatedBanner": "{date} 号は現在日本語版のみ公開しています。",
     "untranslatedBannerLink": "日本語版で読む",
     "backToTopAria": "ページ上部へ戻る",
-    "loadMore": "もっと見る（残り {n} 件）"
+    "loadMore": "もっと見る（残り {n} 件）",
+    "searchLabel": "記事を検索",
+    "searchPlaceholder": "キーワード・プロパティ名で検索（例：grid, popover）",
+    "searchClear": "検索をクリア",
+    "emptySearch": "該当する記事がありません",
+    "clearFilters": "条件をクリア"
   }
 }

@@ -81,8 +81,13 @@
     "filterAria": "Filter by category",
     "all": "All",
     "count": "{count} articles",
-    "noscript": "JavaScript is required to filter by category. All published articles are listed below.",
-    "issueShort": "Issue #{n}"
+    "noscript": "JavaScript is required to filter and search articles. All published articles are listed below.",
+    "issueShort": "Issue #{n}",
+    "searchLabel": "Search articles",
+    "searchPlaceholder": "Search keywords or properties (e.g. grid, popover)",
+    "searchClear": "Clear search",
+    "emptySearch": "No matching articles found.",
+    "clearFilters": "Clear filters"
   },
   "bookmarks": {
     "pageTitle": "Favorites | {siteName}",
@@ -153,6 +158,11 @@
     "untranslatedBanner": "Issue {date} is currently available in Japanese only.",
     "untranslatedBannerLink": "Read Japanese edition",
     "backToTopAria": "Back to top",
-    "loadMore": "Show more ({n} remaining)"
+    "loadMore": "Show more ({n} remaining)",
+    "searchLabel": "Search articles",
+    "searchPlaceholder": "Search keywords or properties (e.g. grid, popover)",
+    "searchClear": "Clear search",
+    "emptySearch": "No matching articles found.",
+    "clearFilters": "Clear filters"
   }
 }

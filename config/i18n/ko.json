@@ -81,8 +81,13 @@
     "filterAria": "카테고리 필터",
     "all": "전체",
     "count": "총 {count}건의 글",
-    "noscript": "카테고리 필터를 사용하려면 JavaScript가 필요합니다. 아래는 공개 중인 전체 글 목록입니다.",
-    "issueShort": "제{n}호"
+    "noscript": "카테고리 필터와 검색을 사용하려면 JavaScript가 필요합니다. 아래는 공개 중인 전체 글 목록입니다.",
+    "issueShort": "제{n}호",
+    "searchLabel": "기사 검색",
+    "searchPlaceholder": "키워드·속성명으로 검색 (예: grid, popover)",
+    "searchClear": "검색 지우기",
+    "emptySearch": "일치하는 기사가 없습니다.",
+    "clearFilters": "조건 초기화"
   },
   "bookmarks": {
     "pageTitle": "즐겨찾기 | {siteName}",
@@ -153,6 +158,11 @@
     "untranslatedBanner": "{date} 호는 현재 일본어판만 제공됩니다.",
     "untranslatedBannerLink": "일본어판으로 읽기",
     "backToTopAria": "맨 위로 이동",
-    "loadMore": "더 보기 ({n}개 남음)"
+    "loadMore": "더 보기 ({n}개 남음)",
+    "searchLabel": "기사 검색",
+    "searchPlaceholder": "키워드·속성명으로 검색 (예: grid, popover)",
+    "searchClear": "검색 지우기",
+    "emptySearch": "일치하는 기사가 없습니다.",
+    "clearFilters": "조건 초기화"
   }
 }

@@ -164,6 +164,28 @@
           data-articles-src="./data/articles.json"
           data-latest-href="./2026-12-23/"
         >
+          <form class="site-articles-search" role="search" data-articles-search hidden>
+            <label class="site-sr-only" for="articles-search">Search articles</label>
+            <div class="site-articles-search__field">
+              <input
+                class="site-articles-search__input"
+                id="articles-search"
+                type="search"
+                name="q"
+                autocomplete="off"
+                enterkeyhint="search"
+                placeholder="Search keywords or properties (e.g. grid, popover)"
+                data-articles-search-input
+              >
+              <button
+                class="site-articles-search__clear"
+                type="button"
+                hidden
+                data-articles-search-clear
+                aria-label="Clear search"
+              ><span aria-hidden="true">×</span></button>
+            </div>
+          </form>
           <div class="site-filter-bar" role="group" aria-label="Filter by category" data-articles-filters>
             <button class="site-filter-chip" type="button" data-category-filter="" aria-pressed="true">All (135)</button>
             <button class="site-filter-chip" type="button" data-category-filter="new-css" aria-pressed="false">New CSS &amp; Browser Features (48)</button>
@@ -178,8 +200,12 @@
           </div>
           <p class="site-articles-count" data-articles-count>135 articles</p>
           <p class="site-articles-status" data-articles-status hidden></p>
+          <div class="site-articles-empty" data-articles-empty hidden>
+            <p data-articles-empty-message>No matching articles found.</p>
+            <button class="ods-button ods-button--secondary" type="button" data-articles-empty-clear>Clear filters</button>
+          </div>
           <noscript>
-            <p class="site-articles-status">JavaScript is required to filter by category. All published articles are listed below.</p>
+            <p class="site-articles-status">JavaScript is required to filter and search articles. All published articles are listed below.</p>
             <ul class="site-articles-list">
             <li>
               <article class="ods-card site-article-card">
@@ -1294,7 +1320,7 @@
   <button class="site-back-to-top" type="button" hidden inert data-back-to-top aria-label="Back to top">
     <svg class="site-back-to-top__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg>
   </button>
-  <script type="application/json" id="site-i18n">{"menuOpen":"Open menu","menuClose":"Close menu","copied":"Copied","copyFailed":"Could not copy","bookmarksCountAria":"{count} favorites","viewList":"View list","closeToastAria":"Close notification","close":"Close","bookmarkAdd":"Add to favorites","bookmarkRemove":"Remove from favorites","bookmarkAdded":"Added to favorites","bookmarkRemoved":"Removed from favorites","bookmarksLoading":"Loading favorites...","bookmarksError":"Could not load favorites. Please try again later.","articlesLoading":"Loading articles...","articlesError":"Could not load articles. Please try again later.","all":"All","articlesCount":"{count} articles","unknownCategory":"Category \"{category}\" was not found. Showing all articles.","emptyCategory":"No articles in this category yet.","emptyArticles":"No published articles.","issueShort":"Issue #{n}","metaSep":" · ","untranslatedBadge":"Japanese","untranslatedBanner":"Issue {date} is currently available in Japanese only.","untranslatedBannerLink":"Read Japanese edition","backToTopAria":"Back to top","loadMore":"Show more ({n} remaining)"}</script>
+  <script type="application/json" id="site-i18n">{"menuOpen":"Open menu","menuClose":"Close menu","copied":"Copied","copyFailed":"Could not copy","bookmarksCountAria":"{count} favorites","viewList":"View list","closeToastAria":"Close notification","close":"Close","bookmarkAdd":"Add to favorites","bookmarkRemove":"Remove from favorites","bookmarkAdded":"Added to favorites","bookmarkRemoved":"Removed from favorites","bookmarksLoading":"Loading favorites...","bookmarksError":"Could not load favorites. Please try again later.","articlesLoading":"Loading articles...","articlesError":"Could not load articles. Please try again later.","all":"All","articlesCount":"{count} articles","unknownCategory":"Category \"{category}\" was not found. Showing all articles.","emptyCategory":"No articles in this category yet.","emptyArticles":"No published articles.","issueShort":"Issue #{n}","metaSep":" · ","untranslatedBadge":"Japanese","untranslatedBanner":"Issue {date} is currently available in Japanese only.","untranslatedBannerLink":"Read Japanese edition","backToTopAria":"Back to top","loadMore":"Show more ({n} remaining)","searchLabel":"Search articles","searchPlaceholder":"Search keywords or properties (e.g. grid, popover)","searchClear":"Clear search","emptySearch":"No matching articles found.","clearFilters":"Clear filters"}</script>
   <script src="../site.js" defer></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3d3f135fa9024616bb56a9a07f6d828e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

@@ -81,8 +81,13 @@
     "filterAria": "按分类筛选",
     "all": "全部",
     "count": "共 {count} 篇文章",
-    "noscript": "按分类筛选需要启用 JavaScript。以下为已发布的文章列表。",
-    "issueShort": "第{n}期"
+    "noscript": "按分类筛选和搜索需要启用 JavaScript。以下为已发布的文章列表。",
+    "issueShort": "第{n}期",
+    "searchLabel": "搜索文章",
+    "searchPlaceholder": "按关键词或属性名搜索（如 grid, popover）",
+    "searchClear": "清除搜索",
+    "emptySearch": "没有找到匹配的文章。",
+    "clearFilters": "清除条件"
   },
   "bookmarks": {
     "pageTitle": "收藏｜{siteName}",
@@ -153,6 +158,11 @@
     "untranslatedBanner": "{date} 期目前仅提供日语版。",
     "untranslatedBannerLink": "查看日语版",
     "backToTopAria": "返回顶部",
-    "loadMore": "加载更多（剩余 {n} 篇）"
+    "loadMore": "加载更多（剩余 {n} 篇）",
+    "searchLabel": "搜索文章",
+    "searchPlaceholder": "按关键词或属性名搜索（如 grid, popover）",
+    "searchClear": "清除搜索",
+    "emptySearch": "没有找到匹配的文章。",
+    "clearFilters": "清除条件"
   }
 }
