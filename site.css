@@ -1082,7 +1082,11 @@ h1, h2, h3, h4, .ods-heading, .ods-card__title {
 /* 記事一覧の検索 */
 .site-articles-search {
   max-inline-size: 480px;
-  margin-block-end: var(--space-16);
+  margin-block-end: var(--space-12);
+}
+
+.site-articles.is-searching .site-articles-search {
+  margin-block-end: var(--space-8);
 }
 
 .site-articles-search[hidden] {
@@ -1199,8 +1203,12 @@ h1, h2, h3, h4, .ods-heading, .ods-card__title {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-8);
-  margin-block-end: var(--space-16);
+  margin-block-end: var(--space-12);
   max-inline-size: 100%;
+}
+
+.site-filter-bar[hidden] {
+  display: none;
 }
 
 .site-filter-chip {
@@ -1241,10 +1249,15 @@ h1, h2, h3, h4, .ods-heading, .ods-card__title {
 
 .site-articles-count,
 .site-articles-status {
-  margin: 0 0 var(--space-16);
+  margin: 0 0 var(--space-12);
   color: var(--color-text-secondary);
   font-size: var(--typography-body-small-font-size);
   line-height: var(--typography-body-small-line-height);
+}
+
+.site-articles.is-searching .site-articles-count,
+.site-articles.is-searching .site-articles-status {
+  margin-block-end: var(--space-8);
 }
 
 .site-articles-status[hidden],

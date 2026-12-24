@@ -51,7 +51,7 @@ css-tips-news/
 | URL | 表示 |
 | --- | --- |
 | `./` | トップ（最新号カード一覧＋バックナンバー） |
-| `./articles.html` | 公開中の記事一覧。`?category=layout` でカテゴリ絞り込み、`?q=grid` でキーワード検索 |
+| `./articles.html` | 公開中の記事一覧。`?category=layout` でカテゴリ絞り込み、`?q=grid` でキーワード検索（検索中は全記事が対象） |
 | `./YYYY-MM-DD/` | 指定した日付の号 |
 | `./about.html` | このサイトについて |
 | `./bookmarks.html` | このブラウザのお気に入り |
@@ -134,7 +134,7 @@ css-tips-news/
 - `codeLang` … コードがあるときだけ。`code.lang`
 - `links` … `{ "label", "url" }` の配列
 
-`articles.html` はこの JSON を読み、カテゴリボタンで一覧を絞り込みます。
+`articles.html` はこの JSON を読み、カテゴリボタンとキーワード検索で一覧を絞り込みます。検索語があるあいだはカテゴリボタンを隠し、全記事を対象に検索します。検索を消すと、直前のカテゴリ絞り込みに戻ります。
 
 ## お気に入り
 
