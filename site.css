@@ -1124,6 +1124,31 @@ h1, h2, h3, h4, .ods-heading, .ods-card__title {
   display: none;
 }
 
+.site-articles-list > li[hidden] {
+  display: none;
+}
+
+.site-articles-load-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-block-start: var(--space-24);
+}
+
+.site-articles-load-more-wrap[hidden] {
+  display: none;
+}
+
+.site-articles-load-more {
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  max-inline-size: 100%;
+  white-space: normal;
+}
+
+.site-articles-load-more[hidden] {
+  display: none;
+}
+
 .site-articles-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1525,5 +1550,28 @@ h1, h2, h3, h4, .ods-heading, .ods-card__title {
     inset-block-end: calc(
       var(--space-24) + env(safe-area-inset-bottom, 0px) + var(--site-toast-offset, 0px) + var(--space-12)
     );
+  }
+}
+
+/* カード遅延表示: 初期状態では隠さない。JS が html.js-card-reveal を付けたときだけ適用する */
+.js-card-reveal .is-card-pending {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.js-card-reveal .is-card-revealing {
+  opacity: 1;
+  transform: translateY(0);
+  transition-property: opacity, transform;
+  transition-duration: 0.4s;
+  transition-timing-function: ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-card-reveal .is-card-pending,
+  .js-card-reveal .is-card-revealing {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

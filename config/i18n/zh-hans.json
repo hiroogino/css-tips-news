@@ -152,6 +152,7 @@
     "untranslatedBadge": "日语版",
     "untranslatedBanner": "{date} 期目前仅提供日语版。",
     "untranslatedBannerLink": "查看日语版",
-    "backToTopAria": "返回顶部"
+    "backToTopAria": "返回顶部",
+    "loadMore": "加载更多（剩余 {n} 篇）"
   }
 }

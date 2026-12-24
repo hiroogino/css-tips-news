@@ -28,6 +28,7 @@
     untranslatedBanner: "{date} 号は現在日本語版のみ公開しています。",
     untranslatedBannerLink: "日本語版で読む",
     backToTopAria: "ページ上部へ戻る",
+    loadMore: "もっと見る（残り {n} 件）",
   };
 
   let I18N = DEFAULT_I18N;
@@ -643,7 +644,32 @@
     const countEl = articlesRoot.querySelector("[data-articles-count]");
     const statusEl = articlesRoot.querySelector("[data-articles-status]");
     const listEl = articlesRoot.querySelector("[data-articles-list]");
+    const loadMoreBtn = articlesRoot.querySelector("[data-articles-load-more]");
+    const loadMoreWrap = articlesRoot.querySelector("[data-articles-load-more-wrap]");
     const articlesSrc = articlesRoot.getAttribute("data-articles-src") || "./data/articles.json";
+    const ARTICLES_PAGE_SIZE = 24;
+    let visibleLimit = ARTICLES_PAGE_SIZE;
+
+    const setLoadMoreVisible = (visible, remaining = 0) => {
+      if (loadMoreBtn instanceof HTMLButtonElement) {
+        loadMoreBtn.hidden = !visible;
+        if (visible) loadMoreBtn.textContent = t("loadMore", { n: remaining });
+      }
+      if (loadMoreWrap instanceof HTMLElement) loadMoreWrap.hidden = !visible;
+    };
+
+    const applyArticlesPaging = () => {
+      if (!(listEl instanceof HTMLElement)) {
+        setLoadMoreVisible(false);
+        return;
+      }
+      const items = [...listEl.children].filter((el) => el instanceof HTMLElement);
+      items.forEach((li, index) => {
+        li.hidden = index >= visibleLimit;
+      });
+      const remaining = Math.max(0, items.length - visibleLimit);
+      setLoadMoreVisible(remaining > 0, remaining);
+    };
 
     const showStatus = (message) => {
       if (statusEl instanceof HTMLElement) {
@@ -711,6 +737,7 @@
     };
 
     const applyFilter = (categoryId, { unknown = false, unknownRaw = "" } = {}) => {
+      visibleLimit = ARTICLES_PAGE_SIZE;
       const selected = categoryId && validIds.has(categoryId) ? categoryId : "";
       if (filtersEl instanceof HTMLElement) {
         filtersEl.querySelectorAll("[data-category-filter]").forEach((btn) => {
@@ -737,7 +764,10 @@
         statusEl.textContent = "";
       }
 
-      if (!(listEl instanceof HTMLElement)) return;
+      if (!(listEl instanceof HTMLElement)) {
+        setLoadMoreVisible(false);
+        return;
+      }
       listEl.hidden = visible.length === 0;
       listEl.replaceChildren();
 
@@ -799,6 +829,7 @@
         li.appendChild(card);
         listEl.appendChild(li);
       }
+      applyArticlesPaging();
       refreshCardReveal();
     };
 
@@ -832,6 +863,14 @@
         const id = btn.getAttribute("data-category-filter") || "";
         writeCategoryUrl(id, "push");
         applyFilter(id);
+      });
+    }
+
+    if (loadMoreBtn instanceof HTMLButtonElement) {
+      loadMoreBtn.addEventListener("click", () => {
+        visibleLimit += ARTICLES_PAGE_SIZE;
+        applyArticlesPaging();
+        refreshCardReveal();
       });
     }
 
@@ -904,90 +943,124 @@
 
   const CARD_SELECTOR =
     ".site-latest-card, .site-article-card, .tip-card, .site-bookmark-card, .ods-list__date-item";
-  let cardRevealTriggers = [];
+  let cardRevealObserver = null;
   let cardRevealSafetyTimer = null;
+  const revealedCards = new WeakSet();
 
   const collectCards = () =>
-    [...document.querySelectorAll(CARD_SELECTOR)].filter((el) => el instanceof HTMLElement);
+    [...document.querySelectorAll(CARD_SELECTOR)].filter((el) => {
+      if (!(el instanceof HTMLElement)) return false;
+      if (el.closest("[hidden]")) return false;
+      return true;
+    });
 
-  const showCardsImmediately = (cards) => {
-    for (const card of cards) {
-      card.style.opacity = "";
-      card.style.transform = "";
-      if (window.gsap) window.gsap.set(card, { clearProps: "opacity,transform,y" });
-    }
+  const canUseCardReveal = () =>
+    typeof IntersectionObserver === "function" && !prefersReducedMotion();
+
+  const clearCardRevealState = (card) => {
+    card.classList.remove("is-card-pending", "is-card-revealing");
+    card.style.removeProperty("opacity");
+    card.style.removeProperty("transform");
   };
 
-  const killCardReveal = () => {
-    for (const trigger of cardRevealTriggers) trigger.kill();
-    cardRevealTriggers = [];
+  const showCardsImmediately = (cards) => {
+    document.documentElement.classList.remove("js-card-reveal");
+    for (const card of cards) {
+      clearCardRevealState(card);
+      revealedCards.add(card);
+    }
+    document.querySelectorAll(".is-card-pending, .is-card-revealing").forEach((el) => {
+      if (el instanceof HTMLElement) clearCardRevealState(el);
+    });
+  };
+
+  const disconnectCardReveal = () => {
+    if (cardRevealObserver) {
+      cardRevealObserver.disconnect();
+      cardRevealObserver = null;
+    }
     if (cardRevealSafetyTimer) {
       clearTimeout(cardRevealSafetyTimer);
       cardRevealSafetyTimer = null;
     }
   };
 
+  const revealCard = (card) => {
+    if (!(card instanceof HTMLElement)) return;
+    revealedCards.add(card);
+    card.classList.remove("is-card-pending");
+    card.classList.add("is-card-revealing");
+    const finish = () => {
+      card.classList.remove("is-card-revealing");
+      card.removeEventListener("transitionend", onEnd);
+    };
+    const onEnd = (event) => {
+      if (event.target !== card) return;
+      if (event.propertyName && event.propertyName !== "opacity" && event.propertyName !== "transform") return;
+      finish();
+    };
+    card.addEventListener("transitionend", onEnd);
+    window.setTimeout(finish, 500);
+  };
+
   const revealStuckVisibleCards = () => {
-    const gsap = window.gsap;
+    const viewportH = window.innerHeight || 0;
     for (const card of collectCards()) {
+      if (!card.classList.contains("is-card-pending")) continue;
       const rect = card.getBoundingClientRect();
-      const inView = rect.bottom > 0 && rect.top < window.innerHeight * 0.72;
+      const inView = rect.bottom > 0 && rect.top < viewportH;
       if (!inView) continue;
-      if (Number.parseFloat(getComputedStyle(card).opacity) < 0.99) {
-        if (gsap) gsap.to(card, { opacity: 1, y: 0, duration: 0.2, overwrite: true, clearProps: "transform" });
-        else showCardsImmediately([card]);
-      }
+      if (cardRevealObserver) cardRevealObserver.unobserve(card);
+      revealCard(card);
     }
   };
 
   refreshCardReveal = () => {
+    disconnectCardReveal();
     const cards = collectCards();
-    killCardReveal();
 
-    const gsap = window.gsap;
-    const ScrollTrigger = window.ScrollTrigger;
-    if (!gsap || !ScrollTrigger || prefersReducedMotion() || cards.length === 0) {
+    if (!canUseCardReveal() || cards.length === 0) {
       showCardsImmediately(cards);
       return;
     }
 
-    gsap.registerPlugin(ScrollTrigger);
+    document.documentElement.classList.add("js-card-reveal");
 
     const viewportH = window.innerHeight || 0;
-    const firstView = [];
     const deferred = [];
     for (const card of cards) {
+      if (revealedCards.has(card)) {
+        clearCardRevealState(card);
+        continue;
+      }
       const top = card.getBoundingClientRect().top;
-      if (top < viewportH * 1.08) firstView.push(card);
-      else deferred.push(card);
+      if (top < viewportH * 1.08) {
+        revealedCards.add(card);
+        clearCardRevealState(card);
+      } else {
+        card.classList.remove("is-card-revealing");
+        card.classList.add("is-card-pending");
+        deferred.push(card);
+      }
     }
 
-    gsap.set(firstView, { opacity: 1, y: 0, clearProps: "transform" });
-    if (deferred.length > 0) {
-      gsap.set(deferred, { opacity: 0, y: 16 });
-      cardRevealTriggers = ScrollTrigger.batch(deferred, {
-        start: "top 95%",
-        once: true,
-        interval: 0.05,
-        fastScrollEnd: true,
-        onEnter: (batch) => {
-          gsap.to(batch, {
-            opacity: 1,
-            y: 0,
-            duration: 0.4,
-            ease: "power2.out",
-            stagger: 0.04,
-            overwrite: true,
-            onComplete: () => {
-              gsap.set(batch, { clearProps: "transform,opacity" });
-            },
-          });
-        },
-      });
-    }
+    if (deferred.length === 0) return;
 
-    ScrollTrigger.refresh();
-    cardRevealSafetyTimer = setTimeout(revealStuckVisibleCards, 900);
+    cardRevealObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const card = entry.target;
+          if (!(card instanceof HTMLElement)) continue;
+          cardRevealObserver?.unobserve(card);
+          revealCard(card);
+        }
+      },
+      { root: null, rootMargin: "0px 0px -5% 0px", threshold: 0 }
+    );
+    for (const card of deferred) cardRevealObserver.observe(card);
+
+    cardRevealSafetyTimer = window.setTimeout(revealStuckVisibleCards, 900);
   };
 
   window.addEventListener(

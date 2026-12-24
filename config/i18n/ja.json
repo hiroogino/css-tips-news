@@ -152,6 +152,7 @@
     "untranslatedBadge": "日本語",
     "untranslatedBanner": "{date} 号は現在日本語版のみ公開しています。",
     "untranslatedBannerLink": "日本語版で読む",
-    "backToTopAria": "ページ上部へ戻る"
+    "backToTopAria": "ページ上部へ戻る",
+    "loadMore": "もっと見る（残り {n} 件）"
   }
 }

@@ -152,6 +152,7 @@
     "untranslatedBadge": "Japanese",
     "untranslatedBanner": "Issue {date} is currently available in Japanese only.",
     "untranslatedBannerLink": "Read Japanese edition",
-    "backToTopAria": "Back to top"
+    "backToTopAria": "Back to top",
+    "loadMore": "Show more ({n} remaining)"
   }
 }
