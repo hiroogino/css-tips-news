@@ -1,0 +1,266 @@
+{
+  "schema_version": 2,
+  "date": "2026-12-26",
+  "issue": 18,
+  "title": "CSS・HTML Tips まとめ",
+  "intro": "Xの公開投稿（日本語・英語）と参照されている公開技術記事から、CSS・HTML・フロントエンドUIの実用的なTipsを厳選しました。",
+  "sections": [
+    {
+      "title": "新しいCSS・レイアウト",
+      "items": [
+        {
+          "number": 1,
+          "id": "2026-12-26-01",
+          "title": "CSS `revert-rule` で同じレイヤーの通常ルールを残したまま宣言だけを取り消す",
+          "summary": "`revert-rule` はプロパティの値を「そのスタイルルールがなかった場合」の値へ戻すキーワード。レイヤーごと打ち消す `revert-layer` と異なり、同じカスケードレイヤー内の別ルールの指定を残したまま1つの宣言だけを取り消せるため、`if()` の `else` 値として使うと条件外のフォールバック値を書き写さずに済む。",
+          "categories": [
+            "new-css"
+          ],
+          "code": {
+            "lang": "css",
+            "kind": "example",
+            "content": ".btn.is-accent {\n  background-color: if(style(--emphasis: on): #ffe2ad; else: revert-rule);\n}"
+          },
+          "note": "`revert-rule` 単体は Chrome・Edge 148、Firefox 150、Safari 27 で対応済み（Baseline Newly available）。ただし `if()` は Firefox 未対応（Limited availability）のため、組み合わせる場合は `@supports` での判定やフォールバックを検討する。",
+          "note_type": "caution",
+          "links": [
+            {
+              "label": "元投稿（@hiro_ghap1）",
+              "url": "https://x.com/hiro_ghap1/status/2136378915920781502"
+            },
+            {
+              "label": "解説記事（Zenn）",
+              "url": "https://zenn.dev/hiro_ghap1/articles/css-revert-rule-guide"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "id": "2026-12-26-02",
+          "title": "ブラウザ上でナビゲーションを設計する：`:has()`・`@container`・`clamp()` でリンク数に適応させる",
+          "summary": "Ahmad Shadeed 氏が「ブラウザをデザイン媒体として使う」アプローチで、固定幅の静的モックでは見えにくいナビゲーションの振る舞いを現代の CSS で設計する記事を公開。`:has()` でリンク数に応じたスタイルを切り替えつつ、`clamp()` による流体サイジングやフレックス折り返し・RTL 対応を組み合わせる実践例を解説している。",
+          "categories": [
+            "new-css",
+            "layout"
+          ],
+          "code": {
+            "lang": "css",
+            "kind": "example",
+            "content": ".nav {\n  gap: clamp(0.5rem, 1.5vw, 1.5rem);\n}\n.nav:has(li:nth-child(6)) {\n  font-size: 0.9rem;\n}"
+          },
+          "note": "記事内では `random()` やスタイルクエリなど先進的な機能も含めて検証されているため、実務導入時は対象ブラウザの対応状況を確認して段階的に取り入れる。",
+          "note_type": "info",
+          "links": [
+            {
+              "label": "元投稿（@shadeed9）",
+              "url": "https://x.com/shadeed9/status/2136365842300575919"
+            },
+            {
+              "label": "解説記事（Ahmad Shadeed）",
+              "url": "https://ishadeed.com/article/navigation-in-the-browser/"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "id": "2026-12-26-03",
+          "title": "三角形などの CSS 図形を `border` ハックで作らず、`clip-path` や `mask` を使う",
+          "summary": "要素の `border` を太く透明にして三角形などの図形を作る昔ながらのハックは、新しいブラウザ設定を有効にしている環境で表示が崩れることがある。Ana Tudor 氏は `border` ハックをやめ、`clip-path`・`mask`、さらに新しい `corner-shape` や `border-shape` を使うよう呼びかけている。",
+          "categories": [
+            "visual",
+            "new-css"
+          ],
+          "code": {
+            "lang": "css",
+            "kind": "example",
+            "content": ".triangle {\n  width: 16px;\n  height: 10px;\n  background: currentColor;\n  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);\n}"
+          },
+          "note": "`clip-path` と `mask` は主要ブラウザで広く使える一方、`corner-shape` と `border-shape` は比較的新しい仕様のため、対応ブラウザを確認のうえ使い分ける。",
+          "note_type": "caution",
+          "links": [
+            {
+              "label": "元投稿（@anatudor）",
+              "url": "https://x.com/anatudor/status/2136403919756509431"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "id": "2026-12-26-04",
+          "title": "CSS の `::marker` に `content` を指定してリストの番号や記号を書き換える",
+          "summary": "`::marker` 疑似要素に `content` を指定すると、リストの番号や記号を「Step 01.」のような文字列と CSS カウンターの組み合わせに書き換えられる。`::before` で番号を足す方法と違い、狭い幅でテキストが折り返しても2行目が1行目の本文先頭に揃うのが利点。",
+          "categories": [
+            "typography",
+            "visual"
+          ],
+          "code": {
+            "lang": "css",
+            "kind": "example",
+            "content": "ol.steps {\n  counter-reset: step;\n  padding-inline-start: 4.5em;\n}\nol.steps li {\n  counter-increment: step;\n}\nol.steps li::marker {\n  content: \"Step \" counter(step, decimal-leading-zero) \". \";\n  font-weight: 700;\n}"
+          },
+          "note": "Chrome 86・Firefox 68 以降に加え、Safari も 27.3 で `::marker` の `content` に対応した（記事より）。",
+          "note_type": "info",
+          "links": [
+            {
+              "label": "元投稿（@yutafuru）",
+              "url": "https://x.com/yutafuru/status/2136320626835050753"
+            },
+            {
+              "label": "解説記事（Qiita）",
+              "url": "https://qiita.com/hiro_ghap1/items/9d9ad46f0ed7b4043854"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ビルド・パフォーマンス・DevTools",
+      "items": [
+        {
+          "number": 5,
+          "id": "2026-12-26-05",
+          "title": "ベンダープレフィックスは先に・標準プロパティは後に書く：ミニファイアで `backdrop-filter` が消える罠",
+          "summary": "`backdrop-filter` を `-webkit-backdrop-filter` より先に書いたところ、CSS ミニファイアが宣言を1つ削って `-webkit-backdrop-filter` だけを残し、Chrome で効かなくなった事例。プレフィックス付きを先、標準プロパティを後に書き、ソースだけでなくビルド後の CSS も確認することが重要。",
+          "categories": [
+            "perf-tools",
+            "visual"
+          ],
+          "code": {
+            "lang": "css",
+            "kind": "example",
+            "content": ".glass {\n  -webkit-backdrop-filter: blur(8px);\n  backdrop-filter: blur(8px);\n}"
+          },
+          "note": "ソースコード上は問題なく見えても、ビルドツールの最適化で片方の宣言が落ちるケースがあるため、本番ビルドの出力を確認する習慣をつけると安全。",
+          "note_type": "caution",
+          "links": [
+            {
+              "label": "元投稿（@jaiminmehta27）",
+              "url": "https://x.com/jaiminmehta27/status/2136318520250044446"
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "id": "2026-12-26-06",
+          "title": "DOM の文字取得は `innerText` より `textContent`：ループ内のレイアウト再計算を避ける",
+          "summary": "`innerText` は `display: none` を除いた「画面に見えている文字」と見た目どおりの改行を返すため、呼び出すたびにレイアウト計算（リフロー）が走る。HTML に書かれた文字をそのまま返す `textContent` はレイアウト計算を伴わず軽いため、ループ内で大量に読む処理では `textContent` を選ぶ。",
+          "categories": [
+            "perf-tools"
+          ],
+          "code": {
+            "lang": "js",
+            "kind": "example",
+            "content": "// ループ内でテキストを読む場合はレイアウト再計算を避ける\nconst labels = items.map((el) => el.textContent?.trim() ?? \"\");"
+          },
+          "links": [
+            {
+              "label": "元投稿（@RaplsWorks）",
+              "url": "https://x.com/RaplsWorks/status/2136447531366129908"
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "id": "2026-12-26-07",
+          "title": "Chrome DevTools の Local Overrides でバックエンドを変えずに 0件・大量データの UI を検証する",
+          "summary": "0件・10件・10,000件などデータ量を変えたときのダッシュボードや一覧 UI の崩れを確かめたいとき、Chrome DevTools の Local Overrides を使えば XHR / fetch の API レスポンスをローカルファイルで差し替えられる。バックエンドを変更せずに空状態や大量件数の表示、CLS 改善などを手元で再現できる。",
+          "categories": [
+            "perf-tools"
+          ],
+          "note": "Local Overrides が有効な間はブラウザキャッシュが自動で無効になり、Elements パネルでの DOM 直接編集は保存対象外になる点に注意。",
+          "note_type": "caution",
+          "links": [
+            {
+              "label": "元投稿（@Pankaj41521）",
+              "url": "https://x.com/Pankaj41521/status/2136450682689376726"
+            },
+            {
+              "label": "公式ドキュメント（Chrome for Developers）",
+              "url": "https://developer.chrome.com/docs/devtools/overrides"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "アクセシビリティ・UI設計",
+      "items": [
+        {
+          "number": 8,
+          "id": "2026-12-26-08",
+          "title": "AI 開発アプリで 2 倍多い「名前なしボタン」：アイコンボタン共通コンポーネントでラベルを必須化する",
+          "summary": "AI で作られたアプリは通常のアプリに比べてアクセシブルな名前を持たないボタンが約2倍（29.8% 対 14.9%）あり、その 70.4% がアイコンのみのボタンだったとする調査（2026年プレプリント）の紹介。`eslint-plugin-jsx-a11y` はカスタムアイコンコンポーネント内部まで検査できないため、共通のアイコンボタンコンポーネントでラベル props を型レベルで必須化し、動作と対象が分かる名前（例：「請求書 INV-204 を削除」）を渡す仕組みが有効。",
+          "categories": [
+            "a11y",
+            "html-forms"
+          ],
+          "code": {
+            "lang": "tsx",
+            "kind": "example",
+            "content": "type IconButtonProps = {\n  label: string;\n  icon: React.ReactNode;\n  onClick: () => void;\n};\n\nexport function IconButton({ label, icon, onClick }: IconButtonProps) {\n  return (\n    <button type=\"button\" aria-label={label} onClick={onClick}>\n      <span aria-hidden=\"true\">{icon}</span>\n    </button>\n  );\n}"
+          },
+          "note": "紹介された数値は単一AIツール・初期画面のみ・自動検査のみの未査読プレプリントに基づく点に留意。自動検査だけでなく、キーボード操作・スクリーンリーダー・200%拡大の手動確認も併用する。",
+          "note_type": "info",
+          "links": [
+            {
+              "label": "元投稿（@desaraev）",
+              "url": "https://x.com/desaraev/status/2136535821125886452"
+            },
+            {
+              "label": "紹介記事（Book Reviews）",
+              "url": "https://books.desaraev.com/2026/12/make-name-required-and-unnamed-button.html"
+            }
+          ]
+        },
+        {
+          "number": 9,
+          "id": "2026-12-26-09",
+          "title": "ボタンやリスト項目の「ホバー時の見た目変化」を WCAG 1.4.1・1.4.11 でどう判定するか",
+          "summary": "ホバー時に背景色が薄く変わるだけのボタンやメニュー項目について、WCAG 2.2 の達成基準 1.4.1（色の用途）と 1.4.11（非テキストのコントラスト）での判定をケーススタディとして解説。1.4.1・1.4.11 ともにホバー前後の色差自体は比較しない理由を整理しつつ、基準適合だけで終わらせずホバーを見分けやすくするための設計の考え方を紹介している。",
+          "categories": [
+            "a11y"
+          ],
+          "note": "デザインシステム「Aegis」の約95コンポーネントに対する WCAG 2.2 AA 評価の連載第3回。",
+          "note_type": "info",
+          "links": [
+            {
+              "label": "元投稿（@legalontech_dev）",
+              "url": "https://x.com/legalontech_dev/status/2136344708368785817"
+            },
+            {
+              "label": "解説記事（note）",
+              "url": "https://note.com/lf_designers/n/n7337516d02ff"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "コラム：実機スクリーンリーダーで確かめるアクセシビリティ",
+      "items": [
+        {
+          "number": 10,
+          "id": "2026-12-26-10",
+          "title": "ガイドラインどおりでも使ってみないと分からない：公開前の採用サイトをスクリーンリーダーでレビューした記録",
+          "summary": "公開前の採用サイト（全137ページ）から会社紹介など主要19ページ＋代表お知らせページに絞り、NVDA による実機レビューで28件の指摘を優先度付きで整理した事例。文の途中で読み上げが途切れる問題、職種名で求人を探しにくい構造、画像の意図が伝わらない代替テキストなど、ガイドライン適合だけでは見落としやすい課題を公開前に修正できたプロセスを振り返っている。",
+          "categories": [
+            "a11y",
+            "column"
+          ],
+          "note": "公開前レビューだったため、指摘の大半がリリース前に実装された点も実務の参考になる。",
+          "note_type": "info",
+          "links": [
+            {
+              "label": "元投稿（@KintoTech_Dev）",
+              "url": "https://x.com/KintoTech_Dev/status/2136374736557109293"
+            },
+            {
+              "label": "記事（KINTO Tech Blog）",
+              "url": "https://blog.kinto-technologies.com/posts/2026-12-25-recruit-site-accessibility-review/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

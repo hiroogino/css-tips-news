@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "categories": [
     {
       "id": "new-css",
@@ -39,6 +39,247 @@
     }
   ],
   "articles": [
+    {
+      "id": "2026-12-26-01",
+      "date": "2026-12-26",
+      "issue": 18,
+      "number": 1,
+      "section": "新しいCSS・レイアウト",
+      "title": "CSS `revert-rule` で同じレイヤーの通常ルールを残したまま宣言だけを取り消す",
+      "summary": "`revert-rule` はプロパティの値を「そのスタイルルールがなかった場合」の値へ戻すキーワード。レイヤーごと打ち消す `revert-layer` と異なり、同じカスケードレイヤー内の別ルールの指定を残したまま1つの宣言だけを取り消せるため、`if()` の `else` 値として使うと条件外のフォールバック値を書き写さずに済む。",
+      "categories": [
+        "new-css"
+      ],
+      "url": "./2026-12-26/#tip-1",
+      "hasCode": true,
+      "codeLang": "css",
+      "links": [
+        {
+          "label": "元投稿（@hiro_ghap1）",
+          "url": "https://x.com/hiro_ghap1/status/2136378915920781502"
+        },
+        {
+          "label": "解説記事（Zenn）",
+          "url": "https://zenn.dev/hiro_ghap1/articles/css-revert-rule-guide"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-26-02",
+      "date": "2026-12-26",
+      "issue": 18,
+      "number": 2,
+      "section": "新しいCSS・レイアウト",
+      "title": "ブラウザ上でナビゲーションを設計する：`:has()`・`@container`・`clamp()` でリンク数に適応させる",
+      "summary": "Ahmad Shadeed 氏が「ブラウザをデザイン媒体として使う」アプローチで、固定幅の静的モックでは見えにくいナビゲーションの振る舞いを現代の CSS で設計する記事を公開。`:has()` でリンク数に応じたスタイルを切り替えつつ、`clamp()` による流体サイジングやフレックス折り返し・RTL 対応を組み合わせる実践例を解説している。",
+      "categories": [
+        "new-css",
+        "layout"
+      ],
+      "url": "./2026-12-26/#tip-2",
+      "hasCode": true,
+      "codeLang": "css",
+      "links": [
+        {
+          "label": "元投稿（@shadeed9）",
+          "url": "https://x.com/shadeed9/status/2136365842300575919"
+        },
+        {
+          "label": "解説記事（Ahmad Shadeed）",
+          "url": "https://ishadeed.com/article/navigation-in-the-browser/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-26-03",
+      "date": "2026-12-26",
+      "issue": 18,
+      "number": 3,
+      "section": "新しいCSS・レイアウト",
+      "title": "三角形などの CSS 図形を `border` ハックで作らず、`clip-path` や `mask` を使う",
+      "summary": "要素の `border` を太く透明にして三角形などの図形を作る昔ながらのハックは、新しいブラウザ設定を有効にしている環境で表示が崩れることがある。Ana Tudor 氏は `border` ハックをやめ、`clip-path`・`mask`、さらに新しい `corner-shape` や `border-shape` を使うよう呼びかけている。",
+      "categories": [
+        "visual",
+        "new-css"
+      ],
+      "url": "./2026-12-26/#tip-3",
+      "hasCode": true,
+      "codeLang": "css",
+      "links": [
+        {
+          "label": "元投稿（@anatudor）",
+          "url": "https://x.com/anatudor/status/2136403919756509431"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-26-04",
+      "date": "2026-12-26",
+      "issue": 18,
+      "number": 4,
+      "section": "新しいCSS・レイアウト",
+      "title": "CSS の `::marker` に `content` を指定してリストの番号や記号を書き換える",
+      "summary": "`::marker` 疑似要素に `content` を指定すると、リストの番号や記号を「Step 01.」のような文字列と CSS カウンターの組み合わせに書き換えられる。`::before` で番号を足す方法と違い、狭い幅でテキストが折り返しても2行目が1行目の本文先頭に揃うのが利点。",
+      "categories": [
+        "typography",
+        "visual"
+      ],
+      "url": "./2026-12-26/#tip-4",
+      "hasCode": true,
+      "codeLang": "css",
+      "links": [
+        {
+          "label": "元投稿（@yutafuru）",
+          "url": "https://x.com/yutafuru/status/2136320626835050753"
+        },
+        {
+          "label": "解説記事（Qiita）",
+          "url": "https://qiita.com/hiro_ghap1/items/9d9ad46f0ed7b4043854"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-26-05",
+      "date": "2026-12-26",
+      "issue": 18,
+      "number": 5,
+      "section": "ビルド・パフォーマンス・DevTools",
+      "title": "ベンダープレフィックスは先に・標準プロパティは後に書く：ミニファイアで `backdrop-filter` が消える罠",
+      "summary": "`backdrop-filter` を `-webkit-backdrop-filter` より先に書いたところ、CSS ミニファイアが宣言を1つ削って `-webkit-backdrop-filter` だけを残し、Chrome で効かなくなった事例。プレフィックス付きを先、標準プロパティを後に書き、ソースだけでなくビルド後の CSS も確認することが重要。",
+      "categories": [
+        "perf-tools",
+        "visual"
+      ],
+      "url": "./2026-12-26/#tip-5",
+      "hasCode": true,
+      "codeLang": "css",
+      "links": [
+        {
+          "label": "元投稿（@jaiminmehta27）",
+          "url": "https://x.com/jaiminmehta27/status/2136318520250044446"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-26-06",
+      "date": "2026-12-26",
+      "issue": 18,
+      "number": 6,
+      "section": "ビルド・パフォーマンス・DevTools",
+      "title": "DOM の文字取得は `innerText` より `textContent`：ループ内のレイアウト再計算を避ける",
+      "summary": "`innerText` は `display: none` を除いた「画面に見えている文字」と見た目どおりの改行を返すため、呼び出すたびにレイアウト計算（リフロー）が走る。HTML に書かれた文字をそのまま返す `textContent` はレイアウト計算を伴わず軽いため、ループ内で大量に読む処理では `textContent` を選ぶ。",
+      "categories": [
+        "perf-tools"
+      ],
+      "url": "./2026-12-26/#tip-6",
+      "hasCode": true,
+      "codeLang": "js",
+      "links": [
+        {
+          "label": "元投稿（@RaplsWorks）",
+          "url": "https://x.com/RaplsWorks/status/2136447531366129908"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-26-07",
+      "date": "2026-12-26",
+      "issue": 18,
+      "number": 7,
+      "section": "ビルド・パフォーマンス・DevTools",
+      "title": "Chrome DevTools の Local Overrides でバックエンドを変えずに 0件・大量データの UI を検証する",
+      "summary": "0件・10件・10,000件などデータ量を変えたときのダッシュボードや一覧 UI の崩れを確かめたいとき、Chrome DevTools の Local Overrides を使えば XHR / fetch の API レスポンスをローカルファイルで差し替えられる。バックエンドを変更せずに空状態や大量件数の表示、CLS 改善などを手元で再現できる。",
+      "categories": [
+        "perf-tools"
+      ],
+      "url": "./2026-12-26/#tip-7",
+      "hasCode": false,
+      "links": [
+        {
+          "label": "元投稿（@Pankaj41521）",
+          "url": "https://x.com/Pankaj41521/status/2136450682689376726"
+        },
+        {
+          "label": "公式ドキュメント（Chrome for Developers）",
+          "url": "https://developer.chrome.com/docs/devtools/overrides"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-26-08",
+      "date": "2026-12-26",
+      "issue": 18,
+      "number": 8,
+      "section": "アクセシビリティ・UI設計",
+      "title": "AI 開発アプリで 2 倍多い「名前なしボタン」：アイコンボタン共通コンポーネントでラベルを必須化する",
+      "summary": "AI で作られたアプリは通常のアプリに比べてアクセシブルな名前を持たないボタンが約2倍（29.8% 対 14.9%）あり、その 70.4% がアイコンのみのボタンだったとする調査（2026年プレプリント）の紹介。`eslint-plugin-jsx-a11y` はカスタムアイコンコンポーネント内部まで検査できないため、共通のアイコンボタンコンポーネントでラベル props を型レベルで必須化し、動作と対象が分かる名前（例：「請求書 INV-204 を削除」）を渡す仕組みが有効。",
+      "categories": [
+        "a11y",
+        "html-forms"
+      ],
+      "url": "./2026-12-26/#tip-8",
+      "hasCode": true,
+      "codeLang": "tsx",
+      "links": [
+        {
+          "label": "元投稿（@desaraev）",
+          "url": "https://x.com/desaraev/status/2136535821125886452"
+        },
+        {
+          "label": "紹介記事（Book Reviews）",
+          "url": "https://books.desaraev.com/2026/12/make-name-required-and-unnamed-button.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-26-09",
+      "date": "2026-12-26",
+      "issue": 18,
+      "number": 9,
+      "section": "アクセシビリティ・UI設計",
+      "title": "ボタンやリスト項目の「ホバー時の見た目変化」を WCAG 1.4.1・1.4.11 でどう判定するか",
+      "summary": "ホバー時に背景色が薄く変わるだけのボタンやメニュー項目について、WCAG 2.2 の達成基準 1.4.1（色の用途）と 1.4.11（非テキストのコントラスト）での判定をケーススタディとして解説。1.4.1・1.4.11 ともにホバー前後の色差自体は比較しない理由を整理しつつ、基準適合だけで終わらせずホバーを見分けやすくするための設計の考え方を紹介している。",
+      "categories": [
+        "a11y"
+      ],
+      "url": "./2026-12-26/#tip-9",
+      "hasCode": false,
+      "links": [
+        {
+          "label": "元投稿（@legalontech_dev）",
+          "url": "https://x.com/legalontech_dev/status/2136344708368785817"
+        },
+        {
+          "label": "解説記事（note）",
+          "url": "https://note.com/lf_designers/n/n7337516d02ff"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-26-10",
+      "date": "2026-12-26",
+      "issue": 18,
+      "number": 10,
+      "section": "コラム：実機スクリーンリーダーで確かめるアクセシビリティ",
+      "title": "ガイドラインどおりでも使ってみないと分からない：公開前の採用サイトをスクリーンリーダーでレビューした記録",
+      "summary": "公開前の採用サイト（全137ページ）から会社紹介など主要19ページ＋代表お知らせページに絞り、NVDA による実機レビューで28件の指摘を優先度付きで整理した事例。文の途中で読み上げが途切れる問題、職種名で求人を探しにくい構造、画像の意図が伝わらない代替テキストなど、ガイドライン適合だけでは見落としやすい課題を公開前に修正できたプロセスを振り返っている。",
+      "categories": [
+        "a11y",
+        "column"
+      ],
+      "url": "./2026-12-26/#tip-10",
+      "hasCode": false,
+      "links": [
+        {
+          "label": "元投稿（@KintoTech_Dev）",
+          "url": "https://x.com/KintoTech_Dev/status/2136374736557109293"
+        },
+        {
+          "label": "記事（KINTO Tech Blog）",
+          "url": "https://blog.kinto-technologies.com/posts/2026-12-25-recruit-site-accessibility-review/"
+        }
+      ]
+    },
     {
       "id": "2026-12-25-01",
       "date": "2026-12-25",

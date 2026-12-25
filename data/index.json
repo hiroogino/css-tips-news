@@ -1,7 +1,19 @@
 {
   "site_name": "CSS・HTML Tips",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "issues": [
+    {
+      "date": "2026-12-26",
+      "issue": 18,
+      "file": "2026-12-26.json",
+      "item_count": 10,
+      "sections": [
+        "新しいCSS・レイアウト",
+        "ビルド・パフォーマンス・DevTools",
+        "アクセシビリティ・UI設計",
+        "コラム：実機スクリーンリーダーで確かめるアクセシビリティ"
+      ]
+    },
     {
       "date": "2026-12-25",
       "issue": 17,

@@ -68,7 +68,7 @@
       if (!date || !/^d{4}-d{2}-d{2}$/.test(date)) return;
       var translated = ["2026-12-22","2026-12-23"];
       if (translated.indexOf(date) !== -1) { location.replace("./" + date + "/"); return; }
-      var all = ["2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-22","2026-12-23","2026-12-24","2026-12-25"];
+      var all = ["2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26"];
       if (all.indexOf(date) !== -1) location.replace("../" + date + "/");
     })();
   </script>
@@ -296,15 +296,25 @@
     <section class="site-section site-section--subtle" id="backnumber" aria-labelledby="backnumber-heading">
       <div class="site-container site-container--reading">
         <div class="site-section__head">
-          <h2 class="ods-heading ods-heading--2" id="backnumber-heading">Back issues (17 issues)</h2>
+          <h2 class="ods-heading ods-heading--2" id="backnumber-heading">Back issues (18 issues)</h2>
           <p class="site-section__lead">Chronological archive. Older issues not yet translated link to the Japanese edition.</p>
         </div>
         <ul class="ods-list ods-list--date">
           <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-26">2026-12-26</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="../2026-12-26/" hreflang="ja" lang="ja">Issue #18 (Latest)</a> <span class="site-lang-badge">Japanese</span>
+                <span class="archive-item__count">10 tips</span>
+              </div>
+              <p class="archive-item__sections" lang="ja">新しいCSS・レイアウト / ビルド・パフォーマンス・DevTools / アクセシビリティ・UI設計 / コラム：実機スクリーンリーダーで確かめるアクセシビリティ</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
             <time class="ods-list__date" datetime="2026-12-25">2026-12-25</time>
             <div class="archive-item__main">
               <div class="archive-item__head">
-                <a class="ods-link archive-item__issue" href="../2026-12-25/" hreflang="ja" lang="ja">Issue #17 (Latest)</a> <span class="site-lang-badge">Japanese</span>
+                <a class="ods-link archive-item__issue" href="../2026-12-25/" hreflang="ja" lang="ja">Issue #17</a> <span class="site-lang-badge">Japanese</span>
                 <span class="archive-item__count">10 tips</span>
               </div>
               <p class="archive-item__sections" lang="ja">新しいCSS・ブラウザ機能 / 表現・タイポグラフィ・パフォーマンス / アクセシビリティ・テストツール / コラム：HTML のセマンティクスとブラウザ実装</p>
