@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "categories": [
     {
       "id": "new-css",
@@ -39,6 +39,261 @@
     }
   ],
   "articles": [
+    {
+      "id": "2026-12-25-01",
+      "date": "2026-12-25",
+      "issue": 17,
+      "number": 1,
+      "section": "新しいCSS・ブラウザ機能",
+      "title": "`margin-trim: block` でコンテナの先頭・末尾に接する子要素の余白だけを取り除く",
+      "summary": "親コンテナに `margin-trim: block` を指定すると、子要素どうしの余白や親の `padding` は残したまま、先頭と末尾の端に接する子要素のマージンだけを取り除ける。`:first-child` や `:last-child` で個別にマージンを打ち消す記述を減らせる。",
+      "categories": [
+        "new-css",
+        "layout"
+      ],
+      "url": "./2026-12-25/#tip-1",
+      "hasCode": true,
+      "codeLang": "css",
+      "links": [
+        {
+          "label": "@hiro_ghap1 の投稿",
+          "url": "https://x.com/hiro_ghap1/status/2136070636263137338"
+        },
+        {
+          "label": "CSSのmargin-trimで、コンテナの先頭と末尾に接する子要素のマージンを取り除く（Zenn）",
+          "url": "https://zenn.dev/hiro_ghap1/articles/css-margin-trim-guide"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-02",
+      "date": "2026-12-25",
+      "issue": 17,
+      "number": 2,
+      "section": "新しいCSS・ブラウザ機能",
+      "title": "`position-try-fallbacks` と `@container anchored()` で吹き出しの三角を反転配置に合わせて切り替える",
+      "summary": "アンカー配置した吹き出しに `container-type: anchored` と `position-try-fallbacks: flip-block` を指定すると、画面端で代替配置に切り替わった状態を `@container anchored(fallback: flip-block)` で検知できる。これにより、吹き出し本体の反転に合わせて三角の位置と向きも CSS だけで自動切り替えできる。",
+      "categories": [
+        "new-css",
+        "layout"
+      ],
+      "url": "./2026-12-25/#tip-2",
+      "hasCode": true,
+      "codeLang": "css",
+      "links": [
+        {
+          "label": "@hiro_ghap1 の投稿",
+          "url": "https://x.com/hiro_ghap1/status/2135993792742437324"
+        },
+        {
+          "label": "CSSの@container anchored()で吹き出しの三角を配置に合わせる（Qiita）",
+          "url": "https://qiita.com/hiro_ghap1/items/3a05aa27eabc4fb25a1a"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-03",
+      "date": "2026-12-25",
+      "issue": 17,
+      "number": 3,
+      "section": "新しいCSS・ブラウザ機能",
+      "title": "`contrast-color()` で背景色に対して読みやすい文字色を CSS だけで自動選択する",
+      "summary": "`color: contrast-color(var(--bg))` のように基準色を渡すと、ブラウザが十分なコントラスト比（一般に WCAG AA 相当）を満たす白または黒などの対比色を自動で返す。背景色ごとに文字色のペアを手動管理したり、JS のヘルパー関数で輝度計算したりする手間を減らせる。",
+      "categories": [
+        "new-css",
+        "visual"
+      ],
+      "url": "./2026-12-25/#tip-3",
+      "hasCode": true,
+      "codeLang": "css",
+      "links": [
+        {
+          "label": "@han_nfts の投稿",
+          "url": "https://x.com/han_nfts/status/2136027019502575950"
+        },
+        {
+          "label": "contrast-color() CSS function（MDN）",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/contrast-color"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-04",
+      "date": "2026-12-25",
+      "issue": 17,
+      "number": 4,
+      "section": "新しいCSS・ブラウザ機能",
+      "title": "スクロール連動アニメーションでカスタムプロパティを切り替え、`@container style()` で状態遷移を発火させる",
+      "summary": "`animation-timeline: view()` と `animation-range: contain` で要素がビューポート内に入った間だけカスタムプロパティ（例: `--in-view: yep`）を切り替え、子要素側の `@container style(--in-view: yep)` と `transition` で見た目を変化させる手法。スクロール量に同期する演出ではなく、表示領域への出入りをトリガーにした状態遷移を JS なしで組める。",
+      "categories": [
+        "new-css",
+        "animation"
+      ],
+      "url": "./2026-12-25/#tip-4",
+      "hasCode": true,
+      "codeLang": "css",
+      "links": [
+        {
+          "label": "@argyleink の投稿",
+          "url": "https://x.com/argyleink/status/2135996640171536618"
+        },
+        {
+          "label": "Flop-a-Prop on Scroll（nerdy.dev）",
+          "url": "https://nerdy.dev/scroll-flips-a-prop"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-05",
+      "date": "2026-12-25",
+      "issue": 17,
+      "number": 5,
+      "section": "表現・タイポグラフィ・パフォーマンス",
+      "title": "CSS `random()` と `border-shape` / `clip-path` で継ぎ目のないランダム・モザイクグリッドを組む",
+      "summary": "グリッドセルどうしをあらかじめ重ねて配置し、CSS `random()` で決めた分割位置に合わせて隣接セルの `polygon()` を補完し合うことで、隙間なく噛み合う不規則なモザイクレイアウトを作る解説。枠線が必要な場合は `border-shape` を使い、未対応環境では `clip-path` にフォールバックする構成が紹介されている。",
+      "categories": [
+        "layout",
+        "visual"
+      ],
+      "url": "./2026-12-25/#tip-5",
+      "hasCode": true,
+      "codeLang": "css",
+      "links": [
+        {
+          "label": "@ChallengesCss の投稿",
+          "url": "https://x.com/ChallengesCss/status/2136131491147006087"
+        },
+        {
+          "label": "Random Mosaic Grid（Master.dev Blog）",
+          "url": "https://blog.master.dev/random-mosaic-grid/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-06",
+      "date": "2026-12-25",
+      "issue": 17,
+      "number": 6,
+      "section": "表現・タイポグラフィ・パフォーマンス",
+      "title": "`font-variant-numeric: tabular-nums` でタイマーや数値更新時の横揺れを防ぐ",
+      "summary": "プロポーショナルフォントでタイマーやカウンターを表示すると、数字が切り替わるたびに文字幅の違いで左右にガタつく。`font-variant-numeric: tabular-nums` を指定すれば、本文のフォントを等幅に変えなくても数字だけ同じ送り幅に揃えられる。",
+      "categories": [
+        "typography"
+      ],
+      "url": "./2026-12-25/#tip-6",
+      "hasCode": true,
+      "codeLang": "css",
+      "links": [
+        {
+          "label": "@oikantik_basu の投稿",
+          "url": "https://x.com/oikantik_basu/status/2136142370282357165"
+        },
+        {
+          "label": "font-variant-numeric（MDN）",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-variant-numeric"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-07",
+      "date": "2026-12-25",
+      "issue": 17,
+      "number": 7,
+      "section": "表現・タイポグラフィ・パフォーマンス",
+      "title": "Canvas の `getImageData()` で写真の明るさを読み取り、図形だけの SVG ハーフトーン画像へ変換する",
+      "summary": "Canvas の `getImageData()` で各領域の明るさを算出し、暗い部分ほど大きな円や四角を並べることで、写真を埋め込まず図形だけで構成されたハーフトーン（網点）SVG を生成する実装解説。記事の検証では点の間隔を 11 から 18 に広げることで、円の数が 7,397 個から 2,826 個、SVG サイズが 394 KB から 150 KB まで減ることも示されている。",
+      "categories": [
+        "visual",
+        "perf-tools"
+      ],
+      "url": "./2026-12-25/#tip-7",
+      "hasCode": false,
+      "links": [
+        {
+          "label": "@hiro_ghap1 の投稿",
+          "url": "https://x.com/hiro_ghap1/status/2136062608562434081"
+        },
+        {
+          "label": "写真の明るさを円や四角の大きさに置き換えて、SVGのハーフトーン画像を作る（note）",
+          "url": "https://note.com/tada_fla/n/n08cc509f0f78"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-08",
+      "date": "2026-12-25",
+      "issue": 17,
+      "number": 8,
+      "section": "アクセシビリティ・テストツール",
+      "title": "ドラッグでしか動かないリサイザーは WCAG 2.5.7 不適合：クリックで幅を変えられる代替手段の考え方",
+      "summary": "ペイン幅を変えるリサイザー（Window Splitter）は、キーボードの矢印キーで操作できても、ドラッグせずにシングルポインタ（クリックやタップ）だけで幅を変更できなければ WCAG 2.2 の達成基準 2.5.7「ドラッグ動作」を満たさない。境界線クリック時に左右の矢印ボタンを表示する案や、幅を数値入力できる欄を併設する案など、実務での設計判断が整理されている。",
+      "categories": [
+        "a11y",
+        "html-forms"
+      ],
+      "url": "./2026-12-25/#tip-8",
+      "hasCode": false,
+      "links": [
+        {
+          "label": "@legalontech_dev の投稿",
+          "url": "https://x.com/legalontech_dev/status/2136002686952866204"
+        },
+        {
+          "label": "ドラッグでしか動かないリサイザーと、2.5.7「ドラッグ動作」の判定（note）",
+          "url": "https://note.com/lf_designers/n/n478db8cf2181"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-09",
+      "date": "2026-12-25",
+      "issue": 17,
+      "number": 9,
+      "section": "アクセシビリティ・テストツール",
+      "title": "`axe-core` と IBM Equal Access を併用し W3C 公式ドキュメントへ直接リンクする自動アクセシビリティ検証 CLI",
+      "summary": "HTML5 Accessibility の Steve Faulkner 氏が、Pa11y CLI をフォークして `axe-core` と IBM Equal Access の両ルールセットを URL ごとに切り替え・併用できる OSS ツールを公開。検出結果のガイダンスをベンダー独自ページではなく W3C の WCAG 2.2 Understanding / Techniques へ直接紐づけ、要素単位の「非該当（Not applicable）」トリアージにも対応している。",
+      "categories": [
+        "a11y",
+        "perf-tools"
+      ],
+      "url": "./2026-12-25/#tip-9",
+      "hasCode": false,
+      "links": [
+        {
+          "label": "@kazuhito の投稿",
+          "url": "https://x.com/kazuhito/status/2136216764027428888"
+        },
+        {
+          "label": "Your Deterministic Accessibility Testing Friend（HTML5 Accessibility）",
+          "url": "https://html5accessibility.com/stuff/2026/12/23/your-deterministic-accessibility-testing-friend/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-10",
+      "date": "2026-12-25",
+      "issue": 17,
+      "number": 10,
+      "section": "コラム：HTML のセマンティクスとブラウザ実装",
+      "title": "`list-style-type: none` でリストの意味が消える WebKit のヒューリスティックを考える",
+      "summary": "CSS で `list-style-type: none` を指定した `<ul>`・`<ol>`（`<nav>` 等の中を除く）が WebKit のアクセシビリティツリーでリストとして扱われない挙動について、背景と課題を振り返るコラム。独自のリストマーカーを当てたいだけの正しい HTML マークアップでも `role=\"list\"` の補完を強いられる現状を、First Rule of ARIA Use の観点から問い直している。",
+      "categories": [
+        "a11y",
+        "column"
+      ],
+      "url": "./2026-12-25/#tip-10",
+      "hasCode": false,
+      "links": [
+        {
+          "label": "@motchie の投稿",
+          "url": "https://x.com/motchie/status/2136113069923410415"
+        },
+        {
+          "label": "ヒューリスティックという名のお節介（覚え書き）",
+          "url": "https://kidachi.kazuhi.to/blog/archives/043687.html"
+        }
+      ]
+    },
     {
       "id": "2026-12-24-01",
       "date": "2026-12-24",

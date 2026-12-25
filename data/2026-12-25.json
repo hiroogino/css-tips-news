@@ -1,0 +1,278 @@
+{
+  "schema_version": 2,
+  "date": "2026-12-25",
+  "issue": 17,
+  "title": "CSS・HTML Tips まとめ",
+  "intro": "過去24時間の X の公開投稿（日本語・英語）と、そこから参照された公開技術記事から選んだ CSS・HTML・フロントエンド UI の実用的な Tips です。",
+  "sections": [
+    {
+      "title": "新しいCSS・ブラウザ機能",
+      "items": [
+        {
+          "number": 1,
+          "id": "2026-12-25-01",
+          "title": "`margin-trim: block` でコンテナの先頭・末尾に接する子要素の余白だけを取り除く",
+          "summary": "親コンテナに `margin-trim: block` を指定すると、子要素どうしの余白や親の `padding` は残したまま、先頭と末尾の端に接する子要素のマージンだけを取り除ける。`:first-child` や `:last-child` で個別にマージンを打ち消す記述を減らせる。",
+          "categories": [
+            "new-css",
+            "layout"
+          ],
+          "code": {
+            "lang": "css",
+            "kind": "example",
+            "content": ".card {\n  padding: 24px;\n  margin-trim: block;\n}\n.card > * {\n  margin-block: 16px;\n}"
+          },
+          "note": "2026年12月時点で Chrome・Edge 155、Safari 16.4 から対応、Firefox は安定版未対応（Nightly のフラグ付き）。また CSSWG 2026年8月の決議により対象はブロックコンテナと段組みコンテナに限定されており、Flexbox や Grid のコンテナでは効果がない点に注意（Safari 27.3 で `inline*` 値と Flex・Grid 対応が削除）。",
+          "note_type": "caution",
+          "links": [
+            {
+              "label": "@hiro_ghap1 の投稿",
+              "url": "https://x.com/hiro_ghap1/status/2136070636263137338"
+            },
+            {
+              "label": "CSSのmargin-trimで、コンテナの先頭と末尾に接する子要素のマージンを取り除く（Zenn）",
+              "url": "https://zenn.dev/hiro_ghap1/articles/css-margin-trim-guide"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "id": "2026-12-25-02",
+          "title": "`position-try-fallbacks` と `@container anchored()` で吹き出しの三角を反転配置に合わせて切り替える",
+          "summary": "アンカー配置した吹き出しに `container-type: anchored` と `position-try-fallbacks: flip-block` を指定すると、画面端で代替配置に切り替わった状態を `@container anchored(fallback: flip-block)` で検知できる。これにより、吹き出し本体の反転に合わせて三角の位置と向きも CSS だけで自動切り替えできる。",
+          "categories": [
+            "new-css",
+            "layout"
+          ],
+          "code": {
+            "lang": "css",
+            "kind": "example",
+            "content": ".bubble {\n  position: absolute;\n  position-anchor: --target;\n  position-area: block-start;\n  position-try-fallbacks: flip-block;\n  container-type: anchored;\n}\n@container anchored(fallback: flip-block) {\n  .bubble-body::after {\n    inset: auto auto 100% 50%;\n    rotate: 0.5turn;\n  }\n}"
+          },
+          "note": "2026年12月時点で Chrome・Edge 143+ のみ対応、Safari・Firefox は未対応。未対応ブラウザでは代替配置に切り替わっても三角の向きは追従しないため、対象ブラウザに応じてフォールバックを検討すること。",
+          "note_type": "caution",
+          "links": [
+            {
+              "label": "@hiro_ghap1 の投稿",
+              "url": "https://x.com/hiro_ghap1/status/2135993792742437324"
+            },
+            {
+              "label": "CSSの@container anchored()で吹き出しの三角を配置に合わせる（Qiita）",
+              "url": "https://qiita.com/hiro_ghap1/items/3a05aa27eabc4fb25a1a"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "id": "2026-12-25-03",
+          "title": "`contrast-color()` で背景色に対して読みやすい文字色を CSS だけで自動選択する",
+          "summary": "`color: contrast-color(var(--bg))` のように基準色を渡すと、ブラウザが十分なコントラスト比（一般に WCAG AA 相当）を満たす白または黒などの対比色を自動で返す。背景色ごとに文字色のペアを手動管理したり、JS のヘルパー関数で輝度計算したりする手間を減らせる。",
+          "categories": [
+            "new-css",
+            "visual"
+          ],
+          "code": {
+            "lang": "css",
+            "kind": "example",
+            "content": ".badge {\n  background-color: var(--bg);\n  color: #111;\n  color: contrast-color(var(--bg));\n}"
+          },
+          "note": "MDN では Baseline 2026 Newly available（2026年4月以降、主要ブラウザ最新版で対応）。古い端末・ブラウザを対象に含める場合は、上記の例のように通常の `color` を先に書いてフォールバックを残すと安全。",
+          "note_type": "caution",
+          "links": [
+            {
+              "label": "@han_nfts の投稿",
+              "url": "https://x.com/han_nfts/status/2136027019502575950"
+            },
+            {
+              "label": "contrast-color() CSS function（MDN）",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/contrast-color"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "id": "2026-12-25-04",
+          "title": "スクロール連動アニメーションでカスタムプロパティを切り替え、`@container style()` で状態遷移を発火させる",
+          "summary": "`animation-timeline: view()` と `animation-range: contain` で要素がビューポート内に入った間だけカスタムプロパティ（例: `--in-view: yep`）を切り替え、子要素側の `@container style(--in-view: yep)` と `transition` で見た目を変化させる手法。スクロール量に同期する演出ではなく、表示領域への出入りをトリガーにした状態遷移を JS なしで組める。",
+          "categories": [
+            "new-css",
+            "animation"
+          ],
+          "code": {
+            "lang": "css",
+            "kind": "example",
+            "content": "@keyframes in-view {\n  from, to { --in-view: yep; }\n}\n.scroll-tracker {\n  animation: in-view linear;\n  animation-timeline: view();\n  animation-range: contain;\n}\n@supports (animation-timeline: view()) {\n  @container not style(--in-view: yep) {\n    .subject { opacity: 0.3; filter: blur(6px); }\n  }\n}"
+          },
+          "note": "未対応ブラウザで要素が薄いまま・ぼけたままにならないよう、`@supports (animation-timeline: view())` の内側で `@container not style(...)` を使って非表示側スタイルを当てるプログレッシブ・エンハンスメントが推奨されている。",
+          "note_type": "caution",
+          "links": [
+            {
+              "label": "@argyleink の投稿",
+              "url": "https://x.com/argyleink/status/2135996640171536618"
+            },
+            {
+              "label": "Flop-a-Prop on Scroll（nerdy.dev）",
+              "url": "https://nerdy.dev/scroll-flips-a-prop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "表現・タイポグラフィ・パフォーマンス",
+      "items": [
+        {
+          "number": 5,
+          "id": "2026-12-25-05",
+          "title": "CSS `random()` と `border-shape` / `clip-path` で継ぎ目のないランダム・モザイクグリッドを組む",
+          "summary": "グリッドセルどうしをあらかじめ重ねて配置し、CSS `random()` で決めた分割位置に合わせて隣接セルの `polygon()` を補完し合うことで、隙間なく噛み合う不規則なモザイクレイアウトを作る解説。枠線が必要な場合は `border-shape` を使い、未対応環境では `clip-path` にフォールバックする構成が紹介されている。",
+          "categories": [
+            "layout",
+            "visual"
+          ],
+          "code": {
+            "lang": "css",
+            "kind": "example",
+            "content": ".tile {\n  --shape: polygon(0 0, 92% 0, 84% 100%, 0 100%);\n  clip-path: var(--shape);\n}\n@supports (border-shape: inset(0)) {\n  .tile {\n    clip-path: none;\n    border-shape: var(--shape);\n    border: 2px solid #111;\n  }\n}"
+          },
+          "note": "Temani Afif 氏による記事。`border-shape` や `random()` は新しい仕様のため、実案件では対象ブラウザの対応状況と `@supports` によるフォールバックを確認すること。",
+          "note_type": "caution",
+          "links": [
+            {
+              "label": "@ChallengesCss の投稿",
+              "url": "https://x.com/ChallengesCss/status/2136131491147006087"
+            },
+            {
+              "label": "Random Mosaic Grid（Master.dev Blog）",
+              "url": "https://blog.master.dev/random-mosaic-grid/"
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "id": "2026-12-25-06",
+          "title": "`font-variant-numeric: tabular-nums` でタイマーや数値更新時の横揺れを防ぐ",
+          "summary": "プロポーショナルフォントでタイマーやカウンターを表示すると、数字が切り替わるたびに文字幅の違いで左右にガタつく。`font-variant-numeric: tabular-nums` を指定すれば、本文のフォントを等幅に変えなくても数字だけ同じ送り幅に揃えられる。",
+          "categories": [
+            "typography"
+          ],
+          "code": {
+            "lang": "css",
+            "kind": "example",
+            "content": ".timer {\n  font-variant-numeric: tabular-nums;\n}"
+          },
+          "note": "使用しているフォントが等幅数字（OpenType の `tnum` 機能）に対応している必要がある。未収録のフォントでは幅が揃わないため、実際の表示を確認すること。",
+          "note_type": "caution",
+          "links": [
+            {
+              "label": "@oikantik_basu の投稿",
+              "url": "https://x.com/oikantik_basu/status/2136142370282357165"
+            },
+            {
+              "label": "font-variant-numeric（MDN）",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-variant-numeric"
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "id": "2026-12-25-07",
+          "title": "Canvas の `getImageData()` で写真の明るさを読み取り、図形だけの SVG ハーフトーン画像へ変換する",
+          "summary": "Canvas の `getImageData()` で各領域の明るさを算出し、暗い部分ほど大きな円や四角を並べることで、写真を埋め込まず図形だけで構成されたハーフトーン（網点）SVG を生成する実装解説。記事の検証では点の間隔を 11 から 18 に広げることで、円の数が 7,397 個から 2,826 個、SVG サイズが 394 KB から 150 KB まで減ることも示されている。",
+          "categories": [
+            "visual",
+            "perf-tools"
+          ],
+          "note": "密度を上げるほど細部は滑らかになる一方、SVG の要素数とファイルサイズが増えるため、見出し画像や装飾では間隔と描画負荷のバランスを調整すると扱いやすい。",
+          "note_type": "info",
+          "links": [
+            {
+              "label": "@hiro_ghap1 の投稿",
+              "url": "https://x.com/hiro_ghap1/status/2136062608562434081"
+            },
+            {
+              "label": "写真の明るさを円や四角の大きさに置き換えて、SVGのハーフトーン画像を作る（note）",
+              "url": "https://note.com/tada_fla/n/n08cc509f0f78"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "アクセシビリティ・テストツール",
+      "items": [
+        {
+          "number": 8,
+          "id": "2026-12-25-08",
+          "title": "ドラッグでしか動かないリサイザーは WCAG 2.5.7 不適合：クリックで幅を変えられる代替手段の考え方",
+          "summary": "ペイン幅を変えるリサイザー（Window Splitter）は、キーボードの矢印キーで操作できても、ドラッグせずにシングルポインタ（クリックやタップ）だけで幅を変更できなければ WCAG 2.2 の達成基準 2.5.7「ドラッグ動作」を満たさない。境界線クリック時に左右の矢印ボタンを表示する案や、幅を数値入力できる欄を併設する案など、実務での設計判断が整理されている。",
+          "categories": [
+            "a11y",
+            "html-forms"
+          ],
+          "note": "ダブルクリックで初期幅に戻す機能や「大・中・小」の3段階ボタンだけでは「任意の幅に変える」と同等の機能とはみなされにくい点に注意。",
+          "note_type": "caution",
+          "links": [
+            {
+              "label": "@legalontech_dev の投稿",
+              "url": "https://x.com/legalontech_dev/status/2136002686952866204"
+            },
+            {
+              "label": "ドラッグでしか動かないリサイザーと、2.5.7「ドラッグ動作」の判定（note）",
+              "url": "https://note.com/lf_designers/n/n478db8cf2181"
+            }
+          ]
+        },
+        {
+          "number": 9,
+          "id": "2026-12-25-09",
+          "title": "`axe-core` と IBM Equal Access を併用し W3C 公式ドキュメントへ直接リンクする自動アクセシビリティ検証 CLI",
+          "summary": "HTML5 Accessibility の Steve Faulkner 氏が、Pa11y CLI をフォークして `axe-core` と IBM Equal Access の両ルールセットを URL ごとに切り替え・併用できる OSS ツールを公開。検出結果のガイダンスをベンダー独自ページではなく W3C の WCAG 2.2 Understanding / Techniques へ直接紐づけ、要素単位の「非該当（Not applicable）」トリアージにも対応している。",
+          "categories": [
+            "a11y",
+            "perf-tools"
+          ],
+          "note": "自動検証で検出できる項目には限りがあるため、キーボード操作やスクリーンリーダーでの手動確認と組み合わせて運用する前提。",
+          "note_type": "info",
+          "links": [
+            {
+              "label": "@kazuhito の投稿",
+              "url": "https://x.com/kazuhito/status/2136216764027428888"
+            },
+            {
+              "label": "Your Deterministic Accessibility Testing Friend（HTML5 Accessibility）",
+              "url": "https://html5accessibility.com/stuff/2026/12/23/your-deterministic-accessibility-testing-friend/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "コラム：HTML のセマンティクスとブラウザ実装",
+      "items": [
+        {
+          "number": 10,
+          "id": "2026-12-25-10",
+          "title": "`list-style-type: none` でリストの意味が消える WebKit のヒューリスティックを考える",
+          "summary": "CSS で `list-style-type: none` を指定した `<ul>`・`<ol>`（`<nav>` 等の中を除く）が WebKit のアクセシビリティツリーでリストとして扱われない挙動について、背景と課題を振り返るコラム。独自のリストマーカーを当てたいだけの正しい HTML マークアップでも `role=\"list\"` の補完を強いられる現状を、First Rule of ARIA Use の観点から問い直している。",
+          "categories": [
+            "a11y",
+            "column"
+          ],
+          "note": "Safari と VoiceOver の環境でリストとして読み上げさせたい要素に `list-style: none` を指定する場合は、実機で確認のうえ必要に応じて `role=\"list\"` を補うか `::marker` の活用を検討すること。",
+          "note_type": "caution",
+          "links": [
+            {
+              "label": "@motchie の投稿",
+              "url": "https://x.com/motchie/status/2136113069923410415"
+            },
+            {
+              "label": "ヒューリスティックという名のお節介（覚え書き）",
+              "url": "https://kidachi.kazuhi.to/blog/archives/043687.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
