@@ -188,18 +188,18 @@
             </div>
           </form>
           <div class="site-filter-bar" role="group" aria-label="카테고리 필터" data-articles-filters>
-            <button class="site-filter-chip" type="button" data-category-filter="" aria-pressed="true">전체 (155)</button>
-            <button class="site-filter-chip" type="button" data-category-filter="new-css" aria-pressed="false">최신 CSS・브라우저 기능 (55)</button>
-            <button class="site-filter-chip" type="button" data-category-filter="layout" aria-pressed="false">레이아웃 (32)</button>
+            <button class="site-filter-chip" type="button" data-category-filter="" aria-pressed="true">전체 (162)</button>
+            <button class="site-filter-chip" type="button" data-category-filter="new-css" aria-pressed="false">최신 CSS・브라우저 기능 (56)</button>
+            <button class="site-filter-chip" type="button" data-category-filter="layout" aria-pressed="false">레이아웃 (34)</button>
             <button class="site-filter-chip" type="button" data-category-filter="visual" aria-pressed="false">색상・스타일・UI (42)</button>
             <button class="site-filter-chip" type="button" data-category-filter="animation" aria-pressed="false">애니메이션・전환 (19)</button>
-            <button class="site-filter-chip" type="button" data-category-filter="typography" aria-pressed="false">타이포그래피 (18)</button>
-            <button class="site-filter-chip" type="button" data-category-filter="html-forms" aria-pressed="false">HTML・폼 (39)</button>
-            <button class="site-filter-chip" type="button" data-category-filter="a11y" aria-pressed="false">접근성 (31)</button>
-            <button class="site-filter-chip" type="button" data-category-filter="perf-tools" aria-pressed="false">성능・도구 (26)</button>
-            <button class="site-filter-chip" type="button" data-category-filter="column" aria-pressed="false">칼럼 (12)</button>
+            <button class="site-filter-chip" type="button" data-category-filter="typography" aria-pressed="false">타이포그래피 (19)</button>
+            <button class="site-filter-chip" type="button" data-category-filter="html-forms" aria-pressed="false">HTML・폼 (41)</button>
+            <button class="site-filter-chip" type="button" data-category-filter="a11y" aria-pressed="false">접근성 (33)</button>
+            <button class="site-filter-chip" type="button" data-category-filter="perf-tools" aria-pressed="false">성능・도구 (28)</button>
+            <button class="site-filter-chip" type="button" data-category-filter="column" aria-pressed="false">칼럼 (13)</button>
           </div>
-          <p class="site-articles-count" data-articles-count aria-live="polite">총 155건의 글</p>
+          <p class="site-articles-count" data-articles-count aria-live="polite">총 162건의 글</p>
           <p class="site-articles-status" data-articles-status hidden></p>
           <div class="site-articles-empty" data-articles-empty hidden>
             <p data-articles-empty-message>일치하는 기사가 없습니다.</p>
@@ -208,6 +208,62 @@
           <noscript>
             <p class="site-articles-status">카테고리 필터와 검색을 사용하려면 JavaScript가 필요합니다. 아래는 공개 중인 전체 글 목록입니다.</p>
             <ul class="site-articles-list">
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-27 · 제19호 <span class="site-lang-badge">일본어</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-27/#tip-1" hreflang="ja" lang="ja">代替<span class="site-keep">フォント</span>の <wbr><code class="site-inline-code">@font-face</code> <wbr>に <wbr><code class="site-inline-code">size-adjust</code> <wbr>と <wbr>3 <wbr>つの <wbr><code class="site-inline-code">*-override</code> <wbr>を指定し、<wbr>Web<span class="site-keep">フォント</span>切り替え時のずれを減らす</a></h2>
+                <p class="site-article-card__summary" lang="ja"><code class="site-inline-code">font-display: swap</code> では Web フォントと代替フォントの寸法差で折り返しや行の高さが変わり、下の要素が動く。代替フォント側の <code class="site-inline-code">@font-face</code> に <code class="site-inline-code">size-adjust</code>・<code class="site-inline-code">ascent-override</code>・<code class="site-inline-code">descent-override</code>・<code class="site-inline-code">line-gap-override</code> を指定すると、記事のデモ（Chrome 159）ではボタンの移動が 56px から 2px まで減った。値は「Webフォントの幅 ÷ 代替フォントの幅」などの式で実測して求める。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=typography">타이포그래피</a><a class="site-category-tag" href="./articles.html?category=perf-tools">성능・도구</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-27 · 제19호 <span class="site-lang-badge">일본어</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-27/#tip-2" hreflang="ja" lang="ja"><code class="site-inline-code">href=&quot;#top&quot;</code> <wbr>は <wbr><code class="site-inline-code">id=&quot;top&quot;</code> <wbr>がなくても先頭へ飛ぶ。<wbr>ただし途中に <wbr><code class="site-inline-code">id=&quot;top&quot;</code> <wbr>があるとそちらが優先</a></h2>
+                <p class="site-article-card__summary" lang="ja"><code class="site-inline-code">#top</code> は大文字小文字を問わず「文書の先頭」として扱われ、<code class="site-inline-code">#TOP</code> や <code class="site-inline-code">#Top</code> でも先頭へ移動する（HTML Living Standard の手順どおりで、Chromium で実測）。一方、ページの途中に <code class="site-inline-code">id=&quot;top&quot;</code> や <code class="site-inline-code">name=&quot;top&quot;</code> の要素があると、<code class="site-inline-code">#top</code> は先頭ではなくその要素へ飛ぶ。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=html-forms">HTML・폼</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-27 · 제19호 <span class="site-lang-badge">일본어</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-27/#tip-3" hreflang="ja" lang="ja"><span class="site-keep">アンカーポジショニング</span>は <wbr><code class="site-inline-code">position-area</code> <wbr>だけでなく、<wbr><code class="site-inline-code">top</code> <wbr>/ <wbr><code class="site-inline-code">left</code> <wbr>などに <wbr><code class="site-inline-code">anchor()</code> <wbr>を書いても配置できる</a></h2>
+                <p class="site-article-card__summary" lang="ja"><code class="site-inline-code">position-area</code> の値（<code class="site-inline-code">top</code>・<code class="site-inline-code">top center</code>・<code class="site-inline-code">top span-right</code>・<code class="site-inline-code">top right</code> など）でアンカーに対する置き方と幅の取り方が変わることを動画で比較した投稿に対し、<code class="site-inline-code">anchor()</code> 関数を <code class="site-inline-code">top</code>・<code class="site-inline-code">right</code>・<code class="site-inline-code">bottom</code>・<code class="site-inline-code">left</code> の値として使う配置方法も補足されている。細かな位置合わせは <code class="site-inline-code">anchor()</code>、大まかな配置は <code class="site-inline-code">position-area</code> と使い分けられる。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=new-css">최신 CSS・브라우저 기능</a><a class="site-category-tag" href="./articles.html?category=layout">레이아웃</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-27 · 제19호 <span class="site-lang-badge">일본어</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-27/#tip-4" hreflang="ja" lang="ja">意味のある画像は <wbr><code class="site-inline-code">img</code> <wbr>などの前景要素で置き、<wbr>必ず代替<span class="site-keep">テキスト</span>を付ける（<span class="site-keep">デジタル</span>庁<span class="site-keep">デザインシステム</span>）</a></h2>
+                <p class="site-article-card__summary" lang="ja">デジタル庁デザインシステムβ版の「代替テキスト（前提）」は、意味のある画像を CSS 背景画像で配置すると代替テキストを付けられないため避け、<code class="site-inline-code">img</code> や <code class="site-inline-code">svg</code> などの前景要素として置いて代替テキストを必ず付けるよう求めている。debiru 氏は、この趣旨を「装飾画像は <code class="site-inline-code">img</code> を使わず CSS で、<code class="site-inline-code">img</code> は意味のあるものに限り代替テキストを必ず書く」と読み解いている。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=a11y">접근성</a><a class="site-category-tag" href="./articles.html?category=html-forms">HTML・폼</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-27 · 제19호 <span class="site-lang-badge">일본어</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-27/#tip-5" hreflang="ja" lang="ja">折りたたみ端末（iPhone <wbr>Duo）を前提に、<wbr>幅だけでなく高さと開閉による<span class="site-keep">リサイズ</span>も考慮して<span class="site-keep">レイアウト</span>を見直す</a></h2>
+                <p class="site-article-card__summary" lang="ja">閉じると幅約466px、開くと約890×626pxになり、開閉だけで SP と TB のレイアウトが切り替わる。記事では、高さも条件に入れる（<code class="site-inline-code">dvh</code> や <code class="site-inline-code">min-height</code> のメディアクエリ）、JSで最初に一度だけ SP/PC を判定しない、<code class="site-inline-code">env(safe-area-inset-left/right)</code> を個別に指定する、<code class="site-inline-code">@container</code> でコンポーネントを枠の幅に合わせる、画面中央の折り目に重要な文字やボタンを置かない、といった見直しポイントを挙げている。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=a11y">접근성</a><a class="site-category-tag" href="./articles.html?category=layout">레이아웃</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-27 · 제19호 <span class="site-lang-badge">일본어</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-27/#tip-6" hreflang="ja" lang="ja"><code class="site-inline-code">scheduler.yield()</code> <wbr>で重い<span class="site-keep">ループ</span>を分割して <wbr>INP <wbr>を改善し、<wbr>結果領域の高さを先に確保して <wbr>CLS <wbr>を防ぐ</a></h2>
+                <p class="site-article-card__summary" lang="ja">ブラウザ内の音声解析をメインスレッドで一気に回して INP が最大 1,208ms まで悪化した事例で、一定サンプルごとに <code class="site-inline-code">scheduler.yield()</code>（未対応ブラウザでは <code class="site-inline-code">setTimeout(0)</code> にフォールバック）で制御を返して改善した実装記録。あわせて、結果領域をクリックと同じフレームで展開し <code class="site-inline-code">min-height</code> を予約して CLS 0.25 を解消、長文ガイド部分に <code class="site-inline-code">content-visibility: auto</code> と <code class="site-inline-code">contain-intrinsic-size</code> を付けて初回レイアウトを軽くしている。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=perf-tools">성능・도구</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-27 · 제19호 <span class="site-lang-badge">일본어</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-27/#tip-7" hreflang="ja" lang="ja"><span class="site-keep">デザイナー</span>・<wbr><span class="site-keep">エンジニア</span>・<wbr>AIが同じ基準を見るために：<wbr>Figma <wbr>の変数名と <wbr>CSS <wbr>変数をつなぐ<span class="site-keep">デザインシステム</span></a></h2>
+                <p class="site-article-card__summary" lang="ja">ReDesigner（Goodpatch）が、Figma・実装・ドキュメントで値が食い違い、使い分けの基準も言語化されていなかった状態から、AI も読めるデザインシステムを作った振り返り。部品ごとに使う場面と NG を書く、参照元と推定で入れた値を残す、AI 向けの一覧は自動生成にする、Figma の変数名と CSS 変数をつなぐ、の4つの工夫が紹介されている。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=column">칼럼</a></p>
+              </article>
+            </li>
             <li>
               <article class="ods-card site-article-card">
                 <p class="site-article-card__meta">2026-12-26 · 제18호 <span class="site-lang-badge">일본어</span></p>

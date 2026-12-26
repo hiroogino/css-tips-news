@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "lang": "zh-hans",
   "categories": [
     {
@@ -40,6 +40,198 @@
     }
   ],
   "articles": [
+    {
+      "id": "2026-12-27-01",
+      "date": "2026-12-27",
+      "issue": 19,
+      "number": 1,
+      "section": "タイポグラフィ・HTML・アンカー配置",
+      "title": "代替フォントの `@font-face` に `size-adjust` と 3 つの `*-override` を指定し、Webフォント切り替え時のずれを減らす",
+      "summary": "`font-display: swap` では Web フォントと代替フォントの寸法差で折り返しや行の高さが変わり、下の要素が動く。代替フォント側の `@font-face` に `size-adjust`・`ascent-override`・`descent-override`・`line-gap-override` を指定すると、記事のデモ（Chrome 159）ではボタンの移動が 56px から 2px まで減った。値は「Webフォントの幅 ÷ 代替フォントの幅」などの式で実測して求める。",
+      "categories": [
+        "typography",
+        "perf-tools"
+      ],
+      "url": "../2026-12-27/#tip-1",
+      "hasCode": true,
+      "translated": false,
+      "sourceLang": "ja",
+      "codeLang": "css",
+      "links": [
+        {
+          "label": "元投稿（@hiro_ghap1）",
+          "url": "https://x.com/hiro_ghap1/status/2136774709329248408"
+        },
+        {
+          "label": "解説記事（Zenn）",
+          "url": "https://zenn.dev/hiro_ghap1/articles/css-font-fallback-metrics-guide"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-02",
+      "date": "2026-12-27",
+      "issue": 19,
+      "number": 2,
+      "section": "タイポグラフィ・HTML・アンカー配置",
+      "title": "`href=\"#top\"` は `id=\"top\"` がなくても先頭へ飛ぶ。ただし途中に `id=\"top\"` があるとそちらが優先",
+      "summary": "`#top` は大文字小文字を問わず「文書の先頭」として扱われ、`#TOP` や `#Top` でも先頭へ移動する（HTML Living Standard の手順どおりで、Chromium で実測）。一方、ページの途中に `id=\"top\"` や `name=\"top\"` の要素があると、`#top` は先頭ではなくその要素へ飛ぶ。",
+      "categories": [
+        "html-forms"
+      ],
+      "url": "../2026-12-27/#tip-2",
+      "hasCode": true,
+      "translated": false,
+      "sourceLang": "ja",
+      "codeLang": "html",
+      "links": [
+        {
+          "label": "元投稿（@RaplsWorks）",
+          "url": "https://x.com/RaplsWorks/status/2136657623676322053"
+        },
+        {
+          "label": "解説記事（Qiita）",
+          "url": "https://qiita.com/Rapls/items/2388b8571212dbb31118"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-03",
+      "date": "2026-12-27",
+      "issue": 19,
+      "number": 3,
+      "section": "タイポグラフィ・HTML・アンカー配置",
+      "title": "アンカーポジショニングは `position-area` だけでなく、`top` / `left` などに `anchor()` を書いても配置できる",
+      "summary": "`position-area` の値（`top`・`top center`・`top span-right`・`top right` など）でアンカーに対する置き方と幅の取り方が変わることを動画で比較した投稿に対し、`anchor()` 関数を `top`・`right`・`bottom`・`left` の値として使う配置方法も補足されている。細かな位置合わせは `anchor()`、大まかな配置は `position-area` と使い分けられる。",
+      "categories": [
+        "new-css",
+        "layout"
+      ],
+      "url": "../2026-12-27/#tip-3",
+      "hasCode": true,
+      "translated": false,
+      "sourceLang": "ja",
+      "codeLang": "css",
+      "links": [
+        {
+          "label": "元投稿（@zafartalks）",
+          "url": "https://x.com/zafartalks/status/2136781815234822294"
+        },
+        {
+          "label": "引用元投稿：position-area の値の比較（@sanyampunia）",
+          "url": "https://x.com/sanyampunia/status/2136762794846605536"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-04",
+      "date": "2026-12-27",
+      "issue": 19,
+      "number": 4,
+      "section": "アクセシビリティ・レスポンシブ・パフォーマンス",
+      "title": "意味のある画像は `img` などの前景要素で置き、必ず代替テキストを付ける（デジタル庁デザインシステム）",
+      "summary": "デジタル庁デザインシステムβ版の「代替テキスト（前提）」は、意味のある画像を CSS 背景画像で配置すると代替テキストを付けられないため避け、`img` や `svg` などの前景要素として置いて代替テキストを必ず付けるよう求めている。debiru 氏は、この趣旨を「装飾画像は `img` を使わず CSS で、`img` は意味のあるものに限り代替テキストを必ず書く」と読み解いている。",
+      "categories": [
+        "a11y",
+        "html-forms"
+      ],
+      "url": "../2026-12-27/#tip-4",
+      "hasCode": true,
+      "translated": false,
+      "sourceLang": "ja",
+      "codeLang": "html",
+      "links": [
+        {
+          "label": "元投稿（@debiru_R）",
+          "url": "https://x.com/debiru_R/status/2136652480851403063"
+        },
+        {
+          "label": "代替テキスト（前提）｜デジタル庁デザインシステムβ版",
+          "url": "https://design.digital.go.jp/dads/foundations/alt-text/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-05",
+      "date": "2026-12-27",
+      "issue": 19,
+      "number": 5,
+      "section": "アクセシビリティ・レスポンシブ・パフォーマンス",
+      "title": "折りたたみ端末（iPhone Duo）を前提に、幅だけでなく高さと開閉によるリサイズも考慮してレイアウトを見直す",
+      "summary": "閉じると幅約466px、開くと約890×626pxになり、開閉だけで SP と TB のレイアウトが切り替わる。記事では、高さも条件に入れる（`dvh` や `min-height` のメディアクエリ）、JSで最初に一度だけ SP/PC を判定しない、`env(safe-area-inset-left/right)` を個別に指定する、`@container` でコンポーネントを枠の幅に合わせる、画面中央の折り目に重要な文字やボタンを置かない、といった見直しポイントを挙げている。",
+      "categories": [
+        "a11y",
+        "layout"
+      ],
+      "url": "../2026-12-27/#tip-5",
+      "hasCode": true,
+      "translated": false,
+      "sourceLang": "ja",
+      "codeLang": "css",
+      "links": [
+        {
+          "label": "元投稿（@qiita_milestone）",
+          "url": "https://x.com/qiita_milestone/status/2136786773975916592"
+        },
+        {
+          "label": "解説記事（Qiita）",
+          "url": "https://qiita.com/horiuchi_51/items/41d2ef6884b1a2c84e41"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-06",
+      "date": "2026-12-27",
+      "issue": 19,
+      "number": 6,
+      "section": "アクセシビリティ・レスポンシブ・パフォーマンス",
+      "title": "`scheduler.yield()` で重いループを分割して INP を改善し、結果領域の高さを先に確保して CLS を防ぐ",
+      "summary": "ブラウザ内の音声解析をメインスレッドで一気に回して INP が最大 1,208ms まで悪化した事例で、一定サンプルごとに `scheduler.yield()`（未対応ブラウザでは `setTimeout(0)` にフォールバック）で制御を返して改善した実装記録。あわせて、結果領域をクリックと同じフレームで展開し `min-height` を予約して CLS 0.25 を解消、長文ガイド部分に `content-visibility: auto` と `contain-intrinsic-size` を付けて初回レイアウトを軽くしている。",
+      "categories": [
+        "perf-tools"
+      ],
+      "url": "../2026-12-27/#tip-6",
+      "hasCode": true,
+      "translated": false,
+      "sourceLang": "ja",
+      "codeLang": "js",
+      "links": [
+        {
+          "label": "元投稿（@yutafuru）",
+          "url": "https://x.com/yutafuru/status/2136699455231369261"
+        },
+        {
+          "label": "解説記事（Qiita）",
+          "url": "https://qiita.com/jscksong/items/a9ed997963061cbce6d0"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-27-07",
+      "date": "2026-12-27",
+      "issue": 19,
+      "number": 7,
+      "section": "コラム：AIも読めるデザインシステム",
+      "title": "デザイナー・エンジニア・AIが同じ基準を見るために：Figma の変数名と CSS 変数をつなぐデザインシステム",
+      "summary": "ReDesigner（Goodpatch）が、Figma・実装・ドキュメントで値が食い違い、使い分けの基準も言語化されていなかった状態から、AI も読めるデザインシステムを作った振り返り。部品ごとに使う場面と NG を書く、参照元と推定で入れた値を残す、AI 向けの一覧は自動生成にする、Figma の変数名と CSS 変数をつなぐ、の4つの工夫が紹介されている。",
+      "categories": [
+        "column"
+      ],
+      "url": "../2026-12-27/#tip-7",
+      "hasCode": false,
+      "translated": false,
+      "sourceLang": "ja",
+      "links": [
+        {
+          "label": "元投稿（@note__design）",
+          "url": "https://x.com/note__design/status/2136658258211541314"
+        },
+        {
+          "label": "記事（note）",
+          "url": "https://note.com/hachi_ihcah/n/n28a17f576781"
+        }
+      ]
+    },
     {
       "id": "2026-12-26-01",
       "date": "2026-12-26",

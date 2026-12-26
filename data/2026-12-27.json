@@ -1,0 +1,205 @@
+{
+  "schema_version": 2,
+  "date": "2026-12-27",
+  "issue": 19,
+  "title": "CSS・HTML Tips まとめ",
+  "intro": "Xの公開投稿（日本語・英語）と参照されている公開技術記事から、CSS・HTML・フロントエンドUIの実用的なTipsを厳選しました。今回は代替フォントの寸法調整、`href=\"#top\"` の挙動、折りたたみ端末を前提にしたレイアウトの見直しなどを取り上げます。",
+  "sections": [
+    {
+      "title": "タイポグラフィ・HTML・アンカー配置",
+      "items": [
+        {
+          "number": 1,
+          "id": "2026-12-27-01",
+          "title": "代替フォントの `@font-face` に `size-adjust` と 3 つの `*-override` を指定し、Webフォント切り替え時のずれを減らす",
+          "summary": "`font-display: swap` では Web フォントと代替フォントの寸法差で折り返しや行の高さが変わり、下の要素が動く。代替フォント側の `@font-face` に `size-adjust`・`ascent-override`・`descent-override`・`line-gap-override` を指定すると、記事のデモ（Chrome 159）ではボタンの移動が 56px から 2px まで減った。値は「Webフォントの幅 ÷ 代替フォントの幅」などの式で実測して求める。",
+          "categories": [
+            "typography",
+            "perf-tools"
+          ],
+          "code": {
+            "lang": "css",
+            "kind": "example",
+            "content": "@font-face {\n  font-family: \"MyFont Fallback\";\n  src: local(\"Arial\");\n  size-adjust: 103%;      /* 実測値から算出 */\n  ascent-override: 103%;\n  descent-override: 29%;\n  line-gap-override: 0%;\n}\nbody {\n  font-family: \"MyFont\", \"MyFont Fallback\", sans-serif;\n}"
+          },
+          "note": "記事によると `size-adjust` は Safari 17 から、3 つの `*-override` は Safari 27.3 から対応（Chrome・Edge・Firefox は以前から対応）。Safari 27.2 以前では `size-adjust` だけが効く。日本語フォントは OS ごとに `local()` と値が必要で、Next.js の `next/font` には自動調整（`adjustFontFallback`）がある。",
+          "note_type": "caution",
+          "links": [
+            {
+              "label": "元投稿（@hiro_ghap1）",
+              "url": "https://x.com/hiro_ghap1/status/2136774709329248408"
+            },
+            {
+              "label": "解説記事（Zenn）",
+              "url": "https://zenn.dev/hiro_ghap1/articles/css-font-fallback-metrics-guide"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "id": "2026-12-27-02",
+          "title": "`href=\"#top\"` は `id=\"top\"` がなくても先頭へ飛ぶ。ただし途中に `id=\"top\"` があるとそちらが優先",
+          "summary": "`#top` は大文字小文字を問わず「文書の先頭」として扱われ、`#TOP` や `#Top` でも先頭へ移動する（HTML Living Standard の手順どおりで、Chromium で実測）。一方、ページの途中に `id=\"top\"` や `name=\"top\"` の要素があると、`#top` は先頭ではなくその要素へ飛ぶ。",
+          "categories": [
+            "html-forms"
+          ],
+          "code": {
+            "lang": "html",
+            "kind": "example",
+            "content": "<!-- 目印がなくても先頭へ戻れる -->\n<a href=\"#top\">ページの先頭へ</a>\n\n<!-- 途中に id=\"top\" があると、こちらへ飛んでしまう -->\n<section id=\"top\">...</section>"
+          },
+          "note": "「上へ戻る」リンクが意図しない位置へ飛ぶときは、ページ内に `id=\"top\"` / `name=\"top\"` が紛れていないかを確認する。存在しない名前（例: `#nothing`）ではスクロールしない。",
+          "note_type": "info",
+          "links": [
+            {
+              "label": "元投稿（@RaplsWorks）",
+              "url": "https://x.com/RaplsWorks/status/2136657623676322053"
+            },
+            {
+              "label": "解説記事（Qiita）",
+              "url": "https://qiita.com/Rapls/items/2388b8571212dbb31118"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "id": "2026-12-27-03",
+          "title": "アンカーポジショニングは `position-area` だけでなく、`top` / `left` などに `anchor()` を書いても配置できる",
+          "summary": "`position-area` の値（`top`・`top center`・`top span-right`・`top right` など）でアンカーに対する置き方と幅の取り方が変わることを動画で比較した投稿に対し、`anchor()` 関数を `top`・`right`・`bottom`・`left` の値として使う配置方法も補足されている。細かな位置合わせは `anchor()`、大まかな配置は `position-area` と使い分けられる。",
+          "categories": [
+            "new-css",
+            "layout"
+          ],
+          "code": {
+            "lang": "css",
+            "kind": "example",
+            "content": ".trigger { anchor-name: --menu; }\n.menu {\n  position: absolute;\n  position-anchor: --menu;\n  top: anchor(bottom);   /* アンカーの下端にそろえる */\n  left: anchor(left);    /* アンカーの左端にそろえる */\n}"
+          },
+          "note": "アンカーポジショニングは比較的新しい機能のため、対象ブラウザの対応状況を確認し、未対応環境でも崩れない配置を用意しておく。",
+          "note_type": "caution",
+          "links": [
+            {
+              "label": "元投稿（@zafartalks）",
+              "url": "https://x.com/zafartalks/status/2136781815234822294"
+            },
+            {
+              "label": "引用元投稿：position-area の値の比較（@sanyampunia）",
+              "url": "https://x.com/sanyampunia/status/2136762794846605536"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "アクセシビリティ・レスポンシブ・パフォーマンス",
+      "items": [
+        {
+          "number": 4,
+          "id": "2026-12-27-04",
+          "title": "意味のある画像は `img` などの前景要素で置き、必ず代替テキストを付ける（デジタル庁デザインシステム）",
+          "summary": "デジタル庁デザインシステムβ版の「代替テキスト（前提）」は、意味のある画像を CSS 背景画像で配置すると代替テキストを付けられないため避け、`img` や `svg` などの前景要素として置いて代替テキストを必ず付けるよう求めている。debiru 氏は、この趣旨を「装飾画像は `img` を使わず CSS で、`img` は意味のあるものに限り代替テキストを必ず書く」と読み解いている。",
+          "categories": [
+            "a11y",
+            "html-forms"
+          ],
+          "code": {
+            "lang": "html",
+            "kind": "example",
+            "content": "<!-- 意味のある画像：前景要素＋代替テキスト -->\n<img src=\"chart.png\" alt=\"2026年の利用者数は前年比で約2倍に増加\">\n\n<!-- 装飾だけの画像：CSS 側で表示する -->\n<h2 class=\"heading-deco\">お知らせ</h2>"
+          },
+          "note": "代替テキストには、ページの文脈と制作者の意図を踏まえた「主観的な描写」を含めるよう同ガイドは示している。画像の上下に置くキャプションは代替テキストの代わりにならない。",
+          "note_type": "info",
+          "links": [
+            {
+              "label": "元投稿（@debiru_R）",
+              "url": "https://x.com/debiru_R/status/2136652480851403063"
+            },
+            {
+              "label": "代替テキスト（前提）｜デジタル庁デザインシステムβ版",
+              "url": "https://design.digital.go.jp/dads/foundations/alt-text/"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "id": "2026-12-27-05",
+          "title": "折りたたみ端末（iPhone Duo）を前提に、幅だけでなく高さと開閉によるリサイズも考慮してレイアウトを見直す",
+          "summary": "閉じると幅約466px、開くと約890×626pxになり、開閉だけで SP と TB のレイアウトが切り替わる。記事では、高さも条件に入れる（`dvh` や `min-height` のメディアクエリ）、JSで最初に一度だけ SP/PC を判定しない、`env(safe-area-inset-left/right)` を個別に指定する、`@container` でコンポーネントを枠の幅に合わせる、画面中央の折り目に重要な文字やボタンを置かない、といった見直しポイントを挙げている。",
+          "categories": [
+            "a11y",
+            "layout"
+          ],
+          "code": {
+            "lang": "css",
+            "kind": "example",
+            "content": "/* meta viewport に viewport-fit=cover が必要 */\n.page {\n  padding-left: max(16px, env(safe-area-inset-left));\n  padding-right: max(16px, env(safe-area-inset-right));\n}\n.hero { min-height: 100dvh; }\n@media (max-height: 640px) {\n  .site-header { position: static; }\n}"
+          },
+          "note": "記事によると Web からは折り目を検知できないため、内側画面の中央をまたいで見せたい要素（メインビジュアルの文字など）は避けるのが無難。`viewport-fit=cover` がないと `safe-area-inset-*` は 0 になる。",
+          "note_type": "caution",
+          "links": [
+            {
+              "label": "元投稿（@qiita_milestone）",
+              "url": "https://x.com/qiita_milestone/status/2136786773975916592"
+            },
+            {
+              "label": "解説記事（Qiita）",
+              "url": "https://qiita.com/horiuchi_51/items/41d2ef6884b1a2c84e41"
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "id": "2026-12-27-06",
+          "title": "`scheduler.yield()` で重いループを分割して INP を改善し、結果領域の高さを先に確保して CLS を防ぐ",
+          "summary": "ブラウザ内の音声解析をメインスレッドで一気に回して INP が最大 1,208ms まで悪化した事例で、一定サンプルごとに `scheduler.yield()`（未対応ブラウザでは `setTimeout(0)` にフォールバック）で制御を返して改善した実装記録。あわせて、結果領域をクリックと同じフレームで展開し `min-height` を予約して CLS 0.25 を解消、長文ガイド部分に `content-visibility: auto` と `contain-intrinsic-size` を付けて初回レイアウトを軽くしている。",
+          "categories": [
+            "perf-tools"
+          ],
+          "code": {
+            "lang": "js",
+            "kind": "example",
+            "content": "const yieldMain = () =>\n  globalThis.scheduler?.yield\n    ? scheduler.yield()\n    : new Promise((r) => setTimeout(r, 0));\n\nfor (let i = 0; i < data.length; i += CHUNK) {\n  processChunk(data, i, CHUNK);\n  await yieldMain(); // 入力処理にメインスレッドを譲る\n}"
+          },
+          "note": "記事では Safari / Firefox 向けに `setTimeout(0)` のフォールバックを用意している。`scheduler.yield()` の有無を判定してから呼び出す。",
+          "note_type": "caution",
+          "links": [
+            {
+              "label": "元投稿（@yutafuru）",
+              "url": "https://x.com/yutafuru/status/2136699455231369261"
+            },
+            {
+              "label": "解説記事（Qiita）",
+              "url": "https://qiita.com/jscksong/items/a9ed997963061cbce6d0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "コラム：AIも読めるデザインシステム",
+      "items": [
+        {
+          "number": 7,
+          "id": "2026-12-27-07",
+          "title": "デザイナー・エンジニア・AIが同じ基準を見るために：Figma の変数名と CSS 変数をつなぐデザインシステム",
+          "summary": "ReDesigner（Goodpatch）が、Figma・実装・ドキュメントで値が食い違い、使い分けの基準も言語化されていなかった状態から、AI も読めるデザインシステムを作った振り返り。部品ごとに使う場面と NG を書く、参照元と推定で入れた値を残す、AI 向けの一覧は自動生成にする、Figma の変数名と CSS 変数をつなぐ、の4つの工夫が紹介されている。",
+          "categories": [
+            "column"
+          ],
+          "note": "Goodpatch Design Advent Calendar 2026 の20日目の記事。トークンを2層で設計している場合の運用の参考にもなる。",
+          "note_type": "info",
+          "links": [
+            {
+              "label": "元投稿（@note__design）",
+              "url": "https://x.com/note__design/status/2136658258211541314"
+            },
+            {
+              "label": "記事（note）",
+              "url": "https://note.com/hachi_ihcah/n/n28a17f576781"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
