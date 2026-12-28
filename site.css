@@ -238,33 +238,21 @@ main {
   gap: var(--space-12);
 }
 
-/* インラインコード（ハイフン付きCSSプロパティ等の途中切れ防止） */
+/* インラインコード（1行に収まるコードは塊のまま次行へ送り、親幅を超えるときだけ折り返す） */
 .site-inline-code {
   display: inline-block;
   max-inline-size: 100%;
+  box-sizing: border-box;
   padding: 0.1em 0.35em;
   border-radius: var(--radius-6);
   background-color: var(--color-bg-subtle);
   color: var(--color-text-primary);
   font-family: var(--font-family-mono);
   font-size: 0.9em;
-  white-space: nowrap;
-  overflow-wrap: break-word;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
   vertical-align: baseline;
-}
-
-@media (width <= 800px) {
-  .site-inline-code {
-    /* 1行に収まるコードは塊のまま次行へ送り、親幅を超えるときだけ折り返す */
-    white-space: normal;
-    overflow-wrap: break-word;
-    word-break: keep-all;
-  }
-}
-
-/* 見出し内のコード（プロパティ名・属性値）は SP でも途中で折り返さない */
-:is(h1, h2, h3, h4) .site-inline-code {
-  white-space: nowrap;
 }
 
 /* カード内調整（DS .ods-card の外見は維持し、リンクカードが同じ高さになるようにする） */
