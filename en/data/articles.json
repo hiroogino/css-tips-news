@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "lang": "en",
   "categories": [
     {
@@ -40,6 +40,214 @@
     }
   ],
   "articles": [
+    {
+      "id": "2026-12-28-01",
+      "date": "2026-12-28",
+      "issue": 20,
+      "number": 1,
+      "section": "新しいCSS・ビュー遷移",
+      "title": "ビュー遷移は `[id] { view-transition-name: attr(id type(<custom-ident>)) }` で、同じ `id` を持つ要素どうしをページ間でモーフさせられる",
+      "summary": "Adam Argyle 氏の「Naked View Transitions」は、クラスも装飾もない素の HTML に、両ページへ `@view-transition { navigation: auto; }` を書くだけでページ遷移をクロスフェードさせる例。`attr()` で `id` をそのまま `view-transition-name` に使うと、一覧ページと詳細ページで同じ `id` を付けた要素が自動でモーフする。",
+      "categories": [
+        "new-css",
+        "animation"
+      ],
+      "url": "../2026-12-28/#tip-1",
+      "hasCode": true,
+      "translated": false,
+      "sourceLang": "ja",
+      "codeLang": "css",
+      "links": [
+        {
+          "label": "元投稿（@argyleink）",
+          "url": "https://x.com/argyleink/status/2137240686932213924"
+        },
+        {
+          "label": "解説記事：Naked View Transitions（nerdy.dev）",
+          "url": "https://nerdy.dev/naked-view-transitions"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-02",
+      "date": "2026-12-28",
+      "issue": 20,
+      "number": 2,
+      "section": "新しいCSS・ビュー遷移",
+      "title": "`video:buffering` / `:stalled` で、読み込み待ちのインジケーターを JS のイベント監視なしで出す",
+      "summary": "Chrome 158 でメディア要素の状態擬似クラス（`:playing`・`:paused`・`:seeking`・`:buffering`・`:stalled`・`:muted`・`:volume-locked`）に対応し、Baseline Newly available になった。投稿は、再生待ち表示のためのイベントリスナーを 1 つ減らせる一方、通信が止まった・失敗した状態のテストは引き続き必要だと指摘している。",
+      "categories": [
+        "new-css"
+      ],
+      "url": "../2026-12-28/#tip-2",
+      "hasCode": true,
+      "translated": false,
+      "sourceLang": "ja",
+      "codeLang": "css",
+      "links": [
+        {
+          "label": "元投稿（@EmmerichMarcelo）",
+          "url": "https://x.com/EmmerichMarcelo/status/2137186751844061204"
+        },
+        {
+          "label": "New to the web platform in November（web.dev）",
+          "url": "https://web.dev/blog/web-platform-11-2026"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-03",
+      "date": "2026-12-28",
+      "issue": 20,
+      "number": 3,
+      "section": "HTML・フォーム・アクセシビリティ",
+      "title": "数量に応じて変わる合計金額は `<span>` ではなく `<output for>` に入れ、スクリーンリーダーに読ませる",
+      "summary": "`<span>` の中身を書き換えても読み上げられず、スクリーンリーダー利用者には数量の変化しか伝わらない。`<output>` は `status` ロール（丁寧なライブリージョン）を持つため、合計が変わるたびに新しい値が読み上げられる。`for` 属性には計算元の入力欄の `id` を列挙する。",
+      "categories": [
+        "html-forms",
+        "a11y"
+      ],
+      "url": "../2026-12-28/#tip-3",
+      "hasCode": true,
+      "translated": false,
+      "sourceLang": "ja",
+      "codeLang": "html",
+      "links": [
+        {
+          "label": "元投稿（@sanyampunia）",
+          "url": "https://x.com/sanyampunia/status/2137182549084647529"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-04",
+      "date": "2026-12-28",
+      "issue": 20,
+      "number": 4,
+      "section": "HTML・フォーム・アクセシビリティ",
+      "title": "`pointer-events: none` で無効風にしたボタンは、Enter キーでは送信できてしまう",
+      "summary": "CSS の `pointer-events: none` はマウスのクリック判定を止めるだけで、Tab でフォーカスして Enter を押したり、入力欄で Enter を押したりすると処理が走る。通常のボタンなら `disabled` を使い、フォーカスを残したい場合は `aria-disabled=\"true\"` と送信処理側のガードを組み合わせる。",
+      "categories": [
+        "html-forms",
+        "a11y"
+      ],
+      "url": "../2026-12-28/#tip-4",
+      "hasCode": true,
+      "translated": false,
+      "sourceLang": "ja",
+      "codeLang": "html",
+      "links": [
+        {
+          "label": "元投稿（@ATLASSTUDIOapps）",
+          "url": "https://x.com/ATLASSTUDIOapps/status/2137134922867560676"
+        },
+        {
+          "label": "検証動画（YouTube）",
+          "url": "https://www.youtube.com/shorts/q1slzrf6o8E"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-05",
+      "date": "2026-12-28",
+      "issue": 20,
+      "number": 5,
+      "section": "HTML・フォーム・アクセシビリティ",
+      "title": "`showModal()` で開いたダイアログの外にある候補リストはクリックできない。リストはダイアログの中に置く",
+      "summary": "Shopify テーマで検索候補が最前面に表示されるのに、クリックしても反応しなかった事例。テーマが検索 UI を `showModal()` で開いており、モーダルダイアログの外側は操作できない状態になるため。ポップオーバーなら見た目は最前面に出るが、操作させたい要素はダイアログの子孫にする必要がある。",
+      "categories": [
+        "html-forms"
+      ],
+      "url": "../2026-12-28/#tip-5",
+      "hasCode": true,
+      "translated": false,
+      "sourceLang": "ja",
+      "codeLang": "html",
+      "links": [
+        {
+          "label": "元投稿（@umxrgg）",
+          "url": "https://x.com/umxrgg/status/2137230103318876235"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-06",
+      "date": "2026-12-28",
+      "issue": 20,
+      "number": 6,
+      "section": "HTML・フォーム・アクセシビリティ",
+      "title": "`placeholder` をラベル代わりにしない。入力欄の上に `<label for>` を置き、`placeholder` は入力例だけに使う",
+      "summary": "プレースホルダーは入力を始めると消えるため、何の欄だったかが分からなくなる。本物のラベルを入力欄の上に置いて `for` と `id` で関連付け、プレースホルダーは例示にとどめる。",
+      "categories": [
+        "a11y",
+        "html-forms"
+      ],
+      "url": "../2026-12-28/#tip-6",
+      "hasCode": true,
+      "translated": false,
+      "sourceLang": "ja",
+      "codeLang": "html",
+      "links": [
+        {
+          "label": "元投稿（@akshit_bansal11）",
+          "url": "https://x.com/akshit_bansal11/status/2137074820986937614"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-07",
+      "date": "2026-12-28",
+      "issue": 20,
+      "number": 7,
+      "section": "ツール・コラム",
+      "title": "CSS だけで動く文字エフェクト 123 種類を自分の文字で見比べられる「CSS Text Effects」",
+      "summary": "オーロラ、ウェーブ、タイプライター、グリッチ、ネオンなどの文字アニメーションを、入力した文字と色で一覧比較でき、HTML と CSS をコピーして使える。JavaScript や外部ライブラリは不要で、AI に同じ演出を頼むためのプロンプトもコピーできる。",
+      "categories": [
+        "animation",
+        "perf-tools"
+      ],
+      "url": "../2026-12-28/#tip-7",
+      "hasCode": false,
+      "translated": false,
+      "sourceLang": "ja",
+      "links": [
+        {
+          "label": "元投稿（@FumiShingai）",
+          "url": "https://x.com/FumiShingai/status/2136973313029373999"
+        },
+        {
+          "label": "CSS Text Effects（Colorion）",
+          "url": "https://text-effects.colorion.co/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28-08",
+      "date": "2026-12-28",
+      "issue": 20,
+      "number": 8,
+      "section": "ツール・コラム",
+      "title": "コラム：サムネイルの文字は画像生成に任せず HTML で組む（「なる」だけ 8px 下げた話）",
+      "summary": "画像生成 AI で作ったサムネイルの絵はそのまま使い、見出しの文字だけを HTML と CSS で組み直した事例。背景と見出しを分けておくと、助詞を小さくする、和欧混植で英字と日本語の高さを揃える、一部の文字だけ数 px 下げるといった細かい調整を、絵を作り直さずに行えると解説している。",
+      "categories": [
+        "column",
+        "typography"
+      ],
+      "url": "../2026-12-28/#tip-8",
+      "hasCode": false,
+      "translated": false,
+      "sourceLang": "ja",
+      "links": [
+        {
+          "label": "元投稿（@kawai_design）",
+          "url": "https://x.com/kawai_design/status/2137078554148077864"
+        },
+        {
+          "label": "解説記事（note）",
+          "url": "https://note.com/kawaidesign/n/n4cbd5f2c1876"
+        }
+      ]
+    },
     {
       "id": "2026-12-27-01",
       "date": "2026-12-27",

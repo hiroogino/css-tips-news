@@ -188,18 +188,18 @@
             </div>
           </form>
           <div class="site-filter-bar" role="group" aria-label="카테고리 필터" data-articles-filters>
-            <button class="site-filter-chip" type="button" data-category-filter="" aria-pressed="true">전체 (162)</button>
-            <button class="site-filter-chip" type="button" data-category-filter="new-css" aria-pressed="false">최신 CSS・브라우저 기능 (56)</button>
+            <button class="site-filter-chip" type="button" data-category-filter="" aria-pressed="true">전체 (170)</button>
+            <button class="site-filter-chip" type="button" data-category-filter="new-css" aria-pressed="false">최신 CSS・브라우저 기능 (58)</button>
             <button class="site-filter-chip" type="button" data-category-filter="layout" aria-pressed="false">레이아웃 (34)</button>
             <button class="site-filter-chip" type="button" data-category-filter="visual" aria-pressed="false">색상・스타일・UI (42)</button>
-            <button class="site-filter-chip" type="button" data-category-filter="animation" aria-pressed="false">애니메이션・전환 (19)</button>
-            <button class="site-filter-chip" type="button" data-category-filter="typography" aria-pressed="false">타이포그래피 (19)</button>
-            <button class="site-filter-chip" type="button" data-category-filter="html-forms" aria-pressed="false">HTML・폼 (41)</button>
-            <button class="site-filter-chip" type="button" data-category-filter="a11y" aria-pressed="false">접근성 (33)</button>
-            <button class="site-filter-chip" type="button" data-category-filter="perf-tools" aria-pressed="false">성능・도구 (28)</button>
-            <button class="site-filter-chip" type="button" data-category-filter="column" aria-pressed="false">칼럼 (13)</button>
+            <button class="site-filter-chip" type="button" data-category-filter="animation" aria-pressed="false">애니메이션・전환 (21)</button>
+            <button class="site-filter-chip" type="button" data-category-filter="typography" aria-pressed="false">타이포그래피 (20)</button>
+            <button class="site-filter-chip" type="button" data-category-filter="html-forms" aria-pressed="false">HTML・폼 (45)</button>
+            <button class="site-filter-chip" type="button" data-category-filter="a11y" aria-pressed="false">접근성 (36)</button>
+            <button class="site-filter-chip" type="button" data-category-filter="perf-tools" aria-pressed="false">성능・도구 (29)</button>
+            <button class="site-filter-chip" type="button" data-category-filter="column" aria-pressed="false">칼럼 (14)</button>
           </div>
-          <p class="site-articles-count" data-articles-count aria-live="polite">총 162건의 글</p>
+          <p class="site-articles-count" data-articles-count aria-live="polite">총 170건의 글</p>
           <p class="site-articles-status" data-articles-status hidden></p>
           <div class="site-articles-empty" data-articles-empty hidden>
             <p data-articles-empty-message>일치하는 기사가 없습니다.</p>
@@ -208,6 +208,70 @@
           <noscript>
             <p class="site-articles-status">카테고리 필터와 검색을 사용하려면 JavaScript가 필요합니다. 아래는 공개 중인 전체 글 목록입니다.</p>
             <ul class="site-articles-list">
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-28 · 제20호 <span class="site-lang-badge">일본어</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-28/#tip-1" hreflang="ja" lang="ja"><span class="site-keep">ビュー</span>遷移は <wbr><code class="site-inline-code">[id] { view-transition-name: attr(id type(&lt;custom-ident&gt;)) }</code> <wbr>で、<wbr>同じ <wbr><code class="site-inline-code">id</code> <wbr>を持つ要素どうしを<span class="site-keep">ページ</span>間で<span class="site-keep">モーフ</span>させられる</a></h2>
+                <p class="site-article-card__summary" lang="ja">Adam Argyle 氏の「Naked View Transitions」は、クラスも装飾もない素の HTML に、両ページへ <code class="site-inline-code">@view-transition { navigation: auto; }</code> を書くだけでページ遷移をクロスフェードさせる例。<code class="site-inline-code">attr()</code> で <code class="site-inline-code">id</code> をそのまま <code class="site-inline-code">view-transition-name</code> に使うと、一覧ページと詳細ページで同じ <code class="site-inline-code">id</code> を付けた要素が自動でモーフする。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=new-css">최신 CSS・브라우저 기능</a><a class="site-category-tag" href="./articles.html?category=animation">애니메이션・전환</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-28 · 제20호 <span class="site-lang-badge">일본어</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-28/#tip-2" hreflang="ja" lang="ja"><code class="site-inline-code">video:buffering</code> <wbr>/ <wbr><code class="site-inline-code">:stalled</code> <wbr>で、<wbr>読み込み待ちの<span class="site-keep">インジケーター</span>を <wbr>JS <wbr>の<span class="site-keep">イベント</span>監視なしで出す</a></h2>
+                <p class="site-article-card__summary" lang="ja">Chrome 158 でメディア要素の状態擬似クラス（<code class="site-inline-code">:playing</code>・<code class="site-inline-code">:paused</code>・<code class="site-inline-code">:seeking</code>・<code class="site-inline-code">:buffering</code>・<code class="site-inline-code">:stalled</code>・<code class="site-inline-code">:muted</code>・<code class="site-inline-code">:volume-locked</code>）に対応し、Baseline Newly available になった。投稿は、再生待ち表示のためのイベントリスナーを 1 つ減らせる一方、通信が止まった・失敗した状態のテストは引き続き必要だと指摘している。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=new-css">최신 CSS・브라우저 기능</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-28 · 제20호 <span class="site-lang-badge">일본어</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-28/#tip-3" hreflang="ja" lang="ja">数量に応じて変わる合計金額は <wbr><code class="site-inline-code">&lt;span&gt;</code> <wbr>ではなく <wbr><code class="site-inline-code">&lt;output for&gt;</code> <wbr>に入れ、<wbr><span class="site-keep">スクリーンリーダー</span>に読ませる</a></h2>
+                <p class="site-article-card__summary" lang="ja"><code class="site-inline-code">&lt;span&gt;</code> の中身を書き換えても読み上げられず、スクリーンリーダー利用者には数量の変化しか伝わらない。<code class="site-inline-code">&lt;output&gt;</code> は <code class="site-inline-code">status</code> ロール（丁寧なライブリージョン）を持つため、合計が変わるたびに新しい値が読み上げられる。<code class="site-inline-code">for</code> 属性には計算元の入力欄の <code class="site-inline-code">id</code> を列挙する。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=html-forms">HTML・폼</a><a class="site-category-tag" href="./articles.html?category=a11y">접근성</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-28 · 제20호 <span class="site-lang-badge">일본어</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-28/#tip-4" hreflang="ja" lang="ja"><code class="site-inline-code">pointer-events: none</code> <wbr>で無効風にした<span class="site-keep">ボタン</span>は、<wbr>Enter <wbr><span class="site-keep">キー</span>では送信できてしまう</a></h2>
+                <p class="site-article-card__summary" lang="ja">CSS の <code class="site-inline-code">pointer-events: none</code> はマウスのクリック判定を止めるだけで、Tab でフォーカスして Enter を押したり、入力欄で Enter を押したりすると処理が走る。通常のボタンなら <code class="site-inline-code">disabled</code> を使い、フォーカスを残したい場合は <code class="site-inline-code">aria-disabled=&quot;true&quot;</code> と送信処理側のガードを組み合わせる。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=html-forms">HTML・폼</a><a class="site-category-tag" href="./articles.html?category=a11y">접근성</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-28 · 제20호 <span class="site-lang-badge">일본어</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-28/#tip-5" hreflang="ja" lang="ja"><code class="site-inline-code">showModal()</code> <wbr>で開いた<span class="site-keep">ダイアログ</span>の外にある候補<span class="site-keep">リスト</span>は<span class="site-keep">クリック</span>できない。<wbr><span class="site-keep">リスト</span>は<span class="site-keep">ダイアログ</span>の中に置く</a></h2>
+                <p class="site-article-card__summary" lang="ja">Shopify テーマで検索候補が最前面に表示されるのに、クリックしても反応しなかった事例。テーマが検索 UI を <code class="site-inline-code">showModal()</code> で開いており、モーダルダイアログの外側は操作できない状態になるため。ポップオーバーなら見た目は最前面に出るが、操作させたい要素はダイアログの子孫にする必要がある。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=html-forms">HTML・폼</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-28 · 제20호 <span class="site-lang-badge">일본어</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-28/#tip-6" hreflang="ja" lang="ja"><code class="site-inline-code">placeholder</code> <wbr>を<span class="site-keep">ラベル</span>代わりにしない。<wbr>入力欄の上に <wbr><code class="site-inline-code">&lt;label for&gt;</code> <wbr>を置き、<wbr><code class="site-inline-code">placeholder</code> <wbr>は入力例だけに使う</a></h2>
+                <p class="site-article-card__summary" lang="ja">プレースホルダーは入力を始めると消えるため、何の欄だったかが分からなくなる。本物のラベルを入力欄の上に置いて <code class="site-inline-code">for</code> と <code class="site-inline-code">id</code> で関連付け、プレースホルダーは例示にとどめる。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=a11y">접근성</a><a class="site-category-tag" href="./articles.html?category=html-forms">HTML・폼</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-28 · 제20호 <span class="site-lang-badge">일본어</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-28/#tip-7" hreflang="ja" lang="ja">CSS <wbr>だけで動く文字<span class="site-keep">エフェクト</span> <wbr>123 <wbr>種類を自分の文字で見比べられる「CSS <wbr>Text <wbr>Effects」</a></h2>
+                <p class="site-article-card__summary" lang="ja">オーロラ、ウェーブ、タイプライター、グリッチ、ネオンなどの文字アニメーションを、入力した文字と色で一覧比較でき、HTML と CSS をコピーして使える。JavaScript や外部ライブラリは不要で、AI に同じ演出を頼むためのプロンプトもコピーできる。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=animation">애니메이션・전환</a><a class="site-category-tag" href="./articles.html?category=perf-tools">성능・도구</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2026-12-28 · 제20호 <span class="site-lang-badge">일본어</span></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="../2026-12-28/#tip-8" hreflang="ja" lang="ja"><span class="site-keep">コラム</span>：<wbr><span class="site-keep">サムネイル</span>の文字は画像生成に任せず <wbr>HTML <wbr>で組む（「なる」だけ <wbr>8px <wbr>下げた話）</a></h2>
+                <p class="site-article-card__summary" lang="ja">画像生成 AI で作ったサムネイルの絵はそのまま使い、見出しの文字だけを HTML と CSS で組み直した事例。背景と見出しを分けておくと、助詞を小さくする、和欧混植で英字と日本語の高さを揃える、一部の文字だけ数 px 下げるといった細かい調整を、絵を作り直さずに行えると解説している。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=column">칼럼</a><a class="site-category-tag" href="./articles.html?category=typography">타이포그래피</a></p>
+              </article>
+            </li>
             <li>
               <article class="ods-card site-article-card">
                 <p class="site-article-card__meta">2026-12-27 · 제19호 <span class="site-lang-badge">일본어</span></p>

@@ -1,0 +1,210 @@
+{
+  "schema_version": 2,
+  "date": "2026-12-28",
+  "issue": 20,
+  "title": "CSS・HTML Tips まとめ",
+  "intro": "Xの公開投稿（日本語・英語）と参照されている公開技術記事から、CSS・HTML・フロントエンドUIの実用的なTipsを厳選しました。今回は id 属性を使ったビュー遷移、`<output>` による合計金額の読み上げ、`pointer-events: none` では止まらない Enter 送信などを取り上げます。",
+  "sections": [
+    {
+      "title": "新しいCSS・ビュー遷移",
+      "items": [
+        {
+          "number": 1,
+          "id": "2026-12-28-01",
+          "title": "ビュー遷移は `[id] { view-transition-name: attr(id type(<custom-ident>)) }` で、同じ `id` を持つ要素どうしをページ間でモーフさせられる",
+          "summary": "Adam Argyle 氏の「Naked View Transitions」は、クラスも装飾もない素の HTML に、両ページへ `@view-transition { navigation: auto; }` を書くだけでページ遷移をクロスフェードさせる例。`attr()` で `id` をそのまま `view-transition-name` に使うと、一覧ページと詳細ページで同じ `id` を付けた要素が自動でモーフする。",
+          "categories": [
+            "new-css",
+            "animation"
+          ],
+          "code": {
+            "lang": "css",
+            "kind": "example",
+            "content": "@media (prefers-reduced-motion: no-preference) {\n  @view-transition { navigation: auto; }\n  [id] {\n    view-transition-name: attr(id type(<custom-ident>));\n  }\n}"
+          },
+          "note": "同一オリジンのページ間でのみ動く。記事では、`<h1>` のようにページ幅いっぱいの要素ではなく中のテキスト（`<a>` など）に `id` を付けると伸び縮みしにくいとしている。型付きの `attr()` とクロスドキュメントのビュー遷移は未対応のブラウザがあるが、未対応でも通常のリンク遷移として動く。",
+          "note_type": "caution",
+          "links": [
+            {
+              "label": "元投稿（@argyleink）",
+              "url": "https://x.com/argyleink/status/2137240686932213924"
+            },
+            {
+              "label": "解説記事：Naked View Transitions（nerdy.dev）",
+              "url": "https://nerdy.dev/naked-view-transitions"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "id": "2026-12-28-02",
+          "title": "`video:buffering` / `:stalled` で、読み込み待ちのインジケーターを JS のイベント監視なしで出す",
+          "summary": "Chrome 158 でメディア要素の状態擬似クラス（`:playing`・`:paused`・`:seeking`・`:buffering`・`:stalled`・`:muted`・`:volume-locked`）に対応し、Baseline Newly available になった。投稿は、再生待ち表示のためのイベントリスナーを 1 つ減らせる一方、通信が止まった・失敗した状態のテストは引き続き必要だと指摘している。",
+          "categories": [
+            "new-css"
+          ],
+          "code": {
+            "lang": "css",
+            "kind": "example",
+            "content": "video:buffering,\nvideo:stalled {\n  opacity: 0.7;\n  cursor: progress;\n}"
+          },
+          "note": "web.dev によると Chrome / Edge 158、Firefox 150、Safari 15.4 から対応。`:playing` は第16号（12/24）で紹介済み。",
+          "note_type": "info",
+          "links": [
+            {
+              "label": "元投稿（@EmmerichMarcelo）",
+              "url": "https://x.com/EmmerichMarcelo/status/2137186751844061204"
+            },
+            {
+              "label": "New to the web platform in November（web.dev）",
+              "url": "https://web.dev/blog/web-platform-11-2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "HTML・フォーム・アクセシビリティ",
+      "items": [
+        {
+          "number": 3,
+          "id": "2026-12-28-03",
+          "title": "数量に応じて変わる合計金額は `<span>` ではなく `<output for>` に入れ、スクリーンリーダーに読ませる",
+          "summary": "`<span>` の中身を書き換えても読み上げられず、スクリーンリーダー利用者には数量の変化しか伝わらない。`<output>` は `status` ロール（丁寧なライブリージョン）を持つため、合計が変わるたびに新しい値が読み上げられる。`for` 属性には計算元の入力欄の `id` を列挙する。",
+          "categories": [
+            "html-forms",
+            "a11y"
+          ],
+          "code": {
+            "lang": "html",
+            "kind": "example",
+            "content": "<label for=\"qty\">数量</label>\n<input id=\"qty\" type=\"number\" value=\"2\" min=\"1\">\n合計: <output for=\"qty\">2,400円</output>"
+          },
+          "links": [
+            {
+              "label": "元投稿（@sanyampunia）",
+              "url": "https://x.com/sanyampunia/status/2137182549084647529"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "id": "2026-12-28-04",
+          "title": "`pointer-events: none` で無効風にしたボタンは、Enter キーでは送信できてしまう",
+          "summary": "CSS の `pointer-events: none` はマウスのクリック判定を止めるだけで、Tab でフォーカスして Enter を押したり、入力欄で Enter を押したりすると処理が走る。通常のボタンなら `disabled` を使い、フォーカスを残したい場合は `aria-disabled=\"true\"` と送信処理側のガードを組み合わせる。",
+          "categories": [
+            "html-forms",
+            "a11y"
+          ],
+          "code": {
+            "lang": "html",
+            "kind": "example",
+            "content": "<!-- 通常は disabled -->\n<button type=\"submit\" disabled>送信</button>\n\n<!-- フォーカスを残すなら aria-disabled＋処理側で止める -->\n<button type=\"submit\" aria-disabled=\"true\">送信</button>\n<script>\n  form.addEventListener(\"submit\", (e) => {\n    if (submitBtn.getAttribute(\"aria-disabled\") === \"true\") e.preventDefault();\n  });\n</script>"
+          },
+          "note": "`aria-disabled` は見た目と読み上げを変えるだけで、操作は止まらない。入力欄での Enter による送信も別の経路として必ずテストする。",
+          "note_type": "caution",
+          "links": [
+            {
+              "label": "元投稿（@ATLASSTUDIOapps）",
+              "url": "https://x.com/ATLASSTUDIOapps/status/2137134922867560676"
+            },
+            {
+              "label": "検証動画（YouTube）",
+              "url": "https://www.youtube.com/shorts/q1slzrf6o8E"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "id": "2026-12-28-05",
+          "title": "`showModal()` で開いたダイアログの外にある候補リストはクリックできない。リストはダイアログの中に置く",
+          "summary": "Shopify テーマで検索候補が最前面に表示されるのに、クリックしても反応しなかった事例。テーマが検索 UI を `showModal()` で開いており、モーダルダイアログの外側は操作できない状態になるため。ポップオーバーなら見た目は最前面に出るが、操作させたい要素はダイアログの子孫にする必要がある。",
+          "categories": [
+            "html-forms"
+          ],
+          "code": {
+            "lang": "html",
+            "kind": "example",
+            "content": "<dialog id=\"search\">\n  <input type=\"search\" aria-controls=\"suggest\">\n  <!-- 候補リストもダイアログの中に置く -->\n  <ul id=\"suggest\" role=\"listbox\">...</ul>\n</dialog>"
+          },
+          "note": "モーダルの `<dialog>` を開くと、それ以外の部分は `inert` と同じく操作・フォーカスの対象外になる。重なり順（表示されること）と操作できることは別物として確認する。",
+          "note_type": "caution",
+          "links": [
+            {
+              "label": "元投稿（@umxrgg）",
+              "url": "https://x.com/umxrgg/status/2137230103318876235"
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "id": "2026-12-28-06",
+          "title": "`placeholder` をラベル代わりにしない。入力欄の上に `<label for>` を置き、`placeholder` は入力例だけに使う",
+          "summary": "プレースホルダーは入力を始めると消えるため、何の欄だったかが分からなくなる。本物のラベルを入力欄の上に置いて `for` と `id` で関連付け、プレースホルダーは例示にとどめる。",
+          "categories": [
+            "a11y",
+            "html-forms"
+          ],
+          "code": {
+            "lang": "html",
+            "kind": "example",
+            "content": "<label for=\"email\">メールアドレス</label>\n<input id=\"email\" type=\"email\" autocomplete=\"email\"\n       placeholder=\"例: taro@example.com\">"
+          },
+          "links": [
+            {
+              "label": "元投稿（@akshit_bansal11）",
+              "url": "https://x.com/akshit_bansal11/status/2137074820986937614"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ツール・コラム",
+      "items": [
+        {
+          "number": 7,
+          "id": "2026-12-28-07",
+          "title": "CSS だけで動く文字エフェクト 123 種類を自分の文字で見比べられる「CSS Text Effects」",
+          "summary": "オーロラ、ウェーブ、タイプライター、グリッチ、ネオンなどの文字アニメーションを、入力した文字と色で一覧比較でき、HTML と CSS をコピーして使える。JavaScript や外部ライブラリは不要で、AI に同じ演出を頼むためのプロンプトもコピーできる。",
+          "categories": [
+            "animation",
+            "perf-tools"
+          ],
+          "note": "投稿によると無料・登録不要・MIT ライセンス。動きの大きい演出は `prefers-reduced-motion` で止められるようにしておくとよい。",
+          "note_type": "info",
+          "links": [
+            {
+              "label": "元投稿（@FumiShingai）",
+              "url": "https://x.com/FumiShingai/status/2136973313029373999"
+            },
+            {
+              "label": "CSS Text Effects（Colorion）",
+              "url": "https://text-effects.colorion.co/"
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "id": "2026-12-28-08",
+          "title": "コラム：サムネイルの文字は画像生成に任せず HTML で組む（「なる」だけ 8px 下げた話）",
+          "summary": "画像生成 AI で作ったサムネイルの絵はそのまま使い、見出しの文字だけを HTML と CSS で組み直した事例。背景と見出しを分けておくと、助詞を小さくする、和欧混植で英字と日本語の高さを揃える、一部の文字だけ数 px 下げるといった細かい調整を、絵を作り直さずに行えると解説している。",
+          "categories": [
+            "column",
+            "typography"
+          ],
+          "links": [
+            {
+              "label": "元投稿（@kawai_design）",
+              "url": "https://x.com/kawai_design/status/2137078554148077864"
+            },
+            {
+              "label": "解説記事（note）",
+              "url": "https://note.com/kawaidesign/n/n4cbd5f2c1876"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
