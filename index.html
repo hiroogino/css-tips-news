@@ -66,9 +66,9 @@
     (function () {
       var date = new URLSearchParams(location.search).get("date");
       if (!date || !/^d{4}-d{2}-d{2}$/.test(date)) return;
-      var translated = ["2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"];
+      var translated = ["2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28","2026-12-29"];
       if (translated.indexOf(date) !== -1) { location.replace("./" + date + "/"); return; }
-      var all = ["2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28"];
+      var all = ["2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28","2026-12-29"];
       if (all.indexOf(date) !== -1) location.replace("./" + date + "/");
     })();
   </script>
@@ -120,7 +120,7 @@
           </li>
           </ul>
         </nav>
-        <a class="ods-button ods-button--primary ods-header__action" href="./2026-12-28/">最新号を読む</a>
+        <a class="ods-button ods-button--primary ods-header__action" href="./2026-12-29/">最新号を読む</a>
       </div>
       <details class="site-lang-switcher" data-lang-switcher>
         <summary class="site-lang-switcher__trigger" aria-label="言語を切り替え: 日本語">
@@ -168,7 +168,7 @@
             技術の発見を、毎日の学びに。Xの公開投稿と公開技術記事から、CSS・HTMLの実用的なTipsを毎日まとめて元の投稿・記事へ案内します。
           </p>
           <div class="ods-hero__actions">
-            <a class="ods-button ods-button--primary" href="./2026-12-28/">第20号を読む</a>
+            <a class="ods-button ods-button--primary" href="./2026-12-29/">第21号を読む</a>
             <a class="ods-button ods-button--secondary" href="#backnumber">バックナンバーを見る</a>
           </div>
         </div>
@@ -194,27 +194,16 @@
     <section class="site-section" aria-labelledby="latest-heading">
       <div class="site-container">
         <div class="site-section__head">
-          <h2 class="ods-heading ods-heading--2" id="latest-heading">最新号：<wbr>第20号（<span class="site-keep">2026-12-28</span>）</h2>
-          <p class="site-section__lead">Xの公開投稿（日本語・英語）と参照されている公開技術記事から、CSS・HTML・フロントエンドUIの実用的なTipsを厳選しました。今回は id 属性を使ったビュー遷移、<code class="site-inline-code">&lt;output&gt;</code> による合計金額の読み上げ、<code class="site-inline-code">pointer-events: none</code> では止まらない Enter 送信などを取り上げます。</p>
+          <h2 class="ods-heading ods-heading--2" id="latest-heading">最新号：<wbr>第21号（<span class="site-keep">2026-12-29</span>）</h2>
+          <p class="site-section__lead">Xの公開投稿（日本語・英語）と参照されている公開技術記事から、CSS・HTML・フロントエンドUIの実用的なTipsを選びました。今回は Safari で <code class="site-inline-code">@scope</code> の中の <code class="site-inline-code">::part()</code> が効かない不具合、<code class="site-inline-code">content-visibility: auto</code> とスクロールスナップの組み合わせ、コーディングエージェント向けの Modern Web Guidance 1.0 などを取り上げます。</p>
         </div>
         <ul class="ods-card-list" style="--ods-card-list-columns: 2">
           <li>
             <article class="ods-card site-latest-card">
-              <a class="site-latest-card__main" href="./2026-12-28/#tip-1">
-                <span class="ods-badge ods-badge--label">新しいCSS・ビュー遷移</span>
-                <h3 class="ods-card__title"><span class="site-keep">ビュー</span>遷移は <wbr><code class="site-inline-code">[id] { view-transition-name: attr(id type(&lt;custom-ident&gt;)) }</code> <wbr>で、<wbr>同じ <wbr><code class="site-inline-code">id</code> <wbr>を持つ要素どうしを<span class="site-keep">ページ</span>間で<span class="site-keep">モーフ</span>させられる</h3>
-                <p class="ods-card__body">Adam Argyle 氏の「Naked View Transitions」は、クラスも装飾もない素の HTML に、両ページへ <code class="site-inline-code">@view-transition { navigation: auto; }</code> を書くだけでページ遷移をクロスフェードさせる例。</p>
-                <p class="ods-card__meta">コード例（CSS） ・ 出典 2件</p>
-              </a>
-              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=new-css">新しいCSS・ブラウザ機能</a><a class="site-category-tag" href="./articles.html?category=animation">アニメーション・遷移</a></p>
-            </article>
-          </li>
-          <li>
-            <article class="ods-card site-latest-card">
-              <a class="site-latest-card__main" href="./2026-12-28/#tip-2">
-                <span class="ods-badge ods-badge--label">新しいCSS・ビュー遷移</span>
-                <h3 class="ods-card__title"><code class="site-inline-code">video:buffering</code> <wbr>/ <wbr><code class="site-inline-code">:stalled</code> <wbr>で、<wbr>読み込み待ちの<span class="site-keep">インジケーター</span>を <wbr>JS <wbr>の<span class="site-keep">イベント</span>監視なしで出す</h3>
-                <p class="ods-card__body">Chrome 158 でメディア要素の状態擬似クラス（<code class="site-inline-code">:playing</code>・<code class="site-inline-code">:paused</code>・<code class="site-inline-code">:seeking</code>・<code class="site-inline-code">:buffering</code>・<code class="site-inline-code">:stalled</code>・<code class="site-inline-code">:muted</code>・<code class="site-inline-code">:volume-locked</code>）に対応し、Baseline Newly available になった。</p>
+              <a class="site-latest-card__main" href="./2026-12-29/#tip-1">
+                <span class="ods-badge ods-badge--label">新しいCSS・レイアウトの注意点</span>
+                <h3 class="ods-card__title">Safari（WebKit）では <wbr><code class="site-inline-code">@scope</code> <wbr>の中に書いた <wbr><code class="site-inline-code">::part()</code> <wbr>が効かない</h3>
+                <p class="ods-card__body">WebKit の Bug 296106 は、<code class="site-inline-code">@scope</code> ブロック内に書いた <code class="site-inline-code">::part()</code> のルールが適用されない不具合。</p>
                 <p class="ods-card__meta">コード例（CSS） ・ 出典 2件</p>
               </a>
               <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=new-css">新しいCSS・ブラウザ機能</a></p>
@@ -222,73 +211,51 @@
           </li>
           <li>
             <article class="ods-card site-latest-card">
-              <a class="site-latest-card__main" href="./2026-12-28/#tip-3">
-                <span class="ods-badge ods-badge--label">HTML・フォーム・アクセシビリティ</span>
-                <h3 class="ods-card__title">数量に応じて変わる合計金額は <wbr><code class="site-inline-code">&lt;span&gt;</code> <wbr>ではなく <wbr><code class="site-inline-code">&lt;output for&gt;</code> <wbr>に入れ、<wbr><span class="site-keep">スクリーンリーダー</span>に読ませる</h3>
-                <p class="ods-card__body"><code class="site-inline-code">&lt;span&gt;</code> の中身を書き換えても読み上げられず、スクリーンリーダー利用者には数量の変化しか伝わらない。</p>
-                <p class="ods-card__meta">コード例（HTML） ・ 出典 1件</p>
+              <a class="site-latest-card__main" href="./2026-12-29/#tip-2">
+                <span class="ods-badge ods-badge--label">新しいCSS・レイアウトの注意点</span>
+                <h3 class="ods-card__title"><code class="site-inline-code">content-visibility: auto</code> <wbr>の中に<span class="site-keep">スナップ</span>先があると、<wbr><span class="site-keep">スクロールスナップ</span>の判定がずれるおそれ</h3>
+                <p class="ods-card__body">12月22日に立った CSSWG の issue では、<code class="site-inline-code">content-visibility: auto</code> で画面外のセクションのスタイル計算が省かれると、その中のカードが <code class="site-inline-code">scroll-snap-align</code> のスナップ先だとブラウザが気づけない可能性が議論されている。</p>
+                <p class="ods-card__meta">コード例（CSS） ・ 出典 2件</p>
               </a>
-              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=html-forms">HTML・フォーム</a><a class="site-category-tag" href="./articles.html?category=a11y">アクセシビリティ</a></p>
+              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=layout">レイアウト</a><a class="site-category-tag" href="./articles.html?category=perf-tools">パフォーマンス・ツール</a></p>
             </article>
           </li>
           <li>
             <article class="ods-card site-latest-card">
-              <a class="site-latest-card__main" href="./2026-12-28/#tip-4">
-                <span class="ods-badge ods-badge--label">HTML・フォーム・アクセシビリティ</span>
-                <h3 class="ods-card__title"><code class="site-inline-code">pointer-events: none</code> <wbr>で無効風にした<span class="site-keep">ボタン</span>は、<wbr>Enter <wbr><span class="site-keep">キー</span>では送信できてしまう</h3>
-                <p class="ods-card__body">CSS の <code class="site-inline-code">pointer-events: none</code> はマウスのクリック判定を止めるだけで、Tab でフォーカスして Enter を押したり、入力欄で Enter を押したりすると処理が走る。</p>
-                <p class="ods-card__meta">コード例（HTML） ・ 出典 2件</p>
+              <a class="site-latest-card__main" href="./2026-12-29/#tip-3">
+                <span class="ods-badge ods-badge--label">ツール・パフォーマンス</span>
+                <h3 class="ods-card__title">Modern <wbr>Web <wbr>Guidance <wbr>1.0：<wbr><span class="site-keep">コーディングエージェント</span>に <wbr>Baseline <wbr>を踏まえた書き方を教える<span class="site-keep">スキル</span>集</h3>
+                <p class="ods-card__body">Chrome チームの Modern Web Guidance は、Webプラットフォームのベストプラクティスとブラウザ互換データをコーディングエージェントに組み込むスキル集で、1.0 が安定版になった。</p>
+                <p class="ods-card__meta">コード例（BASH） ・ 出典 2件</p>
               </a>
-              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=html-forms">HTML・フォーム</a><a class="site-category-tag" href="./articles.html?category=a11y">アクセシビリティ</a></p>
+              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=perf-tools">パフォーマンス・ツール</a></p>
             </article>
           </li>
           <li>
             <article class="ods-card site-latest-card">
-              <a class="site-latest-card__main" href="./2026-12-28/#tip-5">
-                <span class="ods-badge ods-badge--label">HTML・フォーム・アクセシビリティ</span>
-                <h3 class="ods-card__title"><code class="site-inline-code">showModal()</code> <wbr>で開いた<span class="site-keep">ダイアログ</span>の外にある候補<span class="site-keep">リスト</span>は<span class="site-keep">クリック</span>できない。<wbr><span class="site-keep">リスト</span>は<span class="site-keep">ダイアログ</span>の中に置く</h3>
-                <p class="ods-card__body">Shopify テーマで検索候補が最前面に表示されるのに、クリックしても反応しなかった事例。</p>
-                <p class="ods-card__meta">コード例（HTML） ・ 出典 1件</p>
+              <a class="site-latest-card__main" href="./2026-12-29/#tip-4">
+                <span class="ods-badge ods-badge--label">ツール・パフォーマンス</span>
+                <h3 class="ods-card__title">「<span class="site-keep">ページ</span>が遅い」を <wbr>DevTools <wbr>の <wbr>Timing・<wbr>Initiator・<wbr>Performance <wbr>で切り分ける</h3>
+                <p class="ods-card__body">画面が真っ白なら HTML の到着（Timing タブの Waiting (TTFB) とリダイレクト）を確認し、文字は出ているのに画像が遅いなら Waterfall で画像リクエストの開始時刻を見て、遅れていれば Initiator 列で何がリクエストを始めたかを調べる。</p>
+                <p class="ods-card__meta">出典 1件</p>
               </a>
-              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=html-forms">HTML・フォーム</a></p>
+              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=perf-tools">パフォーマンス・ツール</a></p>
             </article>
           </li>
           <li>
             <article class="ods-card site-latest-card">
-              <a class="site-latest-card__main" href="./2026-12-28/#tip-6">
-                <span class="ods-badge ods-badge--label">HTML・フォーム・アクセシビリティ</span>
-                <h3 class="ods-card__title"><code class="site-inline-code">placeholder</code> <wbr>を<span class="site-keep">ラベル</span>代わりにしない。<wbr>入力欄の上に <wbr><code class="site-inline-code">&lt;label for&gt;</code> <wbr>を置き、<wbr><code class="site-inline-code">placeholder</code> <wbr>は入力例だけに使う</h3>
-                <p class="ods-card__body">プレースホルダーは入力を始めると消えるため、何の欄だったかが分からなくなる。</p>
-                <p class="ods-card__meta">コード例（HTML） ・ 出典 1件</p>
-              </a>
-              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=a11y">アクセシビリティ</a><a class="site-category-tag" href="./articles.html?category=html-forms">HTML・フォーム</a></p>
-            </article>
-          </li>
-          <li>
-            <article class="ods-card site-latest-card">
-              <a class="site-latest-card__main" href="./2026-12-28/#tip-7">
-                <span class="ods-badge ods-badge--label">ツール・コラム</span>
-                <h3 class="ods-card__title">CSS <wbr>だけで動く文字<span class="site-keep">エフェクト</span> <wbr>123 <wbr>種類を自分の文字で見比べられる「CSS <wbr>Text <wbr>Effects」</h3>
-                <p class="ods-card__body">オーロラ、ウェーブ、タイプライター、グリッチ、ネオンなどの文字アニメーションを、入力した文字と色で一覧比較でき、HTML と CSS をコピーして使える。</p>
+              <a class="site-latest-card__main" href="./2026-12-29/#tip-5">
+                <span class="ods-badge ods-badge--label">コラム：技術カンファレンスサイト25件の採用技術</span>
+                <h3 class="ods-card__title">国内の技術<span class="site-keep">カンファレンスサイト</span>25件を巡って見えた構成・<wbr>技術<span class="site-keep">スタック</span>の傾向</h3>
+                <p class="ods-card__body">yamanoku 氏のひとりアドベントカレンダーの総括。</p>
                 <p class="ods-card__meta">出典 2件</p>
               </a>
-              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=animation">アニメーション・遷移</a><a class="site-category-tag" href="./articles.html?category=perf-tools">パフォーマンス・ツール</a></p>
-            </article>
-          </li>
-          <li>
-            <article class="ods-card site-latest-card">
-              <a class="site-latest-card__main" href="./2026-12-28/#tip-8">
-                <span class="ods-badge ods-badge--label">ツール・コラム</span>
-                <h3 class="ods-card__title"><span class="site-keep">コラム</span>：<wbr><span class="site-keep">サムネイル</span>の文字は画像生成に任せず <wbr>HTML <wbr>で組む（「なる」だけ <wbr>8px <wbr>下げた話）</h3>
-                <p class="ods-card__body">画像生成 AI で作ったサムネイルの絵はそのまま使い、見出しの文字だけを HTML と CSS で組み直した事例。</p>
-                <p class="ods-card__meta">出典 2件</p>
-              </a>
-              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=column">コラム</a><a class="site-category-tag" href="./articles.html?category=typography">タイポグラフィ・組版</a></p>
+              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=column">コラム</a></p>
             </article>
           </li>
         </ul>
         <div class="site-section__actions">
-          <a class="ods-button ods-button--primary" href="./2026-12-28/">第20号をコード例・出典付きで読む</a>
+          <a class="ods-button ods-button--primary" href="./2026-12-29/">第21号をコード例・出典付きで読む</a>
         </div>
       </div>
     </section>
@@ -296,15 +263,25 @@
     <section class="site-section site-section--subtle" id="backnumber" aria-labelledby="backnumber-heading">
       <div class="site-container site-container--reading">
         <div class="site-section__head">
-          <h2 class="ods-heading ods-heading--2" id="backnumber-heading">バックナンバー（全20号）</h2>
+          <h2 class="ods-heading ods-heading--2" id="backnumber-heading">バックナンバー（全21号）</h2>
           <p class="site-section__lead">日付ごとのアーカイブ一覧です。</p>
         </div>
         <ul class="ods-list ods-list--date">
           <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2026-12-29">2026-12-29</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="./2026-12-29/">第21号（最新号）</a>
+                <span class="archive-item__count">5件</span>
+              </div>
+              <p class="archive-item__sections">新しいCSS・レイアウトの注意点 ／ ツール・パフォーマンス ／ コラム：技術カンファレンスサイト25件の採用技術</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
             <time class="ods-list__date" datetime="2026-12-28">2026-12-28</time>
             <div class="archive-item__main">
               <div class="archive-item__head">
-                <a class="ods-link archive-item__issue" href="./2026-12-28/">第20号（最新号）</a>
+                <a class="ods-link archive-item__issue" href="./2026-12-28/">第20号</a>
                 <span class="archive-item__count">8件</span>
               </div>
               <p class="archive-item__sections">新しいCSS・ビュー遷移 ／ HTML・フォーム・アクセシビリティ ／ ツール・コラム</p>
@@ -516,7 +493,7 @@
         <ul class="ods-footer__list">
           <li class="ods-footer__item"><a class="ods-footer__link" href="./index.html">トップ</a></li>
           <li class="ods-footer__item"><a class="ods-footer__link" href="./articles.html">記事一覧</a></li>
-          <li class="ods-footer__item"><a class="ods-footer__link" href="./2026-12-28/">最新号（第20号）</a></li>
+          <li class="ods-footer__item"><a class="ods-footer__link" href="./2026-12-29/">最新号（第21号）</a></li>
           <li class="ods-footer__item"><a class="ods-footer__link" href="./about.html">このサイトについて</a></li>
         </ul>
         <a class="ods-button site-share-btn site-share-btn--ink" href="https://x.com/intent/post?text=CSS%E3%83%BBHTML+Tips%0AX%E3%81%AE%E5%85%AC%E9%96%8B%E6%8A%95%E7%A8%BF%E3%81%A8%E6%8A%80%E8%A1%93%E8%A8%98%E4%BA%8B%E3%81%8B%E3%82%89%E3%80%81CSS%E3%83%BBHTML%E3%81%AE%E5%AE%9F%E7%94%A8%E7%9A%84%E3%81%AATips%E3%82%92%E6%AF%8E%E6%97%A5%E3%81%BE%E3%81%A8%E3%82%81%E3%81%A6%E6%A1%88%E5%86%85%E3%81%97%E3%81%BE%E3%81%99%E3%80%82&amp;url=https%3A%2F%2Fhiroogino.github.io%2Fcss-tips-news%2F&amp;via=hiroHTMLCSSzkzk" target="_blank" rel="noopener noreferrer"><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg><span>Xでシェアする</span></a>
