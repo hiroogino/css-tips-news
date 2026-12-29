@@ -25,6 +25,7 @@ import {
   highlightCode,
   inlineHtml,
   langLabel,
+  plainTextFromMarkdown,
 } from "./markup.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -35,6 +36,7 @@ export const SITE_ORIGIN = "https://hiroogino.github.io/css-tips-news";
 export const OPERATOR_NAME = "hiroZkZk";
 export const COPYRIGHT = `© 2026 ${OPERATOR_NAME}`;
 export const SHARE_ON_X_VIA = "hiroHTMLCSSzkzk";
+export const OPERATOR_X_URL = `https://x.com/${SHARE_ON_X_VIA}`;
 
 const BRAND_ICON = `<svg class="ods-header__icon" width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true" focusable="false">
   <rect x="0.75" y="0.75" width="28.5" height="28.5" rx="7.25" fill="var(--color-bg-icon)" stroke="var(--color-icon-brand)" stroke-width="1.5"></rect>
@@ -144,13 +146,88 @@ function shareOnXHref(lang, dict) {
 }
 
 function renderAlternateLinks(availableLangs, pageType, date = "") {
-  if (!availableLangs || availableLangs.length <= 1) return "";
+  // 実在する言語版だけを出す。翻訳がない号は ja と x-default の自己参照のみ。
+  // 存在しない翻訳 URL を alternate に載せると 404 になり、hreflang クラスタが壊れるため。
+  if (!availableLangs || availableLangs.length === 0) return "";
   const lines = availableLangs.map((l) => {
     const def = LANG_BY_ID.get(l);
     return `  <link rel="alternate" hreflang="${esc(def.hreflang)}" href="${esc(absUrl(pageAbsPath(pageType, l, date)))}" />`;
   });
   lines.push(`  <link rel="alternate" hreflang="x-default" href="${esc(absUrl(pageAbsPath(pageType, DEFAULT_LANG, date)))}" />`);
   return lines.join("\n");
+}
+
+function publisherJsonLd() {
+  return {
+    "@type": "Organization",
+    name: OPERATOR_NAME,
+    url: OPERATOR_X_URL,
+    logo: {
+      "@type": "ImageObject",
+      url: absUrl("/icon-512.png"),
+    },
+  };
+}
+
+function authorJsonLd() {
+  return {
+    "@type": "Organization",
+    name: OPERATOR_NAME,
+    url: OPERATOR_X_URL,
+  };
+}
+
+function websiteJsonLd({ lang, canonical }) {
+  const langDef = LANG_BY_ID.get(lang);
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE_NAME,
+    url: canonical,
+    inLanguage: langDef.htmlLang,
+    publisher: publisherJsonLd(),
+  };
+}
+
+function blogPostingJsonLd({ lang, title, description, canonical, date }) {
+  const langDef = LANG_BY_ID.get(lang);
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: title,
+    description,
+    datePublished: date,
+    dateModified: date,
+    inLanguage: langDef.htmlLang,
+    url: canonical,
+    mainEntityOfPage: canonical,
+    image: absUrl("/assets/ogp.png"),
+    author: authorJsonLd(),
+    publisher: publisherJsonLd(),
+  };
+}
+
+function collectionPageJsonLd({ lang, title, description, canonical }) {
+  const langDef = LANG_BY_ID.get(lang);
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: title,
+    description,
+    url: canonical,
+    inLanguage: langDef.htmlLang,
+    isPartOf: {
+      "@type": "WebSite",
+      name: SITE_NAME,
+      url: absUrl(pageAbsPath("top", lang)),
+    },
+  };
+}
+
+function renderJsonLd(obj) {
+  if (!obj) return "";
+  const json = JSON.stringify(obj, null, 2).replaceAll("<", "\\u003c");
+  return `  <script type="application/ld+json">\n${json}\n  </script>`;
 }
 
 function renderOgLocaleAlternates(availableLangs, currentLang) {
@@ -171,13 +248,14 @@ function renderExtraFontLink(lang) {
   return "";
 }
 
-function renderHead({ lang, dict, title, description, canonical, siteDepth, pageType, date = "", availableLangs, extraHead = "" }) {
+function renderHead({ lang, dict, title, description, canonical, siteDepth, pageType, date = "", availableLangs, extraHead = "", jsonLd = null }) {
   const langDef = LANG_BY_ID.get(lang);
   const base = sitePrefix(siteDepth);
   const image = absUrl("/assets/ogp.png");
   const alternates = renderAlternateLinks(availableLangs, pageType, date);
   const ogAlts = renderOgLocaleAlternates(availableLangs, lang);
   const extraFont = renderExtraFontLink(lang);
+  const jsonLdTag = renderJsonLd(jsonLd);
 
   return `<!DOCTYPE html>
 <html lang="${esc(langDef.htmlLang)}">
@@ -235,7 +313,7 @@ ${extraFont ? extraFont + "\n" : ""}  <style>
   <link rel="stylesheet" href="${base}ds/type-media.css">
   <link rel="stylesheet" href="${base}ds/components.css">
   <link rel="stylesheet" href="${base}site.css">
-  ${extraHead}
+${jsonLdTag ? jsonLdTag + "\n" : ""}  ${extraHead}
 </head>`;
 }
 
@@ -381,8 +459,10 @@ ${analytics ? `  ${analytics}\n` : ""}</body>
 `;
 }
 
-function wrapPage({ lang, dict, title, description, canonical, siteDepth, langDepth, current, latest, main, date = "", availableLangs, extraHead = "" }) {
-  return `${renderHead({ lang, dict, title, description, canonical, siteDepth, pageType: current, date, availableLangs, extraHead })}
+function wrapPage({ lang, dict, title, description, canonical, siteDepth, langDepth, current, latest, main, date = "", availableLangs, extraHead = "", jsonLd = null }) {
+  const plainDescription = plainTextFromMarkdown(description);
+  const resolvedJsonLd = typeof jsonLd === "function" ? jsonLd(plainDescription) : jsonLd;
+  return `${renderHead({ lang, dict, title, description: plainDescription, canonical, siteDepth, pageType: current, date, availableLangs, extraHead, jsonLd: resolvedJsonLd })}
 <body data-product-type="media">
 ${renderHeader({ lang, dict, siteDepth, langDepth, current, latest, date, availableLangs })}
   <main id="main">
@@ -568,6 +648,7 @@ ${renderBacknumber(issuesNewestFirst, lang, dict, translationsByDate, siteDepth)
     availableLangs: LANG_DEFS.map((l) => l.id),
     main,
     extraHead,
+    jsonLd: websiteJsonLd({ lang, canonical: absUrl(pageAbsPath("top", lang)) }),
   });
 }
 
@@ -753,6 +834,14 @@ ${body}
     availableLangs,
     latest: { date: latestForLang.json.date, issueNo: latestForLang.issueNo },
     main,
+    jsonLd: (plainDescription) =>
+      blogPostingJsonLd({
+        lang,
+        title,
+        description: plainDescription,
+        canonical: absUrl(pageAbsPath("issue", lang, entry.json.date)),
+        date: entry.json.date,
+      }),
   });
 }
 
@@ -944,6 +1033,13 @@ ${renderArticlesNoscriptList(articles, dict)}
     availableLangs: LANG_DEFS.map((l) => l.id),
     latest: { date: latestForLang.json.date, issueNo: latestForLang.issueNo },
     main,
+    jsonLd: (plainDescription) =>
+      collectionPageJsonLd({
+        lang,
+        title: fmt(dict.articles.pageTitle, { siteName: dict.siteName }),
+        description: plainDescription,
+        canonical: absUrl(pageAbsPath("articles", lang)),
+      }),
   });
 }
 
@@ -971,7 +1067,7 @@ export function renderSitemap(issuesOldestFirst, latestDate, translationsMap = n
 
   const pushGroup = (pageType, lastmod, langs, date = "") => {
     const alts =
-      langs.length > 1
+      langs.length > 0
         ? [
             ...langs.map((l) => ({
               hreflang: LANG_BY_ID.get(l).hreflang,
