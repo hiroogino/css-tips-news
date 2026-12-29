@@ -100,6 +100,22 @@ export function langLabel(lang) {
   return raw.toUpperCase();
 }
 
+/**
+ * meta description / JSON-LD 向け。Markdown 記号を除いたプレーンテキストにする。
+ * インラインコードの中身とリンクのラベルは残し、バッククォート・強調記号・リンク記法だけを外す。
+ */
+export function plainTextFromMarkdown(text) {
+  let src = String(text ?? "");
+  src = src.replace(/`([^`]+)`/g, "$1");
+  src = src.replaceAll("`", "");
+  src = src.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, "$1");
+  src = src.replace(/\*\*([^*]+)\*\*/g, "$1");
+  src = src.replace(/__([^_]+)__/g, "$1");
+  src = src.replaceAll("**", "");
+  src = src.replaceAll("__", "");
+  return src.replace(/\s+/g, " ").trim();
+}
+
 export function firstSentence(text, lang = "ja") {
   const src = String(text ?? "").trim();
   if (!src) return "";
