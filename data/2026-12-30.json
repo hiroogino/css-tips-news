@@ -1,0 +1,140 @@
+{
+  "schema_version": 2,
+  "date": "2026-12-30",
+  "issue": 22,
+  "title": "CSS・HTML Tips まとめ",
+  "intro": "Xの公開投稿（日本語・英語）と参照されている公開技術記事から、CSS・HTML・フロントエンドUIの実用的なTipsを選びました。今回は入力が終わる前にエラーを出さない `:user-invalid`、全角括弧の間隔を詰める `text-spacing-trim`、`steps(1)` で作るカーソルの点滅などを取り上げます。",
+  "sections": [
+    {
+      "title": "HTML・フォーム・アニメーション",
+      "items": [
+        {
+          "number": 1,
+          "id": "2026-12-30-01",
+          "title": "入力前の必須欄を赤くしないなら `:invalid` ではなく `:user-invalid`",
+          "summary": "`input:invalid` に赤い枠を付けると、未入力の必須欄はまだ何も入力していないうちから赤くなる。`input:user-invalid` にすると、ユーザーが欄を離れるまで待ってからエラー表示になり、直すと赤は消える。",
+          "categories": [
+            "html-forms",
+            "a11y"
+          ],
+          "code": {
+            "lang": "css",
+            "kind": "example",
+            "content": "/* 入力前から赤くなる */\ninput:invalid { border-color: red; }\n\n/* 操作したあとにだけ赤くなる */\ninput:user-invalid { border-color: red; }"
+          },
+          "note": "色だけでエラーを伝えると色の見分けにくい人に伝わらないので、エラーメッセージやアイコンと組み合わせるとよい（一般的な補足）。",
+          "note_type": "info",
+          "links": [
+            {
+              "label": "元投稿（@agrrixm）",
+              "url": "https://x.com/agrrixm/status/2137760525937160599"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "id": "2026-12-30-02",
+          "title": "ターミナル風カーソルの点滅は `steps(1)` でパッと切り替える",
+          "summary": "ターミナルのカーソルはフェードせずに点いたり消えたりする。`ease` や `ease-in-out` のままだとフェードして脈打つような動きになり、投稿によると約9割のフレームで半透明になる。`animation-timing-function` を `steps(1)` にすると、表示と非表示がはっきり切り替わる。",
+          "categories": [
+            "animation"
+          ],
+          "code": {
+            "lang": "css",
+            "kind": "example",
+            "content": ".caret {\n  animation: blink 1s steps(1) infinite;\n}\n\n@keyframes blink {\n  50% { opacity: 0; }\n}"
+          },
+          "note": "点滅が苦手な人もいるので、`@media (prefers-reduced-motion: reduce)` で止められるようにしておくと安心（一般的な補足）。",
+          "note_type": "info",
+          "links": [
+            {
+              "label": "元投稿（@sanyampunia）",
+              "url": "https://x.com/sanyampunia/status/2137994566448128487"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "id": "2026-12-30-03",
+          "title": "見出しの文字サイズは `clamp()` 1行で画面幅に合わせる",
+          "summary": "見出し1つにメディアクエリを3つ書く代わりに、`clamp(最小, 推奨, 最大)` で文字サイズを指定する。投稿の例では、スマホでは2remより小さくならず、画面幅に応じて大きくなり、大きな画面では3.5remで止まる。",
+          "categories": [
+            "typography",
+            "layout"
+          ],
+          "code": {
+            "lang": "css",
+            "kind": "example",
+            "content": "h1 {\n  font-size: clamp(2rem, 5vw, 3.5rem);\n}\n\n/* 拡大にも追従させたい場合の例 */\nh1 {\n  font-size: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);\n}"
+          },
+          "note": "推奨値を `vw` だけにすると、ブラウザの文字拡大で中間のサイズが大きくならない。`rem` と `vw` を足し合わせると拡大にも追従しやすい（一般的な補足）。",
+          "note_type": "caution",
+          "links": [
+            {
+              "label": "元投稿（@gboga_josh）",
+              "url": "https://x.com/gboga_josh/status/2137813391599153322"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "タイポグラフィ",
+      "items": [
+        {
+          "number": 4,
+          "id": "2026-12-30-04",
+          "title": "`text-spacing-trim` で「」「」のように続く全角括弧の間隔を詰める",
+          "summary": "`text-spacing-trim` は全角の括弧や句読点の字幅を、並び方や行内の位置に応じて調整するプロパティ。初期値の `normal` は連続する括弧を詰め、`space-first` は自動で折り返した行頭の `「` も詰め、`trim-start` は段落の先頭や `<br>` 直後を含むすべての行頭を詰める。`space-all` は全角幅のまま。",
+          "categories": [
+            "typography",
+            "new-css"
+          ],
+          "code": {
+            "lang": "css",
+            "kind": "example",
+            "content": "body {\n  text-spacing-trim: space-first;\n}\n\n/* 等幅でそろえたいコードは全角幅に戻す */\npre, code {\n  text-spacing-trim: space-all;\n}"
+          },
+          "note": "記事によると、対応は Chrome・Edge 123以降のみで、Safari・Firefox では無視され全角幅のまま（Baseline は Limited availability）。`font-feature-settings: \"palt\"` を指定した要素では値を変えても幅が変わらない。初期値が `normal` なので、何も指定しなくても `pre` 内の連続する括弧が詰まり、縦の位置がずれることがある。",
+          "note_type": "caution",
+          "links": [
+            {
+              "label": "元投稿（@yutafuru）",
+              "url": "https://x.com/yutafuru/status/2137781526884397233"
+            },
+            {
+              "label": "CSSのtext-spacing-trimで、連続する括弧の間隔を詰める（Qiita）",
+              "url": "https://qiita.com/hiro_ghap1/items/de8e52f579c322d91bbc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "コラム：ICS MEDIAの2026年アクセスランキング",
+      "items": [
+        {
+          "number": 5,
+          "id": "2026-12-30-05",
+          "title": "ICS MEDIA で2026年に読まれたフロントエンド記事",
+          "summary": "ICS MEDIA の年末恒例ランキング。1位は JavaScript の Temporal、2位は `:target-current` を使うCSSだけのスクロール連動UI、3位は HTML-in-Canvas で、`display: grid-lanes` のメイソンリー（7位）や `sibling-index()` のスタッガーアニメーション（8位）も入った。後半では、2026年の総アクセス数が前年比約36%減だったことをもとに、AIの普及でエンジニアの調べ方や学び方がどう変わったかを考えている。",
+          "categories": [
+            "column"
+          ],
+          "note": "1年分の新しいCSS・HTML機能の記事をまとめて振り返るのに使える。元投稿は記事を書いた池田泰延氏の告知。",
+          "note_type": "info",
+          "links": [
+            {
+              "label": "元投稿（@clockmaker）",
+              "url": "https://x.com/clockmaker/status/2137781356633673885"
+            },
+            {
+              "label": "これがフロントエンドで話題になった記事！ ICS MEDIAの2026年",
+              "url": "https://ics.media/entry/261229/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
