@@ -890,7 +890,17 @@
         meta.className = "site-article-card__meta";
         const date = typeof article.date === "string" ? article.date : "";
         const issue = article.issue != null ? t("issueShort", { n: article.issue }) : "";
-        meta.textContent = [date, issue].filter(Boolean).join(t("metaSep"));
+        const hasTipPage = typeof article.url === "string" && article.url.startsWith("./tips/");
+        if (hasTipPage && date && issue) {
+          meta.append(document.createTextNode(date + t("metaSep")));
+          const issueLink = document.createElement("a");
+          issueLink.className = "ods-link tp-issue-link";
+          issueLink.href = "./" + date + "/#tip-" + (article.number ?? "");
+          issueLink.textContent = issue;
+          meta.append(issueLink);
+        } else {
+          meta.textContent = [date, issue].filter(Boolean).join(t("metaSep"));
+        }
         appendUntranslatedBadge(meta, article);
 
         const bookmarkBtn = document.createElement("button");

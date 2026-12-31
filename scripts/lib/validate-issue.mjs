@@ -3,6 +3,7 @@
  */
 
 import { CATEGORIES, CATEGORY_ID_SET } from "./categories.mjs";
+import { hasTipPage, tipPageRelUrl } from "./tip-pages.mjs";
 
 export const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 export const ARTICLE_ID_RE = /^\d{4}-\d{2}-\d{2}-\d{2}$/;
@@ -82,7 +83,7 @@ export function buildArticlesIndex(issuesNewestFirst) {
           title: item.title,
           summary: item.summary,
           categories: Array.isArray(item.categories) ? [...item.categories] : [],
-          url: articleUrl(issue.date, item.number),
+          url: hasTipPage(issue.date) ? tipPageRelUrl(item.id) : articleUrl(issue.date, item.number),
           hasCode: Boolean(item.code),
         };
         if (item.code) row.codeLang = item.code.lang ?? "";
@@ -232,7 +233,7 @@ export function validateArticlesIndex(index, issuesNewestFirst, options = {}) {
       ) {
         err(`${where}.categories が記事のカテゴリと一致しません`);
       }
-      const expectedUrl = articleUrl(source.date, source.number);
+      const expectedUrl = hasTipPage(source.date) ? tipPageRelUrl(source.id) : articleUrl(source.date, source.number);
       if (article.url !== expectedUrl) err(`${where}.url は ${expectedUrl} にしてください`);
       const hasCode = Boolean(source.item.code);
       if (article.hasCode !== hasCode) err(`${where}.hasCode が記事のコード有無と一致しません`);
