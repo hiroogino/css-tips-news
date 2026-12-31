@@ -51,7 +51,7 @@
         "html-forms",
         "visual"
       ],
-      "url": "./2026-12-31/#tip-1",
+      "url": "./tips/2026-12-31-01/",
       "hasCode": true,
       "codeLang": "css",
       "links": [
@@ -72,7 +72,7 @@
       "categories": [
         "html-forms"
       ],
-      "url": "./2026-12-31/#tip-2",
+      "url": "./tips/2026-12-31-02/",
       "hasCode": true,
       "codeLang": "html",
       "links": [
@@ -93,7 +93,7 @@
       "categories": [
         "layout"
       ],
-      "url": "./2026-12-31/#tip-3",
+      "url": "./tips/2026-12-31-03/",
       "hasCode": true,
       "codeLang": "css",
       "links": [
@@ -115,7 +115,7 @@
         "visual",
         "new-css"
       ],
-      "url": "./2026-12-31/#tip-4",
+      "url": "./tips/2026-12-31-04/",
       "hasCode": true,
       "codeLang": "css",
       "links": [
@@ -140,7 +140,7 @@
       "categories": [
         "new-css"
       ],
-      "url": "./2026-12-31/#tip-5",
+      "url": "./tips/2026-12-31-05/",
       "hasCode": true,
       "codeLang": "css",
       "links": [
@@ -165,7 +165,7 @@
       "categories": [
         "column"
       ],
-      "url": "./2026-12-31/#tip-6",
+      "url": "./tips/2026-12-31-06/",
       "hasCode": false,
       "links": [
         {
@@ -190,7 +190,7 @@
         "html-forms",
         "a11y"
       ],
-      "url": "./2026-12-30/#tip-1",
+      "url": "./tips/2026-12-30-01/",
       "hasCode": true,
       "codeLang": "css",
       "links": [
@@ -211,7 +211,7 @@
       "categories": [
         "animation"
       ],
-      "url": "./2026-12-30/#tip-2",
+      "url": "./tips/2026-12-30-02/",
       "hasCode": true,
       "codeLang": "css",
       "links": [
@@ -233,7 +233,7 @@
         "typography",
         "layout"
       ],
-      "url": "./2026-12-30/#tip-3",
+      "url": "./tips/2026-12-30-03/",
       "hasCode": true,
       "codeLang": "css",
       "links": [
@@ -255,7 +255,7 @@
         "typography",
         "new-css"
       ],
-      "url": "./2026-12-30/#tip-4",
+      "url": "./tips/2026-12-30-04/",
       "hasCode": true,
       "codeLang": "css",
       "links": [
@@ -280,7 +280,7 @@
       "categories": [
         "column"
       ],
-      "url": "./2026-12-30/#tip-5",
+      "url": "./tips/2026-12-30-05/",
       "hasCode": false,
       "links": [
         {

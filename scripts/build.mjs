@@ -5,6 +5,7 @@
  *   - data/articles.json・{lang}/data/articles.json（公開中の記事一覧：新しい号が先）
  *   - posts/YYYY-MM-DD.md（同じ内容の Markdown）
  *   - 日本語（ルート）と多言語（en / zh-hans / ko）の静的ページ
+ *   - 開始日以降の日本語 Tips 個別ページ（tips/<記事ID>/index.html）
  *   - sitemap.xml（hreflang 付き）/ robots.txt
  * を生成する。毎朝 JSON を足した後にこれを実行する。
  *
@@ -14,6 +15,7 @@ import { readdir, readFile, writeFile, mkdir, rm, stat } from "node:fs/promises"
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  ARTICLE_ID_RE,
   DATE_RE,
   buildArticlesIndex,
   codeKind,
@@ -22,6 +24,7 @@ import {
   validateIssue,
   visibleSections,
 } from "./lib/validate-issue.mjs";
+import { collectVisibleTips, hasTipPage, loadTipPagesFrom } from "./lib/tip-pages.mjs";
 import {
   DEFAULT_LANG,
   NON_DEFAULT_LANGS,
@@ -39,6 +42,7 @@ import {
   renderPostsIndex,
   renderRobots,
   renderSitemap,
+  renderTipPage,
   loadCloudflareWebAnalyticsToken,
   loadGoogleSiteVerification,
 } from "./lib/pages.mjs";
@@ -74,6 +78,19 @@ function toMarkdown(issue, issueNo) {
     }
   }
   return lines.join("\n").replace(/\n{3,}/g, "\n\n").trimEnd() + "\n";
+}
+
+async function removeStaleTipDirs(baseDir, keepIds) {
+  let entries;
+  try {
+    entries = await readdir(baseDir, { withFileTypes: true });
+  } catch {
+    return;
+  }
+  for (const entry of entries) {
+    if (!entry.isDirectory() || !ARTICLE_ID_RE.test(entry.name) || keepIds.has(entry.name)) continue;
+    await rm(path.join(baseDir, entry.name), { recursive: true, force: true });
+  }
 }
 
 async function removeStaleIssueDirs(baseDir, keepDates) {
@@ -199,6 +216,23 @@ async function main() {
   }
   await removeStaleIssueDirs(ROOT, keepDatesJa);
 
+  // 日本語の Tips 個別ページ（開始日以降の号だけ）
+  const tipFrom = loadTipPagesFrom();
+  const allTips = collectVisibleTips(withNo);
+  const keepTipIds = new Set();
+  let tipPagesCount = 0;
+  const tipsRoot = path.join(ROOT, "tips");
+  await mkdir(tipsRoot, { recursive: true });
+  for (const [index, item] of allTips.entries()) {
+    if (!hasTipPage(item.date, tipFrom) || typeof item.id !== "string") continue;
+    keepTipIds.add(item.id);
+    const dir = path.join(tipsRoot, item.id);
+    await mkdir(dir, { recursive: true });
+    await writeFile(path.join(dir, "index.html"), renderTipPage(item, allTips, index, withNo, { from: tipFrom }), "utf8");
+    tipPagesCount += 1;
+  }
+  await removeStaleTipDirs(tipsRoot, keepTipIds);
+
   // 多言語ページ（en / zh-hans / ko）
   let translatedPagesCount = 0;
   for (const lang of NON_DEFAULT_LANGS) {
@@ -258,11 +292,12 @@ async function main() {
     await removeStaleIssueDirs(langRoot, keepDatesLang);
   }
 
-  await writeFile(path.join(ROOT, "sitemap.xml"), renderSitemap(withNo, latest.json.date, translationsMap), "utf8");
+  const sitemapTips = allTips.filter((item) => hasTipPage(item.date, tipFrom));
+  await writeFile(path.join(ROOT, "sitemap.xml"), renderSitemap(withNo, latest.json.date, translationsMap, sitemapTips), "utf8");
   await writeFile(path.join(ROOT, "robots.txt"), renderRobots(), "utf8");
 
   console.log(
-    `OK: ${withNo.length} 号 / 多言語（en・zh-hans・ko、翻訳済み号ページ計${translatedPagesCount}ページ）・data/index.json・data/articles.json・posts/*.md・静的HTML・sitemap.xml・robots.txt を更新しました（最新: ${index.updated}）`
+    `OK: ${withNo.length} 号 / 個別ページ ${tipPagesCount}件 / 多言語（en・zh-hans・ko、翻訳済み号ページ計${translatedPagesCount}ページ）・data/index.json・data/articles.json・posts/*.md・静的HTML・sitemap.xml・robots.txt を更新しました（最新: ${index.updated}）`
   );
 }
 

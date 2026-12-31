@@ -62,8 +62,8 @@
   "@type": "BlogPosting",
   "headline": "第23号（2026-12-31）｜CSS・HTML Tips",
   "description": "Xの公開投稿（日本語・英語）と参照されている公開技術記事から、CSS・HTML・フロントエンドUIの実用的なTipsを選びました。今回はフォーム部品の色を1行でそろえる accent-color、メニュー内のスクロールが背後へ伝わるのを止める overscroll-behavior、@supports at-rule() で at-rule の対応を確かめる方法などを取り上げます。",
-  "datePublished": "2026-12-31",
-  "dateModified": "2026-12-31",
+  "datePublished": "2026-12-31T08:00:00+09:00",
+  "dateModified": "2026-12-31T08:00:00+09:00",
   "inLanguage": "ja",
   "url": "https://hiroogino.github.io/css-tips-news/2026-12-31/",
   "mainEntityOfPage": "https://hiroogino.github.io/css-tips-news/2026-12-31/",
@@ -200,7 +200,7 @@
           <div class="tip-stack">
           <article class="ods-card tip-card" id="tip-1" data-article-id="2026-12-31-01">
             <div class="tip-card__head">
-              <h3 class="ods-heading ods-heading--3"><span class="site-keep">チェックボックス</span>や<span class="site-keep">スライダー</span>の色は <wbr><code class="site-inline-code">accent-color</code> <wbr>1行で<span class="site-keep">ブランド</span>色に</h3>
+              <h3 class="ods-heading ods-heading--3"><a class="tp-title" href="../tips/2026-12-31-01/"><span class="site-keep">チェックボックス</span>や<span class="site-keep">スライダー</span>の色は <wbr><code class="site-inline-code">accent-color</code> <wbr>1行で<span class="site-keep">ブランド</span>色に</a></h3>
               <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-31-01" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
             </div>
             <p class="tip-card__summary">チェックボックス、ラジオボタン、レンジスライダー、プログレスバーは、何も指定しないとテーマに関係なくシステムの青のまま。<code class="site-inline-code">accent-color</code> は継承されるので、<code class="site-inline-code">:root</code> に1回書くだけでページ内のすべての部品に効く。</p>
@@ -234,7 +234,7 @@
           </article>
           <article class="ods-card tip-card" id="tip-2" data-article-id="2026-12-31-02">
             <div class="tip-card__head">
-              <h3 class="ods-heading ods-heading--3"><code class="site-inline-code">contenteditable=&quot;true&quot;</code> <wbr>で、<wbr>表示中のHTMLをその場で書き換える</h3>
+              <h3 class="ods-heading ods-heading--3"><a class="tp-title" href="../tips/2026-12-31-02/"><code class="site-inline-code">contenteditable=&quot;true&quot;</code> <wbr>で、<wbr>表示中のHTMLをその場で書き換える</a></h3>
               <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-31-02" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
             </div>
             <p class="tip-card__summary"><code class="site-inline-code">&lt;body&gt;</code> に <code class="site-inline-code">contenteditable=&quot;true&quot;</code> を付けると、画面上でクリックした文言をそのまま書き換えられる。ライブラリ不要のHTML標準属性で、生成したHTMLの色や文言を少し直したいときに便利。</p>
@@ -273,7 +273,7 @@
           <div class="tip-stack">
           <article class="ods-card tip-card" id="tip-3" data-article-id="2026-12-31-03">
             <div class="tip-card__head">
-              <h3 class="ods-heading ods-heading--3"><span class="site-keep">メニュー</span>の端まで<span class="site-keep">スクロール</span>しても背後の<span class="site-keep">ページ</span>を動かさない <wbr><code class="site-inline-code">overscroll-behavior: contain</code></h3>
+              <h3 class="ods-heading ods-heading--3"><a class="tp-title" href="../tips/2026-12-31-03/"><span class="site-keep">メニュー</span>の端まで<span class="site-keep">スクロール</span>しても背後の<span class="site-keep">ページ</span>を動かさない <wbr><code class="site-inline-code">overscroll-behavior: contain</code></a></h3>
               <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-31-03" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
             </div>
             <p class="tip-card__summary">ドロップダウンの端までスクロールしたあとも続けると、背後のページがスクロールし始める。メニューに <code class="site-inline-code">overflow-y: auto</code> と <code class="site-inline-code">overscroll-behavior: contain</code> を指定すると、スクロールがメニューの中で止まる。チャット欄、サイドバー、長いメニューに向く。</p>
@@ -308,7 +308,7 @@
           </article>
           <article class="ods-card tip-card" id="tip-4" data-article-id="2026-12-31-04">
             <div class="tip-card__head">
-              <h3 class="ods-heading ods-heading--3"><code class="site-inline-code">corner-shape: scoop</code> <wbr>で角を内側にえぐり、<wbr><span class="site-keep">チケット</span>風の形を作る</h3>
+              <h3 class="ods-heading ods-heading--3"><a class="tp-title" href="../tips/2026-12-31-04/"><code class="site-inline-code">corner-shape: scoop</code> <wbr>で角を内側にえぐり、<wbr><span class="site-keep">チケット</span>風の形を作る</a></h3>
               <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-31-04" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
             </div>
             <p class="tip-card__summary"><code class="site-inline-code">corner-shape: scoop</code> を <code class="site-inline-code">border-radius</code> と組み合わせると、角が内側にカーブしたチケットのような形を SVG なしで作れる。投稿によると、半径が大きいほどえぐれが深くなり、16pxなら控えめ、96pxなら大胆になる。</p>
@@ -349,7 +349,7 @@
           <div class="tip-stack">
           <article class="ods-card tip-card" id="tip-5" data-article-id="2026-12-31-05">
             <div class="tip-card__head">
-              <h3 class="ods-heading ods-heading--3"><code class="site-inline-code">@supports at-rule()</code> <wbr>で、<wbr><span class="site-keep">ブラウザ</span>が <wbr>at-rule <wbr>を理解するか確かめる</h3>
+              <h3 class="ods-heading ods-heading--3"><a class="tp-title" href="../tips/2026-12-31-05/"><code class="site-inline-code">@supports at-rule()</code> <wbr>で、<wbr><span class="site-keep">ブラウザ</span>が <wbr>at-rule <wbr>を理解するか確かめる</a></h3>
               <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-31-05" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
             </div>
             <p class="tip-card__summary"><code class="site-inline-code">@supports at-rule(@function)</code> のように書くと、その at-rule をブラウザが認識する場合にだけ中のスタイルが適用される。これまでプロパティや値、セレクタでしか分岐できなかった <code class="site-inline-code">@supports</code> で、<code class="site-inline-code">@starting-style</code> などの at-rule の対応も確かめられる。</p>
@@ -391,7 +391,7 @@
           <div class="tip-stack">
           <article class="ods-card tip-card" id="tip-6" data-article-id="2026-12-31-06">
             <div class="tip-card__head">
-              <h3 class="ods-heading ods-heading--3">講演「But <wbr>did <wbr>you <wbr>know <wbr>the <wbr>browser <wbr>already <wbr>does <wbr>that?」（DjangoCon <wbr>US）</h3>
+              <h3 class="ods-heading ods-heading--3"><a class="tp-title" href="../tips/2026-12-31-06/">講演「But <wbr>did <wbr>you <wbr>know <wbr>the <wbr>browser <wbr>already <wbr>does <wbr>that?」（DjangoCon <wbr>US）</a></h3>
               <button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2026-12-31-06" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
             </div>
             <p class="tip-card__summary">DjangoCon US での James Stuckey Weber さんの講演。JavaScript を足す前にブラウザがすでにできることを確認しようという内容で、投稿によると popover、アンカーポジショニング、invoker、コンテナクエリ、ビュー遷移、カスタマイズ可能な select、Baseline の対応状況を取り上げている。</p>

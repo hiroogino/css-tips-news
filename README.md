@@ -14,6 +14,7 @@ css-tips-news/
 ├── about.html            このサイトについて（scripts/build.mjs が自動生成）
 ├── bookmarks.html        お気に入り（scripts/build.mjs が自動生成）
 ├── YYYY-MM-DD/index.html 号別ページ（scripts/build.mjs が自動生成）
+├── tips/YYYY-MM-DD-NN/index.html 記事の個別ページ（開始日以降の日本語号。scripts/build.mjs が自動生成）
 ├── ds/                   Ogino Design System（H-9）の CSS
 ├── site.css              ページ固有レイアウト
 ├── site.js               メニュー開閉、コードコピー、お気に入り
@@ -35,7 +36,8 @@ css-tips-news/
 ├── config/
 │   ├── analytics.json    Cloudflare Web Analytics のトークン（空ならスニペットを出さない）
 │   ├── categories.json   横断カテゴリの定義（id と表示名。手で増減しない）
-│   └── exclude.json      掲載しないアカウント・URL・ポストID
+│   ├── exclude.json      掲載しないアカウント・URL・ポストID
+│   └── tip-pages.json    個別ページを作る開始日（from。この日以降の日本語号）
 ├── scripts/
 │   ├── build.mjs         JSON の検証 ＋ 一覧・Markdown・静的HTML・sitemap/robots の生成
 │   ├── generate-ogp.mjs  共通 OGP 画像（1200x630）の書き出し
@@ -53,6 +55,7 @@ css-tips-news/
 | `./` | トップ（最新号カード一覧＋バックナンバー） |
 | `./articles.html` | 公開中の記事一覧。`?category=layout` でカテゴリ絞り込み、`?q=grid` でキーワード検索（検索中は全記事が対象） |
 | `./YYYY-MM-DD/` | 指定した日付の号 |
+| `./tips/YYYY-MM-DD-NN/` | 指定した記事の個別ページ（`config/tip-pages.json` の開始日以降） |
 | `./about.html` | このサイトについて |
 | `./bookmarks.html` | このブラウザのお気に入り |
 | `./?date=2026-12-08` | 互換のため `./2026-12-08/` へ移動 |
@@ -129,7 +132,7 @@ css-tips-news/
 
 - ルートの `categories` … `config/categories.json` と同じ `[{ "id", "label" }]` の配列
 - `id` / `date` / `issue` / `number` / `section` / `title` / `summary` / `categories`
-- `url` … 号別ページへの相対パス（例: `./2026-12-23/#tip-1`）
+- `url` … 個別ページがある記事は `./tips/YYYY-MM-DD-NN/`、それ以外は号別ページへの相対パス（例: `./2026-12-23/#tip-1`）
 - `hasCode` … コードがあるか
 - `codeLang` … コードがあるときだけ。`code.lang`
 - `links` … `{ "label", "url" }` の配列
@@ -210,7 +213,7 @@ node scripts/check-links.mjs --json
    - JSON の形式（日付とファイル名の一致、必須項目、番号と記事 `id` の重複、URL の形式など）を検証する。エラーがあれば内容を表示して止まる。
    - `data/index.json`（号一覧）と `data/articles.json`（公開中の記事一覧）を作り直す。
    - `posts/YYYY-MM-DD.md` を全号分作り直す。
-   - `index.html`、`articles.html`、`about.html`、`bookmarks.html`、各 `YYYY-MM-DD/index.html`、`sitemap.xml`、`robots.txt` を作り直す。
+   - `index.html`、`articles.html`、`about.html`、`bookmarks.html`、各 `YYYY-MM-DD/index.html`、開始日以降の `tips/YYYY-MM-DD-NN/index.html`、`sitemap.xml`、`robots.txt` を作り直す。
 4. ローカルで確認する（任意）。
    ```bash
    python3 -m http.server 8080
