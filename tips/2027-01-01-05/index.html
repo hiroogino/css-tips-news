@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>web.dev「AIエージェントが使いやすいサイト」：結局はセマンティックなHTMLが大切｜CSS・HTML Tips</title>
+  <meta name="description" content="AIエージェントは、スクリーンショット、HTML、アクセシビリティツリーを組み合わせてサイトを読む。記事では、div ではなく &lt;button&gt; や &lt;a&gt; を使う、&lt;label for&gt; で入力欄と結び付ける、操作できる要素を透明なオーバーレイで覆わない、レイアウトを安定させる、といった方法を挙げている。どれも人にとっての使いやすさにもつながる内容。">
+  <link rel="canonical" href="https://hiroogino.github.io/css-tips-news/tips/2027-01-01-05/">
+  <link rel="alternate" hreflang="ja" href="https://hiroogino.github.io/css-tips-news/tips/2027-01-01-05/" />
+  <link rel="alternate" hreflang="x-default" href="https://hiroogino.github.io/css-tips-news/tips/2027-01-01-05/" />
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CSS・HTML Tips">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="web.dev「AIエージェントが使いやすいサイト」：結局はセマンティックなHTMLが大切｜CSS・HTML Tips">
+  <meta property="og:description" content="AIエージェントは、スクリーンショット、HTML、アクセシビリティツリーを組み合わせてサイトを読む。記事では、div ではなく &lt;button&gt; や &lt;a&gt; を使う、&lt;label for&gt; で入力欄と結び付ける、操作できる要素を透明なオーバーレイで覆わない、レイアウトを安定させる、といった方法を挙げている。どれも人にとっての使いやすさにもつながる内容。">
+  <meta property="og:url" content="https://hiroogino.github.io/css-tips-news/tips/2027-01-01-05/">
+  <meta property="og:image" content="https://hiroogino.github.io/css-tips-news/assets/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CSS・HTML Tips">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="web.dev「AIエージェントが使いやすいサイト」：結局はセマンティックなHTMLが大切｜CSS・HTML Tips">
+  <meta name="twitter:description" content="AIエージェントは、スクリーンショット、HTML、アクセシビリティツリーを組み合わせてサイトを読む。記事では、div ではなく &lt;button&gt; や &lt;a&gt; を使う、&lt;label for&gt; で入力欄と結び付ける、操作できる要素を透明なオーバーレイで覆わない、レイアウトを安定させる、といった方法を挙げている。どれも人にとっての使いやすさにもつながる内容。">
+  <meta name="twitter:image" content="https://hiroogino.github.io/css-tips-news/assets/ogp.png">
+  <meta name="twitter:image:alt" content="CSS・HTML Tips">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#EDA318">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="../../site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;400;500&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap">
+  <style>
+    @font-face {
+      font-family: "Noto Sans Mono CJK JP";
+      src: local("Noto Sans Mono CJK JP"),
+           url("https://cdn.jsdelivr.net/gh/notofonts/noto-cjk@Sans2.004/Sans/Mono/NotoSansMonoCJKjp-Regular.otf") format("opentype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Noto Sans Mono CJK JP";
+      src: local("Noto Sans Mono CJK JP Bold"),
+           local("Noto Sans Mono CJK JP"),
+           url("https://cdn.jsdelivr.net/gh/notofonts/noto-cjk@Sans2.004/Sans/Mono/NotoSansMonoCJKjp-Bold.otf") format("opentype");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+  </style>
+  <link rel="stylesheet" href="../../ds/core.css">
+  <link rel="stylesheet" href="../../ds/theme-portfolio.css">
+  <link rel="stylesheet" href="../../ds/type-media.css">
+  <link rel="stylesheet" href="../../ds/components.css">
+  <link rel="stylesheet" href="../../site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "web.dev「AIエージェントが使いやすいサイト」：結局はセマンティックなHTMLが大切",
+      "description": "AIエージェントは、スクリーンショット、HTML、アクセシビリティツリーを組み合わせてサイトを読む。記事では、div ではなく \u003cbutton> や \u003ca> を使う、\u003clabel for> で入力欄と結び付ける、操作できる要素を透明なオーバーレイで覆わない、レイアウトを安定させる、といった方法を挙げている。どれも人にとっての使いやすさにもつながる内容。",
+      "inLanguage": "ja",
+      "datePublished": "2027-01-01T08:00:00+09:00",
+      "dateModified": "2027-01-01T08:00:00+09:00",
+      "mainEntityOfPage": "https://hiroogino.github.io/css-tips-news/tips/2027-01-01-05/",
+      "url": "https://hiroogino.github.io/css-tips-news/tips/2027-01-01-05/",
+      "image": "https://hiroogino.github.io/css-tips-news/assets/ogp.png",
+      "author": {
+        "@type": "Organization",
+        "name": "hiroZkZk",
+        "url": "https://x.com/hiroHTMLCSSzkzk"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "hiroZkZk",
+        "url": "https://x.com/hiroHTMLCSSzkzk",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://hiroogino.github.io/css-tips-news/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "トップ",
+          "item": "https://hiroogino.github.io/css-tips-news/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "第24号",
+          "item": "https://hiroogino.github.io/css-tips-news/2027-01-01/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "web.dev「AIエージェントが使いやすいサイト」：結局はセマンティックなHTMLが大切",
+          "item": "https://hiroogino.github.io/css-tips-news/tips/2027-01-01-05/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  
+</head>
+<body data-product-type="media">
+  <a class="site-skip-link" href="#main">本文へ移動</a>
+  <header class="ods-header">
+    <div class="ods-header__bar">
+      <a class="ods-header__brand" href="../../index.html">
+        <svg class="ods-header__icon" width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true" focusable="false">
+  <rect x="0.75" y="0.75" width="28.5" height="28.5" rx="7.25" fill="var(--color-bg-icon)" stroke="var(--color-icon-brand)" stroke-width="1.5"></rect>
+  <rect x="8.75" y="7.75" width="12.5" height="14.5" rx="1.25" fill="var(--color-bg-default)" stroke="var(--color-icon-brand)" stroke-width="1.5"></rect>
+  <rect x="11" y="12" width="8" height="2" fill="var(--color-icon-brand)"></rect>
+  <rect x="11" y="16" width="6" height="2" fill="var(--color-icon-brand)"></rect>
+  <circle cx="21.5" cy="8.5" r="2.5" fill="var(--color-mark-dot)"></circle>
+</svg>
+        <span class="ods-header__brand-name">CSS・HTML Tips</span>
+      </a>
+      <div class="ods-header__panel" id="ods-header-menu-media">
+        <nav class="ods-header__nav" aria-label="主要ナビゲーション">
+          <ul class="ods-header__list">
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="../../index.html">
+              <span class="ods-header__link-label">トップ</span>
+            </a>
+          </li>
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="../../articles.html">
+              <span class="ods-header__link-label">記事一覧</span>
+            </a>
+          </li>
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="../../index.html#backnumber">
+              <span class="ods-header__link-label">バックナンバー</span>
+            </a>
+          </li>
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="../../bookmarks.html">
+              <span class="site-header-bookmarks-label">
+                <span class="ods-header__link-label">お気に入り</span>
+                <span class="site-bookmark-count" data-bookmark-count hidden></span>
+              </span>
+            </a>
+          </li>
+          <li class="ods-header__item">
+            <a class="ods-header__link" href="../../about.html">
+              <span class="ods-header__link-label">このサイトについて</span>
+            </a>
+          </li>
+          </ul>
+        </nav>
+        <a class="ods-button ods-button--primary ods-header__action" href="../../2027-01-01/">最新号を読む</a>
+      </div>
+      <details class="site-lang-switcher" data-lang-switcher>
+        <summary class="site-lang-switcher__trigger" aria-label="言語を切り替え: 日本語">
+          <span class="site-lang-switcher__label">日本語</span>
+          <svg class="site-lang-switcher__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg>
+        </summary>
+        <ul class="site-lang-switcher__menu" aria-label="表示言語">
+            <li><a class="site-lang-switcher__option site-lang-switcher__option--current" href="./index.html" lang="ja" hreflang="ja" aria-current="true">日本語</a></li>
+            <li><a class="site-lang-switcher__option" href="../../en/?untranslated=2027-01-01" lang="en" hreflang="en">English</a></li>
+            <li><a class="site-lang-switcher__option" href="../../zh-hans/?untranslated=2027-01-01" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+            <li><a class="site-lang-switcher__option" href="../../ko/?untranslated=2027-01-01" lang="ko" hreflang="ko">한국어</a></li>
+        </ul>
+      </details>
+      <button
+        class="ods-header__menu-button"
+        type="button"
+        aria-expanded="false"
+        aria-controls="ods-header-menu-media"
+        aria-label="メニューを開く"
+      >
+        <span class="ods-header__bars" aria-hidden="true">
+          <span class="ods-header__bar-line"></span>
+          <span class="ods-header__bar-line"></span>
+          <span class="ods-header__bar-line"></span>
+        </span>
+      </button>
+    </div>
+    <div class="ods-header__backdrop"></div>
+  </header>
+  <main id="main">
+<div class="site-section">
+<div class="site-container site-container--reading">
+<nav class="tp-breadcrumb" aria-label="現在地"><ol>
+<li><a class="ods-link" href="../../index.html">トップ</a></li>
+<li><a class="ods-link" href="../../2027-01-01/">第24号</a></li>
+<li aria-current="page">記事</li>
+</ol></nav>
+<article class="tp-article" data-article-id="2027-01-01-05">
+<div class="tp-heading">
+<div class="tip-card__head"><h1 class="ods-heading ods-heading--2">web.dev「AI<span class="site-keep">エージェント</span>が使いやすい<span class="site-keep">サイト</span>」：<wbr>結局は<span class="site-keep">セマンティック</span>なHTMLが大切</h1><button class="site-bookmark-toggle" type="button" data-bookmark-toggle="2027-01-01-05" aria-pressed="false" aria-label="お気に入りに追加" title="お気に入りに追加"><svg class="site-bookmark-toggle__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="site-bookmark-toggle__heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div>
+<div class="tp-meta"><p class="tp-date"><time datetime="2027-01-01">2027-01-01</time> 掲載</p><p class="site-category-tags"><a class="site-category-tag" href="../../articles.html?category=column">コラム</a><a class="site-category-tag" href="../../articles.html?category=a11y">アクセシビリティ</a></p></div>
+</div>
+<p class="tip-card__summary">AIエージェントは、スクリーンショット、HTML、アクセシビリティツリーを組み合わせてサイトを読む。記事では、<code class="site-inline-code">div</code> ではなく <code class="site-inline-code">&lt;button&gt;</code> や <code class="site-inline-code">&lt;a&gt;</code> を使う、<code class="site-inline-code">&lt;label for&gt;</code> で入力欄と結び付ける、操作できる要素を透明なオーバーレイで覆わない、レイアウトを安定させる、といった方法を挙げている。どれも人にとっての使いやすさにもつながる内容。</p>
+<div class="tip-note"><span class="tip-note__label">補足</span><p class="tip-note__text">記事中の WebMCP は策定中のWeb標準案で、Chromeのオリジントライアルの段階。内容が変わる可能性がある。</p></div>
+<section class="tip-sources" aria-labelledby="sources-heading"><h2 class="tip-sources__title" id="sources-heading">出典・元の投稿／記事</h2><ul class="tip-sources__list"><li><a class="ods-link site-external-link" href="https://x.com/schktjm/status/2138559124715802880" target="_blank" rel="noopener noreferrer"><span>紹介した投稿（@schktjm）</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li><li><a class="ods-link site-external-link" href="https://web.dev/articles/ai-agent-site-ux?hl=ja" target="_blank" rel="noopener noreferrer"><span>AIエージェント向けサイトのUX（web.dev）</span><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 5h5v5"></path><path d="M10 14L19 5"></path><path d="M19 13v6H5V5h6"></path></svg></a></li></ul></section>
+<p class="tp-back"><a class="ods-link" href="../../2027-01-01/#tip-5">← 第24号に戻る</a></p>
+</article>
+<div class="tp-more"><section class="tp-section" aria-labelledby="same-heading"><h2 class="ods-heading ods-heading--3" id="same-heading">第24号のほかのTips</h2><ul class="tp-list"><li><h3 class="ods-heading ods-heading--4"><a class="tp-title" href="../../tips/2027-01-01-01/"><span class="site-keep">カード</span>全体を押せるようにするなら、<wbr>中の <wbr><code class="site-inline-code">&lt;button&gt;</code> <wbr>を<span class="site-keep">カード</span>いっぱいに広げる</a></h3></li><li><h3 class="ods-heading ods-heading--4"><a class="tp-title" href="../../tips/2027-01-01-02/">横幅 <wbr>320px・<wbr>文字<span class="site-keep">サイズ</span> <wbr>150% <wbr>で、<wbr>Flex <wbr>の横並びが崩れないかを確かめる</a></h3></li><li><h3 class="ods-heading ods-heading--4"><a class="tp-title" href="../../tips/2027-01-01-03/"><span class="site-keep">ページ</span>側のCSSは <wbr>Shadow <wbr>DOM <wbr>の中に届かないが、<wbr><span class="site-keep">カスタムプロパティ</span>は届く</a></h3></li><li><h3 class="ods-heading ods-heading--4"><a class="tp-title" href="../../tips/2027-01-01-04/"><span class="site-keep">サイト</span>全体のCSSを1<span class="site-keep">ファイル</span>で読み込むと、<wbr>最初の表示が遅くなる</a></h3></li><li><h3 class="ods-heading ods-heading--4"><a class="tp-title" href="../../tips/2027-01-01-06/">2026年に <wbr>Baseline <wbr>になった86機能から選ぶ注目機能（@claviska <wbr>の<span class="site-keep">スレッド</span>）</a></h3></li></ul></section><section class="tp-section" aria-labelledby="related-heading"><h2 class="ods-heading ods-heading--3" id="related-heading">同じカテゴリのほかのTips</h2><ul class="tp-list"><li><h3 class="ods-heading ods-heading--4"><a class="tp-title" href="../../2026-12-26/#tip-10"><span class="site-keep">ガイドライン</span>どおりでも使ってみないと分からない：<wbr>公開前の採用<span class="site-keep">サイト</span>を<span class="site-keep">スクリーンリーダー</span>で<span class="site-keep">レビュー</span>した記録</a></h3><span class="tp-list-meta">第18号・2026-12-26</span></li><li><h3 class="ods-heading ods-heading--4"><a class="tp-title" href="../../2026-12-25/#tip-10"><code class="site-inline-code">list-style-type: none</code> <wbr>で<span class="site-keep">リスト</span>の意味が消える <wbr>WebKit <wbr>の<span class="site-keep">ヒューリスティック</span>を考える</a></h3><span class="tp-list-meta">第17号・2026-12-25</span></li><li><h3 class="ods-heading ods-heading--4"><a class="tp-title" href="../../2026-12-23/#tip-8">2026年の<span class="site-keep">ウェブアクセシビリティ</span>振り返り：<wbr>欧州 <wbr>EAA <wbr>発効から <wbr>1 <wbr>年の動向</a></h3><span class="tp-list-meta">第15号・2026-12-23</span></li></ul></section></div>
+<nav class="issue-footer-nav tp-neighbors" aria-label="前後のTips">
+<div class="tp-neighbor tp-neighbor--prev"><span class="tp-list-meta">前の記事</span><a class="tp-title" rel="prev" href="../../tips/2027-01-01-04/"><span class="site-keep">サイト</span>全体のCSSを1<span class="site-keep">ファイル</span>で読み込むと、<wbr>最初の表示が遅くなる</a></div>
+<div class="tp-neighbor tp-neighbor--next"><span class="tp-list-meta">次の記事</span><a class="tp-title" rel="next" href="../../tips/2027-01-01-06/">2026年に <wbr>Baseline <wbr>になった86機能から選ぶ注目機能（@claviska <wbr>の<span class="site-keep">スレッド</span>）</a></div>
+</nav>
+</div>
+</div>
+  </main>
+  <footer class="ods-footer">
+    <div class="ods-footer__inner">
+      <div class="ods-footer__brand">
+        <p class="ods-footer__name">CSS・HTML Tips</p>
+        <p class="site-footer-thanks">
+          すべての元投稿・発信者のみなさまに感謝します<span class="site-footer-sep" aria-hidden="true">｜</span><a class="ods-link" href="../../about.html#contact">このサイトについて・訂正／削除窓口</a>
+        </p>
+      </div>
+      <nav class="ods-footer__nav" aria-label="フッターナビゲーション">
+        <ul class="ods-footer__list">
+          <li class="ods-footer__item"><a class="ods-footer__link" href="../../index.html">トップ</a></li>
+          <li class="ods-footer__item"><a class="ods-footer__link" href="../../articles.html">記事一覧</a></li>
+          <li class="ods-footer__item"><a class="ods-footer__link" href="../../2027-01-01/">最新号（第24号）</a></li>
+          <li class="ods-footer__item"><a class="ods-footer__link" href="../../about.html">このサイトについて</a></li>
+        </ul>
+        <a class="ods-button site-share-btn site-share-btn--ink" href="https://x.com/intent/post?text=web.dev%E3%80%8CAI%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88%E3%81%8C%E4%BD%BF%E3%81%84%E3%82%84%E3%81%99%E3%81%84%E3%82%B5%E3%82%A4%E3%83%88%E3%80%8D%EF%BC%9A%E7%B5%90%E5%B1%80%E3%81%AF%E3%82%BB%E3%83%9E%E3%83%B3%E3%83%86%E3%82%A3%E3%83%83%E3%82%AF%E3%81%AAHTML%E3%81%8C%E5%A4%A7%E5%88%87&amp;url=https%3A%2F%2Fhiroogino.github.io%2Fcss-tips-news%2Ftips%2F2027-01-01-05%2F&amp;via=hiroHTMLCSSzkzk" target="_blank" rel="noopener noreferrer"><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg><span>Xでシェアする</span></a>
+      </nav>
+      <p class="ods-footer__copyright">© 2026 hiroZkZk</p>
+    </div>
+  </footer>
+  <button class="site-back-to-top" type="button" hidden inert data-back-to-top aria-label="ページ上部へ戻る">
+    <svg class="site-back-to-top__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg>
+  </button>
+  <script type="application/json" id="site-i18n">{"menuOpen":"メニューを開く","menuClose":"メニューを閉じる","copied":"コピーしました","copyFailed":"コピーできませんでした","bookmarksCountAria":"お気に入り {count}件","viewList":"一覧を見る","closeToastAria":"通知を閉じる","close":"閉じる","bookmarkAdd":"お気に入りに追加","bookmarkRemove":"お気に入りから外す","bookmarkAdded":"お気に入りに追加しました","bookmarkRemoved":"お気に入りから外しました","bookmarksLoading":"お気に入りを読み込んでいます。","bookmarksError":"お気に入りの一覧を読み込めませんでした。時間をおいて再度お試しください。","articlesLoading":"記事一覧を読み込んでいます。","articlesError":"記事一覧を読み込めませんでした。時間をおいて再度お試しください。","all":"すべて","articlesCount":"{count}件の記事","unknownCategory":"指定されたカテゴリ「{category}」は見つからなかったため、すべての記事を表示しています。","emptyCategory":"このカテゴリの記事はまだありません。","emptyArticles":"公開中の記事はありません。","issueShort":"第{n}号","metaSep":" ・ ","untranslatedBadge":"日本語","untranslatedBanner":"{date} 号は現在日本語版のみ公開しています。","untranslatedBannerLink":"日本語版で読む","backToTopAria":"ページ上部へ戻る","loadMore":"もっと見る（残り {n} 件）","searchLabel":"記事を検索","searchPlaceholder":"キーワード・プロパティ名で検索（例：grid, popover）","searchClear":"検索をクリア","emptySearch":"該当する記事がありません","clearFilters":"条件をクリア"}</script>
+  <script src="../../site.js" defer></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3d3f135fa9024616bb56a9a07f6d828e"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

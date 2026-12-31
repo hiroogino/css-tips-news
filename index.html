@@ -85,9 +85,9 @@
     (function () {
       var date = new URLSearchParams(location.search).get("date");
       if (!date || !/^d{4}-d{2}-d{2}$/.test(date)) return;
-      var translated = ["2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28","2026-12-29","2026-12-30","2026-12-31"];
+      var translated = ["2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28","2026-12-29","2026-12-30","2026-12-31","2027-01-01"];
       if (translated.indexOf(date) !== -1) { location.replace("./" + date + "/"); return; }
-      var all = ["2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28","2026-12-29","2026-12-30","2026-12-31"];
+      var all = ["2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28","2026-12-29","2026-12-30","2026-12-31","2027-01-01"];
       if (all.indexOf(date) !== -1) location.replace("./" + date + "/");
     })();
   </script>
@@ -139,7 +139,7 @@
           </li>
           </ul>
         </nav>
-        <a class="ods-button ods-button--primary ods-header__action" href="./2026-12-31/">最新号を読む</a>
+        <a class="ods-button ods-button--primary ods-header__action" href="./2027-01-01/">最新号を読む</a>
       </div>
       <details class="site-lang-switcher" data-lang-switcher>
         <summary class="site-lang-switcher__trigger" aria-label="言語を切り替え: 日本語">
@@ -187,7 +187,7 @@
             技術の発見を、毎日の学びに。Xの公開投稿と公開技術記事から、CSS・HTMLの実用的なTipsを毎日まとめて元の投稿・記事へ案内します。
           </p>
           <div class="ods-hero__actions">
-            <a class="ods-button ods-button--primary" href="./2026-12-31/">第23号を読む</a>
+            <a class="ods-button ods-button--primary" href="./2027-01-01/">第24号を読む</a>
             <a class="ods-button ods-button--secondary" href="#backnumber">バックナンバーを見る</a>
           </div>
         </div>
@@ -213,79 +213,79 @@
     <section class="site-section" aria-labelledby="latest-heading">
       <div class="site-container">
         <div class="site-section__head">
-          <h2 class="ods-heading ods-heading--2" id="latest-heading">最新号：<wbr>第23号（<span class="site-keep">2026-12-31</span>）</h2>
-          <p class="site-section__lead">Xの公開投稿（日本語・英語）と参照されている公開技術記事から、CSS・HTML・フロントエンドUIの実用的なTipsを選びました。今回はフォーム部品の色を1行でそろえる <code class="site-inline-code">accent-color</code>、メニュー内のスクロールが背後へ伝わるのを止める <code class="site-inline-code">overscroll-behavior</code>、<code class="site-inline-code">@supports at-rule()</code> で at-rule の対応を確かめる方法などを取り上げます。</p>
+          <h2 class="ods-heading ods-heading--2" id="latest-heading">最新号：<wbr>第24号（<span class="site-keep">2027-01-01</span>）</h2>
+          <p class="site-section__lead">Xの公開投稿（日本語・英語）と、そこで紹介されていた公開技術記事から、CSS・HTML・フロントエンドUIの実用的なTipsを選びました。今回は、カード全体を押せるようにするときのボタンの広げ方、文字を拡大したときのレイアウト崩れの確かめ方、カスタムプロパティで Shadow DOM の中にテーマを渡す方法、大きなCSSファイルが表示を遅らせる問題などを取り上げます。コラムでは、AIエージェントが操作しやすいサイトの作り方と、2026年に Baseline になった機能の振り返りを紹介します。</p>
         </div>
         <ul class="ods-card-list" style="--ods-card-list-columns: 2">
           <li>
             <article class="ods-card site-latest-card">
-              <a class="site-latest-card__main" href="./2026-12-31/#tip-1">
-                <span class="ods-badge ods-badge--label">フォーム・HTML</span>
-                <h3 class="ods-card__title"><span class="site-keep">チェックボックス</span>や<span class="site-keep">スライダー</span>の色は <wbr><code class="site-inline-code">accent-color</code> <wbr>1行で<span class="site-keep">ブランド</span>色に</h3>
-                <p class="ods-card__body">チェックボックス、ラジオボタン、レンジスライダー、プログレスバーは、何も指定しないとテーマに関係なくシステムの青のまま。</p>
+              <a class="site-latest-card__main" href="./2027-01-01/#tip-1">
+                <span class="ods-badge ods-badge--label">HTML・アクセシビリティ</span>
+                <h3 class="ods-card__title"><span class="site-keep">カード</span>全体を押せるようにするなら、<wbr>中の <wbr><code class="site-inline-code">&lt;button&gt;</code> <wbr>を<span class="site-keep">カード</span>いっぱいに広げる</h3>
+                <p class="ods-card__body">クリック領域を <code class="site-inline-code">figure</code> に持たせるのではなく、中の <code class="site-inline-code">button</code> を <code class="site-inline-code">width</code> / <code class="site-inline-code">height</code> 100% にしてカード全体に広げ、クリックもボタンで受ける。</p>
                 <p class="ods-card__meta">コード例（CSS） ・ 出典 1件</p>
               </a>
-              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=html-forms">HTML・フォーム</a><a class="site-category-tag" href="./articles.html?category=visual">色・装飾・UI</a></p>
+              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=html-forms">HTML・フォーム</a><a class="site-category-tag" href="./articles.html?category=a11y">アクセシビリティ</a></p>
             </article>
           </li>
           <li>
             <article class="ods-card site-latest-card">
-              <a class="site-latest-card__main" href="./2026-12-31/#tip-2">
-                <span class="ods-badge ods-badge--label">フォーム・HTML</span>
-                <h3 class="ods-card__title"><code class="site-inline-code">contenteditable=&quot;true&quot;</code> <wbr>で、<wbr>表示中のHTMLをその場で書き換える</h3>
-                <p class="ods-card__body"><code class="site-inline-code">&lt;body&gt;</code> に <code class="site-inline-code">contenteditable=&quot;true&quot;</code> を付けると、画面上でクリックした文言をそのまま書き換えられる。</p>
-                <p class="ods-card__meta">コード例（HTML） ・ 出典 1件</p>
-              </a>
-              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=html-forms">HTML・フォーム</a></p>
-            </article>
-          </li>
-          <li>
-            <article class="ods-card site-latest-card">
-              <a class="site-latest-card__main" href="./2026-12-31/#tip-3">
-                <span class="ods-badge ods-badge--label">スクロール・見た目</span>
-                <h3 class="ods-card__title"><span class="site-keep">メニュー</span>の端まで<span class="site-keep">スクロール</span>しても背後の<span class="site-keep">ページ</span>を動かさない <wbr><code class="site-inline-code">overscroll-behavior: contain</code></h3>
-                <p class="ods-card__body">ドロップダウンの端までスクロールしたあとも続けると、背後のページがスクロールし始める。</p>
-                <p class="ods-card__meta">コード例（CSS） ・ 出典 1件</p>
-              </a>
-              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=layout">レイアウト</a></p>
-            </article>
-          </li>
-          <li>
-            <article class="ods-card site-latest-card">
-              <a class="site-latest-card__main" href="./2026-12-31/#tip-4">
-                <span class="ods-badge ods-badge--label">スクロール・見た目</span>
-                <h3 class="ods-card__title"><code class="site-inline-code">corner-shape: scoop</code> <wbr>で角を内側にえぐり、<wbr><span class="site-keep">チケット</span>風の形を作る</h3>
-                <p class="ods-card__body"><code class="site-inline-code">corner-shape: scoop</code> を <code class="site-inline-code">border-radius</code> と組み合わせると、角が内側にカーブしたチケットのような形を SVG なしで作れる。</p>
-                <p class="ods-card__meta">コード例（CSS） ・ 出典 2件</p>
-              </a>
-              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=visual">色・装飾・UI</a><a class="site-category-tag" href="./articles.html?category=new-css">新しいCSS・ブラウザ機能</a></p>
-            </article>
-          </li>
-          <li>
-            <article class="ods-card site-latest-card">
-              <a class="site-latest-card__main" href="./2026-12-31/#tip-5">
-                <span class="ods-badge ods-badge--label">新しいCSS</span>
-                <h3 class="ods-card__title"><code class="site-inline-code">@supports at-rule()</code> <wbr>で、<wbr><span class="site-keep">ブラウザ</span>が <wbr>at-rule <wbr>を理解するか確かめる</h3>
-                <p class="ods-card__body"><code class="site-inline-code">@supports at-rule(@function)</code> のように書くと、その at-rule をブラウザが認識する場合にだけ中のスタイルが適用される。</p>
-                <p class="ods-card__meta">コード例（CSS） ・ 出典 2件</p>
-              </a>
-              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=new-css">新しいCSS・ブラウザ機能</a></p>
-            </article>
-          </li>
-          <li>
-            <article class="ods-card site-latest-card">
-              <a class="site-latest-card__main" href="./2026-12-31/#tip-6">
-                <span class="ods-badge ods-badge--label">コラム：JavaScriptを足す前にブラウザの標準機能を確認する</span>
-                <h3 class="ods-card__title">講演「But <wbr>did <wbr>you <wbr>know <wbr>the <wbr>browser <wbr>already <wbr>does <wbr>that?」（DjangoCon <wbr>US）</h3>
-                <p class="ods-card__body">DjangoCon US での James Stuckey Weber さんの講演。</p>
+              <a class="site-latest-card__main" href="./2027-01-01/#tip-2">
+                <span class="ods-badge ods-badge--label">HTML・アクセシビリティ</span>
+                <h3 class="ods-card__title">横幅 <wbr>320px・<wbr>文字<span class="site-keep">サイズ</span> <wbr>150% <wbr>で、<wbr>Flex <wbr>の横並びが崩れないかを確かめる</h3>
+                <p class="ods-card__body">投稿者は、AIエージェント向けのブラウザ Cloudflare Kitesurf で自分のサイトを確認し、文字を拡大したときのレイアウト崩れを見つけた。</p>
                 <p class="ods-card__meta">出典 2件</p>
               </a>
-              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=column">コラム</a></p>
+              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=layout">レイアウト</a><a class="site-category-tag" href="./articles.html?category=a11y">アクセシビリティ</a></p>
+            </article>
+          </li>
+          <li>
+            <article class="ods-card site-latest-card">
+              <a class="site-latest-card__main" href="./2027-01-01/#tip-3">
+                <span class="ods-badge ods-badge--label">CSS設計・パフォーマンス</span>
+                <h3 class="ods-card__title"><span class="site-keep">ページ</span>側のCSSは <wbr>Shadow <wbr>DOM <wbr>の中に届かないが、<wbr><span class="site-keep">カスタムプロパティ</span>は届く</h3>
+                <p class="ods-card__body">Web Components の Shadow DOM の中には、ページ側のセレクタで指定したスタイルは届かない。</p>
+                <p class="ods-card__meta">コード例（CSS） ・ 出典 1件</p>
+              </a>
+              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=new-css">新しいCSS・ブラウザ機能</a><a class="site-category-tag" href="./articles.html?category=visual">色・装飾・UI</a></p>
+            </article>
+          </li>
+          <li>
+            <article class="ods-card site-latest-card">
+              <a class="site-latest-card__main" href="./2027-01-01/#tip-4">
+                <span class="ods-badge ods-badge--label">CSS設計・パフォーマンス</span>
+                <h3 class="ods-card__title"><span class="site-keep">サイト</span>全体のCSSを1<span class="site-keep">ファイル</span>で読み込むと、<wbr>最初の表示が遅くなる</h3>
+                <p class="ods-card__body">CSSは表示を止める（レンダリングブロック）ので、ブラウザはファイルを読み終えるまで何も描画しない。</p>
+                <p class="ods-card__meta">出典 1件</p>
+              </a>
+              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=perf-tools">パフォーマンス・ツール</a></p>
+            </article>
+          </li>
+          <li>
+            <article class="ods-card site-latest-card">
+              <a class="site-latest-card__main" href="./2027-01-01/#tip-5">
+                <span class="ods-badge ods-badge--label">コラム：AIエージェントと2026年のWeb標準</span>
+                <h3 class="ods-card__title">web.dev「AI<span class="site-keep">エージェント</span>が使いやすい<span class="site-keep">サイト</span>」：<wbr>結局は<span class="site-keep">セマンティック</span>なHTMLが大切</h3>
+                <p class="ods-card__body">AIエージェントは、スクリーンショット、HTML、アクセシビリティツリーを組み合わせてサイトを読む。</p>
+                <p class="ods-card__meta">出典 2件</p>
+              </a>
+              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=column">コラム</a><a class="site-category-tag" href="./articles.html?category=a11y">アクセシビリティ</a></p>
+            </article>
+          </li>
+          <li>
+            <article class="ods-card site-latest-card">
+              <a class="site-latest-card__main" href="./2027-01-01/#tip-6">
+                <span class="ods-badge ods-badge--label">コラム：AIエージェントと2026年のWeb標準</span>
+                <h3 class="ods-card__title">2026年に <wbr>Baseline <wbr>になった86機能から選ぶ注目機能（@claviska <wbr>の<span class="site-keep">スレッド</span>）</h3>
+                <p class="ods-card__body">2026年に Chrome・Edge・Firefox・Safari のすべてで使えるようになった（Baseline になった）86の機能から、注目のものをまとめたスレッド。</p>
+                <p class="ods-card__meta">出典 2件</p>
+              </a>
+              <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=column">コラム</a><a class="site-category-tag" href="./articles.html?category=new-css">新しいCSS・ブラウザ機能</a></p>
             </article>
           </li>
         </ul>
         <div class="site-section__actions">
-          <a class="ods-button ods-button--primary" href="./2026-12-31/">第23号をコード例・出典付きで読む</a>
+          <a class="ods-button ods-button--primary" href="./2027-01-01/">第24号をコード例・出典付きで読む</a>
         </div>
       </div>
     </section>
@@ -293,15 +293,25 @@
     <section class="site-section site-section--subtle" id="backnumber" aria-labelledby="backnumber-heading">
       <div class="site-container site-container--reading">
         <div class="site-section__head">
-          <h2 class="ods-heading ods-heading--2" id="backnumber-heading">バックナンバー（全23号）</h2>
+          <h2 class="ods-heading ods-heading--2" id="backnumber-heading">バックナンバー（全24号）</h2>
           <p class="site-section__lead">日付ごとのアーカイブ一覧です。</p>
         </div>
         <ul class="ods-list ods-list--date">
           <li class="ods-list__date-item">
+            <time class="ods-list__date" datetime="2027-01-01">2027-01-01</time>
+            <div class="archive-item__main">
+              <div class="archive-item__head">
+                <a class="ods-link archive-item__issue" href="./2027-01-01/">第24号（最新号）</a>
+                <span class="archive-item__count">6件</span>
+              </div>
+              <p class="archive-item__sections">HTML・アクセシビリティ ／ CSS設計・パフォーマンス ／ コラム：AIエージェントと2026年のWeb標準</p>
+            </div>
+          </li>
+          <li class="ods-list__date-item">
             <time class="ods-list__date" datetime="2026-12-31">2026-12-31</time>
             <div class="archive-item__main">
               <div class="archive-item__head">
-                <a class="ods-link archive-item__issue" href="./2026-12-31/">第23号（最新号）</a>
+                <a class="ods-link archive-item__issue" href="./2026-12-31/">第23号</a>
                 <span class="archive-item__count">6件</span>
               </div>
               <p class="archive-item__sections">フォーム・HTML ／ スクロール・見た目 ／ 新しいCSS ／ コラム：JavaScriptを足す前にブラウザの標準機能を確認する</p>
@@ -543,7 +553,7 @@
         <ul class="ods-footer__list">
           <li class="ods-footer__item"><a class="ods-footer__link" href="./index.html">トップ</a></li>
           <li class="ods-footer__item"><a class="ods-footer__link" href="./articles.html">記事一覧</a></li>
-          <li class="ods-footer__item"><a class="ods-footer__link" href="./2026-12-31/">最新号（第23号）</a></li>
+          <li class="ods-footer__item"><a class="ods-footer__link" href="./2027-01-01/">最新号（第24号）</a></li>
           <li class="ods-footer__item"><a class="ods-footer__link" href="./about.html">このサイトについて</a></li>
         </ul>
         <a class="ods-button site-share-btn site-share-btn--ink" href="https://x.com/intent/post?text=CSS%E3%83%BBHTML+Tips%0AX%E3%81%AE%E5%85%AC%E9%96%8B%E6%8A%95%E7%A8%BF%E3%81%A8%E6%8A%80%E8%A1%93%E8%A8%98%E4%BA%8B%E3%81%8B%E3%82%89%E3%80%81CSS%E3%83%BBHTML%E3%81%AE%E5%AE%9F%E7%94%A8%E7%9A%84%E3%81%AATips%E3%82%92%E6%AF%8E%E6%97%A5%E3%81%BE%E3%81%A8%E3%82%81%E3%81%A6%E6%A1%88%E5%86%85%E3%81%97%E3%81%BE%E3%81%99%E3%80%82&amp;url=https%3A%2F%2Fhiroogino.github.io%2Fcss-tips-news%2F&amp;via=hiroHTMLCSSzkzk" target="_blank" rel="noopener noreferrer"><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg><span>Xでシェアする</span></a>

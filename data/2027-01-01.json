@@ -1,0 +1,153 @@
+{
+  "schema_version": 2,
+  "date": "2027-01-01",
+  "issue": 24,
+  "title": "CSS・HTML Tips まとめ",
+  "intro": "Xの公開投稿（日本語・英語）と、そこで紹介されていた公開技術記事から、CSS・HTML・フロントエンドUIの実用的なTipsを選びました。今回は、カード全体を押せるようにするときのボタンの広げ方、文字を拡大したときのレイアウト崩れの確かめ方、カスタムプロパティで Shadow DOM の中にテーマを渡す方法、大きなCSSファイルが表示を遅らせる問題などを取り上げます。コラムでは、AIエージェントが操作しやすいサイトの作り方と、2026年に Baseline になった機能の振り返りを紹介します。",
+  "sections": [
+    {
+      "title": "HTML・アクセシビリティ",
+      "items": [
+        {
+          "number": 1,
+          "id": "2027-01-01-01",
+          "title": "カード全体を押せるようにするなら、中の `<button>` をカードいっぱいに広げる",
+          "summary": "クリック領域を `figure` に持たせるのではなく、中の `button` を `width` / `height` 100% にしてカード全体に広げ、クリックもボタンで受ける。`outline` が写真に隠れて見えないときは、ボタンに透明な `border` を付けておき、ホバー時・フォーカス時に色を変えるとよい。",
+          "categories": [
+            "html-forms",
+            "a11y"
+          ],
+          "code": {
+            "lang": "css",
+            "kind": "example",
+            "content": ".card { position: relative; }\n.card__button {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  border: 3px solid transparent;\n  border-radius: inherit;\n}\n.card__button:hover,\n.card__button:focus-visible {\n  border-color: #0d9488;\n}"
+          },
+          "note": "投稿によると、ボタンが上にかぶさると下の `img` の `:hover` は反応しなくなる。画像の拡大などは、カードなど親要素の `:hover` から指定する。インラインSVGの色は `fill` で指定し、リセットCSSで `height: auto` が `img` だけに当たっている場合は `svg` にも指定が必要だったとしている。",
+          "note_type": "caution",
+          "links": [
+            {
+              "label": "元投稿（@touch10286）",
+              "url": "https://x.com/touch10286/status/2138446630773002656"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "id": "2027-01-01-02",
+          "title": "横幅 320px・文字サイズ 150% で、Flex の横並びが崩れないかを確かめる",
+          "summary": "投稿者は、AIエージェント向けのブラウザ Cloudflare Kitesurf で自分のサイトを確認し、文字を拡大したときのレイアウト崩れを見つけた。Playwright で Chromium と WebKit を画面幅7段階 × 文字サイズ3段階で調べ直すと、Chromium でも幅 320px・文字サイズ 150% で、色付きの四角だけが上の行に取り残される崩れが再現し、CSS を直したという。",
+          "categories": [
+            "layout",
+            "a11y"
+          ],
+          "note": "Kitesurf と実際のブラウザでは描画に差があり、原因がフォントの寸法なのかCSSの実装差なのかは切り分けられていない、と投稿者は書いている。普段使うブラウザ以外のエンジンや、文字を拡大した状態でも確かめるとよい、という話として読むとよい。",
+          "note_type": "info",
+          "links": [
+            {
+              "label": "元投稿（@enochan）",
+              "url": "https://x.com/enochan/status/2138459355481870566"
+            },
+            {
+              "label": "検証の詳細（@enochan の返信）",
+              "url": "https://x.com/enochan/status/2138531229439791536"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CSS設計・パフォーマンス",
+      "items": [
+        {
+          "number": 3,
+          "id": "2027-01-01-03",
+          "title": "ページ側のCSSは Shadow DOM の中に届かないが、カスタムプロパティは届く",
+          "summary": "Web Components の Shadow DOM の中には、ページ側のセレクタで指定したスタイルは届かない。カスタムプロパティは継承されて境界を越えるため、コンポーネント内では `var(--brand, navy)` のように初期値付きで受け取り、ページ側で `--brand` を指定すれば色などを変えられる。",
+          "categories": [
+            "new-css",
+            "visual"
+          ],
+          "code": {
+            "lang": "css",
+            "kind": "example",
+            "content": "/* コンポーネントの中（Shadow DOM） */\n.title {\n  color: var(--brand, navy);\n}\n\n/* ページ側 */\nmy-card {\n  --brand: teal;\n}"
+          },
+          "note": "`var()` の2つ目の値は、ページ側で指定がないときに使われる初期値。",
+          "note_type": "info",
+          "links": [
+            {
+              "label": "元投稿（@Sankhyatronic）",
+              "url": "https://x.com/Sankhyatronic/status/2138476569626812602"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "id": "2027-01-01-04",
+          "title": "サイト全体のCSSを1ファイルで読み込むと、最初の表示が遅くなる",
+          "summary": "CSSは表示を止める（レンダリングブロック）ので、ブラウザはファイルを読み終えるまで何も描画しない。投稿では、あるECサイトのトップページがサイト全体分 823KB のCSSを1ファイルで読み込んでおり、そのファイルをブロックすると約 0.6 秒で表示された（スタイルなし）。対策として、画面の最初に見える部分のCSS（クリティカルCSS）を先に送り、残りは表示後に読み込む方法を挙げている。",
+          "categories": [
+            "perf-tools"
+          ],
+          "note": "数値は投稿者の計測と、投稿で引用されている調査によるもの。投稿者は 200KB を超えるCSSファイルを見直しの目安にしている。",
+          "note_type": "info",
+          "links": [
+            {
+              "label": "元投稿（@ijBarratt）",
+              "url": "https://x.com/ijBarratt/status/2138636689111167121"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "コラム：AIエージェントと2026年のWeb標準",
+      "items": [
+        {
+          "number": 5,
+          "id": "2027-01-01-05",
+          "title": "web.dev「AIエージェントが使いやすいサイト」：結局はセマンティックなHTMLが大切",
+          "summary": "AIエージェントは、スクリーンショット、HTML、アクセシビリティツリーを組み合わせてサイトを読む。記事では、`div` ではなく `<button>` や `<a>` を使う、`<label for>` で入力欄と結び付ける、操作できる要素を透明なオーバーレイで覆わない、レイアウトを安定させる、といった方法を挙げている。どれも人にとっての使いやすさにもつながる内容。",
+          "categories": [
+            "column",
+            "a11y"
+          ],
+          "note": "記事中の WebMCP は策定中のWeb標準案で、Chromeのオリジントライアルの段階。内容が変わる可能性がある。",
+          "note_type": "info",
+          "links": [
+            {
+              "label": "紹介した投稿（@schktjm）",
+              "url": "https://x.com/schktjm/status/2138559124715802880"
+            },
+            {
+              "label": "AIエージェント向けサイトのUX（web.dev）",
+              "url": "https://web.dev/articles/ai-agent-site-ux?hl=ja"
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "id": "2027-01-01-06",
+          "title": "2026年に Baseline になった86機能から選ぶ注目機能（@claviska のスレッド）",
+          "summary": "2026年に Chrome・Edge・Firefox・Safari のすべてで使えるようになった（Baseline になった）86の機能から、注目のものをまとめたスレッド。アンカーポジショニング、スクロール連動アニメーション、ページをまたぐビュー遷移、`@scope`、コンテナのスタイルクエリ、型付きの `attr()`、`sibling-index()` などを挙げている。一覧は Web Platform Status で見られる。",
+          "categories": [
+            "column",
+            "new-css"
+          ],
+          "note": "個々の機能の多くは過去の号で紹介済み。1年分を見直すための一覧として。",
+          "note_type": "info",
+          "links": [
+            {
+              "label": "元投稿（@claviska）",
+              "url": "https://x.com/claviska/status/2138664878134931885"
+            },
+            {
+              "label": "2026年に Baseline になった機能（Web Platform Status）",
+              "url": "https://webstatus.dev/?q=baseline_date%3A2026-01-01..2026-12-31"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

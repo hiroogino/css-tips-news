@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "categories": [
     {
       "id": "new-css",
@@ -39,6 +39,145 @@
     }
   ],
   "articles": [
+    {
+      "id": "2027-01-01-01",
+      "date": "2027-01-01",
+      "issue": 24,
+      "number": 1,
+      "section": "HTML・アクセシビリティ",
+      "title": "カード全体を押せるようにするなら、中の `<button>` をカードいっぱいに広げる",
+      "summary": "クリック領域を `figure` に持たせるのではなく、中の `button` を `width` / `height` 100% にしてカード全体に広げ、クリックもボタンで受ける。`outline` が写真に隠れて見えないときは、ボタンに透明な `border` を付けておき、ホバー時・フォーカス時に色を変えるとよい。",
+      "categories": [
+        "html-forms",
+        "a11y"
+      ],
+      "url": "./tips/2027-01-01-01/",
+      "hasCode": true,
+      "codeLang": "css",
+      "links": [
+        {
+          "label": "元投稿（@touch10286）",
+          "url": "https://x.com/touch10286/status/2138446630773002656"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-02",
+      "date": "2027-01-01",
+      "issue": 24,
+      "number": 2,
+      "section": "HTML・アクセシビリティ",
+      "title": "横幅 320px・文字サイズ 150% で、Flex の横並びが崩れないかを確かめる",
+      "summary": "投稿者は、AIエージェント向けのブラウザ Cloudflare Kitesurf で自分のサイトを確認し、文字を拡大したときのレイアウト崩れを見つけた。Playwright で Chromium と WebKit を画面幅7段階 × 文字サイズ3段階で調べ直すと、Chromium でも幅 320px・文字サイズ 150% で、色付きの四角だけが上の行に取り残される崩れが再現し、CSS を直したという。",
+      "categories": [
+        "layout",
+        "a11y"
+      ],
+      "url": "./tips/2027-01-01-02/",
+      "hasCode": false,
+      "links": [
+        {
+          "label": "元投稿（@enochan）",
+          "url": "https://x.com/enochan/status/2138459355481870566"
+        },
+        {
+          "label": "検証の詳細（@enochan の返信）",
+          "url": "https://x.com/enochan/status/2138531229439791536"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-03",
+      "date": "2027-01-01",
+      "issue": 24,
+      "number": 3,
+      "section": "CSS設計・パフォーマンス",
+      "title": "ページ側のCSSは Shadow DOM の中に届かないが、カスタムプロパティは届く",
+      "summary": "Web Components の Shadow DOM の中には、ページ側のセレクタで指定したスタイルは届かない。カスタムプロパティは継承されて境界を越えるため、コンポーネント内では `var(--brand, navy)` のように初期値付きで受け取り、ページ側で `--brand` を指定すれば色などを変えられる。",
+      "categories": [
+        "new-css",
+        "visual"
+      ],
+      "url": "./tips/2027-01-01-03/",
+      "hasCode": true,
+      "codeLang": "css",
+      "links": [
+        {
+          "label": "元投稿（@Sankhyatronic）",
+          "url": "https://x.com/Sankhyatronic/status/2138476569626812602"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-04",
+      "date": "2027-01-01",
+      "issue": 24,
+      "number": 4,
+      "section": "CSS設計・パフォーマンス",
+      "title": "サイト全体のCSSを1ファイルで読み込むと、最初の表示が遅くなる",
+      "summary": "CSSは表示を止める（レンダリングブロック）ので、ブラウザはファイルを読み終えるまで何も描画しない。投稿では、あるECサイトのトップページがサイト全体分 823KB のCSSを1ファイルで読み込んでおり、そのファイルをブロックすると約 0.6 秒で表示された（スタイルなし）。対策として、画面の最初に見える部分のCSS（クリティカルCSS）を先に送り、残りは表示後に読み込む方法を挙げている。",
+      "categories": [
+        "perf-tools"
+      ],
+      "url": "./tips/2027-01-01-04/",
+      "hasCode": false,
+      "links": [
+        {
+          "label": "元投稿（@ijBarratt）",
+          "url": "https://x.com/ijBarratt/status/2138636689111167121"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-05",
+      "date": "2027-01-01",
+      "issue": 24,
+      "number": 5,
+      "section": "コラム：AIエージェントと2026年のWeb標準",
+      "title": "web.dev「AIエージェントが使いやすいサイト」：結局はセマンティックなHTMLが大切",
+      "summary": "AIエージェントは、スクリーンショット、HTML、アクセシビリティツリーを組み合わせてサイトを読む。記事では、`div` ではなく `<button>` や `<a>` を使う、`<label for>` で入力欄と結び付ける、操作できる要素を透明なオーバーレイで覆わない、レイアウトを安定させる、といった方法を挙げている。どれも人にとっての使いやすさにもつながる内容。",
+      "categories": [
+        "column",
+        "a11y"
+      ],
+      "url": "./tips/2027-01-01-05/",
+      "hasCode": false,
+      "links": [
+        {
+          "label": "紹介した投稿（@schktjm）",
+          "url": "https://x.com/schktjm/status/2138559124715802880"
+        },
+        {
+          "label": "AIエージェント向けサイトのUX（web.dev）",
+          "url": "https://web.dev/articles/ai-agent-site-ux?hl=ja"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-06",
+      "date": "2027-01-01",
+      "issue": 24,
+      "number": 6,
+      "section": "コラム：AIエージェントと2026年のWeb標準",
+      "title": "2026年に Baseline になった86機能から選ぶ注目機能（@claviska のスレッド）",
+      "summary": "2026年に Chrome・Edge・Firefox・Safari のすべてで使えるようになった（Baseline になった）86の機能から、注目のものをまとめたスレッド。アンカーポジショニング、スクロール連動アニメーション、ページをまたぐビュー遷移、`@scope`、コンテナのスタイルクエリ、型付きの `attr()`、`sibling-index()` などを挙げている。一覧は Web Platform Status で見られる。",
+      "categories": [
+        "column",
+        "new-css"
+      ],
+      "url": "./tips/2027-01-01-06/",
+      "hasCode": false,
+      "links": [
+        {
+          "label": "元投稿（@claviska）",
+          "url": "https://x.com/claviska/status/2138664878134931885"
+        },
+        {
+          "label": "2026年に Baseline になった機能（Web Platform Status）",
+          "url": "https://webstatus.dev/?q=baseline_date%3A2026-01-01..2026-12-31"
+        }
+      ]
+    },
     {
       "id": "2026-12-31-01",
       "date": "2026-12-31",
