@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "lang": "ko",
   "categories": [
     {
@@ -40,6 +40,157 @@
     }
   ],
   "articles": [
+    {
+      "id": "2026-12-31-01",
+      "date": "2026-12-31",
+      "issue": 23,
+      "number": 1,
+      "section": "フォーム・HTML",
+      "title": "チェックボックスやスライダーの色は `accent-color` 1行でブランド色に",
+      "summary": "チェックボックス、ラジオボタン、レンジスライダー、プログレスバーは、何も指定しないとテーマに関係なくシステムの青のまま。`accent-color` は継承されるので、`:root` に1回書くだけでページ内のすべての部品に効く。",
+      "categories": [
+        "html-forms",
+        "visual"
+      ],
+      "url": "../2026-12-31/#tip-1",
+      "hasCode": true,
+      "translated": false,
+      "sourceLang": "ja",
+      "codeLang": "css",
+      "links": [
+        {
+          "label": "元投稿（@sanyampunia）",
+          "url": "https://x.com/sanyampunia/status/2138342448854442187"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-02",
+      "date": "2026-12-31",
+      "issue": 23,
+      "number": 2,
+      "section": "フォーム・HTML",
+      "title": "`contenteditable=\"true\"` で、表示中のHTMLをその場で書き換える",
+      "summary": "`<body>` に `contenteditable=\"true\"` を付けると、画面上でクリックした文言をそのまま書き換えられる。ライブラリ不要のHTML標準属性で、生成したHTMLの色や文言を少し直したいときに便利。",
+      "categories": [
+        "html-forms"
+      ],
+      "url": "../2026-12-31/#tip-2",
+      "hasCode": true,
+      "translated": false,
+      "sourceLang": "ja",
+      "codeLang": "html",
+      "links": [
+        {
+          "label": "元投稿（@Rascal_AI_Dev）",
+          "url": "https://x.com/Rascal_AI_Dev/status/2138055166503035371"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-03",
+      "date": "2026-12-31",
+      "issue": 23,
+      "number": 3,
+      "section": "スクロール・見た目",
+      "title": "メニューの端までスクロールしても背後のページを動かさない `overscroll-behavior: contain`",
+      "summary": "ドロップダウンの端までスクロールしたあとも続けると、背後のページがスクロールし始める。メニューに `overflow-y: auto` と `overscroll-behavior: contain` を指定すると、スクロールがメニューの中で止まる。チャット欄、サイドバー、長いメニューに向く。",
+      "categories": [
+        "layout"
+      ],
+      "url": "../2026-12-31/#tip-3",
+      "hasCode": true,
+      "translated": false,
+      "sourceLang": "ja",
+      "codeLang": "css",
+      "links": [
+        {
+          "label": "元投稿（@agrrixm）",
+          "url": "https://x.com/agrrixm/status/2138387152925016476"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-04",
+      "date": "2026-12-31",
+      "issue": 23,
+      "number": 4,
+      "section": "スクロール・見た目",
+      "title": "`corner-shape: scoop` で角を内側にえぐり、チケット風の形を作る",
+      "summary": "`corner-shape: scoop` を `border-radius` と組み合わせると、角が内側にカーブしたチケットのような形を SVG なしで作れる。投稿によると、半径が大きいほどえぐれが深くなり、16pxなら控えめ、96pxなら大胆になる。",
+      "categories": [
+        "visual",
+        "new-css"
+      ],
+      "url": "../2026-12-31/#tip-4",
+      "hasCode": true,
+      "translated": false,
+      "sourceLang": "ja",
+      "codeLang": "css",
+      "links": [
+        {
+          "label": "元投稿（@devmonirul12）",
+          "url": "https://x.com/devmonirul12/status/2138273918263885990"
+        },
+        {
+          "label": "コード付きの返信（@devmonirul12）",
+          "url": "https://x.com/devmonirul12/status/2138273918574379185"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-05",
+      "date": "2026-12-31",
+      "issue": 23,
+      "number": 5,
+      "section": "新しいCSS",
+      "title": "`@supports at-rule()` で、ブラウザが at-rule を理解するか確かめる",
+      "summary": "`@supports at-rule(@function)` のように書くと、その at-rule をブラウザが認識する場合にだけ中のスタイルが適用される。これまでプロパティや値、セレクタでしか分岐できなかった `@supports` で、`@starting-style` などの at-rule の対応も確かめられる。",
+      "categories": [
+        "new-css"
+      ],
+      "url": "../2026-12-31/#tip-5",
+      "hasCode": true,
+      "translated": false,
+      "sourceLang": "ja",
+      "codeLang": "css",
+      "links": [
+        {
+          "label": "元投稿（@scriptquiz）",
+          "url": "https://x.com/scriptquiz/status/2138321274120327177"
+        },
+        {
+          "label": "at-rule()（Web Platform Status）",
+          "url": "https://webstatus.dev/features/supports-at-rule"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-06",
+      "date": "2026-12-31",
+      "issue": 23,
+      "number": 6,
+      "section": "コラム：JavaScriptを足す前にブラウザの標準機能を確認する",
+      "title": "講演「But did you know the browser already does that?」（DjangoCon US）",
+      "summary": "DjangoCon US での James Stuckey Weber さんの講演。JavaScript を足す前にブラウザがすでにできることを確認しようという内容で、投稿によると popover、アンカーポジショニング、invoker、コンテナクエリ、ビュー遷移、カスタマイズ可能な select、Baseline の対応状況を取り上げている。",
+      "categories": [
+        "column"
+      ],
+      "url": "../2026-12-31/#tip-6",
+      "hasCode": false,
+      "translated": false,
+      "sourceLang": "ja",
+      "links": [
+        {
+          "label": "元投稿（@djangocon）",
+          "url": "https://x.com/djangocon/status/2138337308168393192"
+        },
+        {
+          "label": "But did you know the browser already does that?（YouTube）",
+          "url": "https://youtu.be/qxogejENz84"
+        }
+      ]
+    },
     {
       "id": "2026-12-30-01",
       "date": "2026-12-30",

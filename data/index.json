@@ -1,7 +1,19 @@
 {
   "site_name": "CSS・HTML Tips",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "issues": [
+    {
+      "date": "2026-12-31",
+      "issue": 23,
+      "file": "2026-12-31.json",
+      "item_count": 6,
+      "sections": [
+        "フォーム・HTML",
+        "スクロール・見た目",
+        "新しいCSS",
+        "コラム：JavaScriptを足す前にブラウザの標準機能を確認する"
+      ]
+    },
     {
       "date": "2026-12-30",
       "issue": 22,
