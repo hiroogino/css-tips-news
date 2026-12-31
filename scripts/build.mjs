@@ -40,6 +40,7 @@ import {
   renderRobots,
   renderSitemap,
   loadCloudflareWebAnalyticsToken,
+  loadGoogleSiteVerification,
 } from "./lib/pages.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -96,6 +97,7 @@ async function removeStaleIssueDirs(baseDir, keepDates) {
 
 async function main() {
   loadCloudflareWebAnalyticsToken();
+  loadGoogleSiteVerification();
   const files = (await readdir(DATA_DIR)).filter((f) => DATE_RE.test(f.replace(/\.json$/, "")) && f.endsWith(".json")).sort();
   if (files.length === 0) {
     console.error("data/YYYY-MM-DD.json が見つかりません");

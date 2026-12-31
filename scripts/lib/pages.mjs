@@ -30,6 +30,7 @@ import {
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const ANALYTICS_PATH = path.join(ROOT, "config", "analytics.json");
+const SITE_VERIFICATION_PATH = path.join(ROOT, "config", "site-verification.json");
 
 export const SITE_NAME = "CSS・HTML Tips";
 export const SITE_ORIGIN = "https://hiroogino.github.io/css-tips-news";
@@ -96,6 +97,24 @@ function renderCloudflareWebAnalytics() {
   const token = loadCloudflareWebAnalyticsToken();
   if (!token) return "";
   return `<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "${token}"}'></script><!-- End Cloudflare Web Analytics -->`;
+}
+
+export function loadGoogleSiteVerification() {
+  let raw;
+  try {
+    raw = JSON.parse(readFileSync(SITE_VERIFICATION_PATH, "utf8"));
+  } catch (e) {
+    if (e && e.code === "ENOENT") return "";
+    throw new Error(`config/site-verification.json を読めません: ${e.message}`);
+  }
+  const token = raw?.google;
+  return typeof token === "string" ? token.trim() : "";
+}
+
+function renderGoogleSiteVerificationMeta() {
+  const token = loadGoogleSiteVerification();
+  if (!token) return "";
+  return `<meta name="google-site-verification" content="${esc(token)}">`;
 }
 
 function issueHref(langDepth, date) {
@@ -554,7 +573,8 @@ export function renderIndexPage(issuesOldestFirst, { lang = DEFAULT_LANG, transl
   const allDates = issuesOldestFirst.map((x) => x.json.date);
   const jaRoot = sitePrefix(siteDepth);
 
-  const extraHead = `<script>
+  const googleVerification = lang === DEFAULT_LANG ? renderGoogleSiteVerificationMeta() : "";
+  const extraHead = `${googleVerification ? googleVerification + "\n  " : ""}<script>
     (function () {
       var date = new URLSearchParams(location.search).get("date");
       if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
