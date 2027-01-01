@@ -126,7 +126,7 @@
           </li>
           </ul>
         </nav>
-        <a class="ods-button ods-button--primary ods-header__action" href="./2027-01-01/">最新号を読む</a>
+        <a class="ods-button ods-button--primary ods-header__action" href="./2027-01-02/">最新号を読む</a>
       </div>
       <details class="site-lang-switcher" data-lang-switcher>
         <summary class="site-lang-switcher__trigger" aria-label="言語を切り替え: 日本語">
@@ -177,7 +177,7 @@
           class="site-articles"
           data-articles-root
           data-articles-src="./data/articles.json"
-          data-latest-href="./2027-01-01/"
+          data-latest-href="./2027-01-02/"
         >
           <form class="site-articles-search" role="search" data-articles-search hidden>
             <label class="site-sr-only" for="articles-search">記事を検索</label>
@@ -202,18 +202,18 @@
             </div>
           </form>
           <div class="site-filter-bar" role="group" aria-label="カテゴリで絞り込む" data-articles-filters>
-            <button class="site-filter-chip" type="button" data-category-filter="" aria-pressed="true">すべて (192)</button>
-            <button class="site-filter-chip" type="button" data-category-filter="new-css" aria-pressed="false">新しいCSS・ブラウザ機能 (64)</button>
+            <button class="site-filter-chip" type="button" data-category-filter="" aria-pressed="true">すべて (197)</button>
+            <button class="site-filter-chip" type="button" data-category-filter="new-css" aria-pressed="false">新しいCSS・ブラウザ機能 (66)</button>
             <button class="site-filter-chip" type="button" data-category-filter="layout" aria-pressed="false">レイアウト (38)</button>
-            <button class="site-filter-chip" type="button" data-category-filter="visual" aria-pressed="false">色・装飾・UI (45)</button>
+            <button class="site-filter-chip" type="button" data-category-filter="visual" aria-pressed="false">色・装飾・UI (46)</button>
             <button class="site-filter-chip" type="button" data-category-filter="animation" aria-pressed="false">アニメーション・遷移 (22)</button>
             <button class="site-filter-chip" type="button" data-category-filter="typography" aria-pressed="false">タイポグラフィ・組版 (22)</button>
-            <button class="site-filter-chip" type="button" data-category-filter="html-forms" aria-pressed="false">HTML・フォーム (49)</button>
-            <button class="site-filter-chip" type="button" data-category-filter="a11y" aria-pressed="false">アクセシビリティ (40)</button>
-            <button class="site-filter-chip" type="button" data-category-filter="perf-tools" aria-pressed="false">パフォーマンス・ツール (33)</button>
-            <button class="site-filter-chip" type="button" data-category-filter="column" aria-pressed="false">コラム (19)</button>
+            <button class="site-filter-chip" type="button" data-category-filter="html-forms" aria-pressed="false">HTML・フォーム (50)</button>
+            <button class="site-filter-chip" type="button" data-category-filter="a11y" aria-pressed="false">アクセシビリティ (41)</button>
+            <button class="site-filter-chip" type="button" data-category-filter="perf-tools" aria-pressed="false">パフォーマンス・ツール (34)</button>
+            <button class="site-filter-chip" type="button" data-category-filter="column" aria-pressed="false">コラム (20)</button>
           </div>
-          <p class="site-articles-count" data-articles-count aria-live="polite">192件の記事</p>
+          <p class="site-articles-count" data-articles-count aria-live="polite">197件の記事</p>
           <p class="site-articles-status" data-articles-status hidden></p>
           <div class="site-articles-empty" data-articles-empty hidden>
             <p data-articles-empty-message>該当する記事がありません</p>
@@ -222,6 +222,46 @@
           <noscript>
             <p class="site-articles-status">カテゴリでの絞り込みと検索には JavaScript が必要です。以下は公開中の記事一覧です。</p>
             <ul class="site-articles-list">
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2027-01-02 ・ <a class="ods-link tp-issue-link" href="./2027-01-02/#tip-1">第25号</a></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="./tips/2027-01-02-01/"><code class="site-inline-code">@scope</code> <wbr>なら「いちばん近い親」が勝ち、<wbr><code class="site-inline-code">to</code> <wbr>で効く範囲を止められる</a></h2>
+                <p class="site-article-card__summary"><code class="site-inline-code">.light .title</code> のような子孫セレクタは入れ子になったカードの中のタイトルにもすべて当たり、競合したときはファイルの後ろに書いたルールが勝つ。<code class="site-inline-code">@scope (.light)</code> にすると近いほうのスコープのルールが勝ち、<code class="site-inline-code">@scope (.card) to (.slot)</code> と書けば <code class="site-inline-code">.slot</code> の手前で止まるので、スロットに差し込んだ中身は自分の見た目を保てる。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=new-css">新しいCSS・ブラウザ機能</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2027-01-02 ・ <a class="ods-link tp-issue-link" href="./2027-01-02/#tip-2">第25号</a></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="./tips/2027-01-02-02/"><code class="site-inline-code">::selection</code> <wbr>で、<wbr><span class="site-keep">テキスト</span>を選択したときの色を変える</a></h2>
+                <p class="site-article-card__summary"><code class="site-inline-code">::selection</code> 疑似要素を使うと、ユーザーがテキストを選択したときの文字色や背景色をCSSで指定できる。サイトのアクセントカラーに合わせると、コピーするときの見た目を整えられる。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=visual">色・装飾・UI</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2027-01-02 ・ <a class="ods-link tp-issue-link" href="./2027-01-02/#tip-3">第25号</a></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="./tips/2027-01-02-03/">画像の <wbr><code class="site-inline-code">alt</code> <wbr>は「表示されないと何が失われるか」で決め、<wbr><code class="site-inline-code">width</code>・<wbr><code class="site-inline-code">height</code> <wbr>で場所を確保する</a></h2>
+                <p class="site-article-card__summary">MDNの学習ページに沿った解説記事。装飾の画像は <code class="site-inline-code">alt=&quot;&quot;</code>、内容を伝える画像は同じ情報を短い文章で書く。<code class="site-inline-code">width</code> と <code class="site-inline-code">height</code> を指定するとブラウザが画像の場所を先に確保でき、読み込み後に文字がずれるのを防げる。キャプションは <code class="site-inline-code">figure</code> と <code class="site-inline-code">figcaption</code> で画像と結びつける。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=html-forms">HTML・フォーム</a><a class="site-category-tag" href="./articles.html?category=a11y">アクセシビリティ</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2027-01-02 ・ <a class="ods-link tp-issue-link" href="./2027-01-02/#tip-4">第25号</a></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="./tips/2027-01-02-04/">「更新したのに古い画面が出る」を防ぐ、<wbr>Cache-Control <wbr>の分け方</a></h2>
+                <p class="site-article-card__summary">すべてのファイルに同じ設定を付けず、ファイル名にハッシュが入るJS・CSSは <code class="site-inline-code">max-age=31536000, immutable</code> で1年保持、入口のHTMLは <code class="site-inline-code">no-cache</code> と <code class="site-inline-code">ETag</code> で毎回確認、ログイン後のデータは <code class="site-inline-code">private, no-cache</code>、全員に同じAPIは <code class="site-inline-code">s-maxage</code> でCDNだけ短く保持する、と分ける。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=perf-tools">パフォーマンス・ツール</a></p>
+              </article>
+            </li>
+            <li>
+              <article class="ods-card site-article-card">
+                <p class="site-article-card__meta">2027-01-02 ・ <a class="ods-link tp-issue-link" href="./2027-01-02/#tip-5">第25号</a></p>
+                <h2 class="ods-heading ods-heading--3"><a class="ods-link" href="./tips/2027-01-02-05/">Firefox <wbr>に113件の<span class="site-keep">パッチ</span>を入れた開発者が、<wbr><code class="site-inline-code">sibling-index()</code> <wbr>や <wbr><code class="site-inline-code">text-box-trim</code> <wbr>の実装を振り返る</a></h2>
+                <p class="site-article-card__summary">Sajid Anwar 氏が、2026年にボランティアとして Firefox のレイアウト・スタイルの仕組みに113件のパッチを入れた経験を書いた記事。<code class="site-inline-code">text-box-trim</code>、<code class="site-inline-code">sibling-index()</code> / <code class="site-inline-code">sibling-count()</code>、<code class="site-inline-code">random()</code>、<code class="site-inline-code">progress()</code> などの実装を、トランプのカードのデモとあわせて、使い方とブラウザに入るまでの裏側の両面から紹介している。</p>
+                <p class="site-category-tags"><a class="site-category-tag" href="./articles.html?category=column">コラム</a><a class="site-category-tag" href="./articles.html?category=new-css">新しいCSS・ブラウザ機能</a></p>
+              </article>
+            </li>
             <li>
               <article class="ods-card site-article-card">
                 <p class="site-article-card__meta">2027-01-01 ・ <a class="ods-link tp-issue-link" href="./2027-01-01/#tip-1">第24号</a></p>
@@ -1780,7 +1820,7 @@
         <ul class="ods-footer__list">
           <li class="ods-footer__item"><a class="ods-footer__link" href="./index.html">トップ</a></li>
           <li class="ods-footer__item"><a class="ods-footer__link" href="./articles.html">記事一覧</a></li>
-          <li class="ods-footer__item"><a class="ods-footer__link" href="./2027-01-01/">最新号（第24号）</a></li>
+          <li class="ods-footer__item"><a class="ods-footer__link" href="./2027-01-02/">最新号（第25号）</a></li>
           <li class="ods-footer__item"><a class="ods-footer__link" href="./about.html">このサイトについて</a></li>
         </ul>
         <a class="ods-button site-share-btn site-share-btn--ink" href="https://x.com/intent/post?text=CSS%E3%83%BBHTML+Tips%0AX%E3%81%AE%E5%85%AC%E9%96%8B%E6%8A%95%E7%A8%BF%E3%81%A8%E6%8A%80%E8%A1%93%E8%A8%98%E4%BA%8B%E3%81%8B%E3%82%89%E3%80%81CSS%E3%83%BBHTML%E3%81%AE%E5%AE%9F%E7%94%A8%E7%9A%84%E3%81%AATips%E3%82%92%E6%AF%8E%E6%97%A5%E3%81%BE%E3%81%A8%E3%82%81%E3%81%A6%E6%A1%88%E5%86%85%E3%81%97%E3%81%BE%E3%81%99%E3%80%82&amp;url=https%3A%2F%2Fhiroogino.github.io%2Fcss-tips-news%2F&amp;via=hiroHTMLCSSzkzk" target="_blank" rel="noopener noreferrer"><svg class="ods-icon ods-icon--16" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg><span>Xでシェアする</span></a>

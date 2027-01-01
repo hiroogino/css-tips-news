@@ -1,0 +1,139 @@
+{
+  "schema_version": 2,
+  "date": "2027-01-02",
+  "issue": 25,
+  "title": "CSS・HTML Tips まとめ",
+  "intro": "Xの公開投稿（日本語・英語）と、そこで紹介されていた公開技術記事から、CSS・HTML・フロントエンドUIの実用的なTipsを選びました。今回は、`@scope` で「近いほうが勝つ」「ここで止める」を書く方法、`::selection` で選択色を変える方法、MDNに沿った画像の `alt`・`width`・`height` の基本、更新後に古い画面が出ないようにする Cache-Control の分け方を取り上げます。コラムでは、ボランティアとして1年で113件のパッチを Firefox に入れた開発者の振り返り記事を紹介します。",
+  "sections": [
+    {
+      "title": "CSS設計・見た目",
+      "items": [
+        {
+          "number": 1,
+          "id": "2027-01-02-01",
+          "title": "`@scope` なら「いちばん近い親」が勝ち、`to` で効く範囲を止められる",
+          "summary": "`.light .title` のような子孫セレクタは入れ子になったカードの中のタイトルにもすべて当たり、競合したときはファイルの後ろに書いたルールが勝つ。`@scope (.light)` にすると近いほうのスコープのルールが勝ち、`@scope (.card) to (.slot)` と書けば `.slot` の手前で止まるので、スロットに差し込んだ中身は自分の見た目を保てる。",
+          "categories": [
+            "new-css"
+          ],
+          "code": {
+            "lang": "css",
+            "kind": "example",
+            "content": "/* カードの中だけに効き、.slot の中には入らない */\n@scope (.card) to (.slot) {\n  .title { font-weight: 700; }\n}\n\n/* 入れ子のテーマは、近いほうが勝つ */\n@scope (.light) { .title { color: #111; } }\n@scope (.dark)  { .title { color: #eee; } }"
+          },
+          "note": "Safari（WebKit）では `@scope` の中に書いた `::part()` が効かない不具合が報告されている（第21号で紹介）。Web Components と組み合わせるときは注意。",
+          "note_type": "caution",
+          "links": [
+            {
+              "label": "元投稿（@sanyampunia）",
+              "url": "https://x.com/sanyampunia/status/2139134588584948072"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "id": "2027-01-02-02",
+          "title": "`::selection` で、テキストを選択したときの色を変える",
+          "summary": "`::selection` 疑似要素を使うと、ユーザーがテキストを選択したときの文字色や背景色をCSSで指定できる。サイトのアクセントカラーに合わせると、コピーするときの見た目を整えられる。",
+          "categories": [
+            "visual"
+          ],
+          "code": {
+            "lang": "css",
+            "kind": "example",
+            "content": "::selection {\n  background-color: #fde047;\n  color: #111;\n}"
+          },
+          "note": "`::selection` に指定できるのは `color` や `background-color` など一部のプロパティだけ。選択中の文字が読めなくならないよう、文字色と背景色のコントラストを確かめておく。",
+          "note_type": "info",
+          "links": [
+            {
+              "label": "元投稿（@e2zmz）",
+              "url": "https://x.com/e2zmz/status/2138944011503386692"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "HTML・パフォーマンス",
+      "items": [
+        {
+          "number": 3,
+          "id": "2027-01-02-03",
+          "title": "画像の `alt` は「表示されないと何が失われるか」で決め、`width`・`height` で場所を確保する",
+          "summary": "MDNの学習ページに沿った解説記事。装飾の画像は `alt=\"\"`、内容を伝える画像は同じ情報を短い文章で書く。`width` と `height` を指定するとブラウザが画像の場所を先に確保でき、読み込み後に文字がずれるのを防げる。キャプションは `figure` と `figcaption` で画像と結びつける。",
+          "categories": [
+            "html-forms",
+            "a11y"
+          ],
+          "code": {
+            "lang": "html",
+            "kind": "example",
+            "content": "<figure>\n  <img src=\"images/chart.png\"\n       alt=\"2026年の月別アクセス数。12月が最も多い\"\n       width=\"640\" height=\"360\">\n  <figcaption>2026年の月別アクセス数</figcaption>\n</figure>"
+          },
+          "note": "記事によると、MDNは画像の表示サイズを HTML の属性で変えることや、補足情報を `title` 属性に入れることは勧めていない。表示サイズの調整はCSSで行い、補足は本文に書く。",
+          "note_type": "info",
+          "links": [
+            {
+              "label": "元投稿（@codehata）",
+              "url": "https://x.com/codehata/status/2138954376722989062"
+            },
+            {
+              "label": "HTMLの画像入門（コードハタ）",
+              "url": "https://codehata.com/2026/12/16/html-gazo-img-nyumon/"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "id": "2027-01-02-04",
+          "title": "「更新したのに古い画面が出る」を防ぐ、Cache-Control の分け方",
+          "summary": "すべてのファイルに同じ設定を付けず、ファイル名にハッシュが入るJS・CSSは `max-age=31536000, immutable` で1年保持、入口のHTMLは `no-cache` と `ETag` で毎回確認、ログイン後のデータは `private, no-cache`、全員に同じAPIは `s-maxage` でCDNだけ短く保持する、と分ける。",
+          "categories": [
+            "perf-tools"
+          ],
+          "code": {
+            "lang": "bash",
+            "kind": "example",
+            "content": "# ハッシュ付きの JS・CSS\nCache-Control: public, max-age=31536000, immutable\n\n# 入口の HTML\nCache-Control: no-cache\n\n# ログイン後のデータ\nCache-Control: private, no-cache"
+          },
+          "note": "`no-cache` は「保存しない」ではなく「使う前に確認する」で、保存もさせたくないなら `no-store`。デプロイ直後は古いHTMLを開いたままの人がいるので、1つ前の版のJSもしばらく残す。CDN側の設定でヘッダーが上書きされることがあるため、本番のURLに `curl -I` を打って確かめる、と投稿者は書いている。",
+          "note_type": "caution",
+          "links": [
+            {
+              "label": "元投稿（@gon_techno）",
+              "url": "https://x.com/gon_techno/status/2138940650443993389"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "コラム：ボランティアで Firefox に新しいCSSを実装した1年",
+      "items": [
+        {
+          "number": 5,
+          "id": "2027-01-02-05",
+          "title": "Firefox に113件のパッチを入れた開発者が、`sibling-index()` や `text-box-trim` の実装を振り返る",
+          "summary": "Sajid Anwar 氏が、2026年にボランティアとして Firefox のレイアウト・スタイルの仕組みに113件のパッチを入れた経験を書いた記事。`text-box-trim`、`sibling-index()` / `sibling-count()`、`random()`、`progress()` などの実装を、トランプのカードのデモとあわせて、使い方とブラウザに入るまでの裏側の両面から紹介している。",
+          "categories": [
+            "column",
+            "new-css"
+          ],
+          "note": "記事冒頭のデモは `ident()`・`random()`・`random-item()` を使っており、記事では Firefox Nightly で見るよう案内されている。",
+          "note_type": "info",
+          "links": [
+            {
+              "label": "Contributing to Firefox in 2026（Sajid Anwar）",
+              "url": "https://sajidanwar.com/blog/2026/contributing-to-firefox/"
+            },
+            {
+              "label": "紹介した投稿（@ats）",
+              "url": "https://x.com/ats/status/2138832084307157451"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

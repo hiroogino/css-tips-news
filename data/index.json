@@ -1,7 +1,18 @@
 {
   "site_name": "CSS・HTML Tips",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "issues": [
+    {
+      "date": "2027-01-02",
+      "issue": 25,
+      "file": "2027-01-02.json",
+      "item_count": 5,
+      "sections": [
+        "CSS設計・見た目",
+        "HTML・パフォーマンス",
+        "コラム：ボランティアで Firefox に新しいCSSを実装した1年"
+      ]
+    },
     {
       "date": "2027-01-01",
       "issue": 24,

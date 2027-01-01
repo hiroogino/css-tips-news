@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "categories": [
     {
       "id": "new-css",
@@ -39,6 +39,120 @@
     }
   ],
   "articles": [
+    {
+      "id": "2027-01-02-01",
+      "date": "2027-01-02",
+      "issue": 25,
+      "number": 1,
+      "section": "CSS設計・見た目",
+      "title": "`@scope` なら「いちばん近い親」が勝ち、`to` で効く範囲を止められる",
+      "summary": "`.light .title` のような子孫セレクタは入れ子になったカードの中のタイトルにもすべて当たり、競合したときはファイルの後ろに書いたルールが勝つ。`@scope (.light)` にすると近いほうのスコープのルールが勝ち、`@scope (.card) to (.slot)` と書けば `.slot` の手前で止まるので、スロットに差し込んだ中身は自分の見た目を保てる。",
+      "categories": [
+        "new-css"
+      ],
+      "url": "./tips/2027-01-02-01/",
+      "hasCode": true,
+      "codeLang": "css",
+      "links": [
+        {
+          "label": "元投稿（@sanyampunia）",
+          "url": "https://x.com/sanyampunia/status/2139134588584948072"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-02-02",
+      "date": "2027-01-02",
+      "issue": 25,
+      "number": 2,
+      "section": "CSS設計・見た目",
+      "title": "`::selection` で、テキストを選択したときの色を変える",
+      "summary": "`::selection` 疑似要素を使うと、ユーザーがテキストを選択したときの文字色や背景色をCSSで指定できる。サイトのアクセントカラーに合わせると、コピーするときの見た目を整えられる。",
+      "categories": [
+        "visual"
+      ],
+      "url": "./tips/2027-01-02-02/",
+      "hasCode": true,
+      "codeLang": "css",
+      "links": [
+        {
+          "label": "元投稿（@e2zmz）",
+          "url": "https://x.com/e2zmz/status/2138944011503386692"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-02-03",
+      "date": "2027-01-02",
+      "issue": 25,
+      "number": 3,
+      "section": "HTML・パフォーマンス",
+      "title": "画像の `alt` は「表示されないと何が失われるか」で決め、`width`・`height` で場所を確保する",
+      "summary": "MDNの学習ページに沿った解説記事。装飾の画像は `alt=\"\"`、内容を伝える画像は同じ情報を短い文章で書く。`width` と `height` を指定するとブラウザが画像の場所を先に確保でき、読み込み後に文字がずれるのを防げる。キャプションは `figure` と `figcaption` で画像と結びつける。",
+      "categories": [
+        "html-forms",
+        "a11y"
+      ],
+      "url": "./tips/2027-01-02-03/",
+      "hasCode": true,
+      "codeLang": "html",
+      "links": [
+        {
+          "label": "元投稿（@codehata）",
+          "url": "https://x.com/codehata/status/2138954376722989062"
+        },
+        {
+          "label": "HTMLの画像入門（コードハタ）",
+          "url": "https://codehata.com/2026/12/16/html-gazo-img-nyumon/"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-02-04",
+      "date": "2027-01-02",
+      "issue": 25,
+      "number": 4,
+      "section": "HTML・パフォーマンス",
+      "title": "「更新したのに古い画面が出る」を防ぐ、Cache-Control の分け方",
+      "summary": "すべてのファイルに同じ設定を付けず、ファイル名にハッシュが入るJS・CSSは `max-age=31536000, immutable` で1年保持、入口のHTMLは `no-cache` と `ETag` で毎回確認、ログイン後のデータは `private, no-cache`、全員に同じAPIは `s-maxage` でCDNだけ短く保持する、と分ける。",
+      "categories": [
+        "perf-tools"
+      ],
+      "url": "./tips/2027-01-02-04/",
+      "hasCode": true,
+      "codeLang": "bash",
+      "links": [
+        {
+          "label": "元投稿（@gon_techno）",
+          "url": "https://x.com/gon_techno/status/2138940650443993389"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-02-05",
+      "date": "2027-01-02",
+      "issue": 25,
+      "number": 5,
+      "section": "コラム：ボランティアで Firefox に新しいCSSを実装した1年",
+      "title": "Firefox に113件のパッチを入れた開発者が、`sibling-index()` や `text-box-trim` の実装を振り返る",
+      "summary": "Sajid Anwar 氏が、2026年にボランティアとして Firefox のレイアウト・スタイルの仕組みに113件のパッチを入れた経験を書いた記事。`text-box-trim`、`sibling-index()` / `sibling-count()`、`random()`、`progress()` などの実装を、トランプのカードのデモとあわせて、使い方とブラウザに入るまでの裏側の両面から紹介している。",
+      "categories": [
+        "column",
+        "new-css"
+      ],
+      "url": "./tips/2027-01-02-05/",
+      "hasCode": false,
+      "links": [
+        {
+          "label": "Contributing to Firefox in 2026（Sajid Anwar）",
+          "url": "https://sajidanwar.com/blog/2026/contributing-to-firefox/"
+        },
+        {
+          "label": "紹介した投稿（@ats）",
+          "url": "https://x.com/ats/status/2138832084307157451"
+        }
+      ]
+    },
     {
       "id": "2027-01-01-01",
       "date": "2027-01-01",
